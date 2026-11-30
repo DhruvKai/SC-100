@@ -73,7 +73,7 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 - [[AI and Copilot Security Architecture|Agent identities via Microsoft Entra Agent ID]] and [[Conditional Access]] policies
 - [[Identity and Access Management (IAM)|Access to SaaS, PaaS, IaaS, hybrid/on-prem, multicloud]] (identity, network, [[SaaS Application Discovery and Control|app controls]])
 - [[Entra ID]] solution for hybrid/multicloud ([[Identity as the Security Perimeter|IdP architecture]])
-- [[Identity as the Security Perimeter|External identities: B2B and decentralized identity]]
+- [[External Identities (B2B and B2C)|External identities: B2B collaboration, B2B direct connect, External ID]] and [[Identity as the Security Perimeter|decentralized identity]]
 - Modern authN/authZ strategy: [[Conditional Access]], continuous access evaluation, risk scoring, protected actions
 - Validate [[Conditional Access]] alignment with [[Zero Trust]]
 - [[Identity and Access Management (IAM)|Harden Active Directory Domain Services (AD DS)]]
@@ -131,9 +131,9 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 ### [[Identity as the Security Perimeter|Network security and Security Service Edge (SSE)]]
 
 - [[Network Security Architecture|Network design evaluation against security requirements]]
-- [[Identity as the Security Perimeter|Microsoft Entra Internet Access as secure web gateway]]
-- [[Identity as the Security Perimeter|Microsoft Entra Internet Access for Microsoft services (cross-tenant)]]
-- [[Identity as the Security Perimeter|Microsoft Entra Private Access]]
+- [[Global Secure Access|Microsoft Entra Internet Access as secure web gateway]]
+- [[Global Secure Access|Microsoft Entra Internet Access for Microsoft services (cross-tenant)]]
+- [[Global Secure Access|Microsoft Entra Private Access]]
 
 ---
 

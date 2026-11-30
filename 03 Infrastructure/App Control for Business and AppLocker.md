@@ -18,6 +18,56 @@ aliases:
 
 Two Windows application-allowlisting mechanisms — App Control for Business (formerly WDAC) and AppLocker — and which one a mitigation requirement actually maps to, a recurring "match the requirement to the control" exam pattern, often framed as mitigating VDI/shared-device risk.
 
+> **In plain English:** both are Windows "**allowlists**": only approved programs and scripts may run. **App Control for Business** is the modern, stronger, device-wide one. **AppLocker** is the older one. You still pick AppLocker for **per-user rules** or **old Windows**.
+
+---
+
+## Scenario Cheat Sheet: App Control vs. AppLocker vs. Either
+
+Microsoft's default: **use App Control whenever you can.** AppLocker still gets security fixes but **no new features**.
+
+### Pick by requirement
+
+| Scenario wording in the question | Answer | Deciding detail |
+| --- | --- | --- |
+| Block **.ps1 / .vbs / .js** scripts | **Either** | Both enforce these three script types |
+| Block **.bat / .cmd** batch files | **AppLocker** | App Control's script list is only .ps1/.vbs/.js |
+| Block **.exe / .com / .msi / .dll / .appx** | **Either** | Both cover these (DLL rules are optional in AppLocker) |
+| Block or allow **drivers (.sys)** / **kernel-mode** code | **App Control** | AppLocker has no kernel-mode policies |
+| Allow only **reputable / known-good** apps without writing every rule | **App Control** | Intelligent Security Graph (reputation-based intelligence) |
+| Automatically trust apps **deployed by Intune / ConfigMgr** | **App Control** | **Managed Installer**: AppLocker has none |
+| **Different rules for different users/groups** on one shared PC / VDI host | **AppLocker** | App Control policies are **device-wide** |
+| **Windows 8 / 8.1 / Server 2012** (pre-Win10 devices) | **AppLocker** | App Control needs Windows 10 / Server 2016+ |
+| **Mixed** old and new Windows with **the same** policy | **AppLocker** | Learn's first "AppLocker is best when" bullet |
+| Need a **security boundary** Microsoft services as one | **App Control** | AppLocker is user-mode only |
+| **Multiple policies** side by side (base + supplemental) | **App Control** | Win10 1903+; AppLocker has a single policy |
+| Per-app rules / COM object allowlisting / AppId tagging | **App Control** | Not available in AppLocker |
+| **Path rules with exclusions** | **AppLocker** | App Control path rules don't support exclusions |
+| Strongest posture **and** per-user restrictions on shared devices | **Both together** | Enforce App Control as the baseline, then add AppLocker per-user rules to fine-tune (Learn best practice) |
+
+### Pick by management tool ("which tools can manage it?")
+
+| Tool | App Control for Business | AppLocker |
+| --- | --- | --- |
+| [[Intune]] | ✅ **Built-in** policies **or** custom | ✅ **Custom only** (OMA-URI / AppLocker CSP) |
+| Configuration Manager | ✅ Limited built-in **or** custom (software distribution) | ✅ Custom only (software distribution) |
+| Group Policy | ✅ | ✅ (on older Windows: Enterprise/Server editions only) |
+| PowerShell / script | ✅ (no cmdlets on Home, but policies still apply) | ✅ |
+
+- Exam answer for "**which tools** can deploy app control policies": **Intune, Configuration Manager, Group Policy, PowerShell**. All four work for **both**.
+- The difference: only App Control has **built-in** (template) policies in Intune/ConfigMgr. AppLocker is **custom-policy only** there.
+- AppLocker via **MDM** works on all editions. Via **GPO** on older Windows, only Enterprise/Server.
+
+### Not either of these
+
+| Requirement | Use instead |
+| --- | --- |
+| Stop data leaking out of corporate **mobile** apps (BYOD) | Intune **app protection policies** (MAM) — [[Intune]] |
+| Detect malicious **behaviour** in apps that are allowed to run | [[Microsoft Defender for Endpoint]] (EDR) |
+| Block risky script/Office/email **behaviours** (e.g. Office spawning child processes, obfuscated scripts) without allowlisting | **Attack surface reduction rules** — [[Microsoft Defender for Endpoint]] |
+| Block **SaaS / cloud apps** (shadow IT) | [[SaaS Application Discovery and Control\|Defender for Cloud Apps]] — "App Control" there means **Conditional Access App Control**, not Windows App Control |
+| Temporary **admin elevation** for one app | Endpoint Privilege Management — [[Intune]] |
+
 ---
 
 ## Why Architects Choose It
@@ -94,6 +144,9 @@ AZ-500 does not cover App Control for Business or AppLocker — Windows applicat
 - "Allow only reputable apps to run" → **App Control for Business** (Intelligent Security Graph) — the clearest single-answer signal for this control.
 - "Manage apps on Windows 8/8.1 or older Server" → **AppLocker** — App Control for Business's OS floor is Windows 10/Server 2016.
 - "Block .ps1, .vbs, .js scripts" → **either AppLocker or App Control for Business** — don't over-select just one when the explanation confirms both qualify.
+- "Block **.bat / .cmd**" → **AppLocker** only. "Block **drivers / .sys**" → **App Control** only.
+- "Which tools can manage it?" → Intune, Configuration Manager, Group Policy, PowerShell, **for both**. Built-in Intune/ConfigMgr policies exist only for App Control.
+- "Trust everything Intune/ConfigMgr deploys" → **Managed Installer** → App Control.
 - "Control which apps a specific user can use, on a device shared by multiple users" → **AppLocker** — the per-user/per-group scoping is the deciding detail; App Control for Business policies are system-wide and can't do this.
 - Don't default to App Control for Business as "always the better answer" — it's stronger as a boundary, but the per-user requirement and legacy-OS requirement both point to AppLocker specifically.
 
@@ -115,7 +168,9 @@ AZ-500 does not cover App Control for Business or AppLocker — Windows applicat
 - Kernel-mode vs. user-mode enforcement
 - Intelligent Security Graph (ISG), reputable apps
 - Per-user / per-group rule scoping (shared devices, VDI)
-- Script rules: .ps1, .vbs, .js
+- Script rules: .ps1, .vbs, .js (both) · .bat, .cmd (AppLocker only) · .sys drivers (App Control only)
+- Managed Installer, multiple policies, base/supplemental policy
+- Intune OMA-URI / AppLocker CSP, Configuration Manager, Group Policy
 - Windows 10/Server 2016+ (App Control for Business) vs. Windows 8/Server 2012+ (AppLocker)
 - VDI risk mitigation
 
@@ -124,6 +179,9 @@ AZ-500 does not cover App Control for Business or AppLocker — Windows applicat
 ## Related Services
 
 - [[Securing Server and Client Endpoints]]
+- [[Intune]]
+- [[Microsoft Defender for Endpoint]]
+- [[SaaS Application Discovery and Control]]
 - [[Trusted Platform Module (TPM)]]
 - [[Microsoft Defender]]
 - [[Conditional Access]]
@@ -137,5 +195,5 @@ AZ-500 does not cover App Control for Business or AppLocker — Windows applicat
 - [Authorize reputable apps with the Intelligent Security Graph (ISG)](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/use-appcontrol-with-intelligent-security-graph) — Microsoft Learn
 - [Requirements to use AppLocker](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/windows-defender-application-control/applocker/requirements-to-use-applocker) — Microsoft Learn
 - [App Control for Business and AppLocker overview](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol) — Microsoft Learn
-- [App Control for Business and AppLocker feature availability](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol-and-applocker-technical-reference) — Microsoft Learn
+- [App Control and AppLocker feature availability](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/feature-availability) — Microsoft Learn (source of the file-type and management-tool tables)
 - [Understand App Control for Business policy design decisions](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/understand-appcontrol-policy-design-decisions) — Microsoft Learn

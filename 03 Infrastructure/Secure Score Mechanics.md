@@ -14,6 +14,8 @@ status: needs-verification
 
 # Secure Score Mechanics
 
+> **Finding this heavy?** Start with the simplified [[Secure Score Cheat Sheet]]: recommendations vs. score, which portal, common misconceptions. Come back here for the maths.
+
 ## Purpose
 
 How the two Secure Scores are actually calculated — Defender for Cloud's control-weighted resource score and Microsoft Secure Score's improvement-action points — so a target ("get to 80%") can be translated into specific work, and so score movement can be explained rather than guessed at.

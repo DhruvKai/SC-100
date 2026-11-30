@@ -15,6 +15,40 @@ status: needs-verification
 
 A **deprecated** governance-as-code service that packaged role assignments, policy assignments, ARM templates, and resource groups into one versioned, trackable artifact — Microsoft is retiring it in favor of [[Azure Policy]] for enforcement plus **Template Specs** and **Deployment Stacks** for deployment/lifecycle tracking.
 
+> **In plain English:** Blueprints was a "**starter kit**" that stamped out a governed environment in one go: policies + role assignments + templates + resource groups. It's being **retired on 31 January 2027** (phased retirement began 31 July 2026). For **compliance frameworks like ISO 27001**, the job has moved to **Azure Policy + Defender for Cloud regulatory compliance**. For deployment, it has moved to **Deployment Stacks / Template Specs**.
+
+---
+
+## Simplified: "We Need ISO 27001 (or NIST, PCI DSS, HIPAA…)", Which Tool?
+
+A compliance framework needs four different jobs done. Each has a different tool:
+
+| Job | Question wording | Tool |
+| --- | --- | --- |
+| **1. Assess / measure**: "How compliant are our Azure, AWS and GCP resources with ISO 27001?" | "assess", "dashboard", "% compliant", "report to auditors", "continuously monitor" | **Defender for Cloud → Regulatory compliance dashboard**: add the **ISO 27001** standard — [[Assigning Regulatory Compliance Standards]] |
+| **2. Enforce / audit settings**: "Make resources follow the controls" | "enforce", "deny", "audit", "prevent non-compliant resources", "built-in initiative" | **[[Azure Policy]]**: assign the built-in **ISO 27001 regulatory compliance initiative** (Deny / Audit / DeployIfNotExists) |
+| **3. Deploy a compliant environment repeatedly** | "deploy", "repeatable", "package policies + RBAC + templates", "new subscriptions start compliant" | **Today:** [[Azure Landing Zones]] / **Deployment Stacks** + **Template Specs** + Policy. **Legacy:** Azure Blueprints (ISO 27001 blueprint sample) |
+| **4. Non-technical / M365 controls** (processes, people, documents, Microsoft 365 data) | "Microsoft 365", "improvement actions", "assessment templates", "data protection regulation" | **[[Purview Compliance Manager]]** |
+| **5. Prove Microsoft's own compliance** | "Microsoft's ISO certificate / SOC report / audit report" | **Service Trust Portal** |
+
+```
+"ISO 27001" in the question. What's the VERB?
+  assess / monitor / report / dashboard → Defender for Cloud regulatory compliance
+  enforce / audit / deny / remediate    → Azure Policy (built-in initiative)
+  deploy / package / repeatable / new subscriptions → Landing zone / Deployment Stacks
+                                          (Blueprints = legacy answer, retiring Jan 2027)
+  Microsoft 365 / process / people      → Purview Compliance Manager
+  Microsoft's own certificate           → Service Trust Portal
+```
+
+**How the pieces connect:** Defender for Cloud's regulatory compliance dashboard **is** an [[Azure Policy]] initiative underneath. Adding the ISO 27001 standard assigns the ISO initiative, and the dashboard shows the result. Blueprints never assessed compliance itself. It only **deployed** the policy assignments, so it never replaced the dashboard.
+
+### Exam strategy for Blueprints answers
+
+- **Assess / report** question with "Blueprints" offered → wrong. Blueprints doesn't assess.
+- **Enforce** question with both Policy and Blueprints offered → **Azure Policy**.
+- "**Deploy** a repeatable, governed environment (policies + RBAC + ARM templates) that meets ISO 27001" with **no** Deployment Stacks / landing-zone option → older questions expect **Blueprints**. With a modern option present, pick the modern one. *(Exam-strategy inference, not Microsoft guidance.)*
+
 ---
 
 ## Why It Existed (and Why It's Being Retired)
@@ -140,6 +174,9 @@ AZ-500 does not require deep Blueprints knowledge — by the time AZ-500 was las
 ## Related Services
 
 - [[Azure Policy]]
+- [[Assigning Regulatory Compliance Standards]]
+- [[Purview Compliance Manager]]
+- [[Microsoft Defender for Cloud]]
 - [[Azure Landing Zones]]
 - [[Cloud Adoption Framework (CAF)]]
 - [[Microsoft Cloud Security Benchmark (MCSB)]]
@@ -161,4 +198,5 @@ AZ-500 does not require deep Blueprints knowledge — by the time AZ-500 was las
 
 ## Verification Flag
 
-Blueprints' exact retirement/support-end date and Microsoft's final migration guidance were still firming up as of this vault's last check — re-verify the current deprecation timeline and the recommended migration tooling (Template Specs, Deployment Stacks, or a newer successor) against Microsoft Learn close to exam date, since a retired service occasionally still appears in exam content for a transition period.
+- Retirement date (31 Jan 2027, phased from 31 Jul 2026) and replacements (Deployment Stacks recommended, Template Specs) were verified on the Blueprints overview on 2026-11-30.
+- Still to check: whether the exam item pool still expects Blueprints for "deploy a compliant environment" questions. That's an exam-strategy inference. Re-check against current practice-exam explanations.

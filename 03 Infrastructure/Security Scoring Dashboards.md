@@ -10,6 +10,8 @@ aliases:
 
 # Security Scoring Dashboards
 
+> **Simplified version:** [[Secure Score Cheat Sheet]]. Includes when **Defender for Cloud recommendations** (not the score) are the answer.
+
 ## Purpose
 
 Microsoft's security stack exposes several distinct, non-interchangeable scores; knowing which one answers which question — and which portal owns it — is what turns a score into a decision. This page routes the *question* to the right score; [[Secure Score Mechanics]] covers how each score is *calculated*.

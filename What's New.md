@@ -15,6 +15,25 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-11-30
+
+**Added**
+
+- [[External Identities (B2B and B2C)]] — plain-English intro; B2B collaboration vs. **B2B direct connect** (no guest object, Teams shared channels only, mutual opt-in, MFA trust) vs. cross-tenant sync vs. Entra External ID external tenant; cross-tenant access settings; B2C end-of-sale; full "which one?" cheat sheet.
+- [[Global Secure Access]] — Entra Private Access (Quick Access vs. per-app) vs. Internet Access (SWG) vs. Internet Access for Microsoft services (Compliant Network, Universal Tenant Restrictions, source IP restoration); licensing; scenario table and comparisons with VPN, App Proxy, Bastion, Private Link, Azure Firewall, MDE web filtering.
+- [[Secure Score Cheat Sheet]] — simplified: Defender for Cloud **recommendations** (list to fix) vs. **Secure Score** (number to track); classic vs. risk-based Cloud Secure Score vs. Microsoft Secure Score; misconceptions.
+
+**Updated**
+
+- [[Microsoft 365 Customer Key]] — "What is the Customer Key Onboarding Service?" in plain English: module, cmdlets, Validate/Enable modes, Learn validation checks, what it doesn't do.
+- [[App Control for Business and AppLocker]] — scenario cheat sheet: file types (.bat/.cmd = AppLocker only, .sys = App Control only), management tools (Intune/ConfigMgr/GPO/PowerShell for both; built-in policies App Control only), Managed Installer, "not either of these" table.
+- [[Azure Web Application Firewall]] — rule set cheat sheet: managed vs. custom vs. bot protection, threat → DRS rule group mapping (request smuggling = PROTOCOL-ATTACK), evaluation order, trap answers.
+- [[VPN Gateway]] — now the master VPN page: plain-English intro, P2S protocol × OS grid, method for "only X can use…" Yes/No questions, auth × protocol, VPN cheat sheet; fixed a line wrongly listing Android under IKEv2.
+- [[Double Key Encryption (DKE)]] — absolute use / don't-use scenarios and DKE vs. BYOK vs. Customer Key table.
+- [[Azure Blueprints]] — simplified "ISO 27001: which tool?" (assess / enforce / deploy / M365 / Service Trust Portal); verified retirement 31 Jan 2027.
+- [[Architecture Decisions]] — decision trees for all of the above plus quick-lookup rows.
+- [[Identity as the Security Perimeter]], [[Conditional Access]], [[Network Security Architecture]], [[Exam Objectives]], [[services]] — links retargeted to the new notes; corrected the claim that external-IdP B2B avoids a guest object.
+
 ## 2026-11-27
 
 **Added**

@@ -15,6 +15,8 @@ aliases:
 
 The architectural shift from a network-based security boundary to an identity-based one — and the concrete mechanism, Global Secure Access, that applies identity/device/risk signals to network traffic itself, not just application sign-in.
 
+> Product detail and the "which one?" cheat sheet now live in [[Global Secure Access]] (Internet Access / Private Access) and [[External Identities (B2B and B2C)]] (B2B collaboration, B2B direct connect, External ID).
+
 ---
 
 ## Why Architects Choose It
@@ -41,7 +43,7 @@ flowchart LR
 ```
 
 - **[[Entra ID]] is Microsoft's cloud IdP** for the workforce tenant. Hybrid orgs feed it from on-prem AD DS via Entra Connect/Cloud Sync using one of three methods — **Password Hash Sync (PHS)**: cloud-only auth, most resilient to on-prem outage; **Pass-through Authentication (PTA)**: validates against on-prem AD DS per sign-in via an agent; **Federation (AD FS or third-party)**: delegates authentication entirely to an external IdP. AZ-500 covers configuring each; the SC-100 addition is *which to recommend* — Microsoft's guidance is to migrate off AD FS toward PHS/PTA plus cloud-native Conditional Access, since AD FS sits outside Entra ID's signal and policy surface.
-- **External IdPs (B2B collaboration)** — a partner's own IdP authenticates their users directly ("bring your own identity"); Entra ID trusts the assertion instead of provisioning a duplicate guest account. [[Conditional Access]] and cross-tenant access settings govern how much that external IdP is trusted, closing the same gap a weak partner IdP would otherwise open.
+- **External IdPs (B2B collaboration)** — a partner's own IdP authenticates their users directly ("bring your own identity"); Entra ID trusts the assertion, so the guest object holds no password of its own (a guest user object is still created; only **B2B direct connect** avoids one, see [[External Identities (B2B and B2C)]]). [[Conditional Access]] and cross-tenant access settings govern how much that external IdP is trusted, closing the same gap a weak partner IdP would otherwise open.
 - **Entra External ID** (the unified successor to Azure AD B2C) is a *separate* IdP tenant type for customer-facing apps — deliberately isolated from the workforce tenant so a customer-identity breach can't pivot into corporate access.
 - **Decentralized identity (Verified ID)** inverts the model: the individual holds a cryptographically verifiable credential issued once, and presents it to relying parties without a live callback to the issuing IdP every time — removing the IdP itself as a single point of failure or tracking.
 - **Architecture decision — IdP consolidation:** every additional IdP (a second AD forest, a lingering AD FS farm, an ungoverned B2C tenant) is a separate trust boundary — an attacker only needs to compromise the weakest one. Collapsing redundant IdPs into a single, centrally-governed Entra ID tenant (plus a deliberately isolated External ID tenant for customers) is the standard SC-100 recommendation over maintaining several.
@@ -168,6 +170,9 @@ AZ-500 covers the network-perimeter tools this shift moves away from (Azure Fire
 
 ## Related Services
 
+- [[Global Secure Access]]
+- [[External Identities (B2B and B2C)]]
+- [[VPN Gateway]]
 - [[SaaS Application Discovery and Control]]
 
 - [[Zero Trust]]

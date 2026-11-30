@@ -5,7 +5,12 @@ type: concept
 domain:
   - infrastructure
 aliases:
+  - VPN
+  - VPN Cheat Sheet
   - Azure VPN Gateway
+  - OpenVPN
+  - SSTP
+  - IKEv2
   - Point-to-Site VPN
   - P2S
   - Site-to-Site VPN
@@ -18,13 +23,108 @@ aliases:
 
 Azure VPN Gateway's two connectivity models — Site-to-Site (network-to-network) and Point-to-Site (client-to-network) — and which tunneling protocol each P2S client OS can actually use, a frequently tested per-OS matrix.
 
+> **Master VPN page for SC-100.** Simplified section first, details after.
+
+---
+
+## VPN in Plain English
+
+- **VPN Gateway** = Azure's managed box that builds **encrypted tunnels over the internet** into an Azure VNet.
+- **Site-to-Site (S2S)** = office network ↔ Azure. One tunnel for everyone at that site. Needs a VPN device on-prem.
+- **Point-to-Site (P2S)** = **one laptop/phone** ↔ Azure. The user runs a VPN client.
+- **P2S protocol** = the "language" the client speaks: **OpenVPN**, **SSTP** or **IKEv2**. Which one works depends on the **device's OS**.
+
+---
+
+## The Only Table You Need to Memorize (P2S protocol × OS)
+
+| Protocol | Windows | macOS | iOS | Linux | Android | Memory hook |
+| --- | :-: | :-: | :-: | :-: | :-: | --- |
+| **OpenVPN** | ✅ | ✅ | ✅ | ✅ | ✅ | **"Open to everyone"**: all 5, the **only** one with **Android** |
+| **IKEv2** | ✅ | ✅ | ✅ | ✅ | ❌ | **Everyone except Android** |
+| **SSTP** | ✅ | ❌ | ❌ | ❌ | ❌ | **Microsoft's protocol → Microsoft's OS only** (TLS over 443, firewall-friendly) |
+
+Learn wording: OpenVPN connects from "Android, iOS, Windows, Linux, and Mac". "SSTP is only supported on Windows devices." The native Mac client is used for IKEv2, and Linux uses strongSwan.
+
+### How to answer "Yes / No" statements (the method)
+
+1. Find the protocol's row.
+2. Compare the statement's OS list with the **full** row.
+3. Watch the word **"only"**. "Only X and Y can use…" is **true only if the row is exactly X and Y**.
+
+| Statement | Row says | Answer |
+| --- | --- | --- |
+| "Android, Windows and Linux can connect using **OpenVPN**" | All 5 | **Yes** (they're all in the row) |
+| "**Only** Windows devices can connect using **SSTP**" | Windows only | **Yes** |
+| "**Only** Windows and macOS can connect using **IKEv2**" | Win, macOS, iOS, Linux | **No** (Linux and iOS also can) |
+| "Android devices can connect using IKEv2" | No Android | **No** |
+| "iOS can connect using SSTP" | Windows only | **No** |
+| "macOS can connect using IKEv2" | Includes macOS | **Yes** |
+| "Which protocol supports **all** client OSes / **Android**?" | — | **OpenVPN** |
+
+**Traps you hit:**
+- "Only Windows for SSTP" sounds too restrictive to be true, but it **is** true.
+- "Only Windows and Mac for IKEv2" sounds plausible, but it's **incomplete**: iOS and Linux are missing.
+
+### Authentication × protocol
+
+| Auth method | OpenVPN | IKEv2 | SSTP |
+| --- | :-: | :-: | :-: |
+| **Azure certificate** | ✅ | ✅ | ✅ |
+| **RADIUS** (incl. AD DS via NPS) | ✅ | ✅ | ✅ |
+| **Microsoft Entra ID** (MFA / Conditional Access) | ✅ **only** | ❌ | ❌ |
+
+- "Users must sign in to the VPN with **Entra ID / MFA / Conditional Access**" → **OpenVPN** + Azure VPN Client.
+- **SSTP** = max **128** concurrent clients, whatever the gateway SKU.
+- **Basic SKU**: no RADIUS, no IPv6 (legacy, avoid).
+
+---
+
+## VPN Cheat Sheet: What Should I Pick?
+
+```
+Connect a whole OFFICE / datacenter to Azure?
+  Over the internet, encrypted, quick to set up → Site-to-Site VPN (VPN Gateway)
+  Private circuit, predictable bandwidth/latency → ExpressRoute
+  Private circuit AND encryption               → ExpressRoute + S2S VPN over it (or MACsec on ExpressRoute Direct)
+  Many branches, hub-and-spoke at scale        → Azure Virtual WAN (S2S/P2S/ExpressRoute in one hub)
+
+Connect ONE user device to Azure?
+  Mixed fleet incl. ANDROID                    → P2S with OpenVPN
+  Need Entra ID sign-in / MFA / CA             → P2S with OpenVPN (Azure VPN Client)
+  Windows only, must pass strict firewalls      → SSTP (TCP 443)
+  Windows/macOS/iOS/Linux, no Android           → IKEv2 (or OpenVPN)
+
+Connect Azure VNet ↔ Azure VNet?
+  → VNet peering (default) · VNet-to-VNet VPN only if encryption/gateway transit is required
+
+Replace the VPN with ZERO TRUST per-app access?
+  → Microsoft Entra Private Access (Global Secure Access) — not a VPN Gateway redesign
+
+Admin RDP/SSH to Azure VMs without public IPs?
+  → Azure Bastion — not a VPN
+```
+
+### Scenario → answer
+
+| Scenario wording | Answer |
+| --- | --- |
+| "Branch office to Azure over the internet" | **S2S VPN** |
+| "Remote employees' laptops to Azure VNet" | **P2S VPN** |
+| "Must not traverse the public internet" | **ExpressRoute** |
+| "Mobile workforce on Android, iOS, Windows" | P2S **OpenVPN** |
+| "VPN users must be protected by Conditional Access / MFA" | P2S **OpenVPN** + **Entra ID** auth |
+| "Corporate firewall only allows outbound 443" | **SSTP** (Windows) or OpenVPN over TCP 443 |
+| "Replace VPN, grant per-app access, Zero Trust" | **Entra Private Access** — [[Global Secure Access]] |
+| "Force Azure VM internet traffic back through on-prem for inspection" | **Forced tunneling** |
+
 ---
 
 ## Why Architects Choose It
 
 - A fully-managed VPN gateway (deployed as redundant VMs in a dedicated Gateway subnet) removes the operational burden of running/patching VPN appliances, consistent with the "managed over self-hosted" theme running through [[Securing IaaS and PaaS Services]].
 - P2S protocol choice isn't a preference — it's constrained by the client OS. Recommending SSTP for a mixed Android/iOS/Linux fleet simply won't connect those clients; the exam tests whether you know the constraint, not just that VPN Gateway "supports P2S."
-- VPN Gateway is the remote-access architecture answer when full Zero Trust per-app access ([[Identity as the Security Perimeter|Entra Private Access]]) isn't yet the target state — a mobile workforce migrating off branch offices (as in the CompanyA-style scenario) may still need classic network-layer P2S during transition.
+- VPN Gateway is the remote-access architecture answer when full Zero Trust per-app access ([[Global Secure Access|Entra Private Access]]) isn't yet the target state — a mobile workforce migrating off branch offices (as in the CompanyA-style scenario) may still need classic network-layer P2S during transition.
 - Scales client load without manual resizing — Gateway SKU governs both S2S tunnel count and aggregate P2S throughput, a capacity-planning decision distinct from protocol choice.
 
 ---
@@ -35,7 +135,7 @@ Azure VPN Gateway's two connectivity models — Site-to-Site (network-to-network
 - Connecting individual remote/mobile client devices directly to an Azure VNet — **Point-to-Site (P2S)** — the CompanyA "gradually mobile workforce" pattern.
 - A mixed-OS client fleet (Windows, macOS, iOS, Android, Linux) needing the broadest P2S protocol compatibility — **OpenVPN**.
 - Legacy Windows-only client fleets where TLS-based firewall traversal matters — **SSTP**.
-- Cross-platform clients (Windows, macOS, Linux, iOS, Android — **not** the broadest, see matrix) needing a fast, resilient, auto-reconnecting tunnel — **IKEv2**.
+- Cross-platform clients (Windows, macOS, Linux, iOS; **no Android**, see matrix) needing a fast, resilient, auto-reconnecting tunnel — **IKEv2**.
 
 ---
 
@@ -43,7 +143,7 @@ Azure VPN Gateway's two connectivity models — Site-to-Site (network-to-network
 
 - Recommending SSTP for any non-Windows client — it is Windows-only.
 - Assuming IKEv2 covers every OS — Android support is not part of the core IKEv2 P2S set the exam tests (see matrix); don't over-claim its reach the way OpenVPN's is claimed.
-- Treating VPN Gateway P2S as the long-term Zero Trust answer for BYOD/mobile-first strategies — it's flat network-layer access once connected; [[Identity as the Security Perimeter|Entra Private Access]] is the per-app ZTNA replacement architects should be migrating toward.
+- Treating VPN Gateway P2S as the long-term Zero Trust answer for BYOD/mobile-first strategies — it's flat network-layer access once connected; [[Global Secure Access|Entra Private Access]] is the per-app ZTNA replacement architects should be migrating toward.
 - Using VPN Gateway for predictable, high-throughput, low-latency connectivity at scale — that's ExpressRoute's use case, not a P2S/S2S internet-tunneled connection.
 
 ---
@@ -114,7 +214,7 @@ AZ-500 covers deploying and configuring VPN Gateway (S2S/P2S setup, gateway SKUs
 ## What's New for SC-100
 
 - Treat P2S protocol selection as a client-OS-driven design decision, not a default/preference choice — memorize the matrix rather than reasoning from "OpenVPN sounds modern."
-- Position VPN Gateway P2S as a transitional/legacy network-layer control relative to [[Identity as the Security Perimeter|Entra Private Access]] when a scenario is explicitly migrating toward Zero Trust remote access.
+- Position VPN Gateway P2S as a transitional/legacy network-layer control relative to [[Global Secure Access|Entra Private Access]] when a scenario is explicitly migrating toward Zero Trust remote access.
 - Recognize the classic "hybrid migration, branch offices going fully mobile" scenario shape as a VPN Gateway P2S protocol-matching question, distinct from a Global Secure Access ZTNA-replacement question — check whether the scenario asks "which protocol" (VPN Gateway) or "how do we replace VPN" (Private Access).
 
 ---
@@ -152,6 +252,8 @@ AZ-500 covers deploying and configuring VPN Gateway (S2S/P2S setup, gateway SKUs
 
 - [[Network Security Architecture]]
 - [[Identity as the Security Perimeter]]
+- [[Global Secure Access]] — Entra Private Access, the Zero Trust VPN replacement
+- [[Conditional Access]] — applies to P2S only with Entra ID auth (OpenVPN)
 - [[Azure Firewall]]
 - [[Private Link]]
 - [[Securing IaaS and PaaS Services]]

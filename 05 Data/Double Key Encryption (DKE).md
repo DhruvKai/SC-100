@@ -16,6 +16,48 @@ The Purview Information Protection feature for the roughly 5% of an organization
 
 ---
 
+## Absolute Scenarios: DKE or Not?
+
+> **The one test:** does the question say **Microsoft (or any cloud provider) must never be able to read it**, and is it a **small** set of content? If yes → DKE. If the requirement is only "**we** control / can revoke the key" → **not** DKE.
+
+### ✅ DKE is the answer
+
+| Scenario wording | Why DKE |
+| --- | --- |
+| "**Microsoft must never be able to decrypt** the content", "no third party, **including the cloud provider**" | Only DKE keeps a second key **entirely outside** Microsoft |
+| "Even if **Microsoft is compelled by law / subpoena**, data must stay unreadable" | Microsoft holds only half the key |
+| "Encryption keys must stay **on-premises** / **in our country** under our sole control" (data sovereignty) | You host the DKE service wherever the law requires |
+| "**Top secret**" / "**highly confidential**" tier, a **small** group of users, a **small** % of data | DKE is meant for roughly the top ~5% |
+| M&A documents, board papers, trade secrets, classified-adjacent government content | Classic crown-jewel content |
+| "Protect specific **documents and emails** with a **sensitivity label** so Microsoft can't read them" | DKE is applied **through a sensitivity label** |
+
+### ❌ DKE is NOT the answer
+
+| Scenario wording | Use instead |
+| --- | --- |
+| "Company must **manage / revoke** the keys M365 uses for **data at rest**" | [[Microsoft 365 Customer Key]] (M365 features keep working) |
+| "Control the key behind **sensitivity label** encryption" (but features must still work) | Label encryption with **BYOK** (Azure RMS tenant key in [[Key Vault]]) |
+| Content needs **co-authoring, AutoSave, Office for the web, search, eDiscovery, Copilot**, DLP content inspection, mail anti-malware scanning | Standard sensitivity label (Microsoft-managed key or BYOK). DKE **breaks** all of these. |
+| "Apply to **all** Confidential documents / the whole tenant" | Standard labels. DKE broadly applied = **over-scoping**. |
+| **Teams** chats, meetings, calendar items | Not supported. Use standard label encryption. |
+| Customer-managed keys for **Azure** Storage, SQL, disks | Azure **CMK** in [[Key Vault]] |
+| Hide a **SQL column** from DBAs / the cloud provider | **Always Encrypted** — [[SQL Data Protection (TDE, Ledger, TDS 8.0)]] |
+| Control **Microsoft engineers' access** to your tenant during support | **Customer Lockbox** |
+| Org has no capacity to run a **highly available** key service (losing it = losing access to content) | Don't use DKE. Your DKE service is a dependency **you** operate. |
+| Licence below **Microsoft 365 E5** / E5 Compliance | Not available |
+
+### Side by side
+
+| | Microsoft-managed key | BYOK (label key) | Customer Key | **DKE** |
+| --- | --- | --- | --- | --- |
+| What it protects | Labelled items | Labelled items | **All M365 data at rest** (service level) | **Specific** labelled items |
+| Who holds the key | Microsoft | You create, Microsoft uses | You (Key Vault), Microsoft uses | **You hold one of two keys** |
+| Can Microsoft technically decrypt? | Yes | Yes | Yes (with your key access) | **No** |
+| M365 features (search, Copilot, co-authoring) | ✅ | ✅ | ✅ | ❌ |
+| Typical exam trigger | Default | "Our key for labels" | "Manage keys for data at rest" | "**Microsoft must never read it**" |
+
+---
+
 ## Why Architects Choose It
 
 - It's the architectural answer to a specific, narrow requirement standard sensitivity-label encryption (Azure Rights Management, single key) cannot satisfy: proving that no Microsoft-controlled key, service, or employee can ever read the content — required by some regulatory regimes (data-localization laws, national-security-adjacent contracts) and some contractual "zero third-party access" clauses.
@@ -137,6 +179,8 @@ AZ-500 doesn't cover Purview Information Protection or DKE at all. All of this �
 - [[SQL Data Protection (TDE, Ledger, TDS 8.0)]] — the SQL-side "even the provider/DBA can't read this" analogs (Always Encrypted, TDE-CMK).
 - [[Key Vault]] — BYOK/CMK contrast, the single-key model DKE goes beyond.
 - [[Microsoft 365 Customer Key]] — service-side at-rest key control that keeps M365 features working (the usual alternative to DKE).
+- [[Sensitivity Labels]] — DKE is delivered as a label setting.
+- [[Microsoft Purview Message Encryption]] — email encryption Microsoft can still process.
 - [[Purview]]
 - [[Compliance and Privacy]]
 - [[Priva]]

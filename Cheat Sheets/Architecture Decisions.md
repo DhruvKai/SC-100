@@ -27,7 +27,9 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need who owns what across on-prem/IaaS/PaaS/SaaS (or the AI-specific version)? | [[Shared Responsibility Model]] / [[AI and Copilot Security Architecture]] |
 | Need to evaluate or secure an OT/ICS/SCADA network? | [[OT and ICS Security]] |
 | Need to find internet-facing assets the org doesn't know it owns (shadow IT, subdomain takeover, post-M&A)? | [[External Attack Surface Management (EASM)]] |
-| Need to replace VPN or apply identity-aware control to network traffic? | [[Identity as the Security Perimeter]] |
+| Need to replace VPN or apply identity-aware control to network traffic? | [[Global Secure Access]] (concept: [[Identity as the Security Perimeter]]) |
+| Need to give partners, other tenants or customers access to your apps? | [[External Identities (B2B and B2C)]] |
+| Need to control which programs/scripts can run on Windows? | [[App Control for Business and AppLocker]] |
 | Need to scope what an identity/workload can actually do (RBAC, managed identity, tenancy)? | [[Identity and Access Management (IAM)]] |
 | Need to reduce standing privilege (JIT, bundled access, over-provisioned permissions)? | [[Securing Privileged Access]] |
 | Need runtime protection for a running VM/container/database, not just config scoring? | [[Cloud Workload Protection (CWPP)]] |
@@ -131,6 +133,13 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Expose one VM on 80/443 only, future VMs private? | **Public IP on that NIC + NSG inbound web rules** (NAT Gateway = outbound only; firewall app rules don't do inbound) — [[Network Security Group]] |
 | Defender for Cloud Apps: block download on unmanaged device / risk report from firewall logs / impossible travel? | **CA App Control / Cloud Discovery / Anomaly detection policy** — [[SaaS Application Discovery and Control]] |
 | Company must manage keys M365 uses for data at rest: first step after prerequisites? | **Run the Customer Key Onboarding Service**, then DEPs — [[Microsoft 365 Customer Key]] |
+| WAF: SQL injection / XSS / HTTP request smuggling? | **Managed rule set** (all are DRS rule groups). Custom = IP/geo/rate; bot rule set = bots — [[Azure Web Application Firewall]] |
+| SSTP only Windows? IKEv2 only Windows + macOS? | **Yes** / **No** (IKEv2 also iOS and Linux; only OpenVPN has Android) — [[VPN Gateway]] |
+| Other org's users in Teams shared channels without guest accounts? | **B2B direct connect** — [[External Identities (B2B and B2C)]] |
+| Replace VPN with per-app Zero Trust access? | **Entra Private Access** — [[Global Secure Access]] |
+| Identify misconfigured Azure resources vs. track overall posture? | **Recommendations** vs. **Secure Score** — [[Secure Score Cheat Sheet]] |
+| Assess ISO 27001 compliance of Azure resources? | **Defender for Cloud regulatory compliance** (not Blueprints) — [[Assigning Regulatory Compliance Standards]] |
+| Microsoft must never be able to decrypt specific documents? | **Double Key Encryption** — [[Double Key Encryption (DKE)]] |
 | Protect SSH/RDP access to server VMs? | **Azure Bastion** (JIT only shrinks the exposure window; NSG = filter; forced tunneling = egress) — [[Azure Bastion]] |
 | Evaluate and remediate Defender for Cloud alerts with workflow automation, minimal development? | **Logic Apps** (not Functions = code, Event Hubs = streaming, Azure Monitor webhooks = HTTP callback) — [[Defender for Cloud Workflow Automation]] |
 | Stream Azure/Defender security data to Splunk/QRadar/third-party SIEM? | **Event Hubs** (diagnostic settings / continuous export) — [[Azure Event Hubs]] |
@@ -457,6 +466,28 @@ IoT Hub ports                                    → MQTT 8883 · AMQP 5671 · W
 
 Intune isn't mobile-only. It manages Windows 10/11 including Entra-joined Azure VMs (VDI). → [[Intune]], [[Securing Server and Client Endpoints]], [[IoT Device Authentication and Transport Security]]
 
+### Windows app control: App Control for Business vs. AppLocker
+
+```
+Default choice (Microsoft): App Control for Business, wherever possible
+
+Block .ps1 / .vbs / .js                     → EITHER
+Block .exe / .msi / .dll / .appx            → EITHER
+Block .bat / .cmd                           → AppLocker   (App Control scripts = ps1/vbs/js only)
+Block drivers (.sys) / kernel-mode code     → App Control
+Only reputable apps (no hand-written rules) → App Control (Intelligent Security Graph)
+Trust whatever Intune/ConfigMgr deploys     → App Control (Managed Installer)
+Different rules per USER on shared PC / VDI → AppLocker   (App Control = device-wide)
+Windows 8/8.1 / Server 2012                 → AppLocker   (App Control = Win10 / Server 2016+)
+Strongest + per-user tweaks                 → BOTH (App Control baseline + AppLocker per-user)
+
+Which tools manage it?  Intune · ConfigMgr · Group Policy · PowerShell → BOTH
+  Built-in (template) policies in Intune/ConfigMgr → App Control only
+  AppLocker in Intune → custom OMA-URI only
+```
+
+"App Control" in a **Defender for Cloud Apps** question = Conditional Access App Control (SaaS sessions), not Windows. → [[App Control for Business and AppLocker]]
+
 ### Purview or not?
 
 ```
@@ -501,3 +532,92 @@ Traffic Manager routing:
 ```
 
 Traffic Manager never sees the traffic, so it's never the WAF/TLS answer. → [[Azure Traffic Manager]], [[Front Door and Application Gateway]]
+
+### External identities: B2B collaboration vs. direct connect vs. External ID
+
+```
+Customers / consumers sign up to your app          → Entra External ID, EXTERNAL tenant  (B2C = legacy, no new sales since May 2025)
+Partner needs your apps / SharePoint / Teams team  → B2B collaboration (guest object, allowed by default)
+  partner on Okta / AD FS                          → + SAML/WS-Fed federation
+  partner has no IdP                               → + email one-time passcode
+Other Entra org, TEAMS SHARED CHANNELS, no guests  → B2B direct connect (both sides opt in, trust their MFA)
+Own company, many tenants, auto add/remove users   → Cross-tenant synchronization
+Stop OUR users using foreign tenant accounts       → Tenant restrictions v2 (Universal TR via Global Secure Access)
+Partner MANAGES our Azure resources                → Azure Lighthouse (not B2B)
+```
+
+→ [[External Identities (B2B and B2C)]]
+
+### Global Secure Access: Private vs. Internet Access
+
+```
+Internal app (file share, RDP, SSH, on-prem web)   → Entra PRIVATE Access
+  fast VPN migration, IP/FQDN ranges              → Quick Access
+  CA policy per app (target state)                → per-app access
+  web app only, browser, no client                → Application Proxy
+Internet / SaaS browsing, category/FQDN filtering  → Entra INTERNET Access (security profile linked to CA)
+M365 only from secured network, no IP lists        → Compliant Network (Microsoft traffic profile, P1/P2)
+Block personal / foreign-tenant M365 accounts      → Universal Tenant Restrictions
+East-west Azure traffic / VM egress                → Azure Firewall / NSG, not GSA
+```
+
+→ [[Global Secure Access]]
+
+### P2S VPN protocol by OS
+
+```
+OpenVPN → Windows, macOS, iOS, Linux, ANDROID   (all 5; only one with Android; only one with Entra ID auth)
+IKEv2   → Windows, macOS, iOS, Linux            (everyone except Android)
+SSTP    → Windows ONLY                          (TCP 443, max 128 clients)
+"Only X and Y can use <protocol>" → TRUE only if X and Y is the WHOLE row
+```
+
+→ [[VPN Gateway]]
+
+### WAF rule set
+
+```
+Attack technique in the request (SQLi, XSS, request smuggling, RCE, LFI/RFI, Log4j, web shells, OWASP) → MANAGED rule set (DRS)
+Who / where / how often (IP, country, rate limit, header, URI)                                        → CUSTOM rule
+Bots, scrapers, known-malicious IPs                                                                   → BOT PROTECTION rule set
+Order: custom rules first → managed rules (anomaly score ≥ 5 blocks)
+```
+
+→ [[Azure Web Application Firewall]]
+
+### Secure Score vs. recommendations
+
+```
+List / fix / remediate / assign owner / exempt    → Defender for Cloud RECOMMENDATIONS
+Measure / track / KPI / compare / target %        → SECURE SCORE
+Azure/AWS/GCP resources                           → Defender for Cloud score (Azure portal; risk-based Cloud Secure Score in Defender portal)
+Identity / MFA / devices / M365 / SaaS            → Microsoft Secure Score (Defender portal)
+ISO / PCI / NIST %                                → Regulatory compliance dashboard
+```
+
+→ [[Secure Score Cheat Sheet]]
+
+### Compliance framework (ISO 27001 etc.): which tool?
+
+```
+Assess / monitor / report % compliant (cloud)     → Defender for Cloud regulatory compliance (add the standard)
+Enforce / audit / deny settings                   → Azure Policy built-in regulatory initiative
+Deploy a governed environment repeatedly          → Landing zone / Deployment Stacks + Template Specs
+                                                    (Azure Blueprints = legacy, retiring 31 Jan 2027)
+M365 / process / people controls                  → Purview Compliance Manager
+Microsoft's own ISO/SOC reports                   → Service Trust Portal
+```
+
+→ [[Azure Blueprints]], [[Assigning Regulatory Compliance Standards]], [[Azure Policy]]
+
+### Microsoft 365 encryption: DKE or not?
+
+```
+Microsoft must NEVER be able to decrypt, small top-secret set   → Double Key Encryption
+Keys must stay on-prem / in-country under sole control           → Double Key Encryption
+We manage/revoke keys for ALL M365 data at rest                  → Customer Key (features keep working)
+Our own key behind sensitivity labels, features must work        → BYOK label key
+Needs co-authoring / search / eDiscovery / Copilot / Teams chat  → NOT DKE
+```
+
+→ [[Double Key Encryption (DKE)]], [[Microsoft 365 Customer Key]]

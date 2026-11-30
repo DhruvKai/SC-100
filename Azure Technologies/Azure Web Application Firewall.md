@@ -46,12 +46,85 @@ A centralized **Layer 7 (HTTP/S)** filter that protects web apps from common exp
 | Concept | Detail |
 | --- | --- |
 | **Detection vs. Prevention mode** | Log only vs. log **and block**. Start in Detection to tune false positives. |
-| Managed rule sets | Default Rule Set (DRS 2.x) / OWASP Core Rule Set (CRS 3.x) |
+| Managed rule sets | Default Rule Set (DRS 2.2 recommended) / OWASP Core Rule Set (CRS 3.2, legacy) — see the cheat sheet below |
 | Anomaly scoring | Matches add to a score. Block when it crosses the threshold (DRS 2.x / CRS 3.x) |
 | **Custom rules** | IP allow/deny, **geo-filtering**, **rate limiting**, header/URI match. Evaluated **before** managed rules. |
 | Bot protection | Bot Manager rule set (good/bad/unknown bots) |
 | Exclusions | Skip inspection of specific request attributes to fix false positives |
 | Actions | Allow, Block, Log, Redirect, JS challenge |
+
+---
+
+## Rule Set Cheat Sheet: Managed vs. Custom vs. Bot Protection
+
+> **In plain English:** there are only **three** kinds of WAF rules.
+> - **Managed rule set** (DRS / CRS) = Microsoft's ready-made list of **known attack patterns**. These are the **injection / OWASP** attacks.
+> - **Custom rules** = **your own** if-this-then-that rules about **who** is asking (IP, country, how often, which header).
+> - **Bot protection rule set** (Bot Manager) = Microsoft's list of **good, bad and unknown bots**.
+
+### The one rule that fixes most mistakes
+
+```
+Is the threat a known ATTACK TECHNIQUE inside the request (an injection, a protocol trick, an exploit)?
+   → MANAGED rule set. Always. Even if it sounds exotic (request smuggling, Log4j, web shells).
+
+Is it about WHO / WHERE / HOW OFTEN (IP, country, rate, a specific header or URL you choose)?
+   → CUSTOM rule.
+
+Is it about BOTS / crawlers / scrapers / known-malicious IPs?
+   → BOT PROTECTION (Bot Manager) rule set.
+```
+
+You never need a custom rule to get OWASP protection. Microsoft already wrote and maintains those rules. **"Custom" is only for things specific to *your* business.**
+
+### Threat → rule set
+
+| Threat in the question | Rule set | Managed rule group (DRS 2.x) |
+| --- | --- | --- |
+| **SQL injection** | **Managed** | SQLI (+ MS-ThreatIntel-SQLI) |
+| **Cross-site scripting (XSS)** | **Managed** | XSS (+ MS-ThreatIntel-XSS) |
+| **HTTP request smuggling**, response splitting, **header injection**, LDAP injection | **Managed** | **PROTOCOL-ATTACK** |
+| Malformed requests, bad Content-Length/Host header, encoding abuse | **Managed** | PROTOCOL-ENFORCEMENT |
+| **Command injection / remote code execution** (Unix, Windows, PowerShell, Shellshock) | **Managed** | RCE |
+| **Local file inclusion / path traversal** | **Managed** | LFI |
+| **Remote file inclusion** | **Managed** | RFI |
+| **PHP / Node.js / Java** injection, deserialization, **Log4j** | **Managed** | PHP / NodeJS / JAVA |
+| **Session fixation** | **Managed** | SESSION-FIXATION |
+| **Web shells**, specific **CVE** exploits | **Managed** | MS-ThreatIntel-WebShells / -CVEs |
+| "**OWASP Top 10**" / "**common web vulnerabilities**" / "**broad** protection" | **Managed** | All of the above |
+| **Bad bots**, scrapers, known-malicious IP reputation | **Bot protection** | Bot Manager: BadBots / GoodBots / UnknownBots |
+| Allow search-engine crawlers but block bad bots | **Bot protection** | GoodBots allowed, BadBots blocked |
+| Block / allow **specific IP addresses** or ranges | **Custom** | IPMatch on RemoteAddr |
+| Block **countries / regions** (geo-filtering) | **Custom** | Geomatch |
+| **Rate limiting** / throttle a client / L7 flood from one IP | **Custom** | Rate-limit rule |
+| Block a specific **User-Agent**, header, cookie, URI or query-string value | **Custom** | String match |
+| Restrict an admin path (e.g. `/admin`) to the corporate IP | **Custom** | URI + IPMatch |
+
+### How they work together
+
+- **Custom rules run first.** They're evaluated by priority (1–100, lower first). An Allow or Block match **stops** evaluation, so managed rules are never checked.
+- Then the **managed rule set** runs with **anomaly scoring**: Critical = 5, Error = 4, Warning = 3, Notice = 2. Block at a score of **5 or more** (Prevention mode). One Critical match is enough.
+- **Bot protection** runs alongside one managed OWASP rule set.
+- **Detection** mode = log only. **Prevention** mode = block.
+- False positive from a managed rule → **exclusion** or **disable that one rule**. Don't switch to a custom rule set.
+
+### Versions and hosts
+
+| | Application Gateway (WAF_v2) | Front Door |
+| --- | --- | --- |
+| Managed rule set | **DRS 2.2** (recommended), DRS 2.1. CRS 3.2 = **legacy** | DRS 2.2 / 2.1 / 2.0 (DRS 2.x = **Premium only**) |
+| Bot protection | Bot Manager 1.0 / 1.1 | Bot Manager 1.0 / 1.1 (Premium) |
+| Custom rules | ✅ up to 100 | ✅ |
+
+### Trap answers
+
+| Wrong instinct | Why it's wrong |
+| --- | --- |
+| "XSS or request smuggling is specific, so it needs a **custom** rule" | Both are **in the managed set** (XSS group, PROTOCOL-ATTACK group) |
+| "Enable **bot protection** for SQL injection" | Bot rules are IP reputation for bots, not payload inspection |
+| "Write a **managed** rule to block a country" | You can't write managed rules. Geo = **custom** |
+| "Use the managed rule set for rate limiting" | Rate limiting = **custom** |
+| "**Azure Firewall** IDPS for SQL injection on a web app" | Web payload attacks = **WAF** managed rules |
 
 ---
 
@@ -113,6 +186,7 @@ AZ-500 covers creating WAF policies, modes, managed/custom rules and associating
 ## Exam Tips
 
 - "SQL injection / XSS / OWASP Top 10" → WAF.
+- Which **rule set**? Attack technique (SQLi, XSS, **request smuggling**, RCE, LFI) → **managed**. IP / country / rate / header → **custom**. Bots → **bot protection**.
 - "Block traffic from specific countries at the edge" → WAF custom rule (geo-match) on Front Door.
 - "Global app, stop attacks before they reach Azure regions" → WAF on **Front Door**.
 - "Private backend in a VNet, per-path policy" → WAF on **Application Gateway**.
@@ -158,9 +232,12 @@ AZ-500 covers creating WAF policies, modes, managed/custom rules and associating
 - [Introduction to Azure Web Application Firewall](https://learn.microsoft.com/en-us/azure/web-application-firewall/overview) — Microsoft Learn
 - [WAF on Application Gateway](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview) — Microsoft Learn
 - [WAF on Azure Front Door](https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/afds-overview) — Microsoft Learn
+- [App Gateway DRS/CRS rule groups and rules](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/application-gateway-crs-rulegroups-rules) — Microsoft Learn
+- [Front Door DRS rule groups](https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-drs) — Microsoft Learn
+- [Custom rules for App Gateway WAF v2](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/custom-waf-rules-overview) — Microsoft Learn
 
 ---
 
 ## Verification Flag
 
-Rule set version names (DRS 2.1/2.2, CRS 3.2) and the Front Door Standard vs. Premium WAF feature split come from general product knowledge, not the overview page fetched. Re-check against the per-host WAF docs.
+Rule groups, DRS 2.2 recommendation, CRS 3.2 legacy status, custom-rule evaluation order and anomaly scores were verified on the App Gateway / Front Door rule-set pages (2026-11-30). Still unverified: the Front Door **Standard** vs. Premium split for custom rules, rate limiting and bot protection (the tiers page returned 404). Re-check that on the Front Door WAF overview.

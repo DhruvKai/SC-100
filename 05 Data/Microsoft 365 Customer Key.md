@@ -21,6 +21,44 @@ Lets an organization supply and control the **root keys** that Microsoft 365 use
 
 ---
 
+## What Is the Customer Key Onboarding Service?
+
+> **In plain English:** it's Microsoft's self-service **"check and switch on"** tool for Customer Key. You point it at the two keys you've already made in [[Key Vault]]. It checks they're set up correctly, then turns Customer Key on for your tenant.
+
+**Analogy:** you've built your own safe (vaults and keys). The onboarding service is the **inspector**. It checks the safe meets Microsoft's rules, then connects it to Microsoft 365. Before this tool existed, a Microsoft support/FastTrack request did that check by hand.
+
+### What it is
+
+| Item | Detail |
+| --- | --- |
+| Form | A **PowerShell module**, not a portal page: `Install-Module M365CustomerKeyOnboarding` |
+| Main cmdlet | `New-CustomerKeyOnboardingRequest` |
+| Status cmdlet | `Get-CustomerKeyOnboardingRequest -OrganizationID <id>` (shows failed/passed checks) |
+| Inputs | `-Organization` (tenant ID), `-Scenario`, `-Subscription1/2`, `-KeyIdentifier1/2` (key **URIs**), `-OnboardingMode` |
+| `-Scenario` | `MDEP` = multi-workload DEP · `EXO` = Exchange mailbox DEPs. Run **Enable** once per scenario if you want both. |
+| `-OnboardingMode` | `Validate` = checks only, **changes nothing**, repeatable · `Enable` = turns Customer Key on (all checks must pass first) |
+| Success looks like | `ValidationResult` **and** `EnablementResult` = **Success** |
+| Who runs it | Tenant admin who can register service principals, with **Reader** on each vault and Exchange admin rights |
+
+### What it checks (Learn rule names)
+
+- **Licensing**: `OrganizationHasRequiredServicePlan`, `EligibleLicenseCount`
+- **Subscriptions**: exactly **two**, unique, in the same tenant (`SubscriptionsCountPerScenario`, `SubscriptionUniquePerScenario`, `SubscriptionInRequestOrganization`)
+- **Vaults**: exist in the subscription, with **soft delete and purge protection** (`VaultExistsinSubscription`, `RecoveryLevel`)
+- **Keys**: **no expiration date** (`KeyNeverExpires`), and wrap/unwrap supported (`KeyOperationsSupported`)
+
+### What it does NOT do
+
+- Doesn't **create** subscriptions, vaults or keys. Those are prerequisites, so they must exist first.
+- Doesn't create **DEPs**. That's the next step, in Exchange Online PowerShell.
+- Not available for **SharePoint/OneDrive**. Create the SharePoint DEP directly instead.
+- Not available for **special clouds** (GCC-H, DoD, 21Vianet). Those onboard through Microsoft Support.
+- Rejects keys **with an expiry date**. You must either remove the expiry or use the legacy onboarding method.
+
+**Exam one-liner:** prerequisites (subscriptions, vaults, keys) → **Onboarding Service (Validate → Enable)** → DEPs.
+
+---
+
 ## Why Architects Choose It
 
 - **Compliance requirement to manage (and be able to revoke) encryption keys** for M365 data at rest.
@@ -79,7 +117,7 @@ THEN
 
 | Option | Verdict | Why |
 | --- | --- | --- |
-| **Run the Customer Key Onboarding Service** | ✅ | The first action after the Azure prerequisites. It **validates** the subscriptions, vaults and keys, then **enables** Customer Key for the tenant (cmdlets in Exchange/Azure PowerShell). Without it, no DEP can use your keys. |
+| **Run the Customer Key Onboarding Service** | ✅ | The first action after the Azure prerequisites. It **validates** the subscriptions, vaults and keys, then **enables** Customer Key for the tenant (the `M365CustomerKeyOnboarding` PowerShell module). Without it, no DEP can use your keys. |
 | Import the company's keys into an Azure key vault | ❌ (my pick) | Key creation/import is part of the **prerequisites** (the onboarding request needs the key URIs), so it isn't the next step. *(The practice explanation says keys are imported "after Customer Key has been approved". That's the older process. Current Learn puts keys before onboarding. Either way, it's not the answer.)* |
 | Generate keys and configure Double Key Encryption (DKE) | ❌ | A **different product**: per-label, client-side double encryption where Microsoft can't decrypt. It doesn't encrypt M365 service data at rest and breaks search/eDiscovery for that content. |
 | Modify the Purview service encryption configuration | ❌ | Assigning **DEPs** (the "service encryption configuration") comes **after** onboarding. You can't point M365 at keys that aren't onboarded. |
@@ -130,7 +168,7 @@ Key Vault, HSM-backed keys, soft delete and purge protection, and CMK for Azure 
 ## Keywords
 
 - Customer Key, service encryption, data at rest, root keys
-- Customer Key Onboarding Service, `M365CustomerKeyOnboarding`, `New-CustomerKeyOnboardingRequest`, Validate / Enable
+- Customer Key Onboarding Service, `M365CustomerKeyOnboarding`, `New-CustomerKeyOnboardingRequest`, `Get-CustomerKeyOnboardingRequest`, Validate / Enable, `-KeyIdentifier` (key URI), MDEP / EXO scenario
 - Data encryption policy (DEP): multi-workload, Exchange mailbox, SharePoint/OneDrive
 - Availability key
 - Two Azure subscriptions, Premium Key Vault / Managed HSM, soft delete + purge protection (90 days)
