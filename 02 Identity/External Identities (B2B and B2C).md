@@ -22,6 +22,7 @@ aliases:
 > - **B2B collaboration** = invite a partner in as a **guest**, so they get an account in *your* directory.
 > - **B2B direct connect** = two Entra tenants **trust each other**. Users from the other tenant work in your **Teams shared channels** without a guest account.
 > - **B2C / External ID (external tenant)** = a **separate** directory for your **customers** to sign up to your app.
+> - Not to be confused with **Entra Sync**, which copies *your own employees* from on-prem AD into Entra ID. See [[Entra Connect and Cloud Sync]].
 
 ## Purpose
 
@@ -237,6 +238,7 @@ You know guest invitations, external collaboration settings, guest access restri
 - [[PIM]]
 - [[Network Watcher and Lighthouse]]
 - [[Securing Microsoft 365]]
+- [[Entra Connect and Cloud Sync]] — syncs YOUR workforce from on-prem AD; External ID is for outsiders.
 
 ---
 

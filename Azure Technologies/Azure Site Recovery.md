@@ -26,7 +26,7 @@ Business continuity / disaster recovery (BCDR) service that replicates workloads
 | Item | Detail |
 | --- | --- |
 | **Scenarios** | Azure → Azure (region or zone), VMware / Hyper-V / physical → Azure |
-| **Recovery Services vault** | Holds replication settings (shared resource type with Azure Backup) |
+| **[[Recovery Services Vault\|Recovery Services vault]]** | Holds replication settings (shared resource type with Azure Backup) |
 | **Recovery points** | Crash-consistent and app-consistent; define the **RPO** |
 | **Recovery plans** | Ordered failover of multi-tier apps, with scripts / [[Azure Automation]] runbooks and manual steps |
 | **Test failover** | Into an **isolated network**, with no impact on production or replication |
@@ -94,6 +94,7 @@ Business continuity / disaster recovery (BCDR) service that replicates workloads
 
 - [[Ransomware Resiliency and BCDR]] · [[Azure Traffic Manager]] · [[Azure Storage Redundancy]]
 - [[Resource Guard]] · [[Azure Automation]] · [[Azure Well-Architected Framework (WAF)]] · [[Architecture Decisions]]
+- [[Recovery Services Vault]] — where replication is configured; vault security settings.
 
 ## References
 

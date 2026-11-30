@@ -93,7 +93,7 @@ flowchart TD
 | Ransomware-specific BCDR vs. general disaster recovery | General DR assumes accidental or environmental loss; ransomware BCDR assumes an active adversary targeting backups directly — requiring immutability and offline copies, not just redundancy. |
 | [[Resource Guard\|MUA]] vs. RBAC least privilege | RBAC decides which single identity may act; MUA requires a **second, independently owned** authorization (ideally JIT via [[PIM]], in another subscription or tenant) before a destructive backup operation succeeds. |
 | Soft delete vs. immutable storage | Soft delete recovers accidentally or maliciously deleted backups within a retention window (14 days); immutable (WORM) storage prevents modification or deletion entirely for a set period, even by an authenticated attacker with delete permissions. |
-| Recovery Services vault vs. Backup vault | Recovery Services vault covers IaaS VMs, SQL, and on-prem/hybrid workloads; Backup vault covers newer workload types — both are Azure Backup storage entities, chosen per workload rather than interchangeably. |
+| [[Recovery Services Vault\|Recovery Services vault]] vs. Backup vault | Recovery Services vault covers IaaS VMs, SQL, and on-prem/hybrid workloads; Backup vault covers newer workload types — both are Azure Backup storage entities, chosen per workload rather than interchangeably. |
 | [[MARS Agent\|MARS agent]] vs. [[Microsoft Azure Backup Server (MABS)\|MABS]]/DPM (hybrid backup) | MARS backs up Windows files/folders/volume/**system state** direct to the vault (no server, no app consistency) and is semi-offline with a customer-held passphrase — useful ransomware properties. MABS/DPM adds application-consistent workload backup but reintroduces a server to protect. |
 
 ---
@@ -167,6 +167,7 @@ AZ-500 already covers configuring Azure Backup, Recovery Services vaults, soft d
 - [[Securing Active Directory Domain Services (AD DS)]]
 - [[Rapid Modernization Plan (RaMP)]] — "ransomware recovery readiness" is one of its named initiatives.
 - [[Defender for Cloud Threat Intelligence Reports]]
+- [[Recovery Services Vault]] — immutable (locked) vault, always-on soft delete, MUA, Recovery Services vs. Backup vault.
 
 ---
 

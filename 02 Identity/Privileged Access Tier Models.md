@@ -15,6 +15,70 @@ aliases:
 ---
 # Privileged Access Tier Models
 
+> **In plain English:** the **Enterprise Access Model (EAM)** is Microsoft's map of *who can control what*. It sorts every account, device and system into **3 planes** (what you protect) and **3 pathways** (how people and apps get in). The rule is that a lower plane must never be able to control a higher one. It replaced the old AD **Tier 0/1/2** model.
+
+## Cheat Sheet: Enterprise Access Model
+
+### The model on one screen
+
+| Planes = **what** is protected | Examples | Old name |
+| --- | --- | --- |
+| **Control plane** (top) | [[Entra ID]], AD DS, [[Entra Connect and Cloud Sync\|Entra Connect]], [[Conditional Access]], [[PIM]], Global Admin, Domain Admin, OT network access control | Tier 0 (expanded) |
+| **Management plane** | Enterprise-wide IT tools and admins: [[Intune]], [[Microsoft Configuration Manager\|ConfigMgr]], subscription Owners, backup/monitoring platforms | Tier 1 (split) |
+| **Data/Workload plane** | One app or workload and its data, managed by an app owner, business unit or DevOps team | Tier 1 (split) |
+
+| Pathways = **how** it's reached | Who | Old name |
+| --- | --- | --- |
+| **User access** | Employees, B2B partners, B2C customers, public users | Tier 2 (split) |
+| **App access** | APIs, service principals, automation | Tier 2 (split) |
+| **Privileged access** | IT admins and developers managing any plane | New framing |
+
+Hierarchy: **Control → Management → Data/Workload**. Control flows downward only.
+
+### ✅ EAM IS the answer when the question says…
+
+| Wording | Why EAM |
+| --- | --- |
+| "Recommend a **model / framework** for **privileged access**" | EAM is Microsoft's privileged access model |
+| "Replace / modernize the **AD tier model** (Tier 0/1/2)" | EAM is the successor |
+| "Prevent **lower-privileged** systems from **controlling higher** ones" / "prevent privilege **escalation** between tiers" | Enforcing the hierarchy is EAM requirement #3 |
+| "Access model covering **on-prem + multicloud + partners + customers + APIs**" | The old tier model covered on-prem AD only |
+| "Which **plane** does X belong to?" (identity system, IT tool, app owner) | Placement is EAM vocabulary |
+| "Classify accounts and devices so the most critical get the **strongest protection**" | Planes, then security levels |
+
+### ❌ EAM is NOT the answer when the question asks for…
+
+| Asked for | Answer instead |
+| --- | --- |
+| A **prioritized plan / roadmap** to secure privileged access quickly | [[Rapid Modernization Plan (RaMP)]] |
+| A **specific control**: JIT role activation, admin workstation, MFA policy | [[PIM]] / PAW ([[Securing Privileged Access]]) / [[Conditional Access]] |
+| **Principles** (verify explicitly, least privilege, assume breach) | [[Zero Trust]] |
+| A **benchmark / control list** to assess Azure resources | [[Microsoft Cloud Security Benchmark (MCSB)]] |
+| **Reference architecture diagrams** of Microsoft security capabilities | MCRA ([[Frameworks Cheat Sheet]]) |
+| A **cloud adoption** or **workload design** method | [[Cloud Adoption Framework (CAF)]] / [[Azure Well-Architected Framework (WAF)]] |
+| **Azure resource hierarchy** (management groups, subscriptions) | [[Azure Landing Zones]] |
+| **Who gets which permission** on a resource | Azure RBAC / Entra roles ([[Identity and Access Management (IAM)]]) |
+| How hard a **device** must be locked down | Security levels: Enterprise / Specialized / Privileged (below; they *implement* EAM) |
+
+### Place a role in 5 seconds
+
+```
+Can it change identity, auth or access policy?           → CONTROL plane   (Privileged device level)
+Does it manage IT across many workloads?                 → MANAGEMENT plane
+Does it manage ONE app or workload and its data?         → DATA/WORKLOAD plane (usually Specialized)
+Is it a normal user, partner or customer signing in?     → USER access pathway (Enterprise level)
+Is it an API or automation calling in?                   → APP access pathway
+```
+
+### Traps
+
+- **"Tier 0" in the question** → answer with **Control plane** wording if offered. Tier names are legacy.
+- **Tier 1 → Management plane** is only half the story. Tier 1 **splits** into Management **+** Data/Workload.
+- **[[Entra Connect and Cloud Sync|Entra Connect]] servers, AD FS and AD CS are Control plane.** They can mint or sync credentials.
+- EAM is a **model**, not a product. You can't "deploy" or "enable" it.
+
+---
+
 ## Purpose
 
 Unpacks the containment models [[Securing Privileged Access]] and [[Securing Active Directory Domain Services (AD DS)]] reference in passing — the legacy AD **Tier 0/1/2** model, the **Enterprise Access Model** that replaced it, and the **Enterprise/Specialized/Privileged** device-and-account security levels used to implement both.

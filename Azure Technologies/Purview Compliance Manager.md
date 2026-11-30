@@ -12,6 +12,56 @@ aliases:
 ---
 # Purview Compliance Manager
 
+> **In plain English:** Compliance Manager is a **to-do list and scorecard for regulations** (GDPR, ISO 27001, NIST, HIPAA…). Pick a regulation and it lists what Microsoft already does, what **you** must do, and how far along you are as a **compliance score**.
+>
+> **It's not in the Azure portal.** It lives in the **Microsoft Purview portal**. It *can* assess Azure, AWS and GCP through its [[Microsoft Defender for Cloud]] integration.
+
+## Simplified: Compliance Manager in 60 Seconds
+
+### How it works
+
+```
+Regulatory TEMPLATE (360+, e.g. ISO 27001)
+   ↓ create
+ASSESSMENT (template + in-scope services: M365, Azure, AWS, GCP, Salesforce, Zoom…)
+   ↓ contains
+CONTROLS (Microsoft managed / your / shared)
+   ↓ satisfied by
+IMPROVEMENT ACTIONS (technical, e.g. enable MFA, or non-technical, e.g. write a policy)
+   ↓ completing them earns points
+COMPLIANCE SCORE
+```
+
+### Facts worth memorizing
+
+| Topic | Fact |
+| --- | --- |
+| Portal | **Microsoft Purview portal** → Compliance Manager |
+| Starting point | Every tenant gets the **data protection baseline** assessment by default (based mainly on NIST CSF and ISO, plus FedRAMP and GDPR) |
+| Scoring | Points per improvement action. **Preventative mandatory = 27** (highest), preventative discretionary 9, detective/corrective mandatory 3, discretionary 1 |
+| Microsoft's actions | **Count toward your score.** Each Microsoft action is counted once. |
+| Automatic testing | On by default for technical actions. Signals come from Purview solutions, [[Secure Score Mechanics\|Microsoft Secure Score]], **Defender for Cloud** (Azure/AWS/GCP) and connectors. Adding your own evidence turns automatic testing off for that action. |
+| Multicloud | Requires **Defender for Cloud** set up first. Defender signals then test Azure/AWS/GCP actions. |
+| Licensing | Baseline included for everyone. **E5/A5/G5: any 3 premium templates free.** Other templates are purchased. |
+| Roles | **Reader** (view) · **Assessor** (test and set pass/fail, can't create) · **Contributor** (edit + create assessments) · **Administrator** (manage everything). Access can be scoped to **one assessment**, e.g. for an external auditor. |
+
+### Is Compliance Manager the answer?
+
+| Question wording | Answer |
+| --- | --- |
+| "Track compliance with **GDPR / ISO / HIPAA** across **Microsoft 365** (and other clouds)" | ✅ **Compliance Manager** |
+| "**Improvement actions**", "**compliance score**", "**assessment** from a **regulatory template**" | ✅ **Compliance Manager** |
+| "Assign compliance tasks to owners, upload **evidence**, give an **auditor** access" | ✅ **Compliance Manager** |
+| "Show which **Azure resources** fail ISO 27001 / PCI controls" | ❌ Defender for Cloud **regulatory compliance dashboard** ([[Assigning Regulatory Compliance Standards]]) |
+| "**Enforce** / deny non-compliant Azure resource settings" | ❌ [[Azure Policy]] |
+| "Download **Microsoft's own** ISO / SOC 2 audit reports" | ❌ **Service Trust Portal** |
+| "Measure security posture / hardening" | ❌ Secure Score ([[Secure Score Cheat Sheet]]) |
+| "Deploy a compliant Azure environment repeatedly" | ❌ Landing zone / Deployment Stacks ([[Azure Blueprints]] is legacy) |
+
+**Verb rule:** *track / evidence / regulation % across the organization* → **Compliance Manager**. *Azure resource config* → **Defender for Cloud**. *Enforce* → **Azure Policy**.
+
+---
+
 ## Purpose
 
 Unpacks the four data elements [[Compliance and Privacy]] mentions only by name — **Control**, **Assessment**, **Group**, and **Regulatory Template** — the objects Compliance Manager uses to turn a named regulation into a scored, tracked compliance posture.

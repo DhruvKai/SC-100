@@ -180,6 +180,7 @@ AZ-500 doesn't cover Intune Suite, co-management workload sliding, Windows Autop
 - [[Ransomware Resiliency and BCDR]]
 - [[Azure Arc]]
 - [[Exam Objectives]]
+- [[Android Enterprise]] — the Google framework Intune uses for Android (work profile, COPE, fully managed, dedicated).
 
 ## References
 

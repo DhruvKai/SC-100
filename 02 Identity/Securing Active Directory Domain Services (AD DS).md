@@ -22,7 +22,7 @@ Specifies the security requirements for on-premises Active Directory Domain Serv
 
 ## Why Architects Choose It
 
-- AD DS is the **Tier 0 / Control-plane** asset in the enterprise access model ([[Securing Privileged Access]]). Domain Admin is not "an administrator" — it is effectively root over every domain-joined server, workstation, application, and (via [[Entra ID|Entra Connect]]) the cloud tenant.
+- AD DS is the **Tier 0 / Control-plane** asset in the enterprise access model ([[Securing Privileged Access]]). Domain Admin is not "an administrator" — it is effectively root over every domain-joined server, workstation, application, and (via [[Entra Connect and Cloud Sync|Entra Connect]]) the cloud tenant.
 - Legacy AD is designed for **availability and interoperability**, not containment: default protocol support (NTLM, unsigned LDAP, SMB signing off), broad delegation defaults, and cached credentials mean a single workstation compromise plus one careless admin logon yields the forest.
 - Hybrid does not retire the problem — it **inherits** it. As long as identities sync to [[Entra ID]], a compromised DC or Entra Connect server is a cloud compromise; [[Conditional Access]] and [[PIM]] cannot compensate for an attacker who can mint Kerberos tickets or edit synced objects.
 - Ransomware operators treat AD as the distribution mechanism: Domain Admin plus Group Policy is how encryption reaches every endpoint at once. [[Ransomware Resiliency and BCDR]] puts identity systems **first** in the restore order for exactly this reason.

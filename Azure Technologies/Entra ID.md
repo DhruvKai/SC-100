@@ -80,6 +80,7 @@ How an **enterprise application** (the per-tenant service principal side of an a
 - [[Microsoft 365 Licensing]]
 - [[Securing Active Directory Domain Services (AD DS)]]
 - [[Exam Objectives]]
+- [[Entra Connect and Cloud Sync]] — hybrid sync from on-prem AD (Connect Sync vs. Cloud Sync).
 
 ## References
 

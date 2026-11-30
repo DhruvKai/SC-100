@@ -198,6 +198,7 @@ AZ-500 covers *enabling* Defender for Identity at a configuration level — inst
 - [[Entra ID]]
 - [[Microsoft 365 Licensing]]
 - [[Zero Trust]]
+- [[Entra Connect and Cloud Sync]] — sensors go on active and staging Connect servers.
 
 ---
 

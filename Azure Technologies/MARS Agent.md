@@ -188,6 +188,7 @@ AZ-500 covers installing the MARS agent, creating a Recovery Services vault, bac
 - [[Azure Policy]] — can audit/enforce that backup and soft delete are configured.
 - [[Microsoft Defender for Cloud]] — surfaces "resources should have backup enabled" recommendations.
 - [[Azure Arc]] — brings on-prem/multicloud servers under Azure management alongside MARS protection.
+- [[Recovery Services Vault]] — the vault MARS backs up into.
 
 ---
 

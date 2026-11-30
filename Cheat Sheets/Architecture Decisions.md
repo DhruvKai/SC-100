@@ -30,6 +30,10 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need to replace VPN or apply identity-aware control to network traffic? | [[Global Secure Access]] (concept: [[Identity as the Security Perimeter]]) |
 | Need to give partners, other tenants or customers access to your apps? | [[External Identities (B2B and B2C)]] |
 | Need to control which programs/scripts can run on Windows? | [[App Control for Business and AppLocker]] |
+| Need a model for privileged access / to replace the AD tier model? | Enterprise Access Model — [[Privileged Access Tier Models]] |
+| Need on-prem AD users in Entra ID (hybrid identity)? | [[Entra Connect and Cloud Sync]] |
+| Need to manage Android devices? | [[Android Enterprise]] (via [[Intune]]) |
+| Need to back up Azure VMs / on-prem servers, or make backups ransomware-proof? | [[Recovery Services Vault]] |
 | Need to scope what an identity/workload can actually do (RBAC, managed identity, tenancy)? | [[Identity and Access Management (IAM)]] |
 | Need to reduce standing privilege (JIT, bundled access, over-provisioned permissions)? | [[Securing Privileged Access]] |
 | Need runtime protection for a running VM/container/database, not just config scoring? | [[Cloud Workload Protection (CWPP)]] |
@@ -152,6 +156,14 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Departing employee stealing data vs. compromised account in a cloud app? | **Purview Insider Risk Management** vs. **Defender for Cloud Apps anomaly detection** — [[Purview]] |
 | Global routing for a non-HTTP (TCP/UDP) app, or DNS-based failover across regions/on-prem? | **Traffic Manager** (Priority = DR, Performance = latency, Geographic = sovereignty) — [[Azure Traffic Manager]] |
 | Global HTTP(S) app needing WAF / TLS offload / caching? | **Front Door**, not Traffic Manager (DNS only, no data path) — [[Front Door and Application Gateway]] |
+| Model to stop lower-privileged systems controlling higher ones (cloud + on-prem + partners + APIs)? | **Enterprise Access Model** (not RaMP = roadmap, not Zero Trust = principles, not PIM = control) — [[Privileged Access Tier Models]] |
+| On-prem AD employees need cloud access vs. partners/customers need access? | **Entra Sync** (Cloud Sync preferred) vs. **External ID** — [[Entra Connect and Cloud Sync]] |
+| Disconnected AD forest after a merger, need HA sync? | **Entra Cloud Sync** — [[Entra Connect and Cloud Sync]] |
+| Track GDPR/ISO compliance across M365 with improvement actions and a score? | **Purview Compliance Manager** (Azure resource config → Defender for Cloud regulatory compliance) — [[Purview Compliance Manager]] |
+| Which threat modeling step uses STRIDE? | **Identify threats** (after creating the DFD) — [[Threat Modeling]] |
+| Manage Android: BYOD / company phone with personal use / work-only / kiosk? | **Work profile / COPE / fully managed / dedicated** (device administrator = legacy) — [[Android Enterprise]] |
+| Backups must survive an attacker with admin rights? | **Immutable vault (locked) + always-on soft delete + MUA (Resource Guard)** — [[Recovery Services Vault]] |
+| Restore data from last week vs. fail over a region? | **Azure Backup** vs. **Site Recovery** (both use a Recovery Services vault) — [[Recovery Services Vault]] |
 
 ---
 
@@ -621,3 +633,64 @@ Needs co-authoring / search / eDiscovery / Copilot / Teams chat  → NOT DKE
 ```
 
 → [[Double Key Encryption (DKE)]], [[Microsoft 365 Customer Key]]
+
+### Enterprise Access Model: is it the answer?
+
+```
+"Model / framework" for privileged access, replaces Tier 0/1/2   → Enterprise Access Model
+Prioritized plan to secure privileged access fast                → RaMP
+Principles (verify explicitly, least privilege, assume breach)   → Zero Trust
+Specific control (JIT roles / admin workstation / MFA policy)    → PIM / PAW / Conditional Access
+Benchmark of controls for Azure resources                        → MCSB
+```
+
+→ [[Privileged Access Tier Models]]
+
+### Identity sync vs. External ID
+
+```
+YOUR employees in on-prem AD need cloud access     → Entra Sync
+     new / disconnected forests / HA                → Cloud Sync
+     PTA setup / device writeback / complex rules   → Connect Sync
+Your other ENTRA tenant's users                     → Cross-tenant synchronization
+PARTNERS                                            → External ID B2B
+CUSTOMERS                                           → External ID external tenant
+```
+
+→ [[Entra Connect and Cloud Sync]], [[External Identities (B2B and B2C)]]
+
+### Threat modeling steps
+
+```
+Define requirements → Diagram (DFD) → IDENTIFY threats (STRIDE) → Mitigate → Validate
+(Learn 4 phases: Design → Break (STRIDE) → Fix → Verify)
+```
+
+→ [[Threat Modeling]]
+
+### Android management
+
+```
+Personal phone, enroll OK          → Work profile (personally owned)
+Personal phone, no enrollment      → App protection policies (MAM)
+Corporate + personal use           → COPE
+Corporate, work only               → Fully managed
+Kiosk / single purpose             → Dedicated
+No Google services                 → AOSP
+Device administrator               → legacy, never the answer
+```
+
+→ [[Android Enterprise]]
+
+### Backup and DR
+
+```
+Restore data to a point in time (ransomware, deletion)       → Azure Backup → Recovery Services vault
+Keep running in another region                               → Site Recovery (configured in a Recovery Services vault)
+Blobs / Disks / PostgreSQL / AKS                             → Backup vault
+Attacker must not delete backups                             → Immutable vault (locked) + always-on soft delete
+One admin must not disable protection                        → MUA via Resource Guard
+Restore in the paired region                                 → GRS vault + Cross Region Restore
+```
+
+→ [[Recovery Services Vault]], [[Azure Site Recovery]], [[Resource Guard]]

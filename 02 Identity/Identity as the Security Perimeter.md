@@ -184,6 +184,7 @@ AZ-500 covers the network-perimeter tools this shift moves away from (Azure Fire
 - [[Entra ID]]
 - [[Identity and Access Management (IAM)]]
 - [[Defender for Endpoint Web Protection]]
+- [[Entra Connect and Cloud Sync]] — Connect Sync vs. Cloud Sync, the plumbing behind PHS/PTA.
 
 ---
 

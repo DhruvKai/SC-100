@@ -25,6 +25,39 @@ Structured, design-time identification of an application's trust boundaries, dat
 
 ---
 
+## Threat Modeling Steps (and Where STRIDE Fits)
+
+> **In plain English:** draw the system, find what can go wrong, fix it, then check the fix. **STRIDE is the checklist you use in the "find what can go wrong" step.** It is not a step itself and not a tool.
+
+Microsoft describes the same process two ways. Both put STRIDE in the same place:
+
+| Microsoft SDL (5 steps) | Learn "Threat Modeling Security Fundamentals" (4 phases) | What you do | STRIDE? |
+| --- | --- | --- | --- |
+| 1. **Define security requirements** | — | Decide what must be protected (data, compliance, availability needs) | — |
+| 2. **Create an application diagram** | **Design** | Draw a **data flow diagram (DFD)**: processes, data stores, data flows, external entities, **trust boundaries** | — |
+| 3. **Identify threats** | **Break** | Walk **each DFD element** through the six STRIDE categories | ✅ **Here** |
+| 4. **Mitigate threats** | **Fix** | Map each threat to a control and add it to the backlog | Mitigations are chosen *per STRIDE category* (table below) |
+| 5. **Validate mitigations** | **Verify** | Confirm the fixes exist and work. Re-run the model when the design changes. | — |
+
+```
+Requirements → DIAGRAM (DFD) → IDENTIFY threats (STRIDE) → MITIGATE → VALIDATE
+                                          ↑
+                       STRIDE lives here, applied per DFD element
+```
+
+### Exam answering rules
+
+| Question asks… | Answer |
+| --- | --- |
+| "What do you do **first** in threat modeling?" | Define requirements / **create the diagram** (DFD). You can't apply STRIDE to nothing. |
+| "Which step uses **STRIDE**?" | **Identify threats** (Break) |
+| "Which **tool** creates the DFD and suggests threats?" | **Microsoft Threat Modeling Tool** |
+| "Where do **most** threats appear?" | Where data crosses a **trust boundary** |
+| "When should threat modeling happen?" | **Design** phase ([[Shift left (WAF)\|shift left]]), and again whenever the design changes |
+| "Rank or score threats by severity" | Not STRIDE. STRIDE **categorizes**; severity ranking is a separate step (e.g. DREAD, legacy). |
+
+---
+
 ## STRIDE
 
 STRIDE is applied **per DFD element** — every process, data store, data flow, and external entity is walked through all six categories; a trust boundary crossing is where most real threats concentrate, since that's where an attacker actually changes privilege level.
@@ -188,6 +221,7 @@ AZ-500 does not cover threat modeling, STRIDE, or DFDs at all — it's scoped to
 - [Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool) — Microsoft Learn
 - [Threat Modeling Security Fundamentals](https://learn.microsoft.com/en-us/training/modules/tm-threat-modeling-fundamentals/) — Microsoft Learn
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) — OWASP (industry framework, not Microsoft Learn)
+- [Microsoft SDL threat modeling](https://www.microsoft.com/en-us/securityengineering/sdl/threatmodeling) — Microsoft (source of the five steps)
 - (https://aka.ms/mssdl)
 - (https://aka.ms/stride)
 - [[Exam Objectives]]
@@ -197,3 +231,5 @@ AZ-500 does not cover threat modeling, STRIDE, or DFDs at all — it's scoped to
 ## Verification Flag
 
 OWASP Top 10 for LLM Applications has been revised since its original 2023 draft (category names/numbering shifted in later releases), and it's an OWASP framework, not a Microsoft one — re-verify current category names/numbering against the live OWASP GenAI project page, and confirm whether SC-100 material references it by this exact name, close to exam date.
+
+The five-step SDL list and the four Design/Break/Fix/Verify phases were written from memory of the Microsoft SDL page and the Learn module, not re-fetched on 2026-11-30. Re-check the step names against both pages before relying on exact wording.

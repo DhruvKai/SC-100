@@ -22,6 +22,9 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 - [[External Identities (B2B and B2C)]] — plain-English intro; B2B collaboration vs. **B2B direct connect** (no guest object, Teams shared channels only, mutual opt-in, MFA trust) vs. cross-tenant sync vs. Entra External ID external tenant; cross-tenant access settings; B2C end-of-sale; full "which one?" cheat sheet.
 - [[Global Secure Access]] — Entra Private Access (Quick Access vs. per-app) vs. Internet Access (SWG) vs. Internet Access for Microsoft services (Compliant Network, Universal Tenant Restrictions, source IP restoration); licensing; scenario table and comparisons with VPN, App Proxy, Bastion, Private Link, Azure Firewall, MDE web filtering.
 - [[Secure Score Cheat Sheet]] — simplified: Defender for Cloud **recommendations** (list to fix) vs. **Secure Score** (number to track); classic vs. risk-based Cloud Secure Score vs. Microsoft Secure Score; misconceptions.
+- [[Entra Connect and Cloud Sync]] — Entra Sync (your workforce from on-prem AD) vs. External ID (partners/customers) cheat sheet; Connect Sync vs. Cloud Sync feature table (HA, disconnected forests, PTA, device writeback, scale); cross-tenant sync and Entra Domain Services distinguished.
+- [[Android Enterprise]] — Intune is the tool, Android Enterprise is the Android framework it uses; ownership model → option (work profile / COPE / fully managed / dedicated / AOSP / MAM-WE); corporate enrollment methods; device administrator is legacy.
+- [[Recovery Services Vault]] — what the vault is, Backup vs. Site Recovery, Recovery Services vault vs. Backup vault workloads, ransomware-proof settings (locked immutability, always-on soft delete, MUA, CMK, GRS + Cross Region Restore), when it is and isn't the answer.
 
 **Updated**
 
@@ -33,6 +36,11 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 - [[Azure Blueprints]] — simplified "ISO 27001: which tool?" (assess / enforce / deploy / M365 / Service Trust Portal); verified retirement 31 Jan 2027.
 - [[Architecture Decisions]] — decision trees for all of the above plus quick-lookup rows.
 - [[Identity as the Security Perimeter]], [[Conditional Access]], [[Network Security Architecture]], [[Exam Objectives]], [[services]] — links retargeted to the new notes; corrected the claim that external-IdP B2B avoids a guest object.
+- [[Privileged Access Tier Models]] — Enterprise Access Model cheat sheet: planes and pathways on one screen, when EAM is the answer, when it isn't (RaMP, Zero Trust, PIM/PAW/CA, MCSB, MCRA, CAF, landing zones, RBAC), place-a-role tree, traps.
+- [[Purview Compliance Manager]] — simplified 60-second version: lives in the Purview portal, not Azure; template → assessment → controls → improvement actions → score; scoring points, licensing (3 premium templates with E5), roles; "is it the answer?" vs. Defender for Cloud regulatory compliance, Azure Policy, Service Trust Portal.
+- [[Threat Modeling]] — the five SDL steps and four Design/Break/Fix/Verify phases, showing STRIDE belongs to the "identify threats" step; exam answering rules.
+- [[Architecture Decisions]] — rows and decision trees for EAM, sync vs. External ID, threat modeling steps, Android management, backup and DR.
+- [[Intune]], [[Securing Server and Client Endpoints]], [[External Identities (B2B and B2C)]], [[Identity as the Security Perimeter]], [[Entra ID]], [[Azure Site Recovery]], [[Ransomware Resiliency and BCDR]], [[Resource Guard]], [[MARS Agent]], [[Azure Storage Redundancy]], [[Microsoft Defender for Identity]], [[Securing Active Directory Domain Services (AD DS)]], [[services]] — backlinks to the new notes.
 
 ## 2026-11-27
 

@@ -227,6 +227,7 @@ AZ-500 doesn't cover Intune/endpoint management at all — MDM/MAM, Windows LAPS
 - [[Microsoft 365 Licensing]] — Defender for Endpoint Plan 1 vs. Plan 2 vs. Defender for Business is a SKU decision.
 - [[IoT Device Authentication and Transport Security]]
 - [[Defender for Endpoint Web Protection]]
+- [[Android Enterprise]] — Android ownership models; work profile vs. MAM without enrollment.
 
 ---
 

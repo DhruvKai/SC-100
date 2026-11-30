@@ -203,6 +203,7 @@ AZ-500 covers creating Recovery Services vaults, soft delete and backup RBAC. St
 - [[Compliance and Privacy]]: data residency requirements
 - [[Azure Policy]]: audit/enforce allowed redundancy SKUs
 - [[Key Vault]]
+- [[Recovery Services Vault]] — vault GRS + Cross Region Restore; replication is not backup.
 
 ---
 

@@ -193,6 +193,7 @@ AZ-500 covers Recovery Services vaults, backup RBAC roles (Backup Contributor/Op
 - [[Network Watcher and Lighthouse]]
 - [[Microsoft Defender for Cloud]]
 - [[MARS Agent]] — the security PIN it uses is the legacy-hybrid predecessor of MUA.
+- [[Recovery Services Vault]] — the vault MUA protects; soft delete and immutability alongside it.
 
 ---
 
