@@ -149,7 +149,7 @@ AZ-500 covered Key Vault, managed identities, App Service/API security and Defen
 - First phase = **collect and document security requirements** (functional + nonfunctional) in a spec + backlog.
 - Threat modeling starts in **design** and is **continuous**.
 - Custom WAF logic in app code → wrong. Use **Application Gateway / Front Door WAF**.
-- Prevent credentials reaching repos → **linters/code analyzers** (secret scanning) in the pipeline.
+- Prevent credentials reaching repos → **push protection** (GitHub secret scanning) where offered, otherwise **linters/code analyzers**. Not [[Key Vault]], which only stores them. See [[DevOps Security]].
 - Dev pipeline must not reach prod secrets → **segment secrets per stage**.
 - **Never** use production data in lower environments.
 - Unused assets → **decommission**, because they're attack surface.

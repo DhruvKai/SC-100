@@ -70,7 +70,9 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need to detect privacy-specific risk (personal data overexposure, cross-border transfer)? | [[Priva]] Privacy Risk Management |
 | Need to fulfill an individual's data access/erasure request? | [[eDiscovery]] (older questions: [[Priva]] Subject Rights Requests, retired 9 May 2026) |
 | Need autonomous attack containment, verdict-based remediation, or cross-workload Defender admin delegation? | [[Microsoft Defender XDR]] |
+| Need to **stop** hard-coded secrets being pushed to a repo? | **GitHub push protection** (secret scanning) — [[DevOps Security]] |
 | Need to store/protect secrets, keys, or certificates (including HSM-backed)? | [[Key Vault]] |
+| Need to detect suspicious access to a vault? | **Defender for Key Vault** — [[Key Vault]] |
 | Need to discover shadow SaaS usage or control an app's session in real time? | [[SaaS Application Discovery and Control]] |
 | Need to know which Entra ID license a control requires, or activate a role JIT? | [[Entra ID]] / [[PIM]] |
 | Need co-management, zero-touch device provisioning, or JIT local admin elevation? | [[Intune]] |

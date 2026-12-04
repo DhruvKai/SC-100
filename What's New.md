@@ -109,6 +109,8 @@ Memory hooks and corrections:
 - [[Microsoft Defender for Cloud]], [[Cloud Workload Protection (CWPP)]] — EDR is in both Defender for Servers plans, not only Plan 2.
 - [[Key Vault]], [[Data Classification and Protection]] — Premium keys are FIPS 140-3 Level 3; Azure Dedicated HSM is retiring and Azure Cloud HSM is its successor.
 - [[Global Secure Access]] — baseline security profile, and what a remote network can't do.
+- [[DevOps Security]] — new section on hard-coded secrets: push protection blocks them, Key Vault stores them, Defender for Key Vault detects suspicious access.
+- [[Key Vault]], [[Architecture Decisions]], [[Full Lifecycle Application Security Strategy]], [[services]] — the same comparison carried over.
 - [[Exam Objectives]], [[Architecture Decisions]], [[Azure Services Index]] and the section pages — linked to the new notes.
 
 ## 2026-11-30

@@ -99,8 +99,12 @@ vaults = applications × environments × regions
 - Vault access policies can't scope permission to an individual secret/key/certificate — only to the vault as a whole; Azure RBAC roles can be scoped down to a specific object, which is why RBAC is the current recommendation over access policies for any new design.
 - App Service and Azure Functions can reference a Key Vault secret directly in app settings (`@Microsoft.KeyVault(...)`), so the secret value is never stored in the app's own configuration.
 
+- **Defender for Key Vault** ([[Microsoft Defender for Cloud]] plan) alerts on unusual or harmful attempts to access a vault. It detects. It doesn't store secrets, scan code or block a push.
+
 ## Exam Notes
 
+- "**Prevent** hard-coded credentials being pushed to a repository" → **GitHub push protection** ([[DevOps Security]]), not Key Vault. Key Vault is where the secret should go instead.
+- "**Detect** unusual access to secrets in a vault" → **Defender for Key Vault**.
 - "How many key vaults?" → applications × environments × regions, not one per team and not one shared vault.
 - "A compliance requirement mandates a dedicated, single-tenant HSM with full administrative control" → Managed HSM, not Premium tier (Premium is still a shared, multi-tenant HSM pool from the customer's perspective).
 - "Prevent even a compromised admin account from permanently destroying our keys" → purge protection, not soft-delete alone.
@@ -119,6 +123,7 @@ vaults = applications × environments × regions
 | Azure Cloud HSM vs. Azure Payment HSM | General-purpose HSM cluster vs. an HSM only for payment card and PIN processing (Thales payShield 10K). |
 | Azure RBAC vs. vault access policies | RBAC: Azure-native roles (Key Vault Administrator, Secrets User, Crypto Officer/User, Reader), scopable down to an individual object, consistent with the rest of the tenant's [[Identity and Access Management (IAM)\|IAM]] design. Access policies: legacy, all-or-nothing per vault, no per-object scoping — the reason RBAC is now the default recommendation. |
 | Soft-delete vs. purge protection | Soft-delete retains a deleted object/vault for a recovery window but still allows an authorized identity to purge it permanently during that window. Purge protection removes that ability entirely until the retention period naturally expires — the control that actually stops intentional or coerced permanent destruction. |
+| Key Vault vs. Defender for Key Vault vs. GitHub push protection | The **safe** vs. the **alarm** on the safe vs. the **guard** that stops secrets entering code. |
 | Secrets vs. Keys vs. Certificates | Secrets are opaque values an app retrieves and uses directly (connection strings, passwords). Keys are cryptographic material used for operations (encrypt/decrypt/sign/verify) performed *inside* the vault — the key itself never has to leave. Certificates combine a managed key with a TLS/client cert and add Key Vault-managed renewal. |
 
 ## Keywords
@@ -129,6 +134,7 @@ vaults = applications × environments × regions
 - Azure Cloud HSM (PKCS#11/JCE/CNG), Azure Dedicated HSM (retiring)
 - Azure Payment HSM (PCI PTS, Thales payShield 10K)
 - Soft-delete, purge protection
+- Defender for Key Vault: suspicious vault access
 - Azure RBAC data-plane roles vs. vault access policies
 - One vault per application, region and environment; blast radius
 
@@ -148,6 +154,7 @@ vaults = applications × environments × regions
 - [[Azure Functions]] — Key Vault references for function app secrets (not automatic).
 - [[Exam Objectives]]
 - [[Managed Identities]]
+- [[DevOps Security]] — keeping secrets out of code in the first place
 - [[Network Security Perimeter]]
 
 ## References
@@ -156,6 +163,7 @@ vaults = applications × environments × regions
 - [Azure Key Vault soft-delete overview](https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview) — Microsoft Learn
 - [Azure Key Vault RBAC guide](https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide) — Microsoft Learn
 - [What is Azure Key Vault Managed HSM?](https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/overview) — Microsoft Learn
+- [Overview of Microsoft Defender for Key Vault](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-key-vault-introduction) — Microsoft Learn
 - [What is Azure Dedicated HSM?](https://learn.microsoft.com/en-us/azure/dedicated-hsm/overview) — Microsoft Learn
 - [What is Azure Payment HSM?](https://learn.microsoft.com/en-us/azure/payment-hsm/overview) — Microsoft Learn
 - [Secure your Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/secure-key-vault) — Microsoft Learn

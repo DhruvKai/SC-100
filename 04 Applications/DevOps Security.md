@@ -7,6 +7,9 @@ domain:
   - apps-data
 aliases:
   - DevSecOps
+  - Push protection
+  - Secret scanning
+  - GitHub Advanced Security
 ---
 
 # DevOps Security
@@ -14,6 +17,7 @@ aliases:
 > [!IMPORTANT]
 > - **Find the problem while it's still code, not after it's live.** That's all "shift left" means.
 > - Four scanners: **secret scanning** = passwords in the repo. **SAST** = flaws in **your** code. **SCA** = known flaws in **other people's** packages. **IaC scanning** = unsafe settings in templates.
+> - **Stop** a secret being pushed → **push protection** (GitHub security). **Store** it safely → [[Key Vault]].
 > - GitHub and Azure DevOps findings both end up in **Defender for Cloud**.
 
 ## Purpose
@@ -33,12 +37,52 @@ Centralizing pipeline and repository security findings — secrets, vulnerable c
 
 ## Core Capabilities
 
-- **Secret scanning** — detects committed credentials, keys, and tokens across repository history and pipeline logs, before they reach production or a public repo.
+- **Secret scanning** — finds credentials, keys and tokens **already in** the repository, including its history, and raises an alert.
+- **Push protection** — part of secret scanning. **Blocks the push** when it contains a secret, so the secret never reaches the repository. See [[#Hard-Coded Secrets: Which Tool Does What]].
 - **Static Application Security Testing (SAST)** — CodeQL semantic analysis of first-party code for known vulnerability patterns (injection, insecure deserialization, etc.).
 - **Software Composition Analysis (SCA) / dependency scanning** — flags third-party/open-source packages with known CVEs, and can surface OSS license risk.
 - **Infrastructure as Code (IaC) scanning** — checks Bicep/Terraform/ARM templates against misconfiguration rules *before* deployment — the same posture rules [[Security Posture Assessments|MCSB]] applies *after* deployment, shifted earlier. Container image scanning is the same shift-left idea applied to a container build — see [[Container and Kubernetes Security]] for the registry-scan-to-admission-control pipeline it feeds into.
 - **Pull request annotations** — inline PR comments surface findings from all four scan types at the exact point a merge decision is made.
 - **Centralized findings** — DevOps security recommendations feed the same Secure Score and attack-path view in Defender for Cloud that cloud resource findings do (see [[CSPM and CWPP]]).
+
+---
+
+## Hard-Coded Secrets: Which Tool Does What
+
+> [!TIP]
+> - **Push protection is the guard at the door.** It stops the secret before it gets into the repo.
+> - **Key Vault is the safe.** It holds the secret, but it can't see your code or stop a push.
+> - **Defender for Key Vault is the alarm on the safe.** It warns about strange access to the vault and never looks at code.
+
+| The question says | Answer | Why |
+| --- | --- | --- |
+| **Prevent** or **block** hard-coded credentials being pushed | **GitHub secret scanning with push protection** | Checks the push and rejects it |
+| **Find** secrets already committed, including old commits | **Secret scanning** | Scans the history and raises alerts |
+| The same, with code in **Azure Repos** | **GitHub Advanced Security for Azure DevOps** | Same two features for Azure DevOps |
+| **Store**, rotate or control access to secrets | **[[Key Vault]]** | Central store, read at runtime |
+| App on Azure should have **no secret at all** | **[[Managed Identities\|Managed identity]]** | Azure handles the credential |
+| **Detect suspicious access** to a vault | **Defender for Key Vault** | Threat alerts on the vault |
+| Find plaintext secrets on **VM disks** | **Agentless scanning**: Defender CSPM or Defender for Servers Plan 2 | Scans running machines, not pushes |
+| See findings from many repos in **one place** | **Defender for Cloud DevOps security** | Shows findings, doesn't block the push |
+
+**How the pieces fit together:**
+
+```
+Developer pushes code
+  ↓
+Push protection: secret found → push blocked
+  ↓
+Move the secret to Key Vault (or use a managed identity and have none)
+  ↓
+App reads it at runtime
+  ↓
+Defender for Key Vault watches for unusual access
+```
+
+- **Already leaked?** Deleting the line isn't enough, because it stays in the commit history. **Revoke the secret and create a new one**, then store that in Key Vault.
+- **Push protection can be bypassed.** By default, anyone with write access can give a reason and continue. The bypass is logged and raises an alert. **Delegated bypass** makes them ask for approval.
+- **Off by default for repositories.** Repository push protection needs **GitHub Secret Protection**. Separately, every GitHub.com user is stopped by default from pushing secrets to **public** repositories.
+- **Names:** GitHub Advanced Security is now sold as two products. **GitHub Secret Protection** = secret scanning and push protection. **GitHub Code Security** = code scanning and dependency features. Questions may use either name.
 
 ---
 
@@ -69,7 +113,7 @@ flowchart LR
 | Stage | What belongs here | AKS example task |
 | --- | --- | --- |
 | **Plan** | Threat modeling (STRIDE), security policy design, **applying [[Azure Well-Architected Framework (WAF)]]** — least automation of any stage, but highest leverage on everything downstream. | Apply Azure Well-Architected Framework (WAF) |
-| **Develop** | Shift-left, pre-commit: secure coding standards (OWASP), IDE security plugins, branch protection/precommit hooks, **securing/choosing trusted base container images**. | Secure container images |
+| **Develop** | Shift-left, pre-commit: secure coding standards (OWASP), IDE security plugins, branch protection/precommit hooks, push protection for secrets, **securing/choosing trusted base container images**. | Secure container images |
 | **Build** | CI pipeline automated scanning: SAST (CodeQL), SCA/dependency scanning, secret scanning, IaC scanning, SBOM generation, image signing, **auto-rebuilding images when their base image updates** (Container Registry Tasks). | Build new images on base image updates |
 | **Deploy** | CD pipeline controls: branch/environment protection, approval gates, DAST/penetration testing, **securing deployment credentials** (OIDC instead of long-lived secrets, GitOps pull-based credential model), deploying only from trusted registries. | Keep deployment credentials secure |
 | **Operate** | Runtime: Defender for Cloud drift/config scanning, Azure Monitor + Sentinel, audit logging, Azure Policy enforcement on the running cluster, **keeping Kubernetes clusters/nodes patched and upgraded**. | Update Kubernetes clusters |
@@ -105,8 +149,10 @@ flowchart LR
 flowchart TD
     Q1["Repos hosted on GitHub or Azure DevOps?"] -->|GitHub| A1["Connect GitHub connector;<br/>GitHub Advanced Security native"]
     Q1 -->|Azure DevOps| A2["Connect Azure DevOps connector;<br/>needs GHAzDO for CodeQL/secret scanning parity"]
-    A1 --> Q2["Need findings blocked pre-merge,<br/>not just centrally visible?"]
-    A2 --> Q2
+    A1 --> Q0["Must secrets never reach the repo?"]
+    A2 --> Q0
+    Q0 -->|Yes| A0["Turn on push protection"]
+    Q0 -->|Then also ask| Q2["Need findings shown before merge,<br/>not just centrally visible?"]
     Q2 -->|Yes| A3["Enable PR annotations"]
     Q2 -->|No| A4["Findings still centralize into<br/>Defender for Cloud Secure Score"]
 ```
@@ -119,6 +165,8 @@ flowchart TD
 | --- | --- |
 | Defender for DevOps vs. Defender for Cloud CSPM/CWPP | Defender for DevOps scans source/pipeline *before* deployment (pre-prod, shift-left stage). CSPM assesses and CWPP protects the resource *after* deployment (runtime). Same Defender for Cloud console and Secure Score, different lifecycle stage — see [[Shift left (WAF)]] for the shift-left/shift-right framing this maps to. |
 | SAST vs. DAST/IAST/fuzzing | Full testing-technique comparison (incl. fuzzing and security regression testing for low-overhead pipelines) in [[Application Security Testing]]. |
+| **Push protection vs. secret scanning alerts** | Push protection **prevents**: the push is rejected. Alerts **detect**: the secret is already in the repo and must be revoked. |
+| **Push protection vs. Key Vault vs. Defender for Key Vault** | Keeps secrets **out of code** vs. **stores** them vs. **detects attacks** on the store. Only the first one looks at code. |
 | SAST vs. SCA | SAST (CodeQL) analyzes the organization's *own* code for vulnerability patterns. SCA analyzes *third-party/open-source* dependencies for known CVEs. Different attack surface — a "vulnerable package version" scenario is SCA, a "custom code has an injection flaw" scenario is SAST. |
 | GitHub Advanced Security vs. GHAzDO | Same underlying CodeQL/secret-scanning engine; GitHub Advanced Security is native to GitHub-hosted repos, GHAzDO is the licensing product that brings the identical capability to Azure DevOps-hosted repos. A naming/platform distinction, not a capability difference. |
 | Defender for DevOps vs. threat modeling | Threat modeling (see [[Threat Modeling]]) reasons about hypothetical design-time threats before code exists; Defender for DevOps scans *actual* code/dependencies/IaC once they exist in a repo. Threat modeling's output (requirements) precedes what Defender for DevOps then continuously verifies. |
@@ -144,7 +192,8 @@ AZ-500 does not cover pipeline or repository security at all — secret scanning
 
 ## Exam Tips
 
-- "Credentials committed to a repository" → secret scanning, not SAST.
+- "**Prevent** hard-coded credentials being pushed" → **GitHub push protection**, not [[Key Vault]] and not Defender for Key Vault. Verb to spot: *prevent* or *block*, plus *code*, *push*, *commit* or *repository*.
+- "Credentials **already** committed to a repository" → secret scanning, not SAST.
 - "Known-vulnerable open-source package version" → SCA/dependency scanning, not SAST.
 - "Misconfigured Terraform/Bicep template caught before deployment" → IaC scanning, feeding the same posture rules as MCSB.
 - "Findings from both GitHub and Azure DevOps need one unified security view alongside cloud posture" → Defender for DevOps.
@@ -159,6 +208,7 @@ AZ-500 does not cover pipeline or repository security at all — secret scanning
 
 ## Common Exam Confusion
 
+- **Push protection vs. Key Vault** — stopping a secret entering code vs. storing it properly. Key Vault gives developers a better place to put it, but doesn't stop them hard-coding it.
 - **SAST vs. SCA** — own code vs. third-party dependencies; full comparison above.
 - **Defender for DevOps vs. CSPM/CWPP** — pre-deployment pipeline scanning vs. post-deployment resource assessment/protection.
 - **GitHub Advanced Security vs. GHAzDO** — same engine, different host platform.
@@ -171,7 +221,9 @@ AZ-500 does not cover pipeline or repository security at all — secret scanning
 
 - Microsoft Defender for DevOps
 - GitHub Advanced Security for Azure DevOps (GHAzDO)
-- Secret scanning
+- Secret scanning, push protection, delegated bypass
+- GitHub Secret Protection, GitHub Code Security
+- Hard-coded credentials, secrets in code
 - Static Application Security Testing (SAST), CodeQL
 - Software Composition Analysis (SCA), dependency scanning
 - Infrastructure as Code (IaC) scanning
@@ -194,6 +246,8 @@ AZ-500 does not cover pipeline or repository security at all — secret scanning
 - [[CSPM and CWPP]]
 - [[Azure Policy]]
 - [[Microsoft Defender for Cloud]]
+- [[Key Vault]]
+- [[Managed Identities]]
 - [[Cloud Adoption Framework (CAF)]]
 - [[Container and Kubernetes Security]]
 - [[External Attack Surface Management (EASM)]]
@@ -210,6 +264,10 @@ AZ-500 does not cover pipeline or repository security at all — secret scanning
 
 - [Defender for DevOps overview](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-devops-introduction) — Microsoft Learn
 - [GitHub Advanced Security for Azure DevOps](https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features) — Microsoft Learn
+- [Push protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection) — GitHub Docs
+- [About GitHub Advanced Security](https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security) — GitHub Docs
+- [Set up secret scanning (Azure DevOps)](https://learn.microsoft.com/en-us/azure/devops/repos/security/github-advanced-security-secret-scanning) — Microsoft Learn
+- [Protecting secrets in Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/secrets-scanning) — Microsoft Learn
 - [DevSecOps on Azure Kubernetes Service (AKS)](https://learn.microsoft.com/en-us/azure/architecture/guide/devsecops/devsecops-on-aks) — Microsoft Learn
 - [What is Azure Kubernetes Service (AKS)?](https://learn.microsoft.com/en-us/azure/aks/what-is-aks) — Microsoft Learn
 - [Secure DevOps environments for Zero Trust](https://learn.microsoft.com/en-us/security/zero-trust/develop/secure-devops-environments-zero-trust) — Microsoft Learn
