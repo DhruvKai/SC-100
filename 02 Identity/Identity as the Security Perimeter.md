@@ -5,11 +5,12 @@ type: concept
 domain:
   - ops-identity-compliance
   - infrastructure
-aliases:
-  - Global Secure Access
-  - GSA
 ---
 # Identity as the Security Perimeter
+
+> [!IMPORTANT]
+> - **The old wall was the office network. The new wall is the sign-in.** People work from anywhere, so check who they are every time.
+> - **Fewer identity systems = fewer ways in.** Retire AD FS and bring sign-in to Entra ID.
 
 ## Purpose
 
@@ -185,6 +186,8 @@ AZ-500 covers the network-perimeter tools this shift moves away from (Azure Fire
 - [[Identity and Access Management (IAM)]]
 - [[Defender for Endpoint Web Protection]]
 - [[Entra Connect and Cloud Sync]] — Connect Sync vs. Cloud Sync, the plumbing behind PHS/PTA.
+- [[Evaluating Network Security and SSE Solutions]] — the whole exam objective in one note: design checklist, SSE, cross-tenant controls, practice questions.
+- [[Authentication Methods and Strengths]]
 
 ---
 

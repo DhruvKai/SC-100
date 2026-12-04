@@ -8,7 +8,6 @@ aliases:
   - Entra built-in roles
   - Entra ID role comparison
   - Least privilege role selection
-status: needs-verification
 ---
 
 # Microsoft Entra Built-in Roles
@@ -118,6 +117,7 @@ AZ-500 covers assigning built-in Entra roles and understanding RBAC basics at a 
 - A workload-named role (Exchange Administrator, SharePoint Administrator) satisfying a "security"-sounding requirement (Secure Score) is not a trick — it's a documented, tested fact. Don't second-guess it toward Security Administrator by default.
 - "Should not be able to make any changes" → the read-only counterpart role (Security Reader over Security Administrator/Security Operator; Global Reader over Global Administrator).
 - A role that grants an *extra* capability beyond what's asked (Security Operator's incident response, Security Administrator's write access when only read was needed) is the wrong answer even if it also satisfies the stated requirement.
+- **Defender Unified RBAC** is the newer way to grant Secure Score access: a custom role with **[[Microsoft Security Exposure Management|Exposure Management]] (read)** or **(manage)**. It works only in the Defender portal. The Entra roles above still work, and are still needed for Graph API access.
 - "Manage a user's email alias" → Exchange Administrator, not User Administrator and not Security Administrator.
 - Built-in roles are the **only** role type [[Conditional Access]] can target. Custom roles and [[Administrative Units|AU-scoped]] assignments aren't supported. "Require MFA for admins" → CA template + built-in directory roles.
 - "Helpdesk may reset passwords only for one region's users" → built-in role (Helpdesk Administrator) scoped to an [[Administrative Units|administrative unit]].
@@ -165,9 +165,3 @@ AZ-500 covers assigning built-in Entra roles and understanding RBAC basics at a 
 - [Microsoft Entra built-in roles](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference) — Microsoft Learn
 - [Microsoft Secure Score — permissions](https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-The Secure Score role-permission list (which roles get read/write vs. read-only) and the ongoing migration to Defender Unified RBAC for Secure Score access are both areas Microsoft is actively changing — re-verify the exact role list and whether GraphAPI-based Secure Score access has moved off the legacy Entra-role model before relying on it close to exam date.

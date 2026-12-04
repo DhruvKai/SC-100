@@ -9,10 +9,14 @@ aliases:
   - MDI
   - Azure ATP
   - Azure Advanced Threat Protection
-status: needs-verification
 ---
 
 # Microsoft Defender for Identity
+
+> [!IMPORTANT]
+> - **A burglar alarm for on-premises Active Directory.** It spots attacks such as pass-the-hash, Kerberoasting, DCSync and golden ticket.
+> - **Defender for Identity = on-premises AD attacks. Identity Protection = risky cloud sign-ins.**
+> - Sensors go on **domain controllers, AD FS, AD CS and Entra Connect** servers. **Miss one and you have a blind spot.**
 
 ## Purpose
 
@@ -39,14 +43,43 @@ Sensor-based detection service that watches on-premises **domain controller, AD 
 | — AD CS detail | Supported only on AD CS servers running the **Certification Authority role service**; not needed on offline AD CS servers. |
 | — Entra Connect detail | Install on **both the active and staging** Entra Connect servers, not just the active one. |
 | **Coverage** | Every domain controller (and every in-scope AD FS/AD CS/Entra Connect server) needs its own sensor — partial coverage leaves detection gaps for attacker paths through the unmonitored server. |
-| **Sensor versions** | **Sensor v2.x** supports domain controllers on Windows Server 2016 or earlier, plus non-DC AD FS/AD CS/Entra Connect servers. **Sensor v3.x** is Microsoft's current recommendation for any server (DC or otherwise) on Windows Server 2019 or later. |
-| **Sensor host specs** | 2 CPU cores, 6 GB RAM, 6 GB disk minimum (10 GB recommended) beyond what the OS/DC role already uses. Supports RODC. Desktop Experience and Server Core both supported; Nano Server is not. |
-| **Software dependency** | **Npcap** (packet-capture driver) is installed by the sensor setup for local traffic capture — check for conflicts if Wireshark/WinPcap is already present. .NET Framework 4.7+ is installed automatically if missing (may require a reboot). |
-| **Directory Service Account (DSA)** | The account the sensor uses to query AD — Microsoft's recommendation is a **group Managed Service Account (gMSA)**, not a static-password service account, consistent with the gMSA guidance in [[Securing Active Directory Domain Services (AD DS)]]. Minimum permissions: read access to directory objects (Domain Admin is *not* required and should be avoided). |
+| **Sensor versions** | Follow the OS. **v3.x**: Windows Server **2019 or later** with the September 2026 cumulative update. Activated from the Defender portal, through [[Microsoft Defender for Endpoint\|Defender for Endpoint]] or a separate onboarding package. **v2.x**: Windows Server **2016 or earlier**. Both can run in one workspace. On AD FS, AD CS and Entra Connect servers, v3.x activation is in **preview** and needs at least one v3.x domain controller in the same domain. |
+| **Stay on v2.x if you need** | **VPN integration** (RADIUS accounting) or **syslog notifications**. v3.x supports neither, and has limits with [[Azure ExpressRoute\|ExpressRoute]]. |
+| **Sensor host specs (v2.x)** | 2 CPU cores, 6 GB RAM, 6 GB disk minimum (10 GB recommended) beyond what the OS/DC role already uses. Supports RODC. Desktop Experience and Server Core both supported; Nano Server is not. |
+| **Software dependency (v2.x)** | **Npcap** (packet-capture driver) is installed by the sensor setup for local traffic capture — check for conflicts if Wireshark/WinPcap is already present. .NET Framework 4.7+ is installed automatically if missing (may require a reboot). |
+| **Account used to read AD** | **v2.x**: a **Directory Service Account (DSA)**, preferably a **group Managed Service Account (gMSA)** with read access only, never Domain Admin. **v3.x**: the server's **LocalSystem** identity. It **doesn't use a DSA or gMSA**. With any v3.x sensor, select *Automatically use the sensor's local system account*. |
 | **Roles/permissions to set up the instance** | Creating the Defender for Identity workspace needs an Entra tenant and a user with the **Security Administrator** Entra role. |
-| **Network/connectivity** | Sensors need **outbound HTTPS (443)** to the workspace's own sensor API URL (`https://<workspace>sensorapi.atp.azure.com`) — via proxy, ExpressRoute, or firewall allow-list. Internally, sensors also use DNS (53), NTLM-over-RPC (135), NetBIOS (137), and RDP (3389, for name resolution) against other devices on the network, plus **inbound UDP 1813 from a RADIUS server** if RADIUS accounting is integrated — this is *the* mechanic behind the "RADIUS server" exam distractor: RADIUS sends signal *to* a sensor, it never hosts one. |
+| **Network/connectivity** | **v3.x** uses the Defender for Endpoint URLs. **v2.x** sensors need **outbound HTTPS (443)** to the workspace's own sensor API URL (`https://<workspace>sensorapi.atp.azure.com`) — via proxy, ExpressRoute, or firewall allow-list. Internally, v2.x sensors use DNS (53) and, to resolve names, NTLM-over-RPC (135), NetBIOS (137) or RDP (3389). One of those three is enough; all are recommended. They also take **inbound UDP 1813 from a RADIUS server** if VPN integration is used — this is *the* mechanic behind the "RADIUS server" exam distractor: RADIUS sends signal *to* a sensor, it never hosts one. |
 | **Licensing** | Requires **Microsoft Defender for Identity** — included in **Microsoft 365 E5 / A5 / G5**, **Microsoft 365 E5/A5/G5/F5 Security**, **Enterprise Mobility + Security E5**, or purchasable standalone; not included in E3. Full tier breakdown in [[Microsoft 365 Licensing]]. |
 | **Time sync** | Servers and domain controllers running the sensor must have clocks synchronized within **5 minutes** of each other — Kerberos-based detections depend on it. |
+
+---
+
+## Defender for Identity vs. Entra ID Protection
+
+> [!TIP]
+> - **Defender for Identity = on-premises Active Directory (AD DS).** It watches domain controllers for attacks.
+> - **Entra ID Protection = cloud sign-ins (Entra ID).** It scores how risky a login or account is.
+> - **Memory hook:** Defender for Identity guards the **servers in your building**. ID Protection guards the **cloud login page**.
+
+| | **Microsoft Defender for Identity** | **[[Identity Protection\|Microsoft Entra ID Protection]]** |
+| --- | --- | --- |
+| Protects | **On-premises AD DS**, plus AD FS, AD CS and Entra Connect servers | **Entra ID** users and sign-ins |
+| How it sees | **Sensors** installed on those servers | Built into Entra ID, nothing to install |
+| Looks for | Pass-the-hash, Kerberoasting, DCSync, golden ticket, lateral movement | Leaked credentials, anonymous IP, atypical travel, password spray |
+| Gives you | **Alerts** and attack paths in the Defender portal | **User risk** and **sign-in risk** (low, medium, high) |
+| What acts on it | SOC analysts, [[Microsoft Defender XDR]] attack disruption | [[Conditional Access]]: require MFA, change password, block |
+| Who uses it | Security operations team | Identity team |
+| License | Microsoft 365 E5, Defender Suite (was E5 Security), EMS E5 or standalone | **Entra ID P2** |
+
+| The question says… | Answer |
+| --- | --- |
+| "Domain controller", "Kerberos", "NTLM", "lateral movement", "on-premises AD" | **Defender for Identity** |
+| "Risky sign-in", "leaked credentials", "require MFA when risk is high" | **Entra ID Protection** + Conditional Access |
+| "Hybrid identity, detect attacks on both sides" | **Both**, joined in Defender XDR |
+| "Block the sign-in automatically" | **Conditional Access** using ID Protection risk, never Defender for Identity alone |
+
+> **Newer detail:** Learn now says Defender for Identity can also take signals from Entra ID and other identity providers such as Okta. For exam questions, on-premises AD is still the deciding clue.
 
 ---
 
@@ -61,9 +94,9 @@ Sensor-based detection service that watches on-premises **domain controller, AD 
 
 ## When NOT to Use
 
-- As a replacement for [[Identity Protection]] — that product scores **cloud sign-in/user risk** for Conditional Access; Defender for Identity has no visibility into cloud-only sign-ins.
+- As a replacement for [[Identity Protection]] — that product scores **cloud sign-in/user risk** for Conditional Access; Defender for Identity doesn't produce the risk score Conditional Access needs.
 - As a replacement for [[Microsoft Sentinel]] — Defender for Identity ships prebuilt AD-specific analytics but is not a general-purpose SIEM; long-term retention, custom hunting queries, and correlation with non-identity log sources still belong in Sentinel.
-- On **Microsoft Entra Domain Services** — that's a Microsoft-managed domain; there's no DC to install a sensor on, and no Domain Admin-level attack surface to monitor the same way.
+- On **[[Microsoft Entra Domain Services]]** — that's a Microsoft-managed domain; there's no DC to install a sensor on, and no Domain Admin-level attack surface to monitor the same way.
 - Deployed on only some DCs as a cost-saving measure — partial sensor coverage materially weakens detection (an attacker simply operates against the unmonitored DC).
 
 ---
@@ -126,7 +159,7 @@ flowchart TD
 | Defender for Identity vs. Defender for Endpoint | Identity-plane attack detection from DC/AD FS/AD CS/Entra Connect sensors vs. endpoint EDR on workstations/servers — both feed the same [[Microsoft Defender XDR]] queue but cover different attack surfaces. |
 | Sensor deployment vs. legacy SPAN/port-mirroring agents | The modern sensor installs directly on the monitored server and reads local traffic/events — no network tap or mirrored port required, unlike older on-prem monitoring architectures. |
 | Sensor host vs. RADIUS server | The sensor is **installed on** a DC/AD FS/AD CS/Entra Connect server. A RADIUS server is never a sensor host — it's a network access control (NAC) component that, if integrated, *sends* accounting signal (UDP 1813) to a sensor running elsewhere. Confusing "sends data to a sensor" with "is a valid sensor host" is the exact trap in this exam topic. |
-| Sensor v2.x vs. v3.x | v2.x is what's documented for domain controllers on Server 2016 or earlier and for non-DC AD FS/AD CS/Entra Connect servers. v3.x is Microsoft's current recommendation for any of those roles on Server 2019+. Not a capability difference an architect chooses between freely — it follows the OS version. |
+| Sensor v2.x vs. v3.x | Server 2016 or earlier vs. 2019 or later. v2.x: installed package, gMSA, supports VPN integration and syslog. v3.x: activated from the portal, LocalSystem, neither of those. |
 
 ---
 
@@ -139,7 +172,7 @@ AZ-500 covers *enabling* Defender for Identity at a configuration level — inst
 ## What's New for SC-100
 
 - Treat Defender for Identity as the **identity-plane sensor** in a layered detection architecture — paired with Identity Protection (cloud sign-in risk) and Sentinel (retention/correlation), not a standalone product decision.
-- Size the **Directory Service Account** as a gMSA with least-privilege read access, consistent with the service-account hardening pattern in [[Securing Active Directory Domain Services (AD DS)]] — not a shortcut Domain Admin account.
+- Match the **AD read account** to the sensor: gMSA with read access for v2.x, LocalSystem (nothing to create) for v3.x. Never a Domain Admin account.
 - Use **identity security posture assessments** as an architecture input for prioritizing AD DS remediation work, not only as a passive report.
 - Recognize the **licensing gate** (E5/EMS E5/standalone, not E3) as a sizing decision in any hybrid identity design.
 
@@ -149,7 +182,8 @@ AZ-500 covers *enabling* Defender for Identity at a configuration level — inst
 
 - "Detect Kerberoasting / pass-the-hash / golden ticket / DCSync on-prem" → **Defender for Identity**, not Entra ID Protection and not Defender for Endpoint.
 - "Some DCs are covered, some aren't, and lateral movement wasn't detected" → the answer is **incomplete sensor coverage**, not a product failure.
-- A scenario naming a service account with a static password used by the AD sensor is under-hardened — the correct recommendation is a **gMSA**.
+- A static-password service account used by a **v2.x** sensor is under-hardened → **gMSA**. Server 2019+ with v3.x → no account needed.
+- "VPN integration" or "syslog" with Defender for Identity → **sensor v2.x**.
 - A tenant on **Microsoft 365 E3** asking for Defender for Identity is under-licensed — needs E5/E5 Security, EMS E5, or the standalone SKU.
 - Decoy account triggering an alert the moment it's touched → **honeytoken account**, not a real user risk detection.
 - "Which servers can the sensor be directly installed on?" → **domain controllers, AD FS (federation servers), AD CS (with CA role service), and Microsoft Entra Connect (active + staging)**. A generic non-DC Windows Server and a RADIUS server are both wrong answers — RADIUS only sends accounting signal *to* a sensor, it never hosts one.
@@ -207,11 +241,7 @@ AZ-500 covers *enabling* Defender for Identity at a configuration level — inst
 - [What is Microsoft Defender for Identity?](https://learn.microsoft.com/en-us/defender-for-identity/what-is) — Microsoft Learn
 - [Defender for Identity sensor v2.x prerequisites](https://learn.microsoft.com/en-us/defender-for-identity/deploy/prerequisites-sensor-version-2) — Microsoft Learn
 - [Configure the Directory Service account](https://learn.microsoft.com/en-us/defender-for-identity/directory-service-accounts) — Microsoft Learn
-- [Microsoft Defender for Identity architecture](https://learn.microsoft.com/en-us/defender-for-identity/architecture) — Microsoft Learn
+- [Microsoft Defender for Identity architecture](https://learn.microsoft.com/en-us/defender-for-identity/deploy/deploy-defender-identity) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Sensor version numbering (v2.x vs. v3.x), exact port/connectivity lists, and licensing SKU mapping change periodically as Microsoft revises the product. Re-verify prerequisites and the current licensing table against Microsoft Learn close to exam date.
+- [Deploy the sensor v3.x](https://learn.microsoft.com/en-us/defender-for-identity/deploy/deploy-sensor-v3) — Microsoft Learn
+- [What is Microsoft Entra ID Protection?](https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection) — Microsoft Learn

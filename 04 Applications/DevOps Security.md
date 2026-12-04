@@ -7,10 +7,14 @@ domain:
   - apps-data
 aliases:
   - DevSecOps
-status: needs-verification
 ---
 
 # DevOps Security
+
+> [!IMPORTANT]
+> - **Find the problem while it's still code, not after it's live.** That's all "shift left" means.
+> - Four scanners: **secret scanning** = passwords in the repo. **SAST** = flaws in **your** code. **SCA** = known flaws in **other people's** packages. **IaC scanning** = unsafe settings in templates.
+> - GitHub and Azure DevOps findings both end up in **Defender for Cloud**.
 
 ## Purpose
 
@@ -40,7 +44,13 @@ Centralizing pipeline and repository security findings — secrets, vulnerable c
 
 ## DevSecOps Lifecycle Stages
 
+> [!TIP]
+> - **Plan** = think. **Develop** = write. **Build** = package and scan. **Deploy** = ship. **Operate** = keep it running.
+> - The two most often missed: applying the **Well-Architected Framework** is **Plan**, and updating **Kubernetes clusters** is **Operate**.
+
 Microsoft organizes DevSecOps guidance (including the [AKS-specific DevSecOps architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/devsecops/devsecops-on-aks)) into **five SDLC stages, security wrapped around all of them**: **Plan → Develop → Build → Deploy → Operate**. Every DevSecOps task an exam scenario names maps to exactly one of these — matching the task to the *right* stage (not just recognizing it's "somewhere in DevSecOps") is the tested skill.
+
+> **Deploy** and **Release** are the same stage. The Learn page uses "Deploy" in its headings and "release" in its diagram caption.
 
 ```mermaid
 flowchart LR
@@ -204,9 +214,3 @@ AZ-500 does not cover pipeline or repository security at all — secret scanning
 - [What is Azure Kubernetes Service (AKS)?](https://learn.microsoft.com/en-us/azure/aks/what-is-aks) — Microsoft Learn
 - [Secure DevOps environments for Zero Trust](https://learn.microsoft.com/en-us/security/zero-trust/develop/secure-devops-environments-zero-trust) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-The Plan/Develop/Build/Deploy/Operate stage names and per-stage example tasks are taken from Microsoft's AKS-specific DevSecOps architecture article — re-verify the stage names and task-to-stage mapping against that article close to exam date, since the general DevSecOps guidance elsewhere sometimes labels the fourth stage "Release" instead of "Deploy."

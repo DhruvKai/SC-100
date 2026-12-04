@@ -12,9 +12,27 @@ aliases:
 ---
 # Attack Chain Models
 
+> [!IMPORTANT]
+> - **MITRE ATT&CK is a catalogue of what attackers really do.** Use it to find gaps in what you can detect.
+> - **Cyber Kill Chain is a simple seven-step story.** Use it to explain an attack to leaders.
+> - **Tactic = why** the attacker does it. **Technique = how.**
+> - Three matrices: **Enterprise** (IT and cloud), **Mobile**, **ICS** (factories and plants).
+
 ## Purpose
 
 Two ways to model an attacker's lifecycle — the Lockheed Martin Cyber Kill Chain (linear, communication-friendly) and MITRE ATT&CK (non-linear, technique-level) — and when an architect reaches for each.
+
+---
+
+## Memory Hooks
+
+| If the question says… | Think |
+| --- | --- |
+| "Evaluate detection coverage", "map our rules to attacker techniques" | **MITRE ATT&CK** |
+| "Tactics, techniques and procedures", IDs such as T1566 | **MITRE ATT&CK** |
+| "Industrial control systems", "phones" | ATT&CK **ICS**, ATT&CK **Mobile** |
+| "Linear stages", "break the chain early" | **Cyber Kill Chain** |
+| "Threats to an app we're still designing" | **STRIDE** ([[Threat Modeling]]) |
 
 ---
 
@@ -55,11 +73,15 @@ flowchart LR
 
     subgraph ATT["MITRE ATT&CK Enterprise — non-linear tactics, attacker can revisit any"]
         direction LR
-        Recon2[Reconnaissance] --- RD[Resource Dev.] --- IA[Initial Access] --- Exec[Execution] --- Persist[Persistence] --- PrivEsc[Priv. Escalation] --- Evade[Defense Evasion] --- Cred[Credential Access] --- Disc[Discovery] --- Lat[Lateral Movement] --- Coll[Collection] --- C2b["C2"] --- Exfil[Exfiltration] --- Impact[Impact]
+        Recon2[Reconnaissance] --- RD[Resource Dev.] --- IA[Initial Access] --- Exec[Execution] --- Persist[Persistence] --- PrivEsc[Priv. Escalation] --- Evade[Stealth] --- DI[Defense Impairment] --- Cred[Credential Access] --- Disc[Discovery] --- Lat[Lateral Movement] --- Coll[Collection] --- C2b["C2"] --- Exfil[Exfiltration] --- Impact[Impact]
     end
 ```
 
 Each ATT&CK tactic (the "why") contains many techniques and sub-techniques (the "how"), each with a stable ID (e.g., T1566 Phishing) — that ID is what a Sentinel analytics rule or a STIX attack-pattern object actually references.
+
+- **Tactic names changed:** current ATT&CK Enterprise has **15** tactics. **Defense Evasion** is now **Stealth** (hide) and **Defense Impairment** (break security tools).
+- [[Microsoft Sentinel]] is aligned to ATT&CK **version 18**, which still uses the older 14-tactic list with Defense Evasion. Recognize both.
+- The SC-100 outline names **MITRE ATT&CK** (Enterprise, Mobile, ICS). It doesn't name the Cyber Kill Chain, so treat that as background.
 
 ---
 
@@ -169,9 +191,3 @@ AZ-500 doesn't name either model — it configures individual Defender/Sentinel 
 - [The Cyber Kill Chain](https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html) — Lockheed Martin (industry framework, not Microsoft Learn)
 - [View MITRE ATT&CK coverage in Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/mitre-coverage) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-The Kill Chain and MITRE ATT&CK are both industry frameworks, not Microsoft Learn content — confirm SC-100 material references them by these exact names/stage lists before quoting exact wording on the exam. The NotPetya case study is grounded directly in the linked Microsoft Security Blog post; re-check only if citing further technical specifics (e.g., exact lateral-movement tooling) beyond what that post states.

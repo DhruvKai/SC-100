@@ -14,6 +14,10 @@ aliases:
 
 # Workload Identity Federation
 
+> [!IMPORTANT]
+> - **An app outside Azure signs in without a password.** It shows its own platform's ID, and Entra swaps it for a short-lived token.
+> - **Runs on Azure → managed identity. Runs in GitHub, Kubernetes or another cloud → federation.**
+
 ## Purpose
 
 How a non-Azure-hosted or non-human workload (a Kubernetes pod, a GitHub Actions pipeline, another cloud's compute) authenticates to Entra ID-protected resources **without any stored secret or certificate**, by exchanging an external token for an Entra ID token — and why this beats both managed identity and self-signed certificates outside their respective comfort zones.
@@ -104,7 +108,7 @@ flowchart TD
 
 ## AZ-500 Review
 
-AZ-500 covers creating and assigning managed identities and configuring basic service principal authentication. It does not cover federated credentials, the issuer/subject/audience trust model, or workload identity federation as the architectural default for non-Azure-hosted workloads — this is new SC-100-level design knowledge, building directly on [[Identity and Access Management (IAM)]]'s existing managed-identity-vs-service-principal foundation.
+AZ-500 covers creating and assigning [[Managed Identities|managed identities]] and configuring basic service principal authentication. It does not cover federated credentials, the issuer/subject/audience trust model, or workload identity federation as the architectural default for non-Azure-hosted workloads — this is new SC-100-level design knowledge, building directly on [[Identity and Access Management (IAM)]]'s existing managed-identity-vs-service-principal foundation.
 
 ---
 

@@ -11,6 +11,11 @@ aliases:
 ---
 # Assigning Regulatory Compliance Standards
 
+> [!IMPORTANT]
+> - **To check Azure against ISO, PCI or NIST, add that standard in Defender for Cloud.** It then checks your resources and shows pass or fail.
+> - **MCSB is already on. Every other standard must be added**, and needs a paid Defender plan.
+> - **Adding a standard only measures.** It blocks nothing.
+
 ## Purpose
 
 The mechanics [[Security Posture Assessments]] only summarizes — exactly **where** and **how** a named regulatory standard gets assigned to a scope in [[Microsoft Defender for Cloud]], what that assignment actually does under the hood, and how it drives measurable compliance.
@@ -80,6 +85,9 @@ flowchart TD
 ---
 
 ## Achieving Compliance for an Assigned Standard
+
+> [!TIP]
+> **Automated** = Azure checks it, you fix the resource. **Manual** = Azure can't check it, so you attest and attach evidence.
 
 - Each standard breaks down into **controls**, each control into one or more **assessments** — automated or manual — the same Control → Assessment vocabulary Compliance Manager uses, applied here to technical resource state instead of organizational process.
 - **Automated assessments**: driven by Azure Policy compliance state directly — remediate the underlying misconfiguration (e.g., "Disk encryption should be applied on virtual machines") via **Take action** on the recommendation, and the next ~12-hour assessment cycle reflects the fix in the compliance percentage.

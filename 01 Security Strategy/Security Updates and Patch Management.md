@@ -9,10 +9,14 @@ aliases:
   - Patch Management
   - Security Updates
   - Evaluate solutions for security updates
-status: needs-verification
 ---
 
 # Security Updates and Patch Management
+
+> [!IMPORTANT]
+> - **Servers → Azure Update Manager. Laptops and phones → Intune.**
+> - Servers outside Azure? Connect them with **Azure Arc** first, then Update Manager treats them like Azure VMs.
+> - **Update Manager installs** the patch. **Defender for Cloud tells you** it's missing. **Azure Policy makes sure** every machine is being checked.
 
 ## Purpose
 
@@ -116,6 +120,10 @@ Publish them to WSUS (AUM installs from WSUS)
 
 ## Comparison
 
+> [!TIP]
+> - **Hotpatch** = security updates without a reboot most months, but the baseline every three months still needs one.
+> - **Automatic guest patching** = Azure picks the time. **Scheduled patching** = you pick the maintenance window.
+
 | Compare | Difference |
 | --- | --- |
 | [[Azure Update Manager]] vs. Azure Automation Update Management | AUM is the successor. Native to Azure VMs and Arc servers, no Log Analytics or Automation account dependency, per-resource RBAC. Update Management (retired **31 Aug 2024**) needed an Automation account, a Log Analytics workspace and the MMA agent. |
@@ -123,7 +131,7 @@ Publish them to WSUS (AUM installs from WSUS)
 | [[WSUS]] vs. Configuration Manager | WSUS is the update catalog/approval server. ConfigMgr sits on top of it (Software Update Point role) and adds targeting, ADRs, distribution points and reporting. |
 | Azure Update Manager vs. [[Intune]] | Servers vs. clients. AUM does not support client devices; Intune update rings don't cover Windows Server. |
 | Automatic VM guest patching vs. scheduled patching | Automatic: Azure orchestrates critical/security updates, no customer window. Scheduled: customer maintenance configuration and dynamic scope. |
-| Hotpatch vs. regular patch | Hotpatch applies security updates **without reboot**. Regular patch needs a restart window. |
+| Hotpatch vs. regular patch | Hotpatch applies security updates **without reboot**, but a **baseline every three months still needs one**. Supported on Windows Server 2022/2025 **Datacenter: Azure Edition** in Azure, and on Windows Server **2025** Standard/Datacenter through [[Azure Arc]]. Regular patch needs a restart window. |
 
 ---
 
@@ -144,7 +152,8 @@ AZ-500 covered Update Management/Update Manager at configuration level: enabling
 
 - "Standardize patching across Azure, on-prem and AWS/GCP servers" → **Azure Update Manager + Azure Arc**.
 - "Legacy Windows environment, existing tooling" → WSUS / Configuration Manager.
-- **Legacy exam question**: integrating *Azure Automation Update Management* with Configuration Manager when security updates are **not** coming from ConfigMgr and there is **no WSUS** → the prerequisite is **giving the Windows agent access to Microsoft Update**. Full breakdown in [[Azure Update Manager]].
+- The SC-100 Learn unit names **Azure Update Manager, Azure Arc, Defender for Cloud and Azure Policy**, with WSUS and Configuration Manager as the traditional option.
+- **Legacy practice question**: integrating *Azure Automation Update Management* with Configuration Manager when security updates are **not** coming from ConfigMgr and there is **no WSUS** → the prerequisite is **giving the Windows agent access to Microsoft Update**. Full breakdown in [[Azure Update Manager]].
 - "Patch without reboot" → hotpatching. "Azure handles critical/security updates for me" → automatic VM guest patching.
 - "Show missing OS updates as a security finding" → Defender for Cloud recommendation (CSPM integration).
 
@@ -192,9 +201,4 @@ AZ-500 covered Update Management/Update Manager at configuration level: enabling
 - [Evaluate solutions for security updates](https://learn.microsoft.com/en-us/training/modules/design-resiliency-strategy-common-cyberthreats-like-ransomware/5-security-updates) — Microsoft Learn (SC-100 path)
 - [Azure Update Manager overview](https://learn.microsoft.com/en-us/azure/update-manager/overview) — Microsoft Learn
 - [Patching guidance: Configuration Manager to Azure](https://learn.microsoft.com/en-us/azure/update-manager/guidance-migration-azure) — Microsoft Learn
-
----
-
-## Verification Flag
-
-The Learn unit (updated May 2026) doesn't mention the retired Azure Automation Update Management, but practice exams still test it. Re-check which service the live exam references. Also re-check hotpatch availability per OS (Azure Edition vs. Arc-enabled Windows Server 2025), since it has changed frequently.
+- [Hotpatch for Windows Server](https://learn.microsoft.com/en-us/windows-server/get-started/hotpatch) — Microsoft Learn

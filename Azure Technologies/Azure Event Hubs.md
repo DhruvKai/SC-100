@@ -9,7 +9,6 @@ aliases:
   - Event Hubs
   - Event Hub
   - Azure Event Hub
-status: needs-verification
 ---
 
 # Azure Event Hubs
@@ -40,13 +39,13 @@ Fully managed, real-time **data streaming** platform. It ingests millions of eve
 | **Consumer group** | An independent view (own offset) of the stream for one consuming app. |
 | **Capture** | Automatic write of events to Blob Storage / ADLS in near real time. |
 | **Throughput / processing units** | Capacity: throughput units (Standard, with auto-inflate), processing units (Premium), capacity units (Dedicated). |
-| **Retention** | Up to 7 days (Standard), up to 90 days (Premium/Dedicated). It isn't an archive: use Capture or a SIEM for long-term storage. |
+| **Retention** | 1 day (Basic), up to 7 days (Standard), up to 90 days (Premium/Dedicated). It isn't an archive: use Capture or a SIEM for long-term storage. |
 
 ### Tiers
 
 | Tier | Fit |
 | --- | --- |
-| Basic | Simple ingestion, minimal features |
+| Basic | 1-day retention, one consumer group, **no Capture**, no customer-managed keys |
 | **Standard** | Most log-streaming designs. Kafka, Capture, auto-inflate. |
 | **Premium** | Isolated resources, longer retention, zone redundancy, **customer-managed keys** |
 | **Dedicated** | Single-tenant cluster, highest scale, CMK |
@@ -57,9 +56,9 @@ Fully managed, real-time **data streaming** platform. It ingests millions of eve
 
 | Control | Design choice |
 | --- | --- |
-| **Authentication** | **Microsoft Entra ID + RBAC** (*Azure Event Hubs Data Sender / Data Receiver / Data Owner*) with **managed identities**. Shared Access Signatures (SAS) are shared secrets, so disable local (SAS) auth where possible. |
+| **Authentication** | **Microsoft Entra ID + RBAC** (*Azure Event Hubs Data Sender / Data Receiver / Data Owner*) with **[[Managed Identities\|managed identities]]**. Shared Access Signatures (SAS) are shared secrets, so disable local (SAS) auth where possible. |
 | **Network** | **Private endpoints** ([[Private Link]]), VNet service endpoints, IP firewall. Allow **trusted Microsoft services** so diagnostic settings can still write. |
-| **Encryption** | Microsoft-managed keys by default. **Customer-managed keys** in [[Key Vault]] on Premium/Dedicated. TLS 1.2 in transit. |
+| **Encryption** | Microsoft-managed keys by default. **Customer-managed keys** in [[Key Vault]] on Premium/Dedicated only. Set them on a new or empty namespace, with soft delete and purge protection on the vault. TLS 1.2 in transit. |
 | **Resilience** | Zone redundancy (Premium/Dedicated), geo-disaster recovery (metadata), geo-replication |
 | **Monitoring** | Its own diagnostic settings into Log Analytics ([[Azure Security Logging]]) |
 
@@ -177,11 +176,3 @@ AZ-500 covers diagnostic settings with an Event Hub destination, and streaming E
 - [What is Azure Event Hubs?](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about) — Microsoft Learn (updated Feb 2026)
 - [Compare Azure messaging services](https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services) — Microsoft Learn (updated Jun 2026)
 - [Stream Microsoft Entra logs to an event hub](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-stream-logs-to-event-hub) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- The Event Hubs overview page names Standard, Premium and Dedicated. Basic tier details, and which tiers support **customer-managed keys** (stated here as Premium/Dedicated), are from training knowledge. Re-check them on the Event Hubs quotas/tiers and CMK pages.
-- The *Data Sender / Data Receiver / Data Owner* role names aren't on the overview page. Confirm them on the Event Hubs authorization page.
-- The Defender XDR streaming API targeting Event Hubs / Storage is from training knowledge. Re-check it on the Defender XDR streaming API page.

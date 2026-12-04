@@ -9,10 +9,14 @@ aliases:
   - Active Directory Domain Services
   - AD DS attack surface
   - Securing Active Directory
-status: needs-verification
 ---
 
 # Securing Active Directory Domain Services (AD DS)
+
+> [!IMPORTANT]
+> - **Whoever controls a domain controller controls everything that trusts it**, including what syncs to the cloud.
+> - **Keep the powerful groups empty** day to day, and give each admin a separate account per plane.
+> - Service accounts → **gMSA** (passwords change by themselves). Local admin passwords → **[[Windows LAPS]]** (different on every machine).
 
 ## Purpose
 
@@ -42,7 +46,7 @@ Specifies the security requirements for on-premises Active Directory Domain Serv
 ## When NOT to Use
 
 - As a substitute for cloud identity controls — hardened AD DS does not give risk-based sign-in, [[Identity Protection]], or [[Conditional Access]]; those require [[Entra ID]] P1/P2 ([[Microsoft 365 Licensing]]).
-- Applied to **Microsoft Entra Domain Services** as if it were the same product — Entra Domain Services is a managed domain with no Domain Admin access and a different (much smaller) hardening surface.
+- Applied to **[[Microsoft Entra Domain Services]]** as if it were the same product — Entra Domain Services is a managed domain with no Domain Admin access and a different (much smaller) hardening surface.
 - As a reason to defer cloud modernization — the target is fewer on-prem dependencies, not a perfectly hardened forest maintained forever.
 - Cleaning a compromised forest in place after a domain-wide breach — Microsoft's guidance is **rebuild Tier 0**, not remediate it.
 
@@ -111,8 +115,8 @@ flowchart TD
 | **Server Core**, DC role only | Every extra role, agent, or application is another exploit path into Tier 0. No general-purpose software on DCs. |
 | No internet access, no browsing/email on DCs | Removes the most common initial-access vectors; block DC outbound internet at the firewall and restrict inbound to required AD ports. |
 | **Disable the Print Spooler service on DCs** | Long-standing abuse path (spooler-based coercion and PrintNightmare-class RCE). Microsoft explicitly recommends disabling it on DCs. |
-| **Disable SMBv1**; require SMB signing | Removes a legacy protocol with no authentication integrity and a relay/exploit history. |
-| **Disable LM and NTLMv1; restrict NTLM** | NTLM enables relay and pass-the-hash. Audit NTLM usage first, then restrict via policy; target Kerberos-only where possible. |
+| **Disable SMBv1**; require SMB signing | Removes a legacy protocol with no authentication integrity and a relay/exploit history. SMBv1 isn't installed by default on current Windows Server. Windows Server 2025 requires **outbound** SMB signing by default, so inbound still needs policy. |
+| **Disable LM and NTLMv1; restrict NTLM** | NTLM enables relay and pass-the-hash. All versions are **deprecated**, and NTLMv1 is removed from the newest Windows Server releases. Audit NTLM usage first, then restrict via policy; move apps to Negotiate/Kerberos. |
 | **Enforce LDAP signing and LDAP channel binding** | Prevents LDAP relay attacks against DCs. |
 | **Disable WDigest**; enable **LSASS protection (RunAsPPL)**; **Credential Guard** on Windows clients/servers | Denies plaintext and hash extraction from memory — the mechanic behind pass-the-hash and pass-the-ticket (see [[Trusted Platform Module (TPM)]] for the hardware root of trust these depend on). |
 | Eliminate **unconstrained delegation** | Any server with unconstrained delegation caches TGTs for every user who connects — a DC-compromise shortcut. Use constrained delegation or resource-based constrained delegation. |
@@ -120,7 +124,7 @@ flowchart TD
 | Protect virtualized DCs | Shielded VMs / Guarded Fabric so a virtualization admin is not implicitly a Domain Admin; encrypt DC disks; secure DC backups. |
 | **RODC** in low-trust sites | Read-only, filtered credential replication for branch or physically insecure locations. |
 | **Entra Password Protection** (on-prem agent) | Extends the global and custom banned-password lists to DCs, blocking weak passwords at change time. |
-| **Windows LAPS** | Unique, rotated local administrator passwords stop workstation-to-workstation lateral movement (see [[Securing Server and Client Endpoints]]). |
+| **Windows LAPS** | Unique, rotated local administrator passwords stop workstation-to-workstation lateral movement (see [[Securing Server and Client Endpoints]]). Built into Windows and replaces the deprecated LAPS MSI. Backs up to **either** Entra ID **or** AD, not both. |
 | **AD CS hardening** | Certificate template misconfigurations (over-permissive enrollment, requester-supplied SANs) allow forging authentication certificates for any user, including Domain Admins. Review templates and enrollment permissions. |
 | **AD Recycle Bin + offline forest backup + tested forest recovery plan** | Recovery from deletion or destruction, aligned to [[Ransomware Resiliency and BCDR]]. DC **system state** backup (e.g. via the [[MARS Agent]]) captures the identity role for rebuilds. |
 
@@ -128,7 +132,7 @@ flowchart TD
 
 ## 4. Monitor and Plan for Compromise
 
-- **[[Microsoft Defender for Identity]]** — sensors deployed on domain controllers (and AD FS / AD CS servers) providing:
+- **[[Microsoft Defender for Identity]]** — sensors deployed on domain controllers (and AD FS, AD CS and Entra Connect servers) providing:
   - detection of Kerberoasting, pass-the-hash/ticket, golden ticket, DCSync/DCShadow, reconnaissance, and lateral movement paths;
   - **identity security posture assessments** — unsecure account attributes, legacy protocol usage, dormant privileged accounts, risky delegation, exposed credentials;
   - signal into the unified [[Microsoft Defender XDR]] incident queue. Requires [[Microsoft 365 Licensing|Microsoft 365 E5 / E5 Security or EMS E5]].
@@ -181,7 +185,7 @@ AZ-500 covers hybrid identity plumbing — Entra Connect / Cloud Sync, password 
 - Frame AD DS hardening as **specifying security requirements** at architecture level — the tier/plane model, group emptiness, administrative host separation — rather than a list of settings to toggle.
 - Recognize the **cloud blast radius**: on-prem AD compromise ⇒ Entra ID compromise wherever objects are synced, which makes Entra Connect and AD FS Tier 0 assets in a cloud security strategy.
 - Choose the **detection architecture**: Defender for Identity for AD-native attack detection, Sentinel for retention/correlation, Defender XDR as the single incident queue.
-- Sequence the work — the **[[Rapid Modernization Plan (RaMP)|privileged access RaMP]]** ordering (separate admin accounts and MFA first, PAWs next, full enterprise access model after) rather than attempting everything simultaneously.
+- Sequence the work — the **[[Rapid Modernization Plan (RaMP)|privileged access RaMP]]** ordering (emergency accounts and PIM, then separate AD admin accounts, Defender for Identity, MFA, and admin workstations last) rather than attempting everything simultaneously.
 - Accept **rebuild over remediate** for Tier 0 after a domain-wide compromise as the recommended architectural position.
 
 ---
@@ -189,7 +193,7 @@ AZ-500 covers hybrid identity plumbing — Entra Connect / Cloud Sync, password 
 ## Exam Tips
 
 - "Reduce the AD DS attack surface" → the answer set is: **empty privileged groups, separate/tiered admin accounts, privileged access workstations, hardened DCs (Server Core, no internet, no spooler), disable legacy protocols**. Not "install more agents."
-- "Detect Kerberoasting / pass-the-hash / golden ticket / DCSync on-prem" → **[[Microsoft Defender for Identity]]**, not Entra ID Protection and not Defender for Endpoint.
+- "Detect Kerberoasting / pass-the-hash / golden ticket / DCSync on-prem" → **[[Microsoft Defender for Identity]]**, not Entra ID Protection and not [[Microsoft Defender for Endpoint|Defender for Endpoint]].
 - "Prevent lateral movement using a shared local administrator password" → **Windows LAPS**.
 - "Service account with an SPN and a static password used across servers" → replace with **gMSA**, and remove the SPN from any privileged account.
 - "Protect a highly privileged account from credential theft and delegation abuse" → **Protected Users** group plus **"Account is sensitive and cannot be delegated."**
@@ -267,9 +271,5 @@ AZ-500 covers hybrid identity plumbing — Entra Connect / Cloud Sync, password 
 - [Monitoring Active Directory for signs of compromise](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/monitoring-active-directory-for-signs-of-compromise) — Microsoft Learn
 - [What is Microsoft Defender for Identity?](https://learn.microsoft.com/en-us/defender-for-identity/what-is) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Several items here sit on shifting ground: Defender for Identity's sensor coverage (AD FS, AD CS, Entra Connect) and its posture-assessment catalogue expand regularly; Microsoft's NTLM deprecation and SMB hardening defaults are changing across Windows Server releases; and Windows LAPS has superseded legacy LAPS with different deployment mechanics. Re-verify sensor scope, protocol defaults, and LAPS deployment against Microsoft Learn close to exam date.
+- [Features removed or deprecated in Windows Server](https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server) — Microsoft Learn
+- [Windows LAPS overview](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview) — Microsoft Learn

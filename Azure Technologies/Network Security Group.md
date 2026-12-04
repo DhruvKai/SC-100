@@ -12,6 +12,11 @@ aliases:
 
 # Network Security Group (NSG)
 
+> [!IMPORTANT]
+> - **A free allow/deny list for a subnet or network card.** It checks addresses and ports, not content.
+> - **Lowest number wins.** You can't delete the default rules, only outrank them.
+> - **Service tag** = a name for Microsoft's addresses. **Application security group** = a name for your own servers.
+
 Subnet/NIC-level, stateful L3–L4 traffic filter — a 5-tuple (source, destination, port, protocol, direction) allow/deny engine. The *when to use it vs. Azure Firewall* decision is already covered in [[Securing IaaS and PaaS Services]] and [[Network Security Architecture]]; this page is the rule mechanics.
 
 ## Core Capabilities
@@ -55,6 +60,9 @@ flowchart TD
 - Service tags cover *Microsoft/Azure* IP ranges; ASGs cover *the customer's own* resources grouped by role — different purpose, not interchangeable.
 
 ## Exam Scenario (got wrong): Publish one web VM, keep future VMs private
+
+> [!TIP]
+> **Check the direction first.** NAT Gateway and firewall application rules only handle **outbound**. They never publish a server.
 
 > New VNet for a web app on an Azure VM. The VM currently has **outbound** internet access. It must be reachable **from the internet over standard web services** (80/443) with **everything else blocked**, and **any VMs added later must not be reachable from the internet**. Pick **two** steps.
 
@@ -129,6 +137,8 @@ AZ-500 already covers creating NSG rules, subnet/NIC association, service tags, 
 - [[Azure Bastion]] — admin access without opening 22/3389 in an NSG
 - [[Front Door and Application Gateway]] — inbound web publishing alternative to a VM public IP
 - [[Exam Objectives]]
+- [[Azure Virtual Network Manager]] — security admin rules are checked before NSGs
+- [[Network Security Perimeter]] — similar name, different job: PaaS services
 
 ## References
 

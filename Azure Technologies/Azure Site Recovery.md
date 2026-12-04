@@ -11,9 +11,10 @@ aliases:
 
 # Azure Site Recovery
 
-> **In one line:** Site Recovery **continuously replicates VMs** to another region (or from on-prem to Azure), so you can **fail over and keep running** when a site goes down.
->
-> **Remember:** Site Recovery = keep **running** (DR). [[Ransomware Resiliency and BCDR|Backup]] = get data **back** (restore).
+> [!IMPORTANT]
+> - **Site Recovery keeps a live copy of your VMs somewhere else**, so you can switch over when a site goes down.
+> - Site Recovery = keep **running**. Backup = get data **back**.
+> - **It won't save you from ransomware on its own**: encrypted data replicates too.
 
 ## Purpose
 

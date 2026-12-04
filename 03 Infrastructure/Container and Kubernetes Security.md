@@ -7,9 +7,13 @@ domain:
 aliases:
   - AKS Security
   - Kubernetes Security
-status: needs-verification
 ---
 # Container and Kubernetes Security
+
+> [!IMPORTANT]
+> - **Four places to secure: the image, the cluster, the network between pods, and the pod's identity.**
+> - **Azure Policy stops a bad container from starting. Defender for Containers spots a bad one running.**
+> - **Pod needs a secret → Microsoft Entra Workload ID.** **Pod-to-pod traffic → network policy**, because an NSG can't see it.
 
 ## Purpose
 
@@ -63,7 +67,7 @@ flowchart TD
 
     subgraph Network["In-cluster network"]
         NS["Namespaces"]
-        NetPol["Network Policy<br/>(Azure NPM / Calico)"]
+        NetPol["Network Policy<br/>(Cilium recommended)"]
         NS --> NetPol
     end
 
@@ -106,10 +110,10 @@ flowchart TD
 
 | Compare | Difference |
 | --- | --- |
-| Kubernetes RBAC vs. Azure RBAC for Kubernetes Authorization | Native Kubernetes RBAC manages permissions via `ClusterRoleBinding`/`RoleBinding` objects, checked against the cluster's own identity model. Azure RBAC for Kubernetes Authorization extends Azure's control plane to authorize `kubectl`/API calls using Entra ID identities and Azure role assignments — Microsoft's recommended path, since it centralizes Kubernetes access into the same governance (Conditional Access, PIM, access reviews) as every other Azure resource instead of a parallel permission system. |
-| Microsoft Entra Workload ID vs. AAD Pod Identity vs. node-level managed identity | Workload ID: a federated credential tied to a specific Kubernetes service account (OIDC federation, no stored secret) — the current recommended pattern. AAD Pod Identity: the predecessor open-source project, **retired** — a scenario naming it is a legacy-migration trap, not a valid current answer. Node-level managed identity: assigned to the underlying VM/VMSS, so *every* pod scheduled on that node shares it — too broad for workload-scoped access. |
+| Kubernetes RBAC vs. Azure RBAC for Kubernetes Authorization | Native Kubernetes RBAC manages permissions via `ClusterRoleBinding`/`RoleBinding` objects, checked against the cluster's own identity model. Azure RBAC for Kubernetes Authorization extends Azure's control plane to authorize `kubectl`/API calls using Entra ID identities and Azure role assignments — Microsoft's recommended path, since it centralizes Kubernetes access into the same governance (Conditional Access, PIM, [[Microsoft Entra ID Governance\|access reviews]]) as every other Azure resource instead of a parallel permission system. |
+| Microsoft Entra Workload ID vs. AAD Pod Identity vs. node-level [[Managed Identities\|managed identity]] | Workload ID: a federated credential tied to a specific Kubernetes service account (OIDC federation, no stored secret) — the current recommended pattern. AAD Pod Identity (pod-managed identity): the predecessor, **deprecated October 2022**, project archived September 2023, AKS add-on support ended September 2025 — a scenario naming it is a legacy-migration trap, not a valid current answer. Node-level managed identity: assigned to the underlying VM/VMSS, so *every* pod scheduled on that node shares it — too broad for workload-scoped access. |
 | Defender for Containers vs. Azure Policy for Kubernetes | Defender for Containers **detects** — registry image scanning plus runtime threat detection on already-running containers. Azure Policy for Kubernetes **prevents** — Gatekeeper-based admission control that blocks a non-compliant pod (privileged mode, missing resource limits, disallowed image source) from being scheduled at all. Complementary detect/prevent layers, not substitutes. |
-| Network Policy vs. NSG | NSG operates at the Azure network layer — VNet/subnet/NIC — and has no visibility inside a Kubernetes cluster's pod-to-pod traffic. Network Policy (Azure NPM or Calico) is a Kubernetes-native construct that segments traffic between pods/namespaces *inside* the cluster. Full segmentation needs both: NSG at the cluster's VNet boundary, Network Policy within it. |
+| Network Policy vs. NSG | NSG operates at the Azure network layer — VNet/subnet/NIC — and has no visibility inside a Kubernetes cluster's pod-to-pod traffic. Network Policy (**Cilium**, Calico or Azure NPM) is a Kubernetes-native construct that segments traffic between pods/namespaces *inside* the cluster. Full segmentation needs both: NSG at the cluster's VNet boundary, Network Policy within it. Microsoft recommends **Azure CNI powered by Cilium**. Azure NPM is retiring (Windows nodes September 2026, Linux nodes September 2028). |
 
 ---
 
@@ -133,6 +137,7 @@ AZ-500 covers AKS security at the configuration level — enabling the Network P
 - "Pod needs to read a secret from Key Vault without a stored credential" → Microsoft Entra Workload ID.
 - A scenario mentioning **AAD Pod Identity** is describing a legacy/retired pattern — the correct modern answer is Workload ID, not "continue using AAD Pod Identity."
 - "Prevent privileged containers from ever being scheduled" → Azure Policy for Kubernetes (admission control), not Defender for Containers (which only detects after the fact).
+- **AKS Automatic** clusters have Azure RBAC for Kubernetes authorization on by default. On AKS Standard you enable it. Learn now also calls it *Microsoft Entra ID authorization for the Kubernetes API*.
 - "Centralize Kubernetes access into existing Entra ID roles instead of managing kubeconfig-based permissions separately" → Azure RBAC for Kubernetes Authorization.
 - "Segment traffic between pods in different namespaces" → Network Policy, not NSG (NSG can't see inside the cluster).
 
@@ -186,9 +191,5 @@ AZ-500 covers AKS security at the configuration level — enabling the Network P
 - [Defender for Containers overview](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction) — Microsoft Learn
 - [Azure Policy for Kubernetes](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/policy-for-kubernetes) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Exact current status/GA date of AAD Pod Identity's retirement and any newer Workload ID capabilities — Microsoft's container identity guidance moves quickly. Re-verify close to exam date.
+- [Network policies in AKS](https://learn.microsoft.com/en-us/azure/aks/use-network-policies) — Microsoft Learn
+- [Pod-managed identity (deprecated)](https://learn.microsoft.com/en-us/azure/aks/use-azure-ad-pod-identity) — Microsoft Learn

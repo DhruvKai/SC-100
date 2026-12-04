@@ -14,6 +14,11 @@ aliases:
 
 # Administrative Units
 
+> [!IMPORTANT]
+> - **An administrative unit limits who an admin can manage.** Example: the Seattle helpdesk resets passwords only for Seattle.
+> - **Role = what you can do. Administrative unit = to whom.**
+> - **Conditional Access can't target one.** Use groups or built-in roles.
+
 ## Purpose
 
 An [[Entra ID]] container of **users, groups or devices** that **scopes an Entra role assignment** to just that subset, e.g. "Helpdesk Admin for Seattle users only", instead of the whole tenant.
@@ -76,7 +81,7 @@ flowchart LR
 | Tools | Entra admin center, PowerShell, Microsoft Graph, M365 admin center (basic) |
 | Dynamic membership | Rule-based for **users and devices**, **not groups** |
 | AU-scoped admins can | Manage user properties/passwords, licenses, block/unblock sign-in, MFA credentials (not in M365 admin center), groups, enable/disable/delete devices, read **BitLocker recovery keys** |
-| Constraints | **No nesting**. Not available in **Entra ID Governance** features. |
+| Constraints | **No nesting**. Not available in **[[Microsoft Entra ID Governance\|Entra ID Governance]]** features. |
 
 ### Licensing
 

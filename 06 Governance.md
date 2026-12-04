@@ -15,7 +15,7 @@ Regulatory compliance, privacy and governance tooling. Covers the compliance par
 ## Service Pages
 
 - [[Purview Compliance Manager]] — scored, tracked regulatory compliance posture
-- [[Purview]] · [[Priva]] · [[eDiscovery]]
+- [[Purview]] · [[Priva]] · [[eDiscovery]] · [[Purview Audit]] · [[Insider Risk Management]]
 - [[Azure Policy]] · [[Azure Blueprints]] — Azure-side governance guardrails
 - [[Assigning Regulatory Compliance Standards]] — regulatory standards in Defender for Cloud
 

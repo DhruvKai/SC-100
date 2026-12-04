@@ -7,10 +7,15 @@ domain:
   - ops-identity-compliance
   - infrastructure
   - apps-data
-status: needs-verification
 ---
 
 # AI and Copilot Security Architecture
+
+> [!IMPORTANT]
+> - First ask: are we **protecting AI**, or **using AI to protect** something else? Only the second is Security Copilot.
+> - **Microsoft 365 Copilot sees what the user can already see.** It doesn't break permissions, it exposes bad ones. Fix oversharing before rollout.
+> - **Prompt Shields blocks** the attack. **Defender for Cloud detects** it and raises an alert.
+> - An AI agent that acts on its own needs its own identity → **Entra Agent ID**.
 
 ## Purpose
 
@@ -46,6 +51,9 @@ How generative AI and Copilot reshape SC-100 architecture in two directions: AI 
 
 ## Data Security Posture Management (DSPM) for AI
 
+> [!TIP]
+> Run the **data risk assessment before** you turn Copilot on. It finds the files that too many people can open.
+
 - Within [[Data Security Posture Management (DSPM)|Purview DSPM]], AI risk lives in a dedicated **AI observability** page — an inventory of AI apps and agents (including Microsoft Agent 365) active in the last 30 days, with high-risk counts and sensitive-interaction breakdowns.
 - **Data Risk Assessments** (under Discover) are the standard pre-Copilot-rollout check — they scan for oversharing (e.g., an over-permissioned SharePoint site) that Copilot would otherwise surface to any user who can already reach it.
 - **Activity explorer → AI activities** tracks individual genAI prompts/responses for sensitive-information matches and DLP rule hits, feeding investigation and compliance workflows.
@@ -57,17 +65,30 @@ For DSPM's general, non-AI data-estate scope — and its comparison to Defender 
 
 ## Azure AI Services Security
 
+> [!TIP]
+> **Jailbreak** = the **user** tries to trick the model. **Indirect prompt injection** = a **document or web page** tricks it. Prompt Shields covers both.
+
+> **Naming:** Azure AI Foundry is now **Microsoft Foundry**. Study material uses both names.
+
 Securing the AI service itself — Azure OpenAI, Azure AI Foundry, and the broader Azure AI services family — as a PaaS workload, following the same network/identity/encryption pattern used everywhere else in this vault, plus AI-specific content filtering that has no equivalent on a normal PaaS resource.
 
 - **Content Safety / Prompt Shields** — Azure AI Content Safety filters harmful content (hate, violence, sexual, self-harm) in both prompts and model output. **Prompt Shields** specifically detects and blocks **jailbreak attempts** (a user directly trying to override system instructions) and **indirect prompt injection** (malicious instructions hidden in third-party content the model processes — a document, email, or web page it's asked to summarize) — the concrete, in-line *preventive* control for the "prompt injection" threat category, distinct from Defender for Cloud's out-of-band *detective* layer (see Comparison). Full AI-specific threat taxonomy (prompt injection, excessive agency, etc.) is in [[Threat Modeling]].
-- **Network isolation** — disable public network access on Azure OpenAI/AI Foundry resources by default, then use **Private Link** (same pattern as [[Securing IaaS and PaaS Services]]); Azure AI Foundry hubs additionally support a **managed virtual network** scoping outbound access from the compute the hub provisions.
+- **Network isolation** — disable public network access on Azure OpenAI/AI Foundry resources by default, then use **Private Link** (same pattern as [[Securing IaaS and PaaS Services]]); **hub-based (classic) projects** also support a **managed virtual network** with two isolation modes: *allow internet outbound* or *allow only approved outbound*. Approved outbound limits data exfiltration. This feature doesn't apply to the newer Foundry projects.
 - **Customer-managed keys (CMK)** — encrypt fine-tuned models and stored training data with a customer-managed key in [[Key Vault]] instead of the Microsoft-managed default, the same CMK decision already covered in [[Data Classification and Protection]].
-- **RBAC for AI Foundry** — hub/project-scoped Azure roles (e.g., a role that can deploy/manage a model vs. a narrower role that can only call it) separate *who can change the model* from *who can only use it* — least privilege applied to the AI resource itself, not just the data behind it.
+- **RBAC for Foundry** — assign roles at the **Foundry resource** or **project** scope to separate *who can change the model* from *who can only use it*:
+  - **Foundry Agent Consumer**: calls agent endpoints only
+  - **Foundry User** (was Azure AI User): builds in projects, can't manage models or assign roles
+  - **Foundry Project Manager**: builds, publishes agents, can assign only Foundry User
+  - **Foundry Account Owner**: creates projects and manages models, can't build in them
+  - **Foundry Owner**: all of the above
 - **Data-use guarantee** — prompts and completions sent to Azure OpenAI are **not** used to train the underlying foundation models and aren't shared with other customers — a specific, testable compliance/data-residency fact that distinguishes an enterprise Azure AI deployment from a public consumer AI product.
 
 ---
 
 ## AI Shared Responsibility
+
+> [!TIP]
+> When Microsoft hosts the model, **Microsoft runs it. You own what goes in, who can use it, and what its agents may do.**
 
 Extends the general [[Shared Responsibility Model]] to the three AI deployment shapes actually in play — same top-row logic (data/access always customer-owned), applied to AI-specific layers:
 
@@ -131,10 +152,10 @@ flowchart TD
 
 | Compare | Difference |
 | --- | --- |
-| Security Copilot vs. Microsoft 365 Copilot | SOC assistant embedded in Defender/Sentinel/Entra/Intune/Purview, billed via Security Compute Units (SCUs), vs. productivity assistant embedded in Office apps, licensed per user, inheriting the signed-in user's existing data permissions. Different products despite the shared name. |
+| Security Copilot vs. Microsoft 365 Copilot | SOC assistant embedded in Defender/Sentinel/Entra/Intune/Purview, measured in Security Compute Units (SCUs), vs. productivity assistant embedded in Office apps, licensed per user, inheriting the signed-in user's existing data permissions. Different products despite the shared name. |
 | Defender for Cloud AI-SPM vs. AI threat protection | Posture: assesses configuration/attack paths *before* an incident, vs. runtime: detects active threats (prompt injection, jailbreak, data leakage, credential theft), feeding [[Microsoft Defender XDR]]. Same split as CSPM vs. CWPP elsewhere in [[Microsoft Defender for Cloud]]. |
 | Microsoft Entra Agent ID vs. service principal / managed identity | Those authenticate an application or resource; Agent ID is purpose-built for autonomous agents — identity blueprints provision them at scale with parent-child relationships, governed by the same [[Conditional Access]] and Identity Governance controls used for human identities. |
-| MCSB v2 AI Security domain vs. Defender for Cloud AI-SPM | [[Microsoft Cloud Security Benchmark (MCSB)\|MCSB]] is the scored baseline defining what good AI security looks like; AI-SPM is the tool that assesses and enforces against it — same Plan/Monitor/Establish relationship MCSB has with every other domain. |
+| MCSB v2 AI Security domain vs. Defender for Cloud AI-SPM | [[Microsoft Cloud Security Benchmark (MCSB)\|MCSB]] is the baseline defining what good AI security looks like (MCSB v2 is still **preview**; its AI domain has seven controls, including approved models, layered content filtering, least privilege for agent functions and human-in-the-loop); AI-SPM is the tool that assesses and enforces against it — same Plan/Monitor/Establish relationship MCSB has with every other domain. |
 | Content Safety/Prompt Shields vs. Defender for Cloud AI threat protection | Content Safety/Prompt Shields runs **in-line**, inside the AI service's own request/response pipeline — it blocks harmful content or a jailbreak/injection attempt *before* the model ever processes it or a user ever sees the output. AI threat protection is **out-of-band** — it analyzes Azure resource telemetry after the fact and raises an alert in [[Microsoft Defender XDR]]. Same prevent-vs-detect split as AI-SPM vs. AI threat protection, one layer closer to the actual request. |
 
 ---
@@ -148,13 +169,21 @@ Not covered at all — Security Copilot, Copilot data risk tooling, Agent ID, De
 ## What's New for SC-100
 
 - Split "securing AI" into two exam-tested problems: securing AI as a *workload* (data, custom apps, agents) vs. using AI as a *security capability* (Security Copilot).
-- Know agent identity as a distinct, governable identity class in [[Entra ID]] — not interchangeable with service principals or managed identities — now reachable by [[Conditional Access]] and Identity Governance.
+- Know agent identity as a distinct, governable identity class in [[Entra ID]] — not interchangeable with service principals or [[Managed Identities|managed identities]] — now reachable by [[Conditional Access]] and Identity Governance.
 - Recognize Purview DSPM's Data Risk Assessment as the standard pre-Copilot-rollout answer to oversharing risk, not DLP alone.
 - Know Defender for Cloud's AI-SPM/AI threat protection as the AI-specific extension of the CSPM/CWPP model already covered in [[Security Posture Assessments]] — same pattern, new workload type.
-- Tie AI security decisions back to [[Cloud Adoption Framework (CAF)|CAF]]'s AI adoption lifecycle (Strategy → Plan → Ready → Govern → Manage → Secure) for strategy-level questions.
+- Tie AI security decisions back to [[Cloud Adoption Framework (CAF)|CAF]]'s AI adoption lifecycle (Strategy → Plan → Ready → Govern → Secure → Manage) for strategy-level questions.
 - Recognize Content Safety/Prompt Shields as the concrete, in-line answer to prompt-injection scenarios — Defender for Cloud's AI threat protection detects after the fact, it doesn't block the request itself.
 - Apply the same PaaS network/identity/encryption pattern (Private Link, CMK, RBAC) used across the rest of the vault to Azure OpenAI/AI Foundry — it isn't a special case, just a new resource type wearing the same controls.
 - Extend the [[Shared Responsibility Model]] explicitly to AI — a scenario naming Microsoft 365 Copilot, Azure OpenAI, or a customer-hosted model expects you to place training data, prompts, content-safety config, and agent permissions correctly, not just infrastructure/OS.
+
+---
+
+## Licensing and Status (checked 2026-12-04)
+
+- **[[Microsoft Security Copilot|Security Copilot]]**: Microsoft 365 **E5/E7** includes 400 SCUs a month per 1,000 licenses, up to 10,000. Everyone else provisions SCUs.
+- **[[Microsoft Entra Agent ID]]**: available to all Entra customers. Extending Entra security features to agents needs **Microsoft Agent 365**.
+- **Microsoft Agent 365**: generally available for commercial customers, per user. Included in Microsoft 365 E7, add-on for E5.
 
 ---
 
@@ -165,7 +194,7 @@ Not covered at all — Security Copilot, Copilot data risk tooling, Agent ID, De
 - "Authenticate and govern an autonomous AI agent at scale" → Microsoft Entra Agent ID with identity blueprints, not a shared service principal.
 - Expect AI scenarios blended with an existing SC-100 topic (sensitivity labels, Conditional Access, Zero Trust) rather than AI tested in isolation.
 - "Block a jailbreak or prompt injection attempt before it reaches the model" → Content Safety/Prompt Shields, not Defender for Cloud (which only detects after telemetry is emitted).
-- "Restrict who can deploy/change a model vs. who can only call it" → RBAC scoped to the AI Foundry hub/project, not a broad Contributor role.
+- "Restrict who can deploy/change a model vs. who can only call it" → a Foundry role scoped to the resource or project (e.g. Foundry User), not a broad Contributor role.
 - "Encrypt fine-tuned model data with org-controlled keys" → customer-managed keys in Key Vault, the same CMK pattern as any other PaaS data store.
 - "Who is responsible for the training data, prompts, and agent permissions?" → the customer, at every AI deployment shape (SaaS, PaaS, or customer-hosted) — Microsoft's ownership only ever covers the foundation model and infrastructure.
 
@@ -192,7 +221,7 @@ Not covered at all — Security Copilot, Copilot data risk tooling, Agent ID, De
 - MCSB v2 AI Security domain, CAF Secure AI adoption lifecycle
 - Azure AI Content Safety, Prompt Shields
 - Jailbreak (direct) vs. indirect prompt injection
-- Azure AI Foundry managed virtual network, customer-managed keys (AI), AI Foundry RBAC
+- Microsoft Foundry (was Azure AI Foundry): managed virtual network, customer-managed keys, Foundry roles
 - AI shared responsibility: SaaS Copilot vs. PaaS Azure OpenAI/AI Foundry vs. customer-hosted model
 
 ---
@@ -234,9 +263,3 @@ Not covered at all — Security Copilot, Copilot data risk tooling, Agent ID, De
 - [Prompt Shields in Azure AI Content Safety](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection) — Microsoft Learn
 - [Azure AI Foundry network isolation](https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/configure-private-link) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Fast-moving surface — Entra Agent ID, MCSB v2's AI Security domain, and Microsoft Agent 365 were preview or recently-GA as of 2026-08-03. Re-verify GA status and licensing (especially SCU pricing) close to exam date. Also re-verify Azure AI Foundry's managed virtual network capabilities and exact RBAC role names for hub/project scoping — the AI Foundry platform (network isolation, role definitions) has been iterating quickly and naming may have shifted since this note was written (2026-08-08).

@@ -8,14 +8,15 @@ domain:
 aliases:
   - Microsoft Purview
   - Azure Purview
-status: needs-verification
 ---
 
 # Microsoft Purview
 
-> **In one line:** Purview looks after your **data**. It finds sensitive data, labels it, stops it leaking, and keeps or deletes it to meet the law.
->
-> **In two lines:** Purview never hunts attackers. If the question is about **what the data is, where it is, who can see it, how long you keep it, or proving compliance**, think Purview. If it's about **attacks, malware, compromised accounts, threat behaviour or discovering apps**, Purview is the wrong answer: think [[Microsoft Defender]].
+> [!IMPORTANT]
+> - **Purview looks after your data.** It finds sensitive data, labels it, stops it leaking, and keeps or deletes it to meet the law.
+> - **Purview = data. Defender = attacks. Entra = identity. Sentinel = see everything.**
+> - **Label = sticker. DLP = guard. Retention = timer. eDiscovery = evidence locker. Audit = CCTV.**
+> - The words **attack, malware or compromised account** rule Purview out.
 
 ![Purview solution areas overview](../Images/Pasted%20image%2020260804155349.png)
 
@@ -31,11 +32,11 @@ Microsoft's unified **data governance, data security, and risk & compliance** pl
 
 - Microsoft Purview is a family of solutions in one portal (`purview.microsoft.com`) with **three solution areas**:
   1. **Data Governance**: Data Map, Unified Catalog, lineage. *"What data do we have and what does it mean?"*
-  2. **Data Security**: Information Protection, DLP, Insider Risk Management, DSPM, Data Security Investigations. *"Is the data protected, and is anyone misusing it?"*
+  2. **Data Security**: Information Protection, DLP, [[Insider Risk Management]], DSPM, Data Security Investigations. *"Is the data protected, and is anyone misusing it?"*
   3. **Risk & Compliance**: Audit, eDiscovery, Compliance Manager, Data Lifecycle Management, Records Management, Communication Compliance, Information Barriers. *"Can we prove we meet our legal and regulatory obligations?"*
 - One **classification engine** sits underneath all three: Sensitive Information Types (SITs), trainable classifiers, EDM and fingerprints. You define it once and every Purview solution (plus Defender for Cloud Apps and Defender for Cloud) recognizes it.
 - It used to be three separate products with old names: Azure Purview + Microsoft 365 compliance center + Azure Information Protection (see [Old names](#old-names-the-exam-may-still-use)).
-- [[Priva]] sits beside Purview as the **privacy** sibling. It handles individual data subject rights, not organizational compliance.
+- [[Priva]] sits beside Purview as the **privacy** sibling. It flags risky handling of **personal data** (Privacy Risk Management). Its Subject Rights Requests product retired on 9 May 2026.
 
 ### Memory hook: Microsoft's four verbs
 
@@ -43,7 +44,7 @@ Microsoft's unified **data governance, data security, and risk & compliance** pl
 | --- | --- |
 | **Know** your data | Data Map, classification (SITs, classifiers), Content/Activity Explorer, DSPM |
 | **Protect** your data | Sensitivity labels, encryption (Azure RMS), Message Encryption, DKE |
-| **Prevent** data loss | DLP, Endpoint DLP, Insider Risk Management, Adaptive Protection |
+| **Prevent** data loss | DLP, [[Purview Data Loss Prevention\|Endpoint DLP]], Insider Risk Management, Adaptive Protection |
 | **Govern** your data | Retention, Records Management, eDiscovery, Audit, Compliance Manager |
 
 ---
@@ -66,7 +67,7 @@ Microsoft's unified **data governance, data security, and risk & compliance** pl
 | --- | --- | --- |
 | **Information Protection** (sensitivity labels) | Classifies content and can encrypt, mark (watermark/header) and restrict it. Protection travels with the file | "A sticker that follows the file everywhere" |
 | **Data Loss Prevention (DLP)** | Policies that detect sensitive content and **block / warn / audit** sharing in Exchange, SharePoint, OneDrive, Teams, devices, on-prem and non-Microsoft cloud apps | "A security guard at the exit door" |
-| **Endpoint DLP** | DLP on the device: USB copy, print, clipboard, upload to browser. Device must be **onboarded to Defender for Endpoint** | "DLP on the laptop" |
+| **Endpoint DLP** | DLP on the device: USB copy, print, clipboard, upload to browser. Device must be **onboarded to [[Microsoft Defender for Endpoint\|Defender for Endpoint]]** | "DLP on the laptop" |
 | **Insider Risk Management** | Correlates **trusted users'** activity (mass download, copy to USB, sharing) with HR signals (resignation date) to flag data theft or leaks. Pseudonymized by default | "Watches **employees** handling data, NOT hackers" |
 | **Adaptive Protection** | Raises DLP strictness automatically for users with a high Insider Risk score | "Insider Risk score → tighter DLP for that user" |
 | **DSPM** | Posture view: where sensitive data is, how exposed it is, AI/Copilot oversharing risk; recommends policies | "Secure Score, but for data" |
@@ -147,7 +148,7 @@ flowchart TD
 | --- | --- | --- |
 | Discover **SaaS apps / shadow IT** in use, app risk score, uploaded firewall logs | **Defender for Cloud Apps**: Cloud Discovery ([[SaaS Application Discovery and Control]]) | Purview discovers **data**, not **apps** |
 | **Threat behaviour**, anomalous activity, impossible travel, mass download by a **compromised** account, ransomware activity in cloud apps | **Defender for Cloud Apps** anomaly detection / [[Microsoft Defender XDR]] | Purview has no attacker/threat analytics |
-| Malware, phishing, Safe Links/Attachments | Defender for Office 365 ([[Securing Microsoft 365]]) | Not a threat-protection product |
+| Malware, phishing, Safe Links/Attachments | [[Microsoft Defender for Office 365\|Defender for Office 365]] ([[Securing Microsoft 365]]) | Not a threat-protection product |
 | EDR, device attacks, device discovery | Defender for Endpoint ([[Securing Server and Client Endpoints]]) | |
 | Pass-the-hash, Kerberoasting, on-prem AD attacks | [[Microsoft Defender for Identity]] | |
 | Risky sign-ins, leaked credentials, user risk | [[Identity Protection]] | Identity risk ≠ data risk |
@@ -155,7 +156,7 @@ flowchart TD
 | Cloud **resource** misconfiguration, Secure Score, workload protection | [[Microsoft Defender for Cloud]] | Purview scores data and compliance, not resource config |
 | Unknown internet-facing assets | [[External Attack Surface Management (EASM)]] | |
 | Enforce/deny Azure resource configuration | [[Azure Policy]] | |
-| An individual asks for a copy of, or deletion of, **their** personal data (DSAR) | [[Priva]] Subject Rights Requests | Priva = individual privacy rights |
+| An individual asks for a copy of, or deletion of, **their** personal data (DSAR) | [[eDiscovery]] (older questions: [[Priva]] Subject Rights Requests) | SRR retired 9 May 2026. Learn's request guide now uses eDiscovery search |
 | Who can **sign in** / MFA / device compliance at sign-in | [[Conditional Access]] | |
 | Manage keys for **Azure** resources (storage, SQL TDE) | [[Key Vault]] CMK | Purview labels/Customer Key cover M365 content |
 
@@ -207,7 +208,7 @@ flowchart TD
 - **Insider Risk case → formal legal case** → escalate to **eDiscovery (Premium)**.
 - **Stricter DLP only for risky users** → **Adaptive Protection**.
 - **Compliance Manager** scores process/attestation controls across M365 + multicloud. **Defender for Cloud Regulatory Compliance** scores Azure resource configuration.
-- **Advanced features** (auto-labeling, Insider Risk, Communication Compliance, Premium eDiscovery, Audit Premium, Endpoint DLP) generally need **Microsoft 365 E5 / E5 Compliance**. See [[Microsoft 365 Licensing]].
+- **Advanced features** (auto-labeling, Insider Risk, Communication Compliance, Premium eDiscovery, Audit Premium, Endpoint DLP) generally need **Microsoft 365 E5** or the **Microsoft Purview Suite** (formerly E5 Compliance). See [[Microsoft 365 Licensing]].
 - Audit Standard keeps logs **180 days**. Audit Premium keeps them **1 year** by default, up to **10 years** with an add-on.
 - "Content search", "eDiscovery (Standard)" and "Advanced eDiscovery" are **retired names**. See [[eDiscovery]].
 
@@ -216,7 +217,7 @@ flowchart TD
 ## AZ-500 Overlap
 
 - AZ-500 covers Azure infrastructure security: [[Key Vault]], TDE, storage encryption, Defender for Cloud. Purview barely appears.
-- What you already know: encryption at rest, CMK vs. Microsoft-managed keys, RBAC, managed identities (used by Data Map scanning).
+- What you already know: encryption at rest, CMK vs. Microsoft-managed keys, RBAC, [[Managed Identities|managed identities]] (used by Data Map scanning).
 - Treat almost all of Purview as **new** for SC-100.
 
 ---
@@ -243,7 +244,7 @@ flowchart TD
 | **Purview vs. Defender for Cloud** | Purview: data governance/security/compliance. Defender for Cloud: cloud **resource** posture (CSPM) and workload threat protection (CWPP). |
 | **Purview DSPM vs. Defender for Cloud data-aware posture** | Purview DSPM: M365/Fabric/SaaS data estate, AI oversharing. Defender for Cloud: sensitive data in Azure/AWS/GCP data stores, tied to attack paths. See [[Data Security Posture Management (DSPM)]]. |
 | **Purview Compliance Manager vs. Defender for Cloud Regulatory Compliance** | Process/attestation controls, M365 + multicloud vs. technical resource configuration against MCSB/ISO. See [[Purview Compliance Manager]]. |
-| **Purview vs. Priva** | Organizational compliance vs. **individual** privacy rights (DSAR, erasure). See [[Priva]]. |
+| **Purview vs. Priva** | Organizational compliance vs. **personal data risk** (overexposure, transfers, minimization). See [[Priva]]. |
 | **Purview vs. Azure Policy** | Purview governs **data content**. [[Azure Policy]] governs **resource configuration**. |
 | **Sensitivity label vs. DLP** | Label = classification + protection on the item. DLP = enforcement engine acting on content. See [[Sensitivity Labels]]. |
 | **Sensitivity label vs. retention label** | Protect/classify vs. keep/delete for a period. |
@@ -270,7 +271,7 @@ flowchart TD
 | Microsoft 365 compliance center (compliance.microsoft.com) | Microsoft Purview portal (purview.microsoft.com) |
 | Advanced eDiscovery / eDiscovery (Premium) | Premium eDiscovery |
 | Core eDiscovery, Content Search | eDiscovery |
-| Advanced Audit | Audit (Premium) |
+| Advanced Audit | [[Purview Audit\|Audit (Premium)]] |
 | Office 365 Message Encryption (OME) | Purview Message Encryption |
 | DSPM for AI (classic) | DSPM (AI observability) |
 
@@ -314,7 +315,7 @@ flowchart TD
 - impossible travel, anomalous sign-in, risky user → Defender for Cloud Apps / Identity Protection
 - misconfiguration, Secure Score, workload protection → Defender for Cloud
 - SIEM, correlate, hunt, playbook → Sentinel
-- a person's own data request / erasure → Priva
+- a person's own data request / erasure → eDiscovery (older questions: Priva)
 
 ---
 
@@ -339,17 +340,10 @@ flowchart TD
 ## References
 
 - [Microsoft Purview overview](https://learn.microsoft.com/en-us/purview/purview): Microsoft Learn
-- [Microsoft Purview Data Map](https://learn.microsoft.com/en-us/purview/concept-data-map): Microsoft Learn
-- [Microsoft Purview Unified Catalog](https://learn.microsoft.com/en-us/purview/unified-catalog-overview): Microsoft Learn
+- [Microsoft Purview Data Map](https://learn.microsoft.com/en-us/purview/data-map): Microsoft Learn
+- [Microsoft Purview Unified Catalog](https://learn.microsoft.com/en-us/purview/unified-catalog): Microsoft Learn
 - [Learn about Insider Risk Management](https://learn.microsoft.com/en-us/purview/insider-risk-management): Microsoft Learn
 - [Learn about Communication Compliance](https://learn.microsoft.com/en-us/purview/communication-compliance): Microsoft Learn
 - [Learn about Information Barriers](https://learn.microsoft.com/en-us/purview/information-barriers): Microsoft Learn
 - [Defender for Cloud Apps overview](https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps): Microsoft Learn
 - https://aka.ms/purview
-
----
-
-## Verification Flag
-
-- **Naming churn:** DSPM's unified experience (replacing "DSPM for AI (classic)") and **Data Security Investigations** were new or rolling out around mid-to-late 2026. Re-check names and GA status before the exam.
-- **Audit retention numbers** (Standard 180 days, Premium 1 year / 10-year add-on) and **E5 licensing gates** change from time to time. Re-check them against Microsoft Learn's licensing guidance.

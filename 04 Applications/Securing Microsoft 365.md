@@ -9,6 +9,11 @@ aliases:
 ---
 # Securing Microsoft 365
 
+> [!IMPORTANT]
+> - **[[Microsoft Defender for Office 365|Defender for Office 365]] = dangerous email, links and files. Defender for Cloud Apps = what people and apps do in cloud apps.**
+> - **Plan 1 prevents. Plan 2 also investigates** and runs phishing practice for staff.
+> - "Show leaders how secure Microsoft 365 is" → **Microsoft Secure Score**.
+
 ## Purpose
 
 Architecting the security posture of Microsoft 365 productivity/collaboration workloads (Exchange Online, SharePoint, OneDrive, Teams) as one coordinated design — mail/collaboration threat protection, posture scoring, device management, and data protection — rather than four unrelated consoles each covered elsewhere in isolation.

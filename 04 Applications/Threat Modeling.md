@@ -6,9 +6,13 @@ domain:
   - apps-data
 aliases:
   - STRIDE
-status: needs-verification
 ---
 # Threat Modeling
+
+> [!IMPORTANT]
+> - **Draw the app, ask what can go wrong, fix it, check the fix.** Do it before you build.
+> - **STRIDE is the checklist for "what can go wrong".** It names threats. It doesn't rank them.
+> - **Not built yet → threat modeling. Already running → attack path analysis.**
 
 ## Purpose
 
@@ -20,6 +24,7 @@ Structured, design-time identification of an application's trust boundaries, dat
 
 - STRIDE gives a repeatable way to reason about threats **per element** of a data flow diagram (DFD), instead of ad hoc "what could go wrong" brainstorming that misses categories.
 - The **Microsoft Threat Modeling Tool** (free) builds the DFD and auto-suggests STRIDE-categorized threats per element type (process, data store, data flow, external entity, trust boundary) — it's the concrete tool the exam expects you to recognize.
+- Microsoft also publishes **SecureDesignStudio**, an open-source browser-based tool for the same job. The exam answer is still the Threat Modeling Tool unless SecureDesignStudio is named.
 - It's the anchor activity of the design stage in [[Shift left (WAF)|shift left]] — feeding threats into backlog items as requirements, not an afterthought bolted on after code is written.
 - Prioritization matters: the exam objective specifically says **business-critical applications**, not "every application" — full formal threat modeling is proportionate to blast radius, not a uniform requirement.
 
@@ -29,11 +34,11 @@ Structured, design-time identification of an application's trust boundaries, dat
 
 > **In plain English:** draw the system, find what can go wrong, fix it, then check the fix. **STRIDE is the checklist you use in the "find what can go wrong" step.** It is not a step itself and not a tool.
 
-Microsoft describes the same process two ways. Both put STRIDE in the same place:
+Microsoft words the process slightly differently in each place. All of them put STRIDE in the same step. Learn's Threat Modeling Tool page now lists **four** SDL steps (diagram, identify, mitigate, validate). Older SDL material adds "define security requirements" as step 1.
 
-| Microsoft SDL (5 steps) | Learn "Threat Modeling Security Fundamentals" (4 phases) | What you do | STRIDE? |
+| SDL steps | Learn path phases | What you do | STRIDE? |
 | --- | --- | --- | --- |
-| 1. **Define security requirements** | — | Decide what must be protected (data, compliance, availability needs) | — |
+| (1. **Define security requirements**, older version) | — | Decide what must be protected (data, compliance, availability needs) | — |
 | 2. **Create an application diagram** | **Design** | Draw a **data flow diagram (DFD)**: processes, data stores, data flows, external entities, **trust boundaries** | — |
 | 3. **Identify threats** | **Break** | Walk **each DFD element** through the six STRIDE categories | ✅ **Here** |
 | 4. **Mitigate threats** | **Fix** | Map each threat to a control and add it to the backlog | Mitigations are chosen *per STRIDE category* (table below) |
@@ -60,6 +65,9 @@ Requirements → DIAGRAM (DFD) → IDENTIFY threats (STRIDE) → MITIGATE → VA
 
 ## STRIDE
 
+> [!TIP]
+> **S** pretend to be someone · **T** change it · **R** deny doing it · **I** leak it · **D** crash it · **E** gain more rights.
+
 STRIDE is applied **per DFD element** — every process, data store, data flow, and external entity is walked through all six categories; a trust boundary crossing is where most real threats concentrate, since that's where an attacker actually changes privilege level.
 
 | Threat category | Violates | Example | Typical mitigation |
@@ -71,23 +79,27 @@ STRIDE is applied **per DFD element** — every process, data store, data flow, 
 | **D**enial of Service | Availability | Exhausting a resource so legitimate users can't use it | Rate limiting, autoscale, [[Network Security Architecture\|DDoS Protection]] |
 | **E**levation of Privilege | Authorization | Gaining capability beyond what was granted | Least privilege, input validation, [[PIM]]-style just-in-time elevation |
 
-- **Process** elements are typically exposed to all six STRIDE categories; **data stores** are mainly Tampering/Information Disclosure/Repudiation (no execution, so no Spoofing/DoS in the classic model); **data flows** are Tampering/Information Disclosure/DoS; **external entities** are usually Spoofing/Repudiation only, since the model doesn't control their internals.
+- **Process** elements are typically exposed to all six STRIDE categories; **data stores** are Tampering/Information Disclosure/DoS, plus Repudiation when the store holds logs (no Spoofing or Elevation); **data flows** are Tampering/Information Disclosure/DoS; **external entities** are usually Spoofing/Repudiation only, since the model doesn't control their internals.
 - The mitigation column is deliberately mapped to controls already covered elsewhere in this vault — threat modeling's output is a list of *requirements*, and those requirements resolve to the same architecture patterns used everywhere else, not a new control family.
 
 ---
 
 ## AI/LLM Threat Modeling
 
+> [!TIP]
+> For AI apps, use **STRIDE plus the OWASP Top 10 for LLMs**. STRIDE alone doesn't name prompt injection.
+
 STRIDE's six categories don't name several threats specific to generative AI/LLM systems — for an AI or agent-based application, layer the **OWASP Top 10 for LLM Applications** on top of STRIDE for the model, prompt/context data flow, and any tool-calling elements, instead of replacing STRIDE outright.
 
 | OWASP LLM threat | Example | Mitigation |
 | --- | --- | --- |
 | Prompt Injection (direct/jailbreak, indirect) | A user tries to override system instructions, or a poisoned document tricks the model into leaking data when summarized | Content Safety / Prompt Shields — see [[AI and Copilot Security Architecture]] |
-| Insecure Output Handling | Model output is executed as code or inserted into a downstream query without validation | Treat model output as untrusted input — validate/sanitize before use, same as any external input in classic STRIDE |
+| Improper Output Handling (was "Insecure") | Model output is executed as code or inserted into a downstream query without validation | Treat model output as untrusted input — validate/sanitize before use, same as any external input in classic STRIDE |
 | Excessive Agency | An autonomous agent with broad tool/API access acts beyond its intended scope | Scope agent permissions narrowly via [[Microsoft Entra Agent ID]] — least privilege |
 | Sensitive Information Disclosure | A response surfaces training data or over-permissioned org content | [[Data Security Posture Management (DSPM)\|Purview DSPM]] data risk assessment before rollout |
-| Training Data / Model Poisoning | Fine-tuning on unvetted or malicious data skews model behavior | Vet and control training data sources — the same supply-chain discipline as [[DevOps Security]] applied to data instead of code |
+| Data and Model Poisoning | Fine-tuning on unvetted or malicious data skews model behavior | Vet and control training data sources — the same supply-chain discipline as [[DevOps Security]] applied to data instead of code |
 
+- The rest of the **2025 list**: Supply Chain, System Prompt Leakage, Vector and Embedding Weaknesses, Misinformation, Unbounded Consumption.
 - This is an industry framework (OWASP), not a Microsoft one — cite it as the threat taxonomy, but map mitigations to the Microsoft controls above, the same way this note maps STRIDE mitigations to controls elsewhere in the vault.
 - Applies at the same proportionality rule as the rest of this note: full OWASP LLM analysis for a business-critical AI application or agent, not every internal chatbot prototype.
 
@@ -219,17 +231,10 @@ AZ-500 does not cover threat modeling, STRIDE, or DFDs at all — it's scoped to
 ## References
 
 - [Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool) — Microsoft Learn
-- [Threat Modeling Security Fundamentals](https://learn.microsoft.com/en-us/training/modules/tm-threat-modeling-fundamentals/) — Microsoft Learn
+- [Threat Modeling Security Fundamentals](https://learn.microsoft.com/en-us/training/paths/tm-threat-modeling-fundamentals/) — Microsoft Learn (Design, Break, Fix, Verify)
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) — OWASP (industry framework, not Microsoft Learn)
 - [Microsoft SDL threat modeling](https://www.microsoft.com/en-us/securityengineering/sdl/threatmodeling) — Microsoft (source of the five steps)
 - (https://aka.ms/mssdl)
 - (https://aka.ms/stride)
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-OWASP Top 10 for LLM Applications has been revised since its original 2023 draft (category names/numbering shifted in later releases), and it's an OWASP framework, not a Microsoft one — re-verify current category names/numbering against the live OWASP GenAI project page, and confirm whether SC-100 material references it by this exact name, close to exam date.
-
-The five-step SDL list and the four Design/Break/Fix/Verify phases were written from memory of the Microsoft SDL page and the Learn module, not re-fetched on 2026-11-30. Re-check the step names against both pages before relying on exact wording.
+- [STRIDE threat categories](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats) — Microsoft Learn

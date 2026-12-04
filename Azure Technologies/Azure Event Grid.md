@@ -32,7 +32,7 @@ Fully managed publish/subscribe **event routing** service for discrete, reactive
 ## Security Use Cases
 
 - [[Key Vault]] **SecretNearExpiry** event → Function rotates the secret.
-- Defender for Storage **malware scanning result** → Function/Logic App quarantines or deletes the blob ([[Cloud Workload Protection (CWPP)]]).
+- [[Azure Storage Security|Defender for Storage]] **malware scanning result** → Function/Logic App quarantines or deletes the blob ([[Cloud Workload Protection (CWPP)]]).
 - Resource-group / subscription change events → react to configuration drift.
 
 ---
@@ -58,7 +58,7 @@ Fully managed publish/subscribe **event routing** service for discrete, reactive
 
 ## AZ-500 Overlap
 
-- Known: managed identities, private endpoints, Key Vault. New: Event Grid as the glue for **event-driven security automation**.
+- Known: [[Managed Identities|managed identities]], private endpoints, Key Vault. New: Event Grid as the glue for **event-driven security automation**.
 
 ## What's New in SC-100
 

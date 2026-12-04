@@ -11,9 +11,27 @@ aliases:
 
 # Secure Future Initiative (SFI)
 
+> [!IMPORTANT]
+> - **SFI is Microsoft securing Microsoft.** You learn from it, you don't deploy it.
+> - Three principles: **Secure by Design, Secure by Default, Secure Operations**.
+> - "Why did Microsoft turn this old protocol off?" → **SFI**.
+
 ## Purpose
 
 SFI is Microsoft's own multi-year, company-wide engineering commitment (launched November 2023) to build, ship, and operate its products more securely, organized around three principles — Secure by Design, Secure by Default, Secure Operations — delivered through six prioritized engineering pillars mapped to [[Zero Trust]] and the NIST Cybersecurity Framework.
+
+---
+
+## Memory Hooks
+
+| If the question says… | Think |
+| --- | --- |
+| "Secure by Design, Secure by Default, Secure Operations" | **SFI** |
+| "Microsoft's **own** engineering commitment" | **SFI** |
+| "Six engineering pillars", mapped to Zero Trust and NIST CSF | **SFI** |
+| "Protect engineering systems", "isolate production systems" | **SFI** pillars |
+
+**Not this one:** a score for your tenant (MCSB), or a plan for your organization (SAF).
 
 ---
 

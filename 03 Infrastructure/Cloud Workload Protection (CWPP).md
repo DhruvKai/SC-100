@@ -10,6 +10,12 @@ aliases:
 ---
 # Cloud Workload Protection (CWPP)
 
+> [!IMPORTANT]
+> - **CWPP = the guard on duty.** It watches running servers, containers, databases and storage, and raises an alert when something attacks them.
+> - **One plan per kind of resource.** Servers, Containers, Storage, Databases, APIs, App Service.
+> - **Agentless = a daily check-up. Agent (EDR) = a heart monitor.**
+> - **Servers Plan 1 = EDR. Plan 2 = EDR plus JIT, file integrity monitoring and agentless scanning.**
+
 ## Purpose
 
 CWPP is active, runtime protection of the workload itself (VMs, containers, databases, storage, APIs) — the counterpart to CSPM's static configuration scoring, both delivered as plans inside [[Microsoft Defender for Cloud]].
@@ -20,7 +26,7 @@ CWPP is active, runtime protection of the workload itself (VMs, containers, data
 
 - Posture ([[Security Posture Assessments|CSPM]]) tells you what's misconfigured *before* an incident; CWPP detects and responds to what's actively happening on a running resource — an architecture needs both, not one instead of the other.
 - Coverage spans compute types with fundamentally different attack surfaces (VM process behavior, container image/runtime, database query patterns, API abuse) — one CWPP plan per workload type, not a single generic control.
-- Agentless and agent-based collection are complementary, not competing choices — agentless (≈24h cycle: software inventory, vulnerabilities, secrets, malware) gives fast, low-friction baseline coverage; agent-based (Defender for Endpoint integration, real-time) gives runtime EDR depth. Choosing only one leaves a gap.
+- Agentless and agent-based collection are complementary, not competing choices — agentless (≈24h cycle: software inventory, vulnerabilities, secrets, malware) gives fast, low-friction baseline coverage; agent-based ([[Microsoft Defender for Endpoint|Defender for Endpoint]] integration, real-time) gives runtime EDR depth. Choosing only one leaves a gap.
 - CWPP alerts flow into [[Microsoft Defender XDR]] and [[Microsoft Sentinel]] for the same unified incident queue used everywhere else in the SOC (see [[Security Operations]]) — workload protection isn't a siloed console.
 
 ---
@@ -28,9 +34,9 @@ CWPP is active, runtime protection of the workload itself (VMs, containers, data
 ## When to Use
 
 - Protecting compute that runs continuously (VMs, containers, App Service) against active exploitation — Defender for Servers / Containers / App Service. Container/AKS-specific architecture (cluster RBAC, network policy, workload identity, admission control) beyond enabling this plan is covered in [[Container and Kubernetes Security]].
-- Baseline visibility (vulnerabilities, secrets, malware, software inventory) across a large fleet with minimal deployment friction — **agentless scanning** (bundled in the Defender CSPM plan).
-- Real-time behavioral detection and response on a server — **Defender for Servers Plan 2**, which layers Defender for Endpoint's agent-based EDR on top.
-- Protecting managed data services (SQL, Cosmos DB, Storage) from anomalous access/exfiltration patterns — Defender for SQL/Databases/Storage. **Defender for Storage** specifically scans blobs for malware on upload and flags anomalous access patterns (unusual location, Tor exit node, unexpected data-extraction volume); **Defender for Databases** flags anomalous query patterns (potential SQL injection, brute-force login, unusual data-exfiltration-shaped queries) — both are detection layers on top of, not a replacement for, the encryption/access-control design in [[Data Classification and Protection]].
+- Baseline visibility (vulnerabilities, secrets, malware, software inventory) across a large fleet with minimal deployment friction — **agentless scanning** (in Defender CSPM and in Defender for Servers Plan 2).
+- Real-time behavioral detection and response on a server — **Defender for Servers**. **Both plans** include Defender for Endpoint's EDR.
+- Protecting managed data services (SQL, [[Azure Cosmos DB Security|Cosmos DB]], Storage) from anomalous access/exfiltration patterns — [[Azure SQL Security|Defender for SQL]]/Databases/Storage. **[[Azure Storage Security|Defender for Storage]]** specifically scans blobs for malware on upload and flags anomalous access patterns (unusual location, Tor exit node, unexpected data-extraction volume); **Defender for Databases** flags anomalous query patterns (potential SQL injection, brute-force login, unusual data-exfiltration-shaped queries) — both are detection layers on top of, not a replacement for, the encryption/access-control design in [[Data Classification and Protection]].
 - Assessing custom API exposure against the OWASP API Top 10 — Defender for APIs.
 
 ---
@@ -56,7 +62,7 @@ flowchart TD
         AppSvc["Defender for App Service"]
     end
 
-    Agentless["Agentless scanning<br/>(Defender CSPM plan, ~24h cycle:<br/>vulns, secrets, malware, inventory)"] --> Plans
+    Agentless["Agentless scanning<br/>(Defender CSPM or Servers Plan 2, ~24h cycle:<br/>vulns, secrets, malware, inventory)"] --> Plans
     Agent["Agent-based EDR<br/>(Defender for Endpoint, real-time)"] --> Servers
 
     Plans --> Alerts["Security alerts"] --> XDR["Defender XDR / Sentinel<br/>unified incident queue"]
@@ -68,7 +74,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Q1["Need real-time runtime detection/response?"] -->|Yes| A1["Agent-based EDR<br/>(Defender for Servers Plan 2)"]
+    Q1["Need real-time runtime detection/response?"] -->|Yes| A1["Agent-based EDR<br/>(Defender for Servers, Plan 1 or 2)"]
     Q1 -->|No| Q2["Need fast baseline coverage across<br/>a large fleet, no deployment effort?"]
     Q2 -->|Yes| A2["Agentless scanning"]
     Q2 -->|No| Q3["Protecting containers, managed data,<br/>or APIs specifically?"]
@@ -83,7 +89,7 @@ flowchart TD
 | Compare | Difference |
 | --- | --- |
 | Agentless scanning vs. agent-based EDR | Agentless: no install, no performance impact, ~24h scan cycle, covers software inventory/vulnerabilities/secrets/malware — good baseline, not real-time. Agent-based: Defender for Endpoint agent, continuous/real-time, adds behavioral detection and active response. Bundled together for full coverage, not a strict either/or. |
-| Defender for Servers Plan 1 vs. Plan 2 | Plan 1: threat detection for the VM/server itself. Plan 2: adds the full agent-based EDR bundle (Defender for Endpoint), vulnerability assessment, and adaptive application controls — the more complete, higher-tier plan. |
+| Defender for Servers Plan 1 vs. Plan 2 | **Plan 1**: EDR through Defender for Endpoint, attack surface reduction, next-generation antivirus, agent-based vulnerability scanning. **Plan 2**: everything in Plan 1, plus agentless scanning (vulnerabilities, secrets, malware), **JIT VM access**, **file integrity monitoring**, OS baseline and update recommendations, network-layer detection, DNS alerts and 500 MB free data ingestion. |
 | CWPP vs. EDR | EDR (Defender for Endpoint) is the agent and detection engine; CWPP is the broader category of workload protection plans that *use* EDR as one input alongside agentless scanning, network-layer alerts, and workload-specific detections (SQL, container, API). EDR is a component inside CWPP, not a synonym for it. |
 | CWPP vs. CSPM | Full comparison in [[Security Posture Assessments]] — CSPM scores configuration before an incident; CWPP detects and responds to activity during one. |
 
@@ -99,7 +105,7 @@ AZ-500 already covers enabling individual Defender for Cloud plans and reading t
 
 - Know agentless scanning as a specific, named capability (part of the Defender CSPM plan) with a defined ~24h cycle — not a synonym for "no protection," and not the same product as agent-based EDR.
 - Map workload type to plan deliberately (Servers/Containers/SQL/Storage/APIs/App Service) as an explicit design exercise, not "enable Defender for Cloud" as a single action.
-- Recognize Defender for Servers Plan 2 as the plan that bundles Defender for Endpoint's agent-based EDR — a frequent "which plan gives me EDR" exam trap.
+- Know the Servers plan split: **EDR is in both plans**. Agentless scanning, JIT and file integrity monitoring are what Plan 2 adds.
 - Route CWPP alerts into the same unified incident queue as everything else (see [[Security Operations]]) rather than treating workload protection as a separate console/workflow.
 
 ---
@@ -107,8 +113,8 @@ AZ-500 already covers enabling individual Defender for Cloud plans and reading t
 ## Exam Tips
 
 - "Fast, low-friction vulnerability/secrets/malware baseline across a large VM fleet" → agentless scanning, not agent deployment.
-- "Real-time runtime threat detection and response on a server" → Defender for Servers Plan 2, not agentless scanning alone.
-- "Which plan adds EDR" → Defender for Servers Plan 2, not Plan 1.
+- "Real-time runtime threat detection and response on a server" → Defender for Servers (EDR, Plan 1 or 2), not agentless scanning alone.
+- "EDR on servers at the lowest cost" → Defender for Servers **Plan 1**. "JIT", "file integrity monitoring" or "agentless" → **Plan 2**.
 - "Detect malware in a file uploaded to Blob Storage" → Defender for Storage's malware scanning, not Defender for Servers or a CSPM finding.
 - "Detect a potential SQL injection or brute-force login attempt against a database" → Defender for Databases, a runtime detection — not an encryption or access-control (CSPM) fix on its own.
 - A scenario describing a misconfiguration (not an active attack) is a CSPM question even if it's about a running workload — see [[Security Posture Assessments]].
@@ -119,7 +125,7 @@ AZ-500 already covers enabling individual Defender for Cloud plans and reading t
 
 - **Agentless scanning vs. agent-based EDR** — full breakdown above; the exam tests whether you know agentless is periodic/baseline, not real-time.
 - **CWPP vs. EDR** — category vs. component.
-- **Defender for Servers Plan 1 vs. Plan 2** — base detection vs. full EDR bundle.
+- **Defender for Servers Plan 1 vs. Plan 2** — EDR vs. EDR plus agentless scanning, JIT and file integrity monitoring.
 
 ---
 

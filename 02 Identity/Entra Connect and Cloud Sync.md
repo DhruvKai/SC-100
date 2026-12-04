@@ -16,11 +16,10 @@ aliases:
 ---
 # Entra Connect and Cloud Sync
 
-> **In plain English:**
-> - **Entra Sync** (Connect Sync or Cloud Sync) **copies YOUR employees** from on-prem Active Directory **into Entra ID**, so one account works on-prem and in the cloud.
-> - **Entra External ID** lets people who are **NOT your employees** (partners, customers) sign in to your apps.
->
-> **Your own staff from AD → Sync. Outsiders → External ID.**
+> [!IMPORTANT]
+> - **Sync copies your own staff from on-premises AD into Entra ID**, so one account works in both places.
+> - **Your staff → sync. Partners and customers → External ID.**
+> - **Cloud Sync is the default. Choose Connect Sync only when the question names something Cloud Sync can't do.**
 
 ## Purpose
 
@@ -114,7 +113,7 @@ Azure AD Connect **V1** was retired on 31 Aug 2022.
 - Granting **partners or customers** access → [[External Identities (B2B and B2C)|External ID]].
 - Syncing between **two Entra tenants** → cross-tenant synchronization.
 - Cloud-only organization with no AD DS.
-- Giving Azure VMs a domain without running DCs → Entra Domain Services.
+- Giving Azure VMs a domain without running DCs → [[Microsoft Entra Domain Services|Entra Domain Services]].
 
 ---
 

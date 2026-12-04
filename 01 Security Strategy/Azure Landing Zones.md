@@ -8,9 +8,29 @@ domain:
 
 # Azure Landing Zones
 
+> [!IMPORTANT]
+> - **A landing zone is an Azure environment prepared in advance**: network, identity, logging and rules are ready before any workload moves in.
+> - **Platform** landing zone = shared services, **one** per tenant. **Application** landing zone = where a workload runs, **many** per tenant.
+> - A new team needs a ready-made subscription → **subscription vending**.
+
 ## Purpose
 
 An Azure landing zone is the multi-subscription environment — platform plus application — that [[Cloud Adoption Framework (CAF)]]'s Ready phase establishes to govern, secure, and scale workloads consistently.
+
+---
+
+## Memory Hooks
+
+| If the question says… | Think |
+| --- | --- |
+| "Management group hierarchy", "inherit policy" | **Landing zones** |
+| "New teams need subscriptions with guardrails already applied" | **Subscription vending** |
+| "Shared identity, connectivity, management and security" | **Platform** landing zone |
+| "Host the workload" | **Application** landing zone (Learn also says *workload* landing zone) |
+| "Deploy Microsoft's recommended structure quickly" | **Landing zone accelerator** (Bicep or Terraform) |
+| "Test and experiment, away from production" | **Sandbox** management group |
+
+**Not this one:** reviewing one workload's design (WAF).
 
 ---
 
@@ -50,6 +70,9 @@ Keep this picture in mind — it comes back constantly below.
 ---
 
 ## Prerequisite: How Azure Organizes Things
+
+> [!TIP]
+> **Rules flow down the tree.** Assign a policy once at a management group and every subscription below gets it, **including ones created later**.
 
 Azure has a nesting structure, like folders inside folders:
 
@@ -93,7 +116,7 @@ This is Contoso's "business park infrastructure" — the shared stuff every work
 |---|---|---|
 | **Identity** | Domain controllers (if Contoso still runs on-prem Active Directory), Entra Connect servers (which sync on-prem users into the cloud), Recovery Services vaults for backing those up | The shared ID badge system |
 | **Management** | A Log Analytics workspace (where every log from every subscription gets sent), [[Microsoft Sentinel]] (the SIEM watching all of it), dashboards leadership looks at | The security control room with all the camera feeds |
-| **Connectivity** | The **hub VNet** (central virtual network), [[Azure Firewall]], DDoS Protection, DNS, VPN/ExpressRoute gateways connecting back to Contoso's physical offices | The roads, gates, and the connection back to the highway |
+| **Connectivity** | The **hub VNet** (central virtual network), [[Azure Firewall]], DDoS Protection, DNS, VPN/[[Azure ExpressRoute\|ExpressRoute]] gateways connecting back to Contoso's physical offices | The roads, gates, and the connection back to the highway |
 | **Security** | [[Microsoft Defender for Cloud]] configuration — the posture/protection layer watching every resource in every subscription | The security company's contract covering the whole park |
 
 Notice: **none of these subscriptions run Contoso's actual business applications.** They're pure infrastructure — the stuff every application will *depend on*, but no app "lives" here.
@@ -112,6 +135,10 @@ Each of these is a *separate subscription*, separately billed, separately owned 
 
 ## The Management Group Tree, in Real Detail
 
+> [!TIP]
+> - Group subscriptions by **the rules they need**, not by department or by dev/test/prod.
+> - Needs the corporate network → **Corp**. Faces the internet → **Online**. Runs on Azure Local clusters → **Local**.
+
 Microsoft's reference design (and what you'll see in every Azure landing zone diagram) looks like this:
 
 ```
@@ -124,13 +151,13 @@ Tenant Root Group
  │    └── Security
  │
  ├── Landing Zones                 ← where actual application landing zones live
- │    ├── Corp                     ← internal-only workloads
+ │    ├── Corp                     ← workloads that need the corporate network
  │    │     ├── HR-Portal (an application landing zone / subscription)
  │    │     └── Finance-Reporting (another one)
  │    ├── Online                   ← internet-facing workloads
  │    │     └── Marketing-Website (another one)
- │    └── Local                    ← workloads with data residency/regional requirements
- │          └── Germany-Customer-Data (another one)
+ │    └── Local                    ← hybrid workloads on Azure Local clusters
+ │          └── Factory-Floor-App (another one)
  │
  ├── Sandbox                       ← throwaway experimentation, isolated from prod
  │
@@ -139,9 +166,11 @@ Tenant Root Group
 
 Why **Corp vs. Online vs. Local** specifically?
 
-- **Corp** = workloads only reachable from inside Contoso's own network (an internal HR tool nobody outside the company should ever touch). These get tighter network policies — no direct internet exposure.
-- **Online** = workloads meant to be public on the internet (the marketing website). These get policies suited to internet-facing resources — e.g., a Web Application Firewall requirement.
-- **Local** = workloads that must respect data residency rules (e.g., a subsidiary in Germany where customer data legally can't leave Germany). These get region-locking policies.
+- **Corp** = workloads that need to connect to the corporate network through the hub (an internal HR tool, for example). These get tighter network policies.
+- **Online** = workloads that may need direct internet access in or out, or that don't need a virtual network (the marketing website). These get policies suited to internet-facing resources, such as a Web Application Firewall requirement.
+- **Local** = workloads running on **Azure Local** clusters (Azure services on your own hardware), and the clusters themselves. They need different policies from cloud-only workloads.
+
+> **Local doesn't mean data residency.** For residency or sovereignty rules, Microsoft recommends a management group structure based on location, with policies that restrict regions.
 
 Each of those three is its own management group, so each can carry a **different set of inherited policies** suited to that category — a Corp app doesn't need the same public-facing hardening rules an Online app does, and applying those rules to internal-only apps would just be noise.
 
@@ -150,6 +179,9 @@ Each of those three is its own management group, so each can carry a **different
 ---
 
 ## Subscription Vending — the "Moving-In" Process
+
+> [!TIP]
+> Like a vending machine: a team makes a request, and automation delivers a subscription with **network, policy and access already in place**.
 
 Here's the problem subscription vending solves: without it, when the HR team needs a new subscription, someone in the platform team has to *manually*:
 
@@ -180,6 +212,9 @@ The accelerator's delivery mechanism has itself changed: earlier reference imple
 
 ## Networking: How the Hub Connects to Everyone
 
+> [!TIP]
+> **Hub and spoke: you run the hub. [[Azure Virtual WAN|Virtual WAN]]: Microsoft runs the hub.** Many regions or branch offices → Virtual WAN.
+
 Every application landing zone needs to reach the shared services in the platform's Connectivity subscription (the firewall, DNS, the on-prem connection). Two ways to wire that up:
 
 - **Hub & Spoke** — literally a wheel: one central "hub" VNet (in the Connectivity subscription) with each application landing zone's VNet "peered" (directly connected) to it, like spokes. You manage the hub yourself. Good for a moderate number of regions/spokes.
@@ -197,6 +232,39 @@ Business park analogy: Hub & Spoke is the developer building and maintaining the
 4. The HR team needs an internal tool. Same process, tagged "Corp" instead — inherits a slightly different, tighter set of network policies suited to internal-only apps.
 5. Six months later, security tightens a rule at the top of the tree (say, requiring encryption at rest everywhere). It automatically applies to marketing's subscription, HR's subscription, and every subscription created after that point too — no one has to go update each one by hand.
 6. Only *after* this baseline exists does it make sense to run a [[Cloud Adoption Security Review (CASR)]] — you can't meaningfully assess "is this landing zone secure" before the landing zone itself exists.
+
+---
+
+## How Many Subscriptions? (sizing questions)
+
+> [!TIP]
+> Count **applications × environments**. Dev, test and prod get separate **subscriptions**, not separate **management groups**.
+
+**CAF's preferred design: each application environment gets its own subscription.**
+
+```
+ideal subscriptions = applications × environments
+```
+
+**Why not put everything in one?** A subscription is a boundary for several things at once:
+
+| Boundary | What one shared subscription costs you |
+| --- | --- |
+| **Policy** | Development usually has looser rules than production. Sharing forces one compromise. |
+| **Access** | Subscription-level rights reach every environment, so a developer's role can touch production. |
+| **Blast radius** | A mistake or a compromised identity can affect every app. |
+| **Limits** | Quotas are shared. A test workload can use up production's capacity. |
+| **Cost** | Harder to separate spend per application. |
+
+**Sharing one subscription is acceptable** when the environments can't be isolated, the **same teams** hold the same roles in each, or they can all use the **same policies**. Separate them with resource groups, and use RBAC with [[PIM]].
+
+| Question wording | Lean towards |
+| --- | --- |
+| "Isolate environments", "different policies for production" | One subscription per application environment |
+| "Minimize the number of subscriptions", same team and policies | Fewer subscriptions, isolated with resource groups and RBAC |
+| "Separate management groups for dev, test and prod" | **Wrong.** CAF advises against it. Group by Corp/Online, not by environment. |
+
+Key vaults are counted separately: one per application, region and environment. See [[Key Vault]].
 
 ---
 
@@ -302,6 +370,7 @@ AZ-500 covers the individual controls that live inside these subscriptions — A
 
 ## Exam Tips
 
+- Dev, test and production: separate **subscriptions**, not separate **management groups**.
 - "One platform landing zone per tenant" is a specific, testable fact — a scenario proposing multiple platform landing zones for one tenant is a red flag.
 - New-workload-team onboarding scenarios point to subscription vending, not manual subscription creation.
 - Network topology choice hinges on scale/complexity: many regions or complex hybrid connectivity → Virtual WAN; simpler footprint → Hub & Spoke.
@@ -338,11 +407,19 @@ AZ-500 covers the individual controls that live inside these subscriptions — A
 - [[Network Security Architecture]]
 - [[Azure Blueprints]]
 - [[Azure Policy]]
+- [[Key Vault]] — one vault per application, region and environment
+- [[Azure Bastion]] — one shared Bastion in the hub
+- [[Recovery Services Vault]] — scoped to a subscription
+- [[Azure Virtual WAN]]
+- [[Azure Virtual Network Manager]]
 
 ---
 
 ## References
 
 - [What is an Azure landing zone?](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/) — Microsoft Learn
+- [Manage application development environments](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-application-environments) — Microsoft Learn
+- [Management groups](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups) — Microsoft Learn
+- [Subscription considerations](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-subscriptions) — Microsoft Learn
 - [Azure landing zone accelerator](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/landing-zone-deploy) — Microsoft Learn
 - [[Exam Objectives]]

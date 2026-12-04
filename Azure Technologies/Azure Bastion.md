@@ -4,18 +4,22 @@ tags:
 type: cheat-sheet
 domain:
   - infrastructure
-status: needs-verification
 ---
 # Azure Bastion
+
+> [!IMPORTANT]
+> - **Bastion is a secure front desk for RDP and SSH.** Admins connect to it over HTTPS, and the VMs need no public IP.
+> - **Bastion = how admins get in. JIT = how long a port stays open.**
+> - Record admin sessions, or make it private-only → **Premium**.
 
 Browser- (or native-client-) based RDP/SSH to a VM with **no public IP required on the VM itself** — traffic is brokered through the Bastion host over TLS 443. The *when to use it vs. JIT VM access* decision already lives in [[Securing IaaS and PaaS Services]]; this page is the mechanism and SKU mechanics.
 
 ## Core Capabilities
 
-- **Deployment** — one Bastion host per VNet (or a shared hub VNet, reached via peering), in a dedicated **AzureBastionSubnet**. It's a PaaS resource with its own public IP; the *target* VM never needs one.
-- **Basic / Standard tier** — Standard adds native client support (connect via your own RDP/SSH client, not just the Azure portal browser session), IP-based connection (reach a VM by private IP across peered/on-prem networks, not just an Azure-registered VM), and scalable host instances.
-- **Premium tier** — adds session recording (to a Storage account) and a fully private-only deployment option (no public IP on the Bastion host itself, reached instead via Private Link).
-- **Developer SKU** — a free, simplified tier for dev/test scenarios with reduced features (no scaling, fewer connection options) — not the production answer.
+- **Deployment** — deployed **per virtual network**, not per VM or subscription, in a dedicated **AzureBastionSubnet** (/26 or larger, nothing else in it, no UDRs). One Bastion also serves **peered** VNets. The *target* VM never needs a public IP.
+- **Basic / Standard tier** — both support peering. Basic is fixed at 2 instances. Standard adds native client, **IP-based connection** (VMs by private IP, including on-premises over VPN/[[Azure ExpressRoute|ExpressRoute]]), shareable links, custom ports and **2–50 instances**.
+- **Premium tier** — adds session recording (to a Storage account) and a fully private-only deployment option (no public IP on the Bastion host itself, so it's reached over private connectivity; Bastion doesn't support Private Link).
+- **Developer SKU** — free, shared, one VM at a time. Needs **no AzureBastionSubnet and no public IP**, and has **no peering support**. Not for production.
 
 ## Architecture
 
@@ -30,6 +34,42 @@ flowchart LR
 - No inbound NSG rule opening RDP/SSH (3389/22) from the internet is ever needed — Bastion reaches the VM over its private IP inside the VNet.
 - Session recording and private-only deployment are Premium-only — a scenario requiring either names that tier specifically.
 - Bastion removes the exposure entirely (no public IP/open port, full stop); [[Securing IaaS and PaaS Services|JIT VM access]] narrows the *time window* a port is open when a public IP/direct path still exists — complementary, not interchangeable (full comparison in [[Securing IaaS and PaaS Services]]).
+
+## How Many Bastions? (sizing questions)
+
+> [!TIP]
+> **Count connected networks, not VMs.** Networks peered directly to the Bastion's network share it. One Bastion needs one `AzureBastionSubnet`.
+
+Given some VNets and VMs, how many Bastions and subnets are needed? **Count connected VNets, not VMs.**
+
+1. Ignore the VM count. One dedicated Bastion serves many VMs.
+2. Draw the peerings. Regional and global peering both work.
+3. Pick the fewest VNets so that every VNet with VMs either **has** a Bastion or is **directly peered** to one that does. That number is the answer.
+4. Subnets = Bastions. Each dedicated Bastion needs one `AzureBastionSubnet`, however many VM subnets the VNet has.
+5. Choose the tier **last**, from features and concurrent sessions.
+
+| Layout | Bastions | AzureBastionSubnets |
+| --- | --- | --- |
+| 1 VNet, 4 subnets, 40 VMs | 1 | 1 |
+| Hub peered to 5 spokes, VMs in all | 1 (in the hub) | 1 |
+| 3 VNets, no peering | 3 | 3 |
+| A–B peered, C separate | 2 | 2 |
+| A–B and B–C peered, A–C not | 1, in **B** | 1 |
+
+- **Peering isn't transitive.** In the last row, a Bastion in A reaches B but not C. One in B reaches both.
+- **Two tenants** → at least one Bastion each. Peered VNets in different *subscriptions* of one tenant can share.
+- **[[Azure Virtual WAN|Virtual WAN]]** → Bastion can't go inside the virtual hub. Put it in a spoke VNet and use IP-based connection (Standard or higher).
+- **Developer** has no peering support, so it never covers other VNets.
+- **"Minimum number"** → use the method above. If the scenario demands isolation between environments, separate Bastions can be right.
+
+**Does the tier change the count?** Rarely. It changes capacity:
+
+| Tier | Instances | Max RDP sessions | Max SSH sessions |
+| --- | --- | --- | --- |
+| Basic | 2 (fixed) | 40 | 80 |
+| Standard / Premium | 2–50 | 1,000 | 2,000 |
+
+More sessions than Basic allows → move to Standard and add **instances**, not more Bastions.
 
 ## Exam Notes
 
@@ -52,7 +92,7 @@ flowchart LR
 
 **Why JIT was tempting:** it's the other famous "protect management ports" feature, and Secure Score recommends it ("management ports should be protected with JIT"). The tiebreaker is the question wording: **"protecting SSH *access*"** means *how admins securely connect*, which is Bastion. "Reduce the *attack surface/exposure window* of open management ports" would be JIT.
 
-> ⚠️ The practice-test explanation says JIT "requires the **manual approval** of every access attempt". That's inaccurate. A JIT request is **granted automatically** if the requester has the RBAC permission to initiate it (`.../jitNetworkAccessPolicies/initiate/action`). Approval workflows only exist if you build them yourself (e.g. PIM for the role, or a Logic App).
+> ⚠️ The practice-test explanation says JIT "requires the **manual approval** of every access attempt". That's inaccurate. Learn describes an **Azure RBAC check** on the requester (`.../jitNetworkAccessPolicies/initiate/action`), after which Defender for Cloud opens the port. It describes no separate human approver.
 
 ```
 Admins need to SSH/RDP into Azure VMs securely?
@@ -79,7 +119,7 @@ Whole network-level access to many resources?
 | Azure Bastion vs. NSG | Secure brokered access (identity + TLS, no public IP) vs. a port/IP filter. Bastion relies on NSGs. NSGs alone don't provide secure access. |
 | Azure Bastion vs. forced tunneling | Inbound admin access vs. outbound internet traffic routing. Different direction, different problem. |
 | Azure Bastion vs. [[VPN Gateway]] / Entra Private Access | Per-VM RDP/SSH only vs. network-level (VPN) or per-app ZTNA access to many private resources ([[Identity as the Security Perimeter]]). |
-| Basic/Standard vs. Premium | Standard adds native client + IP-based connection over Basic. Premium adds session recording and private-only (no public IP on the Bastion host) deployment — the tier to name when audit/recording or a fully private management plane is required. |
+| Basic vs. Standard vs. Premium | Standard adds native client, IP-based connection and scaling over Basic. Premium adds session recording and private-only deployment: the tier to name for audit recording or a fully private management plane. |
 
 ## AZ-500 Review
 
@@ -92,9 +132,11 @@ AZ-500 already covers deploying Azure Bastion and connecting to a VM through it 
 - Native client support, IP-based connection
 - Session recording, private-only deployment
 - No public IP on target VM
+- One Bastion per group of directly peered VNets, AzureBastionSubnet /26
 
 ## Related Services
 
+- [[Azure Landing Zones]] — a shared Bastion sits in the hub VNet
 - [[Securing IaaS and PaaS Services]]
 - [[Network Security Group]]
 - [[Azure Firewall]]
@@ -110,9 +152,8 @@ AZ-500 already covers deploying Azure Bastion and connecting to a VM through it 
 
 - [Azure Bastion overview](https://learn.microsoft.com/en-us/azure/bastion/bastion-overview) — Microsoft Learn
 - [Azure Bastion configuration settings (SKUs/features)](https://learn.microsoft.com/en-us/azure/bastion/configuration-settings) — Microsoft Learn
-
-## Verification Flag
-
-JIT licensing (Defender for Servers Plan 2) and the auto-approval behaviour for users holding the initiate permission are from training knowledge. Re-check them on the JIT Learn page.
-
-Bastion's SKU lineup (Developer/Basic/Standard/Premium) and per-tier feature split have changed as Microsoft has added tiers over time — re-verify current SKU names and exact feature boundaries against the live configuration-settings page close to exam date.
+- [Azure Bastion and VNet peering](https://learn.microsoft.com/en-us/azure/bastion/vnet-peering) — Microsoft Learn
+- [Azure Bastion FAQ](https://learn.microsoft.com/en-us/azure/bastion/bastion-faq) — Microsoft Learn
+- [Azure Bastion SKU comparison](https://learn.microsoft.com/en-us/azure/bastion/bastion-sku-comparison) — Microsoft Learn
+- [Virtual network FAQ (transitive peering)](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq) — Microsoft Learn
+- [Just-in-time VM access](https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview) — Microsoft Learn

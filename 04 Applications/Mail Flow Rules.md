@@ -39,7 +39,7 @@ Exchange Online **transport rules** that inspect messages **in transit** and act
 
 - **As the first step of an OME rollout.** Rules need **Azure RMS active** first.
 - For **at-rest** classification of documents → [[Sensitivity Labels]].
-- For broad sensitive-information protection across Exchange, SharePoint, OneDrive, Teams and endpoints → **Purview DLP** (see [[Data Classification and Protection]]).
+- For broad sensitive-information protection across Exchange, SharePoint, OneDrive, Teams and endpoints → **[[Purview Data Loss Prevention|Purview DLP]]** (see [[Data Classification and Protection]]).
 - For **inbox** organization by the user. Those are Outlook **Inbox rules**, which act **after delivery**.
 
 ---

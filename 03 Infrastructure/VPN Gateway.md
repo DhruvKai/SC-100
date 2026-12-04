@@ -19,6 +19,11 @@ aliases:
 
 # VPN Gateway
 
+> [!IMPORTANT]
+> - **Site-to-site = a whole office. Point-to-site = one device.**
+> - **[[Azure ExpressRoute|ExpressRoute]]** is a private line, not an internet tunnel. It isn't encrypted by default.
+> - "Replace the VPN" or "access per app" → **Entra Private Access**, not a new gateway.
+
 ## Purpose
 
 Azure VPN Gateway's two connectivity models — Site-to-Site (network-to-network) and Point-to-Site (client-to-network) — and which tunneling protocol each P2S client OS can actually use, a frequently tested per-OS matrix.
@@ -37,6 +42,10 @@ Azure VPN Gateway's two connectivity models — Site-to-Site (network-to-network
 ---
 
 ## The Only Table You Need to Memorize (P2S protocol × OS)
+
+> [!TIP]
+> - **OpenVPN = everyone. IKEv2 = everyone except Android. SSTP = Windows only.**
+> - Entra ID sign-in, MFA or Conditional Access on the VPN → **OpenVPN**.
 
 | Protocol | Windows | macOS | iOS | Linux | Android | Memory hook |
 | --- | :-: | :-: | :-: | :-: | :-: | --- |
@@ -259,6 +268,8 @@ AZ-500 covers deploying and configuring VPN Gateway (S2S/P2S setup, gateway SKUs
 - [[Securing IaaS and PaaS Services]]
 - [[Azure Bastion]]
 - [[Shared Responsibility Model]]
+- [[Evaluating Network Security and SSE Solutions]]
+- [[Azure Virtual WAN]]
 
 ---
 

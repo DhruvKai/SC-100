@@ -10,6 +10,11 @@ aliases:
 
 # Ransomware Resiliency and BCDR
 
+> [!IMPORTANT]
+> - **The goal is to recover without paying.** If you can restore, the attacker has lost their leverage.
+> - Three phases in order: **prepare** (backups), **limit** (protect admin accounts), **prevent** (keep them out). Prevention comes last because you must assume someone will get in.
+> - Attackers go for your **backups** first. A backup they can delete isn't a backup.
+
 ## Purpose
 
 Microsoft's three-phase ransomware strategy — Prepare (backup/BCDR), Limit (privileged access), Prevent (reduce attack surface) — treats the ability to recover without paying as the primary architectural goal.
@@ -21,7 +26,7 @@ Microsoft's three-phase ransomware strategy — Prepare (backup/BCDR), Limit (pr
 - Assumes compromise will happen (ties to [[Zero Trust]]'s "assume breach") and prioritizes the ability to recover over trying to guarantee prevention.
 - Backups are themselves an attack target — human-operated ransomware deliberately corrupts or deletes backups before triggering encryption, so backup design must defend against an attacker with prior access, not just accidental loss.
 - Gives a fixed, testable priority order for what to protect and restore first (identity → life-safety → financial → product/service → minimum security), removing ambiguity from a crisis.
-- Maps directly onto verifiable architecture decisions: immutable storage, offline copies, MFA-gated backup operations, RBAC-scoped restore roles.
+- Maps directly onto verifiable architecture decisions: [[Azure Storage Security|immutable storage]], offline copies, MFA-gated backup operations, RBAC-scoped restore roles.
 
 ---
 
@@ -43,6 +48,10 @@ Microsoft's three-phase ransomware strategy — Prepare (backup/BCDR), Limit (pr
 ---
 
 ## Architecture
+
+> [!TIP]
+> - **Immutability protects the data. Multi-user authorization protects the off switch.**
+> - Restore **identity first**: nobody can sign in to fix anything else until it works.
 
 ```mermaid
 flowchart TD
@@ -119,7 +128,7 @@ AZ-500 already covers configuring Azure Backup, Recovery Services vaults, soft d
 - A scenario prioritizing what to protect/restore first follows identity → life-safety → financial → product → security order, not an alphabetical or arbitrary one.
 - If a scenario describes backups that are network-reachable and mutable with no offline/immutable copy, the fix is immutability/offline storage — not just "back up more often."
 - "A compromised backup administrator could disable soft delete and delete the backups" → **[[Resource Guard|Multi-User Authorization via a Resource Guard]]**, owned by a different team in a different subscription/tenant, with JIT access via [[PIM]].
-- A domain-wide compromise where the internal team cannot establish scope → engage **[[Microsoft Incident Response (DART)|Microsoft Incident Response / DART]]**, rebuild Tier 0 rather than clean it, and rotate `krbtgt` twice.
+- A domain-wide compromise where the internal team cannot establish scope → engage **[[Microsoft Incident Response (DART)|Microsoft Incident Response (formerly DART)]]**, isolate known good domain controllers, and reset `krbtgt` twice.
 - Phase ordering matters: Prepare and Limit are prioritized ahead of Prevent in Microsoft's own guidance — a prevention-only answer is usually incomplete.
 - "Standardize patch compliance and scheduling across Azure, Arc-enabled, and on-prem servers" → [[Azure Update Manager]], not per-resource manual patching or a third-party tool by default.
 
@@ -165,9 +174,11 @@ AZ-500 already covers configuring Azure Backup, Recovery Services vaults, soft d
 - [[Azure Storage Redundancy]] — vault replication type (LRS/ZRS/GRS), data residency vs. regional resilience, Cross Region Restore.
 - [[Microsoft Incident Response (DART)]]
 - [[Securing Active Directory Domain Services (AD DS)]]
-- [[Rapid Modernization Plan (RaMP)]] — "ransomware recovery readiness" is one of its named initiatives.
+- [[Rapid Modernization Plan (RaMP)]] — the order for the privileged access work in phase 2.
 - [[Defender for Cloud Threat Intelligence Reports]]
 - [[Recovery Services Vault]] — immutable (locked) vault, always-on soft delete, MUA, Recovery Services vs. Backup vault.
+- [[Windows LAPS]] — stops one stolen local password opening every machine
+- [[Azure Storage Security]]
 
 ---
 

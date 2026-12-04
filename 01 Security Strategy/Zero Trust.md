@@ -4,9 +4,13 @@ tags:
 type: concept
 domain:
   - best-practices
-status: needs-verification
 ---
 # Zero Trust
+
+> [!IMPORTANT]
+> - **Being inside the network proves nothing.** Every request is checked, wherever it comes from.
+> - **Verify explicitly** = check every request. **Least privilege** = only the access needed, only while it's needed. **Assume breach** = design as if the attacker is already in.
+> - It's a **way of designing**, not a product you can buy or switch on.
 
 ## Purpose
 
@@ -14,7 +18,28 @@ Zero Trust is the strategic principle — "verify explicitly, use least privileg
 
 ---
 
+## Memory Hooks
+
+| If the question says… | Think |
+| --- | --- |
+| "Verify explicitly", "least privilege", "assume breach" | **Zero Trust principles** |
+| "Don't trust because it's on the corporate network or VPN" | **Verify explicitly** |
+| "Blast radius", "segment", "end-to-end encryption" | **Assume breach** |
+| "Just-in-time", "just-enough", "risk-based adaptive" | **Least privilege** |
+| "Phased, business-driven plan", "C-suite buy-in" | **Zero Trust adoption framework** |
+| "Define strategy, plan, ready, adopt, govern and manage" | **Zero Trust adoption framework**. CAF has separate Secure and Govern steps |
+| "Rapidly modernize your security posture" | Adoption framework, the scenario to **start with** (older questions: [[Rapid Modernization Plan (RaMP)\|RaMP]]) |
+
+**Not this one:** a product to buy, or a way to score compliance.
+
+---
+
 ## Core Principles
+
+> [!TIP]
+> - MFA, device health, sign-in risk → **verify explicitly**
+> - JIT, JEA, PIM → **least privilege**
+> - Segmentation, encryption, monitoring, blocking outbound traffic → **assume breach**
 
 - **Verify explicitly** — authenticate and authorize on *every* request using all available signals: user identity, location, device health, the requesting service/workload, and the classification of the data being accessed. Network location is never treated as a trust signal on its own.
 - **Least privilege access** — enforce via Just-In-Time (JIT) and Just-Enough-Administration (JEA), risk-based adaptive policies, and data-level protection, so a compromised identity or device can't move laterally. [[PIM]] is the concrete JIT mechanism for directory roles; [[Securing IaaS and PaaS Services]] covers JIT VM access for management ports; JEA — constrained PowerShell admin sessions for Windows Server/AD DS — is covered in [[Securing Privileged Access]] alongside its client-device counterpart, Endpoint Privilege Management.
@@ -27,7 +52,7 @@ Zero Trust is the strategic principle — "verify explicitly, use least privileg
 
 - Removes implicit trust granted by network location (corporate LAN, VPN) — every request is authenticated, authorized, and encrypted regardless of origin.
 - Gives a single evaluation lens across identity, endpoints, apps, data, infrastructure, and network, so controls are judged for consistency rather than designed in silos.
-- Underpins the [Zero Trust adoption framework](https://learn.microsoft.com/en-us/security/zero-trust/adopt/zero-trust-adoption-framework), which architects use to plan rollout in business-aligned phases (secure remote/hybrid work, protect data, modernize security operations).
+- Underpins the [Zero Trust adoption framework](https://learn.microsoft.com/en-us/security/zero-trust/adopt/zero-trust-adoption-overview), which architects use to plan rollout in business-aligned phases (secure remote/hybrid work, protect data, modernize security operations).
 - Required alignment target for [[Conditional Access]] policy design and for [[Microsoft Cybersecurity Reference Architectures (MCRA)|MCRA]]/[[Microsoft Cloud Security Benchmark (MCSB)|MCSB]]-based architecture reviews on the exam.
 
 ---
@@ -85,15 +110,18 @@ Each pillar maps to concrete controls an architect designs or validates:
 
 ### Pillar Details
 
-- **Identity** — consolidate to a single identity/SSO across SaaS, IaaS, and on-prem so risk signals and behavioral baselines aren't fragmented across silos. Push toward passwordless (Windows Hello for Business, Microsoft Authenticator, FIDO2 security keys) to remove phishable/guessable credentials, and disable legacy authentication (IMAP, POP, SMTP AUTH) — these protocols can't enforce MFA or [[Conditional Access]] and account for the large majority of credential-guessing/password-spray attacks *(video cites ~90%; verify the exact current figure before quoting it on the exam)*.
+- **Identity** — consolidate to a single identity/SSO across SaaS, IaaS, and on-prem so risk signals and behavioral baselines aren't fragmented across silos. Push toward passwordless (Windows Hello for Business, Microsoft Authenticator, FIDO2 security keys) to remove phishable/guessable credentials, and disable legacy authentication (IMAP, POP, SMTP AUTH) — these protocols can't enforce MFA or [[Conditional Access]] and are a common target for password spray.
 - **Endpoints** — establish a hardware root of trust: [[Trusted Platform Module (TPM)|TPM plus Secure Boot/Trusted Boot]] attest that firmware and OS haven't been tampered with before a device is trusted with corporate access. Both corporate and personal devices must be managed (e.g., Intune) and proven compliant (patch level, disk encryption, anti-malware health) before access is granted — full breakdown in [[Securing Server and Client Endpoints]].
 - **Network** — micro-segment with NSGs, Application Security Groups, and [[Azure Firewall]] (see [[Network Security Group]]) so lateral movement is blocked by default. Encrypt end-to-end (TLS/IPSec) from endpoint to resource rather than relying on a traditional VPN that "hairpins" all traffic through a central concentrator — hairpinning adds latency and doesn't guarantee encryption for the full path. [[Identity as the Security Perimeter]] covers the ZTNA replacement (Global Secure Access/Private Access). Azure Firewall also performs TLS inspection/intrusion detection so encrypted traffic is still inspectable.
   - **Egress control matters as much as ingress control** — segmentation isn't only about keeping an attacker out, it's about limiting where a foothold that's already inside can reach or exfiltrate to. Outbound-restricted NSGs/Azure Firewall rules and Universal Tenant Restrictions turn a successful intrusion into a contained, low-impact event instead of a full breach.
 - **Infrastructure** — [[Azure Policy]] enforces guardrails and blocks insecure default configuration at deploy time. Management ports (RDP/SSH) stay closed by default and open only per-request, time-boxed, via Just-In-Time VM access — full mechanics in [[Securing IaaS and PaaS Services]]. Containerized workloads get the same guardrail treatment at the cluster level (admission control, workload identity, network policy) — see [[Container and Kubernetes Security]].
-- **Applications** — publish on-prem apps externally with modern, Conditional-Access-governed authentication (Azure AD Application Proxy) instead of a VPN/DMZ. Use Defender for Cloud Apps (CASB) — see [[Microsoft Defender]] — to discover shadow IT and apply in-session controls (e.g., block downloads from an unmanaged device) — full depth in [[SaaS Application Discovery and Control]]. API traffic gets its own policy enforcement point — throttling, token validation, versioning — covered in [[API Management and Security]].
+- **Applications** — publish on-prem apps externally with modern, Conditional-Access-governed authentication (Microsoft Entra application proxy) instead of a VPN/DMZ. Use Defender for Cloud Apps (CASB) — see [[Microsoft Defender]] — to discover shadow IT and apply in-session controls (e.g., block downloads from an unmanaged device) — full depth in [[SaaS Application Discovery and Control]]. API traffic gets its own policy enforcement point — throttling, token validation, versioning — covered in [[API Management and Security]].
 - **Data** — discovery and classification ([[Purview]]) is the prerequisite step; you can't protect data you haven't found and labeled. Prioritize protection by data criticality × probability of exposure, not uniform controls everywhere. [[Confidential Computing Enclaves|Confidential Computing]] extends encryption to data *in use* (encrypted in memory during processing), closing the last gap after at-rest/in-transit encryption — full pipeline in [[Data Classification and Protection]].
 
 ### Conditional Access as the Decision Engine
+
+> [!TIP]
+> Zero Trust is the **rule**. Conditional Access is the **guard at the door** who applies it: allow, ask for MFA, or block. Continuous access evaluation lets the guard remove you **after** you're inside.
 
 [[Conditional Access]] is the mechanism that ties the pillars together operationally: it ingests user risk, sign-in risk, device compliance, and location signals from across the pillars, then enforces allow / require-MFA / require-compliant-device / block decisions. It also re-evaluates mid-session via **Continuous Access Evaluation (CAE)** rather than waiting for token expiry — so a revoked credential or a spike in risk can cut off access in near real time, not just at the next sign-in.
 
@@ -103,9 +131,34 @@ Zero Trust depends on ingesting logs/signals from every pillar at a volume no hu
 
 ---
 
+## Zero Trust Adoption Framework
+
+> [!TIP]
+> **Zero Trust = why. Adoption framework = how to roll it out.** It borrows CAF's lifecycle and applies it to security across the whole digital estate.
+
+The exam outline names this framework directly.
+
+| Phase | In plain words |
+| --- | --- |
+| **Define strategy** | Get leaders to agree on the risks and outcomes |
+| **Plan** | Pick quick wins, give each piece of work an owner |
+| **Ready** | Test and pilot |
+| **Adopt** | Roll out step by step |
+| **Govern and manage** | Measure, monitor, improve |
+
+| Business scenario | Recognize by |
+| --- | --- |
+| **Rapidly modernize your security posture** | Start here: risk, inventory, basic hygiene |
+| Secure remote and hybrid work | Identities, devices, apps |
+| Identify and protect sensitive business data | Discover, classify, label, prevent loss |
+| Prevent or reduce business damage from a breach | Segmentation, detection, response |
+| Meet regulatory and compliance requirements | Map controls to regulations, track status |
+
+---
+
 ## Common Adoption Antipatterns
 
-Recurring ways a Zero Trust rollout fails in practice — useful for "what's wrong with this design" scenario questions, not just "what is Zero Trust":
+*Study judgment, not a Microsoft list.* Recurring ways a Zero Trust rollout fails in practice, useful for "what's wrong with this design" scenario questions, not just "what is Zero Trust":
 
 - **Treating it as a project with an end date** — Zero Trust is a continuous operating model (assume breach never "finishes"); a rollout planned as a one-off migration drifts back to implicit trust once the project closes.
 - **Network-only Zero Trust** — segmenting the network (NSGs, firewalls) while identity, apps, and data still grant implicit trust. Removing trust in one pillar while leaving it in the other five doesn't satisfy the model — see the six pillars above.
@@ -151,7 +204,7 @@ AZ-500 already covers the enforcement mechanisms: [[Conditional Access]], MFA, [
 ## What's New for SC-100
 
 - Treat Zero Trust as the **evaluation criterion**, not a control to implement — the exam asks you to judge whether a proposed architecture satisfies Zero Trust principles, not to configure it.
-- Use the Zero Trust adoption framework to sequence a multi-year rollout plan across business scenarios, not just technical controls. The tactical, checklist-level version of that sequencing — initiatives, deployment objectives, and named accountable/responsible owners — is the **[[Rapid Modernization Plan (RaMP)]]**.
+- Use the Zero Trust adoption framework to sequence a multi-year rollout across business scenarios (define strategy, plan, ready, adopt, govern and manage), not just technical controls. For quick wins, see the **[[Rapid Modernization Plan (RaMP)]]**.
 - Explicitly validate Conditional Access policies against Zero Trust as a standalone skill (exam objective, not just implementation task).
 - Map Zero Trust maturity stage (Traditional/Advanced/Optimal) to prioritize which pillar to invest in next.
 
@@ -164,7 +217,7 @@ AZ-500 already covers the enforcement mechanisms: [[Conditional Access]], MFA, [
 - Don't pick answers that add more network perimeter controls when the gap is actually identity verification, and vice versa.
 - "Attacker already has a foothold — what limits the damage?" often has an **egress/outbound** answer (restrict outbound firewall rules, block exfil to unauthorized tenants), not just inbound segmentation — containment counts as breach mitigation even if the attacker was never kept out.
 - "90% of credential-guessing attacks use legacy authentication" style stats are useful intuition but not exact exam facts — the tested takeaway is *disable legacy auth*, not the precise percentage.
-- "Where does the organization start / what are the quick wins?" is **not** a Zero Trust principles answer — it points to the [[Rapid Modernization Plan (RaMP)|RaMP]] checklists.
+- "Where do we start with privileged access / what are the quick wins?" is **not** a Zero Trust principles answer — it points to the [[Rapid Modernization Plan (RaMP)|RaMP]].
 
 ---
 
@@ -193,7 +246,7 @@ AZ-500 already covers the enforcement mechanisms: [[Conditional Access]], MFA, [
 - VPN hairpinning, end-to-end encryption (TLS/IPSec)
 - Egress/outbound filtering, exfiltration containment
 - Just-In-Time (JIT) VM access
-- Azure AD Application Proxy
+- Microsoft Entra application proxy
 - Confidential Computing (encryption in use)
 - Continuous Access Evaluation (CAE)
 - SIEM/SOAR, machine learning-driven anomaly detection
@@ -218,24 +271,21 @@ AZ-500 already covers the enforcement mechanisms: [[Conditional Access]], MFA, [
 - [[Microsoft Cloud Security Benchmark (MCSB)]]
 - [[Ransomware Resiliency and BCDR]]
 - [[Microsoft Sentinel]]
-- [[Rapid Modernization Plan (RaMP)]] — the prioritized execution plan for reaching this target state.
+- [[Rapid Modernization Plan (RaMP)]] — the quick-win plans: whole organization, and privileged access.
 - [[Securing Active Directory Domain Services (AD DS)]]
 - [[Microsoft Defender XDR]]
 - [[Trusted Platform Module (TPM)]]
 - [[Confidential Computing Enclaves]]
 - [[Container and Kubernetes Security]]
 - [[API Management and Security]]
+- [[Evaluating Network Security and SSE Solutions]]
+- [[Authentication Methods and Strengths]]
+- [[Managed Identities]]
 
 ---
 
 ## References
 
 - [Zero Trust Guidance Center](https://learn.microsoft.com/en-us/security/zero-trust/) — Microsoft Learn
-- [Zero Trust adoption framework](https://learn.microsoft.com/en-us/security/zero-trust/adopt/zero-trust-adoption-framework) — Microsoft Learn
+- [Zero Trust adoption framework](https://learn.microsoft.com/en-us/security/zero-trust/adopt/zero-trust-adoption-overview) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-The Common Adoption Antipatterns list is synthesized from general Zero Trust rollout guidance and architecture judgment, not transcribed from one single Microsoft Learn page — re-verify against the current [Zero Trust Guidance Center](https://learn.microsoft.com/en-us/security/zero-trust/) for any named antipattern list before treating specific wording as exam-final.

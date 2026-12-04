@@ -12,9 +12,10 @@ aliases:
 ---
 # Purview Compliance Manager
 
-> **In plain English:** Compliance Manager is a **to-do list and scorecard for regulations** (GDPR, ISO 27001, NIST, HIPAA…). Pick a regulation and it lists what Microsoft already does, what **you** must do, and how far along you are as a **compliance score**.
->
-> **It's not in the Azure portal.** It lives in the **Microsoft Purview portal**. It *can* assess Azure, AWS and GCP through its [[Microsoft Defender for Cloud]] integration.
+> [!IMPORTANT]
+> - **A to-do list and a score for regulations** such as GDPR, ISO 27001 or HIPAA. It shows what Microsoft does, what you must do, and how far along you are.
+> - **Template** = the regulation. **Assessment** = your copy of it. **Control** = one requirement. **Improvement action** = the job that meets it.
+> - It lives in the **Microsoft Purview portal**, not the Azure portal. For Azure, AWS and GCP it uses Defender for Cloud's signals.
 
 ## Simplified: Compliance Manager in 60 Seconds
 
@@ -119,6 +120,9 @@ flowchart TD
 ---
 
 ## Groups: Rules Worth Knowing
+
+> [!TIP]
+> **A group is just a folder.** Choose carefully: an assessment can't move to another group later.
 
 - A group can be created inline while creating an assessment, or reused for a new one.
 - Group names must be unique in the tenant; groups themselves are never directly deletable (only by deleting every assessment inside them).

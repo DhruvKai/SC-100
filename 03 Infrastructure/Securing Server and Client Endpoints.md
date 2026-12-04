@@ -8,6 +8,11 @@ domain:
 
 # Securing Server and Client Endpoints
 
+> [!IMPORTANT]
+> - **Company device → MDM** (manage the whole device). **Personal device → MAM** (protect only the work apps).
+> - **[[Windows LAPS]]** = a different local admin password on every machine, changed automatically.
+> - **Printers, cameras, badge readers** → Defender for IoT, Enterprise. **Factory machines** → Defender for IoT, OT.
+
 ## Purpose
 
 Architecting endpoint protection across the full device estate — servers, client/mobile devices, and enterprise IoT/OT — matching each endpoint type to the right management and protection mechanism rather than one uniform control.
@@ -37,6 +42,9 @@ MDM and MAM are the two Intune-based answers to "how do we manage a client devic
 
 ### Protecting Client Data Accessed on Mobile Devices — Which Control
 
+> [!TIP]
+> **One control guards the door** (Conditional Access), **one guards the data** (app protection policy). Pick that pair.
+
 A recurring multi-select pattern: "recommend a solution for managing client data accessed by and stored on mobile devices" almost always wants exactly two controls, from a lineup designed to include plausible-sounding wrong answers:
 
 | Control | Correct fit? | Why |
@@ -63,6 +71,9 @@ Detect odd behaviour     → UEBA (detection, not management): never the "manage
 ---
 
 ## IoT Workload Security
+
+> [!TIP]
+> **Certificate = one key per device**, so you can cancel one. **Shared key = lose one, worry about all.**
 
 Full depth (X.509 vs. PSK vs. field gateways, exam scenario) in [[IoT Device Authentication and Transport Security]]. Distinct from the IoT *device discovery/monitoring* covered above (Defender for IoT Enterprise/OT editions) — this is securing the IoT *workload itself*: how a device proves its identity to Azure IoT Hub/Device Provisioning Service (DPS), and how its telemetry is protected in transit.
 
@@ -142,7 +153,7 @@ flowchart TD
 | Compare | Difference |
 | --- | --- |
 | MDM vs. MAM | MDM (Intune device enrollment) manages the whole device — compliance policies, wipe, full configuration. MAM (app protection policies) manages only corporate data inside specific apps, without enrolling the device — the BYOD answer when full enrollment isn't acceptable or possible. |
-| Defender for IoT: Enterprise vs. OT edition | Enterprise IoT extends Defender for Endpoint to non-traditional enterprise devices (printers, cameras, badge readers) and surfaces them in Defender XDR; OT edition covers true industrial control systems via passive, agentless network sensors on plant-floor/substation networks. Different attack surface, different deployment model. |
+| Defender for IoT: Enterprise vs. OT edition | Enterprise IoT extends [[Microsoft Defender for Endpoint\|Defender for Endpoint]] to non-traditional enterprise devices (printers, cameras, badge readers) and surfaces them in Defender XDR; OT edition covers true industrial control systems via passive, agentless network sensors on plant-floor/substation networks. Different attack surface, different deployment model. |
 | Windows LAPS vs. PIM | LAPS rotates and randomizes a *local* machine account's admin password per device; PIM governs *directory-level* standing privilege (Entra ID/Azure RBAC roles) — different layer, see [[Securing Privileged Access]] for the PIM side. A third layer, Endpoint Privilege Management (JIT elevation of a specific app/task without standing local admin), is covered in [[Intune]]. |
 | Intune security baselines vs. MCSB | Intune baselines are pre-configured client/mobile device policy templates (Windows, Defender, Edge settings); MCSB is the cross-cloud resource-configuration benchmark used for servers/infrastructure (see [[Security Posture Assessments]]) — different scope, same "baseline-first" philosophy. |
 | X.509 certificate auth vs. SAS tokens (IoT device identity) | X.509: asymmetric, per-device (or per-group CA-signed) identity — a compromised device's certificate can be individually revoked without affecting the rest of the fleet, and can be TPM-backed for hardware-rooted trust. SAS tokens: simpler, symmetric-key based — a leaked key often covers a whole device group, and revocation means rotating that shared key everywhere. X.509 is the stronger, recommended default at scale. |

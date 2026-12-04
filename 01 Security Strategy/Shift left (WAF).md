@@ -6,10 +6,13 @@ domain:
   - best-practices
 aliases:
   - Shift Left
-status: needs-verification
 ---
 
 # Shift Left (WAF)
+
+> [!IMPORTANT]
+> - **Find security problems early, when they're cheap to fix.** "Left" means the start of the project timeline.
+> - **Left = design and code. Right = running in production.** You need both.
 
 ## Purpose
 
@@ -117,7 +120,7 @@ flowchart LR
 |Timing|Design, code, build, pre-prod|Post-deployment, production|
 |Goal|Prevent defects/vulnerabilities from reaching production|Detect and respond to what reaches production|
 |Primary tools|SAST, threat modeling, IaC scanning, policy-as-code|[[Microsoft Sentinel]], [[Microsoft Defender for Cloud]] runtime protection|
-|WAF anchor|Security pillar SE:02 (Secure Development Lifecycle)|Security pillar operations/monitoring checklist items|
+|WAF anchor|Security pillar SE:02 (Secure Development Lifecycle)|SE:10 (monitoring) and SE:12 (incident response)|
 |Owner|Development/platform engineering|SecOps/SOC|
 
 **Shift Left vs DevSecOps**
@@ -134,9 +137,3 @@ flowchart LR
 
 - Microsoft Learn — Well-Architected Framework, Security pillar, Secure Development Lifecycle (SE:02)
 - Microsoft Learn — Cloud Adoption Framework, Secure methodology, Adopt phase
-
----
-
-## Verification Flag
-
-Shift left is not a standalone WAF pillar or numbered principle on its own — it is realized through SE:02 and reinforced in CAF's Secure/Adopt guidance. Re-verify pillar checklist IDs against Microsoft Learn if citing SE:02 directly in exam prep, as checklist numbering has been revised before.

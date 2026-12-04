@@ -10,9 +10,29 @@ aliases:
 
 # Microsoft Cybersecurity Reference Architectures (MCRA)
 
+> [!IMPORTANT]
+> - **MCRA is the map**: diagrams of the security capabilities an organization should have, and how they fit together.
+> - Hold the map next to what you own today, and the missing pieces are your **gap analysis**.
+> - **MCRA gives you a picture. MCSB gives you a score.**
+
 ## Purpose
 
 MCRA is Microsoft's downloadable reference-architecture deck mapping Microsoft (and third-party) security capabilities onto [[Zero Trust]] principles across the full hybrid, multicloud, IoT, OT, and AI estate.
+
+---
+
+## Memory Hooks
+
+| If the question says… | Think |
+| --- | --- |
+| "Starting template for a security architecture", "target state" | **MCRA** |
+| "Compare what we own with what Microsoft recommends" | **MCRA** |
+| "Diagrams", "how capabilities integrate" | **MCRA** |
+| "Hybrid of everything": legacy IT, multicloud, IoT, OT, AI | **MCRA** |
+| "Antipatterns and best practices" | **MCRA** |
+| "Technical architectures that use Zero Trust principles" | **MCRA**, a component of [[Security Adoption Framework (SAF)\|SAF]] |
+
+**Not this one:** which control to switch on and track (MCSB), or the process for modernizing (SAF). **SAF is the roadmap. MCRA is the destination.**
 
 ---
 
@@ -21,7 +41,7 @@ MCRA is Microsoft's downloadable reference-architecture deck mapping Microsoft (
 - Gives a capability-level target-state architecture instead of starting a security architecture from a blank slide.
 - Maps concrete products — and how they integrate — directly onto Zero Trust principles and industry standards (e.g., The Open Group's Zero Trust Reference Model), closing the gap between abstract principle and product choice.
 - Doubles as a gap-analysis tool: compare what an organization already owns/licenses against the reference diagrams to surface unused capability.
-- Actively maintained and revised as products change (the most recent major revision added Security Exposure Management, [[Microsoft Security Copilot|Security Copilot]], Windows LAPS, passkeys, and Entra Verified ID, and de-emphasized Secure Score) — a living reference, not a static framework.
+- Actively maintained and revised as products change (the most recent major revision added [[Microsoft Security Exposure Management|Security Exposure Management]], [[Microsoft Security Copilot|Security Copilot]], [[Windows LAPS]], passkeys, and Entra Verified ID, and de-emphasized Secure Score) — a living reference, not a static framework.
 
 ---
 

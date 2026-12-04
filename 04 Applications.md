@@ -12,7 +12,8 @@ Microsoft 365 security, application security, APIs and DevSecOps. Covers the app
 
 | Note | One line |
 | --- | --- |
-| [[Securing Microsoft 365]] | Exchange/SharePoint/OneDrive/Teams security posture, Defender for Office 365 |
+| [[Securing Microsoft 365]] | Exchange/SharePoint/OneDrive/Teams security posture, [[Microsoft Defender for Office 365\|Defender for Office 365]] |
+| [[Microsoft Defender for Office 365]] | Safe Links, Safe Attachments, Plan 1 vs. Plan 2 |
 | [[SaaS Application Discovery and Control]] | Shadow IT discovery and session control with Defender for Cloud Apps |
 | [[Microsoft 365 Licensing]] | Which SKU/add-on unlocks which control (E3 vs. E5 cheat sheet) |
 | [[Mail Flow Rules]] | Exchange transport rules: conditions/exceptions/actions, OME action |

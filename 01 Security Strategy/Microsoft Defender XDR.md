@@ -10,6 +10,11 @@ aliases:
 
 # Microsoft Defender XDR
 
+> [!IMPORTANT]
+> - **Defender XDR joins alerts from devices, identities, email and cloud apps into one incident.**
+> - **Attack disruption stops an attack that is happening now.** **AIR** (automated investigation) cleans up after an alert.
+> - Give teams only the rights they need across Defender → **Unified RBAC**, not Global Administrator.
+
 ## Purpose
 
 Microsoft's native cross-signal detection and response product — endpoint, identity, email, and cloud apps — that auto-correlates alerts into unified incidents and can autonomously contain an active attack. The "XDR" piece of the unified platform architected in [[Security Operations]]; this note covers what Defender XDR itself does, not the SIEM/SOAR layering around it.
@@ -21,9 +26,9 @@ Microsoft's native cross-signal detection and response product — endpoint, ide
 - Correlation across first-party signal sources happens natively and automatically, before Sentinel or an analyst ever looks at it — related alerts merge into one incident instead of flooding a queue as separate events.
 - **Attack Disruption** acts autonomously on high-confidence signals to contain an active attack (disable a compromised account, isolate a device) in near real time — faster than any human-in-the-loop process, closing the gap between detection and containment for fast-moving attacks like ransomware (see [[Ransomware Resiliency and BCDR]]).
 - **Automated Investigation and Remediation (AIR)** triages and remediates verdict-based alerts (a malicious file, a suspicious mailbox rule) without analyst effort, freeing analyst time for genuine investigation.
-- **Unified RBAC** lets an org delegate per-workload administration — an Exchange admin managing Defender for Office 365 policy without also getting endpoint device-isolation rights — instead of relying on Global Admin or separate workload consoles.
-- The component products (Defender for Endpoint, Office 365, Identity, Cloud Apps) and how XDR compares to Defender for Cloud are already mapped in [[Microsoft Defender]] — not repeated here.
-- [[Microsoft Sentinel]] is no longer a separate product Defender XDR integrates with — both now render from the same Defender portal, share one incident queue, and new capability ([[Microsoft Security Copilot|Security Copilot]], Security Exposure Management, unified RBAC) ships as one platform's feature, not two products' overlapping roadmaps. Full convergence detail lives in [[Microsoft Sentinel]]'s own note.
+- **Unified RBAC** lets an org delegate per-workload administration — an Exchange admin managing [[Microsoft Defender for Office 365|Defender for Office 365]] policy without also getting endpoint device-isolation rights — instead of relying on Global Admin or separate workload consoles.
+- The component products ([[Microsoft Defender for Endpoint|Defender for Endpoint]], Office 365, Identity, Cloud Apps) and how XDR compares to Defender for Cloud are already mapped in [[Microsoft Defender]] — not repeated here.
+- [[Microsoft Sentinel]] is no longer a separate product Defender XDR integrates with — both now render from the same Defender portal, share one incident queue, and new capability ([[Microsoft Security Copilot|Security Copilot]], [[Microsoft Security Exposure Management|Security Exposure Management]], unified RBAC) ships as one platform's feature, not two products' overlapping roadmaps. Full convergence detail lives in [[Microsoft Sentinel]]'s own note.
 
 ---
 

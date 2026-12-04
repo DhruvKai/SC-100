@@ -8,7 +8,6 @@ aliases:
   - Azure Content Delivery Network
   - Content Delivery Network
   - CDN
-status: needs-verification
 ---
 
 # Azure CDN
@@ -41,7 +40,15 @@ A global edge network that caches content close to users. Its large edge footpri
 - Need L7 **WAF** rules (OWASP, bots, rate limits) → [[Front Door and Application Gateway|Front Door Premium/Standard]] + [[Azure Web Application Firewall]].
 - Need tuned **L3/L4** protection, an SLA, cost protection and Rapid Response for VNet public IPs → [[DDoS Protection]] (Network/IP Protection).
 - Regional, VNet-internal, private-origin L7 routing → Application Gateway.
-- New greenfield designs: Microsoft steers CDN workloads to **Azure Front Door Standard/Premium** (CDN + WAF + Private Link origin in one service).
+- **Any new design** → **Azure Front Door Standard/Premium** (CDN + WAF + Private Link origins in one service). The Azure CDN products are closing:
+
+| Product | Status |
+| --- | --- |
+| Azure CDN from Edgio | Retired 15 January 2025 |
+| Azure CDN Standard from Microsoft (classic) | No new profiles or domains since 15 August 2025. Retires **30 September 2027** |
+| Azure Front Door (classic) | Retires **31 March 2027** |
+
+> Older questions still offer "Azure CDN" as the answer. If both appear and nothing else separates them, Front Door Standard/Premium is the current product.
 
 ---
 
@@ -117,9 +124,5 @@ Pattern: "minimize administrative overhead" pushes toward **PaaS**, so VMSS lose
 
 - [Azure security baseline for Content Delivery Network](https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/content-delivery-network-security-baseline) — Microsoft Learn
 - [What is a content delivery network on Azure?](https://learn.microsoft.com/en-us/azure/cdn/cdn-overview) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- Azure CDN SKUs are being retired in stages. Akamai and Edgio are already retired, and Azure CDN Standard from Microsoft (classic) has an announced retirement with migration to Front Door Standard/Premium. Re-check current SKU status and dates before relying on "Azure CDN" as a current product name. The exam may still use it.
+- [Azure Front Door and CDN comparison](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison) — Microsoft Learn
+- [Azure CDN (classic) retirement FAQ](https://learn.microsoft.com/en-us/azure/cdn/classic-cdn-retirement-faq) — Microsoft Learn

@@ -6,13 +6,32 @@ domain:
   - best-practices
 aliases:
   - WAF
-status: needs-verification
 ---
 # Azure Well-Architected Framework (WAF)
+
+> [!IMPORTANT]
+> - **WAF is a health check for one workload**, across five pillars: Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency.
+> - **Every pillar costs you something in another.** Good answers name the trade-off.
+> - Same letters, different thing: "review the design" → the **framework**. "Block SQL injection" → **Web Application Firewall**.
 
 ## Purpose
 
 WAF is a set of five pillars and a self-assessment review used to evaluate and improve a single workload's architecture; the Security pillar is the workload-level counterpart to [[Cloud Adoption Framework (CAF)]]'s org-wide Secure methodology.
+
+---
+
+## Memory Hooks
+
+| If the question says… | Think |
+| --- | --- |
+| "Improve the quality of **a workload**", "this application" | **WAF** |
+| "Five pillars", "trade-offs" | **WAF** |
+| "Self-assessment of one workload, with prioritized recommendations" | **Well-Architected Review** |
+| "Design review checklist", SE:01 to SE:12 | **WAF Security pillar** |
+| "Security baseline for this workload" | **SE:01**, using MCSB |
+| "Scale out", "stateless", "avoid single points of failure" | **Reliability / Performance Efficiency** |
+
+**Not this one:** organization-wide governance or landing zones (CAF), or filtering web attacks (Web Application Firewall).
 
 ---
 
@@ -74,6 +93,9 @@ flowchart TD
 
 ## Security Pillar Checklist (SE:01–SE:12)
 
+> [!TIP]
+> Learn the order as a story, not the numbers: **set the baseline → build securely → classify → segment → control identity → control network → encrypt → harden → protect secrets → monitor → test → respond**.
+
 The Security pillar's five design principles (Architecture, above) get operationalized as a 12-item checklist — the level of detail the Well-Architected Review actually scores against, not just the five principles.
 
 | Item | Focus |
@@ -85,11 +107,11 @@ The Security pillar's five design principles (Architecture, above) get operation
 | SE:05 | Strict, conditional, auditable identity and access management; modern authN/authZ everywhere; audit non-identity-based access |
 | SE:06 | Isolate/filter/control network traffic on ingress and egress, both east-west and north-south |
 | SE:07 | Encrypt data with modern methods, scoped to data classification, preferring native platform encryption ([[Key Vault]]) |
-| SE:08 | Protect application secrets — hardened storage, restricted access, regular rotation |
-| SE:09 | Holistic monitoring with modern threat detection integrated into existing SecOps ([[Security Operations]]) |
-| SE:10 | Defined, tested incident response procedures with clear ownership |
+| SE:08 | Harden all workload components — reduce surface area, tighten configurations |
+| SE:09 | Protect application secrets — hardened storage, restricted access, regular rotation ([[Key Vault]]) |
+| SE:10 | Holistic monitoring with modern threat detection integrated into existing SecOps ([[Security Operations]]) |
 | SE:11 | Comprehensive testing regimen — prevention validation and detection-mechanism testing |
-| SE:12 | Governance aligned to internal and compliance requirements, assessed at platform and workload level |
+| SE:12 | Defined, tested incident response procedures with clear ownership |
 
 - The checklist is what a real Well-Architected Review walks item by item — the five principles are the grouping, SE:01–SE:12 are the testable units.
 - Several items point straight at notes already in this vault (baseline → MCSB, secure SDLC → Threat Modeling, monitoring → Security Operations) — the checklist's role is to force *this workload* to prove each control exists, not to introduce new controls.
@@ -97,6 +119,8 @@ The Security pillar's five design principles (Architecture, above) get operation
 ---
 
 ## Antipatterns & Tradeoffs
+
+> Study judgment applied to the checklist, not Microsoft wording.
 
 Every checklist item trades against another WAF pillar (cost, performance, operations) — the Security pillar explicitly expects that tradeoff to be named, not ignored:
 
@@ -109,6 +133,9 @@ Every checklist item trades against another WAF pillar (cost, performance, opera
 ---
 
 ## Reliability & Performance Efficiency: Scaling for Traffic Surges
+
+> [!TIP]
+> **Scale up = a bigger server. Scale out = more servers.** One bigger server is still one thing that can fail, so "maintain availability" → **scale out**.
 
 Security architects still get WAF questions on **availability**, the "A" in CIA. The scaling vocabulary below comes from **PE:05 Optimize scaling and partitioning** (Performance Efficiency checklist) and the Reliability pillar's scaling and redundancy guidance.
 
@@ -232,11 +259,6 @@ AZ-500 already covers the individual controls the Security pillar checklist poin
 - https://aka.ms/WAF
 - https://aka.ms/WAFsecure
 - https://aka.ms/wafsecure-assess
+- [Security design review checklist (SE:01–SE:12)](https://learn.microsoft.com/en-us/azure/well-architected/security/checklist) — Microsoft Learn
 - [Architecture strategies for optimizing scaling and partitioning (PE:05)](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-The SE:01–SE:12 checklist item titles/focus areas are transcribed from training-knowledge recall of the Well-Architected Framework Security pillar checklist, not a live re-read of the current Learn page — re-verify exact item numbering and wording against [Well-Architected Framework Security pillar](https://learn.microsoft.com/en-us/azure/well-architected/security/) before treating it as exam-final. The Antipatterns & Tradeoffs section is synthesized architecture judgment applied to those items, not transcribed Microsoft wording.

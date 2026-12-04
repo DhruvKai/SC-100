@@ -10,6 +10,11 @@ aliases:
 ---
 # Identity and Access Management (IAM)
 
+> [!IMPORTANT]
+> - **Azure RBAC = Azure resources. Entra roles = the directory** (users, groups, policies). One never gives you the other.
+> - Azure resource talking to Azure resource → **managed identity**. GitHub or another cloud → **workload identity federation**. Stored secrets are the last choice.
+> - **System-assigned** = one resource, deleted with it. **User-assigned** = shared, lives on its own.
+
 ## Purpose
 
 Architecting *authorization* — who can do what, once authenticated — across Azure RBAC, Entra ID roles, and workload identities, spanning SaaS/PaaS/IaaS and hybrid/multicloud. The counterpart to [[Identity as the Security Perimeter|IdP/authentication architecture]] and [[Conditional Access|sign-in policy]].
@@ -26,6 +31,10 @@ Architecting *authorization* — who can do what, once authenticated — across 
 ---
 
 ## Tenancy
+
+> [!TIP]
+> - **Tenant = who you are. Subscription = what you pay for and where resources live.** A subscription trusts exactly one tenant.
+> - **App registration** = the blueprint of an app. **Enterprise application** = the copy of it in each tenant.
 
 A **tenant** is a dedicated, distinct instance of [[Entra ID]] that an organization or app developer receives at the start of its relationship with Microsoft — signing up for Azure, Microsoft 365, or Intune all provision (or attach to) one. Every authorization layer in this note operates *inside* a tenant boundary, not above it.
 
@@ -64,6 +73,9 @@ The identity elements inside an app registration, and the permission model that 
 - **App roles** — custom roles an app defines for its own authorization model, assignable to users/groups/other apps — an app-level authorization layer distinct from Azure RBAC or Entra ID roles.
 
 ### Application Permission vs. Delegated Permission
+
+> [!TIP]
+> **Delegated = on behalf of a signed-in user**, never more than that user can do. **Application = as itself, everyone's data**, and always needs admin consent.
 
 The permission a client holds is what's left after the [[OAuth 2.0 and OpenID Connect|OAuth 2.0 authorization]] flow completes — this section is the outcome; that note is the protocol mechanics (resource owner, client, authorization server, resource server) that produce it.
 
@@ -150,7 +162,7 @@ flowchart TD
 
 ## AZ-500 Review
 
-AZ-500 already covers configuring Azure RBAC role assignments, creating managed identities and service principals, and basic Entra ID role assignment. The SC-100 addition is the architecture-level decision layer: which identity type for which scenario, narrowest-scope RBAC design, eliminating stored secrets via federation, and treating AD DS hardening as a named, prioritized architecture concern rather than routine maintenance.
+AZ-500 already covers configuring Azure RBAC role assignments, creating [[Managed Identities|managed identities]] and service principals, and basic Entra ID role assignment. The SC-100 addition is the architecture-level decision layer: which identity type for which scenario, narrowest-scope RBAC design, eliminating stored secrets via federation, and treating AD DS hardening as a named, prioritized architecture concern rather than routine maintenance.
 
 ---
 
@@ -159,8 +171,8 @@ AZ-500 already covers configuring Azure RBAC role assignments, creating managed 
 - Recommend managed identity — and workload identity federation for external CI/CD — as the default over service principals with stored secrets: an explicit "eliminate the credential" answer, not "rotate it more often."
 - Separate authentication architecture ([[Identity as the Security Perimeter]]) from authorization architecture (this note) from sign-in policy ([[Conditional Access]]) — the exam tests these as distinct layers, not one "identity" bucket.
 - Know Azure RBAC and Entra ID roles as two different control planes with two different scope hierarchies — a scenario granting "too much access" often stems from confusing the two.
-- Treat AD DS hardening as tied directly to ransomware/BCDR priority (see [[Ransomware Resiliency and BCDR]]) — a named, prioritized IAM decision, not routine patching. The specific requirements (privileged group emptiness, PAWs and tier boundaries, DC attack surface reduction, gMSA/LAPS, Defender for Identity) live in [[Securing Active Directory Domain Services (AD DS)]].
-- Full privileged-access governance — [[PIM]], entitlement management, access reviews, the enterprise access model, CIEM — is the related but distinct "Securing privileged access" exam subsection; this note covers general IAM/authorization, not standing-privilege reduction.
+- Treat AD DS hardening as tied directly to ransomware/BCDR priority (see [[Ransomware Resiliency and BCDR]]) — a named, prioritized IAM decision, not routine patching. The specific requirements (privileged group emptiness, PAWs and tier boundaries, DC attack surface reduction, gMSA/[[Windows LAPS|LAPS]], Defender for Identity) live in [[Securing Active Directory Domain Services (AD DS)]].
+- Full privileged-access governance — [[PIM]], [[Microsoft Entra ID Governance|entitlement management]], access reviews, the enterprise access model, CIEM — is the related but distinct "Securing privileged access" exam subsection; this note covers general IAM/authorization, not standing-privilege reduction.
 - Treat the tenant as the outermost authorization boundary — Azure RBAC and Entra ID roles both operate *inside* one tenant; a multi-tenant estate is a governance decision (consolidate vs. deliberately separate), not just an IdP question.
 - Treat application permissions as a blast-radius decision, not a stricter form of delegated permission — an application permission grants tenant-wide access regardless of any user's own scope, which is why it always requires admin consent.
 

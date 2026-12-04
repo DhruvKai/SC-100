@@ -8,6 +8,11 @@ domain:
 
 # Data Classification and Protection
 
+> [!IMPORTANT]
+> - **Find it → label it → control it → encrypt it.** Know which step the question is about.
+> - **The label says how sensitive it is. DLP stops it leaving. Retention decides how long to keep it.**
+> - **Encryption in a label travels with the file**, even outside the company.
+
 ## Purpose
 
 The mechanical pipeline behind "securing organizational data" — discover it, classify it, enforce handling rules on it, and encrypt it — as distinct architecture decisions, complementing [[Data Security Posture Management (DSPM)|DSPM]]'s posture/scoring view of the same data.
@@ -20,11 +25,14 @@ The mechanical pipeline behind "securing organizational data" — discover it, c
 - The four stages are sequential and each depends on the one before it: you can't enforce handling on data that isn't classified, and you can't classify what wasn't discovered — a scenario naming one stage usually implies the others already happened.
 - Encryption is deliberately the last stage because it's the one control that applies regardless of classification outcome — infrastructure/transport encryption is baseline hygiene, while classification-driven encryption (Rights Management) is an *additional*, label-triggered layer.
 - Both AZ-500 and SC-100 touch these mechanisms, but SC-100 asks architects to choose *taxonomy, key ownership, and enforcement scope* — org-wide design decisions AZ-500 doesn't test.
-- This pipeline is preventive/static (classify, encrypt, restrict); it doesn't watch for active misuse of already-classified data. Runtime threat detection on the data services themselves — Defender for Storage's malware scanning, Defender for Databases' anomalous-query detection — is the complementary layer, covered in [[Cloud Workload Protection (CWPP)]].
+- This pipeline is preventive/static (classify, encrypt, restrict); it doesn't watch for active misuse of already-classified data. Runtime threat detection on the data services themselves — [[Azure Storage Security|Defender for Storage]]'s malware scanning, Defender for Databases' anomalous-query detection — is the complementary layer, covered in [[Cloud Workload Protection (CWPP)]].
 
 ---
 
 ## Data Discovery
+
+> [!TIP]
+> **Pattern** (card number) → sensitive information type. **Kind of document** (contract) → classifier. **Our exact records** → Exact Data Match. **Our form** → fingerprint.
 
 Finding sensitive content before anything can be labeled or protected.
 
@@ -53,14 +61,18 @@ Turning a discovery match into a persistent, portable label.
 
 ## Data Handling
 
+> [!TIP]
+> - **USB, print, clipboard → [[Purview Data Loss Prevention|Endpoint DLP]]**, and the device must be onboarded first.
+> - **Stricter only for risky people → Adaptive Protection.**
+
 What actually happens once content is labeled — the enforcement layer.
 
 - **DLP (Data Loss Prevention) policies** — match content by label *or* by direct SIT/classifier detection, then act. Each policy is built from three parts:
   - **Locations** — where the policy applies: Exchange Online, SharePoint, OneDrive, Teams chat/channel messages, Power BI/Fabric, on-prem file shares/SQL (via the Purview scanner), non-Microsoft cloud apps (via Defender for Cloud Apps), and Windows/macOS devices (**Endpoint DLP**).
   - **Conditions** — what counts as a match: a SIT, a trainable classifier, a sensitivity label, an EDM match, or a boolean combination of these, optionally scoped by count/instance thresholds to reduce noise.
   - **Actions** — what happens on a match: block sharing/external send outright, **block with override** (user can proceed after providing a business justification, logged for audit), show a **policy tip** (in-context user education pop-up explaining the restriction), restrict access, or just generate an incident report/notify an admin without blocking the user (audit-only mode).
-  - **Endpoint DLP** specifically extends the same policy engine to device-level actions — copy to USB, copy to a network share, print, clipboard copy to an unallowed app, upload to a restricted browser/cloud service — but requires the device to be **onboarded to Microsoft Defender for Endpoint** first; it's a device-management prerequisite, not a policy-only setting.
-  - **Adaptive Protection** dynamically raises DLP/label enforcement strictness for a specific user based on their **Insider Risk Management** risk score — the same content can be allowed for a low-risk user and blocked for an elevated-risk user under the identical DLP policy, tying data handling directly to behavioral risk rather than content alone.
+  - **Endpoint DLP** specifically extends the same policy engine to device-level actions — copy to USB, copy to a network share, print, clipboard copy to an unallowed app, upload to a restricted browser/cloud service — but requires the device to be **onboarded to [[Microsoft Defender for Endpoint]]** first; it's a device-management prerequisite, not a policy-only setting.
+  - **Adaptive Protection** dynamically raises DLP/label enforcement strictness for a specific user based on their **[[Insider Risk Management]]** risk score — the same content can be allowed for a low-risk user and blocked for an elevated-risk user under the identical DLP policy, tying data handling directly to behavioral risk rather than content alone.
   - **Simulation mode** — every DLP policy can run in test/audit-only mode (matches logged, no user-facing block) before switching to enforcement, the same "pilot before enforce" discipline that applies to auto-labeling.
 - **Retention labels/policies** — govern the data's *lifecycle* (retain-then-delete, retain-then-review) — a records-management concern, distinct from DLP's in-the-moment blocking.
 - **Rights Management protection actions** — a label can bundle encryption, access restriction ("Do Not Forward," "Encrypt-Only my org"), and visual markings (watermark, header/footer) directly into the label definition, so classification and protection happen in one user action.
@@ -74,10 +86,14 @@ What actually happens once content is labeled — the enforcement layer.
 
 ## Data Encryption
 
+> [!TIP]
+> - **Disk stolen → at rest. Wire tapped → in transit. Admin is looking → in use** (Always Encrypted).
+> - **Must be able to cut off access by removing the key → customer-managed key.**
+
 The always-on layer, independent of whether content was ever classified.
 
 - **Encryption at rest (default)** — Microsoft-managed keys (MMK): Microsoft owns and rotates the key, zero customer configuration, the default for nearly every Azure data service.
-- **Customer-managed keys (CMK)** — the customer owns the key in [[Key Vault]] (or Managed HSM), controlling rotation *and* revocation — deleting/disabling the key renders the data cryptographically inaccessible ("crypto-shredding"), which is what compliance regimes requiring customer key control actually need. The full HSM tier ladder — Premium's shared HSM pool vs. Managed HSM's dedicated pool vs. Azure Dedicated HSM vs. Payment HSM, and the FIPS 140-2 Level 2 vs. Level 3 distinction behind them — is detailed in [[Key Vault]], not repeated here.
+- **Customer-managed keys (CMK)** — the customer owns the key in [[Key Vault]] (or Managed HSM), controlling rotation *and* revocation — deleting/disabling the key renders the data cryptographically inaccessible ("crypto-shredding"), which is what compliance regimes requiring customer key control actually need. The full HSM tier ladder — Premium's shared HSM pool vs. Managed HSM's dedicated pool vs. Azure Cloud HSM vs. Payment HSM — is detailed in [[Key Vault]], not repeated here.
 - **Infrastructure encryption (double encryption)** — a second encryption layer at the infrastructure level, using a different algorithm/key than the service-level layer above it — defense in depth against a single algorithm or key implementation being compromised.
 - **Encryption in transit** — TLS enforced between client and service; architects set a minimum TLS version and disable legacy protocol fallback as an explicit control, not an assumption.
 - **Encryption in use** — **Always Encrypted** (SQL) keeps column-level data encrypted client-side; the key never reaches the server, so even a compromised database engine or DBA can't read protected columns. This is the "in use" state completing the at-rest/in-transit/in-use triad. Full SQL-specific depth — TDE (including BYOK/CMK), Ledger tamper-evidence, and TDS 8.0 strict in-transit encryption — lives in [[SQL Data Protection (TDE, Ledger, TDS 8.0)]].
@@ -144,7 +160,7 @@ flowchart TD
 | Built-in vs. custom trainable classifier | Built-in classifiers are pre-trained, ready to use, but fixed to Microsoft's definition of the category. Custom classifiers are trained on the org's own seed content (positive + negative samples) for categories specific to that organization — more setup, but the only option when no built-in classifier matches the real-world category. |
 | DLP (Exchange/SharePoint/OneDrive/Teams) vs. Endpoint DLP | Standard DLP locations govern data *in Microsoft 365 services*. Endpoint DLP governs actions *on the device itself* (USB copy, print, clipboard, browser upload) and requires the device to already be onboarded to Defender for Endpoint — a device-management prerequisite the M365-location policies don't have. |
 | Static DLP severity vs. Adaptive Protection | A standard DLP policy applies the same action to every user matching its conditions. Adaptive Protection varies that strictness *per user*, dynamically, based on their Insider Risk Management score — the same content match can be allowed for one user and blocked for another under one policy. |
-| Customer-managed key (CMK) vs. Microsoft-managed key (MMK) | MMK: Microsoft owns rotation, zero customer effort, default everywhere. CMK: customer owns the key in [[Key Vault]]/Managed HSM, controls rotation *and* revocation (crypto-shredding) — required by compliance regimes mandating customer key control, at the cost of key-availability responsibility shifting to the customer. Which HSM tier backs that key (Premium/Managed HSM/Dedicated HSM/Payment HSM) is its own decision, covered in [[Key Vault]]. |
+| Customer-managed key (CMK) vs. Microsoft-managed key (MMK) | MMK: Microsoft owns rotation, zero customer effort, default everywhere. CMK: customer owns the key in [[Key Vault]]/Managed HSM, controls rotation *and* revocation (crypto-shredding) — required by compliance regimes mandating customer key control, at the cost of key-availability responsibility shifting to the customer. Which HSM tier backs that key (Premium/Managed HSM/Cloud HSM/Payment HSM) is its own decision, covered in [[Key Vault]]. |
 | Encryption at rest vs. in transit vs. in use | At rest protects stored data (MMK/CMK); in transit protects data moving over the network (TLS); in use protects data while a process operates on it (Always Encrypted, [[Confidential Computing Enclaves\|confidential computing]]) — the three-state model a complete data protection design must cover, not just the first one people default to. |
 | DLP vs. [[Priva]] Privacy Risk Management | DLP enforces action in the moment against *any* classified sensitive content it's policy-configured to match. Priva Privacy Risk Management proactively flags *personal-data-specific* risk patterns (overexposure, cross-border transfer, retention minimization) for privacy-law compliance — discovery/recommendation, not enforcement; a finding there typically still routes through a DLP policy to actually act. |
 | Standard encryption vs. infrastructure (double) encryption | Standard: one encryption layer at the service level. Infrastructure encryption adds a second layer at the platform level with an independent algorithm/key — defense against a single layer's key or algorithm being compromised, not a replacement for access control. |

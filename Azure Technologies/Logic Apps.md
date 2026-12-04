@@ -7,7 +7,6 @@ domain:
 aliases:
   - Azure Logic Apps
   - Logic App
-status: needs-verification
 ---
 
 # Azure Logic Apps
@@ -23,7 +22,7 @@ Serverless, **low-code workflow engine**. Triggers and prebuilt connectors chain
 - **Minimal development effort**: a visual designer plus 1,000+ connectors (Azure, Microsoft 365, Entra ID, Defender, ServiceNow, Slack, on-prem via data gateway). Security teams build automation without developers.
 - **Native security triggers**: Microsoft Sentinel (incident/alert/entity) and Defender for Cloud (alert/recommendation/regulatory compliance) connectors start a run directly. Nobody has to poll or build a listener.
 - **Human-in-the-loop**: approval actions (Teams adaptive cards, approval emails) gate high-impact remediation.
-- **Managed identity**: authenticates to Azure resources without stored credentials ([[Identity and Access Management (IAM)]]).
+- **[[Managed Identities|Managed identity]]**: authenticates to Azure resources without stored credentials ([[Identity and Access Management (IAM)]]).
 
 ---
 
@@ -42,7 +41,7 @@ Serverless, **low-code workflow engine**. Triggers and prebuilt connectors chain
 | Billing | **Pay per action/connector execution** | Hosting plan (predictable) |
 | Workflows | One workflow per Logic App, stateful | Many workflows per app, **stateful and stateless** |
 | Networking | No VNet integration | **VNet integration, private endpoints** |
-| Defender for Cloud workflow automation | ✅ Supported | Not listed on Learn (see Verification Flag) |
+| Defender for Cloud workflow automation | ✅ Supported | Not named on Learn, which lists Consumption only |
 | Sentinel playbooks | ✅ | ✅ (use when the playbook must reach private resources) |
 
 ---
@@ -162,10 +161,3 @@ AZ-500 covers building a Logic App playbook, Defender for Cloud workflow automat
 - [Logic Apps overview](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview) — Microsoft Learn
 - [Single-tenant vs. multitenant Logic Apps](https://learn.microsoft.com/en-us/azure/logic-apps/single-tenant-overview-compare) — Microsoft Learn
 - [Defender for Cloud workflow automation](https://learn.microsoft.com/en-us/azure/defender-for-cloud/workflow-automations) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- Defender for Cloud's workflow automation page says it "can trigger consumption logic apps" and doesn't mention Standard. Re-check whether Standard is now supported before relying on "Consumption only".
-- The Logic Apps vs. Power Automate positioning is from training knowledge, not a Learn page read this session.

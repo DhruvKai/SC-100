@@ -15,13 +15,13 @@ Frameworks, SOC design, resiliency and Microsoft's security programs. Covers exa
 | [[Zero Trust]] | Verify explicitly, least privilege, assume breach: the lens for every design |
 | [[Microsoft Cybersecurity Reference Architectures (MCRA)]] | Capability-to-Zero-Trust reference deck for gap analysis |
 | [[Microsoft Cloud Security Benchmark (MCSB)]] | Cross-cloud control framework behind Defender for Cloud's default standard |
-| [[Cloud Adoption Framework (CAF)]] | Seven-methodology adoption roadmap and when security is embedded |
+| [[Cloud Adoption Framework (CAF)]] | Adoption roadmap and when security is embedded |
 | [[Azure Landing Zones]] | Multi-subscription platform + application environment from CAF Ready |
 | [[Cloud Adoption Security Review (CASR)]] | Checklist review of an existing landing zone |
 | [[Azure Well-Architected Framework (WAF)]] | Five-pillar per-workload review; Security pillar |
 | [[Shift left (WAF)]] | Moving security earlier into the SDLC and pipeline |
 | [[Security Adoption Framework (SAF)]] | Role-aware end-to-end security modernization model |
-| [[Rapid Modernization Plan (RaMP)]] | Prioritized Zero Trust initiative checklists with owners |
+| [[Rapid Modernization Plan (RaMP)]] | Quick-win plans: data governance and modernization (Zero Trust), and privileged access |
 | [[Secure Future Initiative (SFI)]] | Microsoft's own secure-by-design/default/operations commitment |
 | [[Attack Chain Models]] | Cyber Kill Chain vs. MITRE ATT&CK |
 
@@ -40,7 +40,7 @@ Frameworks, SOC design, resiliency and Microsoft's security programs. Covers exa
 | [[Threat Intelligence Management in Sentinel]] | Intel explorer, ingestion rules, relationships, ThreatIntelIndicators, export |
 | [[Defender for Cloud Threat Intelligence Reports]] | Activity Group vs. Campaign vs. Threat Summary reports |
 | [[Microsoft Security Copilot]] | Generative-AI SOC assistant and agents, SCU capacity |
-| [[Microsoft Incident Response (DART)]] | Microsoft's external IR team and retainers |
+| [[Microsoft Incident Response (DART)]] | Microsoft's external IR team and its ransomware approach |
 | [[AI and Copilot Security Architecture]] | Securing AI workloads and using AI to defend |
 
 ## Resiliency and Updates

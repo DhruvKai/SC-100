@@ -10,10 +10,14 @@ aliases:
   - Azure Security Center
   - ASC
   - CNAPP
-status: needs-verification
 ---
 
 # Microsoft Defender for Cloud
+
+> [!IMPORTANT]
+> - **Defender for Cloud protects cloud resources. Defender XDR protects people, devices, email and apps.**
+> - **Two jobs: find weak settings (CSPM) and catch attacks on running resources (CWPP).**
+> - **A recommendation says "fix this". An alert says "someone is attacking".**
 
 ## Purpose
 
@@ -28,7 +32,7 @@ Microsoft's **CNAPP** (Cloud-Native Application Protection Platform). It assesse
 - **One platform for multicloud posture and workload protection**: Azure natively, AWS/GCP via connectors, on-prem via Arc.
 - **Posture built on [[Azure Policy]]**: standards (MCSB by default) → recommendations → Secure Score. Governance and scoring use the same engine.
 - **Risk-based prioritization**: the Cloud Security Graph correlates misconfigurations, vulnerabilities, exposure, identities and sensitive data into **attack paths**, instead of a flat list.
-- **SOC integration**: alerts flow into [[Microsoft Defender XDR]] and [[Microsoft Sentinel]]. Defender for Cloud is also surfaced in the **Defender portal** (Exposure Management / Cloud infrastructure).
+- **SOC integration**: alerts flow into [[Microsoft Defender XDR]] and [[Microsoft Sentinel]]. Defender for Cloud is also surfaced in the **Defender portal** ([[Microsoft Security Exposure Management|Exposure Management]] / Cloud infrastructure).
 - **Billed on the Azure subscription**, per protected resource. It isn't part of any Microsoft 365 license (see [[Microsoft 365 Licensing]]).
 
 ---
@@ -46,7 +50,7 @@ Microsoft's **CNAPP** (Cloud-Native Application Protection Platform). It assesse
 | **DSPM** | Sensitive data discovery and exposure in cloud stores | [[Data Security Posture Management (DSPM)]] |
 | **DevOps security** | GitHub / Azure DevOps / GitLab connectors: IaC, secrets and code scanning, code-to-cloud mapping | [[DevOps Security]] |
 | Containers | Image scanning, runtime, Kubernetes posture | [[Container and Kubernetes Security]] |
-| **CIEM** | Over-permissioned identities across clouds | [[Securing Privileged Access]] |
+| **CIEM** | Over-permissioned identities across clouds. Part of Defender CSPM; the separate Entra Permissions Management product is retired | [[Securing Privileged Access]] |
 | EASM | Unknown internet-facing assets | [[External Attack Surface Management (EASM)]] |
 | AI security posture | AI-SPM, threat protection for AI services | [[AI and Copilot Security Architecture]] |
 | Automation | Workflow automation (→ Logic Apps), continuous export (→ Event Hubs / Log Analytics), REST API | [[Defender for Cloud Workflow Automation]], [[Defender for Cloud REST API]], [[Logic Apps]], [[Azure Event Hubs]] |
@@ -59,7 +63,7 @@ Microsoft's **CNAPP** (Cloud-Native Application Protection Platform). It assesse
 
 | Feature | Plan |
 | --- | --- |
-| Defender for Endpoint integration (EDR) | P1 + P2 |
+| [[Microsoft Defender for Endpoint\|Defender for Endpoint]] integration (EDR) | P1 + P2 |
 | **JIT VM access** (management ports) | **P2** |
 | File integrity monitoring | P2 |
 | Agentless vulnerability/secret/malware scanning | P2 (also Defender CSPM) |
@@ -153,7 +157,7 @@ AZ-500 covered enabling plans, reading Secure Score, remediating recommendations
 - **Prioritize by risk** (attack paths, Exposure Management), not by recommendation count.
 - **Evaluate compliance** against named standards, and extend with custom standards/recommendations.
 - Integrate with the unified SOC (Defender portal, XDR, Sentinel).
-- Foundational CSPM becomes **opt-in for new Azure subscriptions from 27 Oct 2026** (see [[Security Posture Assessments]]).
+- Foundational CSPM is free, but **confirm it's on for new subscriptions**: an opt-in change was announced for October 2026, then removed from Learn (see [[Security Posture Assessments]]).
 
 ---
 
@@ -162,7 +166,7 @@ AZ-500 covered enabling plans, reading Secure Score, remediating recommendations
 - "Protect Azure VMs/SQL/storage" → Defender for Cloud plans. **Not** M365 E5.
 - "Assess AWS/GCP" → connectors. "On-prem" → Arc first.
 - "Attack paths / agentless scanning / DSPM" → **Defender CSPM** (paid).
-- "JIT, FIM, EDR on servers" → **Defender for Servers Plan 2**.
+- "JIT" or "file integrity monitoring" on servers → **Defender for Servers Plan 2**. EDR alone → **Plan 1** is enough.
 - "MITRE tactics for a misconfiguration" → review the **recommendation**.
 - "Prove compliance to PCI/ISO" → regulatory compliance dashboard, not Secure Score.
 - "Evaluate and remediate alerts with workflow automation, minimal development" → **Logic Apps** ([[Defender for Cloud Workflow Automation]]). Not Functions, Event Hubs or Azure Monitor webhooks.
@@ -227,10 +231,4 @@ AZ-500 covered enabling plans, reading Secure Score, remediating recommendations
 - [What is Microsoft Defender for Cloud?](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction) — Microsoft Learn
 - [Security policies, standards and recommendations](https://learn.microsoft.com/en-us/azure/defender-for-cloud/security-policy-concept) — Microsoft Learn
 - [Defender for Servers plan options](https://learn.microsoft.com/en-us/azure/defender-for-cloud/plan-defender-for-servers-select-plan) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- **CIEM**: Microsoft Entra Permissions Management was retired (end of sale 2025). CIEM capabilities continue inside Defender CSPM. [[Securing Privileged Access]] still names Permissions Management, so verify the current wording.
-- The Defender for Servers P1/P2 feature split (especially agentless scanning and the data ingestion benefit) changes often. Re-check the plan comparison page.
+- [Defender for Servers overview (plan features)](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-servers-overview) — Microsoft Learn

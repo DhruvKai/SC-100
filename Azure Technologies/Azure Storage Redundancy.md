@@ -18,6 +18,11 @@ aliases:
 
 # Azure Storage Redundancy (LRS / ZRS / GRS / GZRS)
 
+> [!IMPORTANT]
+> - **Read the scope word.** "Zones" → **ZRS**. "Region outage" → **GRS**. "Both" → **GZRS**. "Cheapest" → **LRS**.
+> - **"Data must stay in the region" rules out every option with a G in it.**
+> - **Redundancy isn't backup.** Delete or encrypt the data, and every copy changes too.
+
 ## Purpose
 
 Choose how many copies of data Azure keeps and **where**: one datacenter, three availability zones, or a second region. For backup, that choice is the Recovery Services vault's **storage replication type**.
@@ -35,6 +40,9 @@ Choose how many copies of data Azure keeps and **where**: one datacenter, three 
 
 ## The Four Options
 
+> [!TIP]
+> **L** = one datacenter. **Z** = three zones in one region. **G** = a second region. **RA** = you can read the second copy at any time.
+
 | Option | Copies | Where | Survives | Durability (per year) | Data leaves region? |
 | --- | --- | --- | --- | --- | --- |
 | **LRS** (locally redundant) | 3, synchronous | **One datacenter** in the primary region | Drive, server, rack failure | ≥ 11 nines | No |
@@ -49,6 +57,9 @@ Choose how many copies of data Azure keeps and **where**: one datacenter, three 
 ---
 
 ## Recovery Services Vault Specifics
+
+> [!TIP]
+> The vault offers **LRS, ZRS and GRS only**, and GRS is the default. If GZRS is an option for a vault, it's a distractor.
 
 | Fact | Detail |
 | --- | --- |

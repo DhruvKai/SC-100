@@ -7,10 +7,15 @@ domain:
 aliases:
   - Microsoft Purview eDiscovery
   - Content Search
-status: needs-verification
 ---
 
 # Microsoft Purview eDiscovery
+
+> [!IMPORTANT]
+> - **eDiscovery finds and keeps evidence for lawyers.**
+> - **Hold = nobody can delete it** while the case is open.
+> - **eDiscovery finds content. Audit finds actions.**
+> - **Review sets and analytics → Premium (E5).**
 
 ## Purpose
 
@@ -22,7 +27,7 @@ Identify, preserve, collect, review, and export electronically stored informatio
 
 - Litigation, regulatory investigation, and internal HR/legal inquiries need a **preserve-first** workflow — a **hold** stops content from being deleted or modified the moment a case opens, before anyone has searched or reviewed anything.
 - Centralizing search, hold, and export in one case-scoped tool with **role-based permissions** keeps legal/investigation access separate from general admin access — an eDiscovery manager only sees the cases they're a member of.
-- Integration with **Insider Risk Management** means a risky-user case can escalate directly into a legal-grade eDiscovery case without re-collecting evidence from scratch.
+- Integration with **[[Insider Risk Management]]** means a risky-user case can escalate directly into a legal-grade eDiscovery case without re-collecting evidence from scratch.
 - **Security Copilot** inside eDiscovery turns natural language into KeyQL search syntax and summarizes review-set items — lowers the skill floor for building precise searches without learning query syntax first.
 
 ---
@@ -75,7 +80,7 @@ If a scenario or older study material names "**eDiscovery (Standard)**" or "**eD
 | **Content Search** (a standalone tool) | Folded into eDiscovery | All Content Search functionality lives inside a **system-generated eDiscovery case** available by default to **eDiscovery Manager** and **Administrator** role group members, or you can spin up a dedicated **Content Search case** — same capabilities as any other case (holds, review sets, etc.), not a separate tool anymore. |
 | **Custodians** as the primary workflow unit | **Cases** as the primary workflow unit | People, groups, and data sources are still added to investigations, but the **case** — not the custodian — is now the central organizing object. |
 | **Jobs** (tasks/activities/reports) | **Processes** | Renamed only — same long-running-task tracking concept, now with a dedicated **Process report** across cases, searches, review sets, and holds. |
-| Export flow | Unified export | One export structure shared across premium and non-premium features, with faster performance, detailed reporting, and flexible options (metadata, native files, text, tags, redacted PDFs, or straight to a customer-owned Azure Storage account — Premium only). |
+| Export flow | Unified export | One export structure shared across premium and non-premium features, with faster performance, detailed reporting, and flexible options (metadata, native files, text, tags, redacted PDFs, or straight to a customer-owned [[Azure Storage Security\|Azure Storage]] account — Premium only). |
 
 ---
 
@@ -129,7 +134,7 @@ flowchart TD
 | eDiscovery vs. Premium eDiscovery | Base tier: search, hold, case management, export, delete. Premium adds review sets, advanced indexing, tagging/analytics/predictive coding, OCR, decryption, Security Copilot, and app-only Graph API auth — gated behind Office 365/Microsoft 365 E5. |
 | eDiscovery vs. eDiscovery (Standard)/(Premium) *(retired)* | The retired names described a three-tier classic model (Content Search → Standard → Premium) that ended 2025-08-31 outside 21Vianet China. The current model is two-tier (eDiscovery / Premium eDiscovery) inside the unified Purview portal — don't recommend the retired names for a current-state design. |
 | eDiscovery hold vs. [[Data Classification and Protection\|Records Management retention]] | Hold = reactive preservation for a specific, active legal case. Retention/records management = proactive, planned disposal/retention schedule applied org-wide regardless of any particular case — see [[Compliance and Privacy]]'s existing eDiscovery-vs-Records-Management row. |
-| eDiscovery vs. Priva Subject Rights Requests | eDiscovery collects evidence for organization-side legal cases/investigations. Subject Rights Requests fulfills an *individual's* data access/erasure request under privacy law — different legal basis entirely; see [[Priva]]. |
+| eDiscovery vs. Priva Subject Rights Requests | SRR was the dedicated tool for one person's access or erasure request. It **retired on 9 May 2026**, so **eDiscovery** now does both jobs: legal cases, and finding, exporting or deleting one person's data. See [[Priva]]. |
 | Collections (retired) vs. Statistics | Collections were an immutable, one-time estimate you committed to a review set. Statistics are live and re-runnable — the underlying search can be updated at any point, even after results already sit in a review set. |
 
 ---
@@ -165,7 +170,7 @@ AZ-500 does not cover eDiscovery at all — it's a Microsoft 365 compliance capa
 
 - **Classic eDiscovery (Standard/Premium/Content Search) vs. current eDiscovery/Premium eDiscovery** — the single biggest trap here; the classic three-tier model is retired outside 21Vianet China.
 - **Hold vs. Records Management retention** — reactive, case-scoped legal preservation vs. proactive, org-wide planned retention/disposal.
-- **eDiscovery vs. Priva Subject Rights Requests** — organizational legal collection vs. an individual's privacy-rights request.
+- **eDiscovery vs. Priva Subject Rights Requests** — current Learn guidance uses eDiscovery for data subject requests. Older questions expect Priva SRR.
 - **Collections (retired) vs. Statistics** — immutable one-time estimate vs. live, re-runnable search results.
 
 ---
@@ -205,9 +210,4 @@ AZ-500 does not cover eDiscovery at all — it's a Microsoft 365 compliance capa
 - [Learn about eDiscovery (current Purview portal experience)](https://learn.microsoft.com/en-us/purview/edisc) — Microsoft Learn
 - [Microsoft Purview eDiscovery legacy solutions (retired, 21Vianet China only)](https://learn.microsoft.com/en-us/purview/ediscovery) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Several capabilities are explicitly marked **preview** in current documentation (review set KQL queries, Query Report, guest user access) and may reach GA, changing their feature-comparison row. Re-verify the eDiscovery vs. Premium eDiscovery capability table and preview statuses against Microsoft Learn close to exam date.
+- [Office 365 data subject requests for GDPR and CCPA](https://learn.microsoft.com/en-us/compliance/regulatory/gdpr-dsr-office365) — Microsoft Learn

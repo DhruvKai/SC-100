@@ -9,82 +9,84 @@ aliases:
   - Microsoft Detection and Response Team
   - Microsoft Incident Response
   - CRSP
-status: needs-verification
 ---
 
 # Microsoft Incident Response (DART)
 
+> [!IMPORTANT]
+> - **Microsoft's emergency team for a major breach.** Call them when your own team can't cope, or can't trust its own accounts and tools.
+> - Three steps: **find out how bad it is → work out which business apps to bring back → remove the attacker**.
+> - **Customer breached → Microsoft Incident Response. Bug in a Microsoft product → MSRC.**
+
 ## Purpose
 
-Microsoft's own incident response practice — the **Detection and Response Team (DART)** plus the Compromise Recovery Security Practice (CRSP), now delivered under the **Microsoft Incident Response** brand — and the published guidance it produces for investigating, containing, and recovering from a major compromise.
+Microsoft's own incident response team, and its published approach for investigating, containing and recovering from a major compromise.
+
+> **Naming:** Learn says "Microsoft Incident Response team (**formerly DART/CRSP**)". The product page now calls the service **Microsoft Defender Experts Cybersecurity Incident Response**. Older questions say **DART** (Detection and Response Team).
 
 ---
 
 ## Why Architects Choose It
 
-- A major breach is the one scenario where an internal SOC is simultaneously **the investigating party and a potentially compromised system**. DART supplies an outside team with Microsoft-internal telemetry access and product engineering escalation paths a customer cannot replicate.
-- DART's published guidance is *doctrine*, not marketing: it defines the sequence an architect should design toward — assess, contain, evict, recover, harden — and the exam treats that sequence as the correct answer shape.
-- Splits the response into **tactical recovery** (get the business running) and **strategic hardening** (don't get re-breached), which is the architectural insight: recovering into the same design that was breached is not recovery.
-- Engagement terms are a **pre-incident architecture decision**. A retainer negotiated in advance means the response starts in hours; procurement mid-crisis costs days at the worst possible moment.
+- In a major breach, the internal SOC may not be able to trust its own accounts and tools. An outside team can.
+- Its published sequence is a design target: **assess, restore the business, remove the attacker**.
+- When to call it is a **decision made before an incident**: write the escalation criteria and contacts into the response plan.
 
 ---
 
 ## When to Use
 
-- Suspected or confirmed **human-operated ransomware**, nation-state activity, or a compromise of the identity plane (domain controllers, [[Entra ID]] Global Admins, [[Securing Active Directory Domain Services (AD DS)|AD DS]] Tier 0, Entra Connect).
-- The internal team cannot establish scope with confidence, or cannot trust its own tooling/administrative accounts.
-- Proactively: incident response readiness assessments, compromise assessments (am I already breached?), tabletop exercises, and crisis playbook development.
-- Post-incident: converting DART's findings into a hardening roadmap — typically the [[Rapid Modernization Plan (RaMP)]] and [[Securing Privileged Access]] work.
-
----
+- Suspected or confirmed human-operated ransomware, or a compromised identity plane (domain controllers, Entra Connect, AD FS, Global Administrators).
+- The attack or affected technology exceeds available expertise.
+- Proactively: incident response planning, assessments and simulations.
 
 ## When NOT to Use
 
-- For routine alert triage or day-to-day investigations — that's the internal SOC ([[Security Operations]]) with [[Microsoft Defender XDR]] and [[Microsoft Sentinel]]; escalating everything externally destroys the SOC's own capability.
-- As a substitute for having an internal IR plan, an on-call rota, and defined escalation criteria — DART augments a functioning process, it doesn't replace one.
-- As a compliance/audit deliverable — a DART engagement is an incident service, not an attestation.
-- To design routine automation — automated containment belongs to [[Playbooks and Automation Rules|playbooks and automation rules]] and Defender XDR's attack disruption.
+- Routine alert triage → internal SOC with [[Microsoft Defender XDR]] and [[Microsoft Sentinel]] ([[Security Operations]]).
+- Automated containment → [[Playbooks and Automation Rules]] and Defender XDR attack disruption.
+- Instead of having your own response plan. It adds to one.
+- Vulnerabilities in Microsoft products → MSRC.
 
 ---
 
-## Architecture
+## Ransomware Approach: Three Key Steps
 
-```mermaid
-flowchart TD
-    MSIR["Microsoft Incident Response"] --> DART["DART<br/>Detection and Response Team<br/>(investigate, scope, contain, evict)"]
-    MSIR --> CRSP["CRSP<br/>Compromise Recovery Security Practice<br/>(rebuild and harden the identity plane)"]
+| Step | Goal | Key questions |
+| --- | --- | --- |
+| **1. Assess the current situation** | Understand the scope | How was it found? When? Which logs exist? Is the attacker still active? |
+| **2. Identify the affected line-of-business apps** | Get systems back online | Does the app need an identity? Are there tested backups of app, configuration and data? |
+| **3. Determine the compromise recovery process** | Remove the attacker from the environment | Is the control plane (typically AD DS) compromised? |
 
-    MSIR --> React["Reactive services<br/>active breach response"]
-    MSIR --> Pro["Proactive services<br/>IR readiness assessment,<br/>compromise assessment,<br/>tabletop exercises, playbooks"]
-
-    Entry["How it's engaged"] --> R1["Microsoft Incident Response retainer<br/>(pre-negotiated — fastest)"]
-    Entry --> R2["Microsoft Unified support"]
-    Entry --> R3["Ad-hoc engagement during a crisis<br/>(slowest — procurement under duress)"]
+```
+Assess scope → identify affected LOB apps → determine compromise recovery
 ```
 
-**DART's ransomware investigation sequence** — the shape the exam expects:
-
-| Step | What it establishes |
-| --- | --- |
-| 1. Assess the current situation | What happened, when, which systems, is the attacker still active, what is the extent of encryption/exfiltration. |
-| 2. Identify affected line-of-business applications | Which business processes are actually down, so recovery is sequenced by business impact rather than by server list. |
-| 3. Determine the compromise recovery process | Whether to clean or rebuild, in what order, and what must be hardened *before* systems return to service. |
-
-Recovery then runs as tactical containment/eviction → restore in the priority order from [[Ransomware Resiliency and BCDR]] (identity first) → strategic hardening.
-
 ---
 
-## DART's Recurring Recommendations
+## Containment and Hardening
 
-Patterns that show up across DART engagements and Microsoft's ransomware guidance — high-value because they double as exam answers:
+> [!TIP]
+> - **Isolate, don't switch off.** Turning a machine off destroys evidence in memory.
+> - **Reset `krbtgt` twice.** The account remembers its previous password, so one reset leaves forged tickets working.
 
-- **Assume the identity plane is fully compromised** in a domain-wide incident. Tier 0 assets are rebuilt, not cleaned; the `krbtgt` account is rotated (twice, allowing for replication) to invalidate golden tickets.
-- **Do not pay the ransom** — payment is not a recovery strategy and does not reliably restore data or prevent leak/repeat extortion.
-- **Protect and verify backups first**, before eviction — attackers target backups precisely to remove the alternative to paying ([[Resource Guard]], immutability).
-- **Deploy EDR broadly before eviction**, not after — evicting an attacker without visibility invites immediate re-entry.
-- **Enforce MFA and eliminate legacy authentication** as part of containment, not as a later project.
-- **Treat Entra Connect servers and administrative workstations as Tier 0**, since they are routine pivot points into cloud identity.
-- **Pair eviction with a hardening roadmap** — otherwise the same initial access vector remains open.
+**During the incident (tactical)**
+
+- Disable privileged accounts, except a small number of admin accounts.
+- **Isolate compromised systems, but don't turn them off.**
+- Isolate at least one, ideally two, **known good domain controllers in every domain**.
+- **Reset `krbtgt` twice.** This clears old passwords from its history, which invalidates forged tickets.
+- Limit Domain Admin sign-in to domain controllers and privileged access workstations.
+- Check that every external-facing application, including VPN, requires MFA.
+- Patch, and apply attack surface reduction rules.
+
+**After the incident (strategic)**
+
+- Passwordless or MFA, starting with the highest-impact administrators.
+- Privileged access model for cloud and domain admins, and [[Windows LAPS|LAPS]] for local admin passwords ([[Securing Privileged Access]], [[Rapid Modernization Plan (RaMP)]]).
+- Test backups regularly and protect them against deletion and encryption ([[Resource Guard]], [[Recovery Services Vault]]).
+- Zero Trust for remote access ([[Global Secure Access]]).
+
+> `krbtgt` timing: the ransomware guidance says twice in rapid succession, to evict an attacker. The AD forest recovery guide says wait **10 hours** between resets. Both say **twice**.
 
 ---
 
@@ -92,14 +94,10 @@ Patterns that show up across DART engagements and Microsoft's ransomware guidanc
 
 ```mermaid
 flowchart TD
-    Q1["Active, business-wide compromise or<br/>identity-plane breach?"] -->|Yes| Q2["Is a retainer in place?"]
-    Q2 -->|Yes| Fast["Engage Microsoft Incident Response<br/>immediately under the retainer"]
-    Q2 -->|No| Slow["Engage via Microsoft Unified / ad-hoc —<br/>expect procurement delay"]
-    Q1 -->|No| Q3["Uncertain whether a breach already exists?"]
-    Q3 -->|Yes| CA["Proactive compromise assessment"]
-    Q3 -->|No| Q4["Is the IR plan untested?"]
-    Q4 -->|Yes| TT["IR readiness assessment + tabletop exercise"]
-    Q4 -->|No| SOC["Handle internally in the SOC —<br/>Defender XDR + Sentinel + playbooks"]
+    Q1["Identity plane or business-wide compromise?"] -->|Yes| MSIR["Engage Microsoft Incident Response"]
+    Q1 -->|No| Q2["Exceeds the SOC's expertise,<br/>or SOC tooling can't be trusted?"]
+    Q2 -->|Yes| MSIR
+    Q2 -->|No| SOC["Handle in the SOC:<br/>Defender XDR + Sentinel + playbooks"]
 ```
 
 ---
@@ -108,62 +106,48 @@ flowchart TD
 
 | Compare | Difference |
 | --- | --- |
-| **DART vs. MSRC** | DART/Microsoft Incident Response responds to **a customer's** compromise. The Microsoft Security Response Center (MSRC) handles vulnerabilities in **Microsoft's own products** and coordinates disclosure/patches. Unrelated functions, easily confused acronyms. |
-| **DART vs. CRSP** | Both sit under Microsoft Incident Response: DART investigates and evicts; CRSP rebuilds and hardens the identity plane afterwards. Investigation vs. compromise recovery. |
-| **Microsoft Incident Response vs. the internal SOC** | The SOC runs continuous detection and routine response ([[Security Operations]]). Microsoft IR is a surge capability for incidents beyond internal scope or trust — not a replacement for the SOC. |
-| **Reactive vs. proactive engagement** | Reactive = active breach. Proactive = readiness assessments, compromise assessments, tabletops, playbook development — bought *before* an incident. |
-| **IR retainer vs. ad-hoc engagement** | A retainer pre-negotiates contract, scope, and contacts so response begins in hours; ad-hoc engagement puts procurement on the critical path during the crisis. |
-| **[[Playbooks and Automation Rules\|IR playbook]] vs. Sentinel playbook** | Microsoft's IR playbooks (phishing, password spray, app consent grant) are **documented human procedures**. A Sentinel playbook is an automated [[Logic Apps]] workflow. Same word, entirely different artifact. |
+| **Microsoft Incident Response vs. MSRC** | Responds to **a customer's** compromise vs. handles vulnerabilities in **Microsoft's own products**. |
+| **Microsoft Incident Response vs. internal SOC** | Surge expertise for major incidents vs. continuous detection and routine response. |
+| **Microsoft Incident Response vs. Defender Experts MDR** | Major incident response vs. ongoing managed detection and response. |
+| **[[Playbooks and Automation Rules\|IR playbook]] vs. Sentinel playbook** | Written procedure for people vs. automated [[Logic Apps]] workflow. |
 
 ---
 
-## AZ-500 Review
+## AZ-500 Overlap
 
-Not covered by AZ-500, which stops at configuring detection and response tooling. Knowing *when to escalate outside the organization*, how Microsoft's IR practice is structured, and how its guidance shapes recovery sequencing is entirely SC-100 territory.
+AZ-500 stops at configuring detection and response tools. When to escalate outside the organization is new.
 
----
+## What's New in SC-100
 
-## What's New for SC-100
-
-- Treat "when do we engage Microsoft's incident response resources" as a **documented escalation criterion in the security strategy**, not an ad-hoc judgment call during a crisis.
-- Recognize the retainer as a pre-incident architectural decision with a measurable effect on time-to-response.
-- Know DART's three-step ransomware approach and the tactical-then-strategic split — the exam frames incident response as sequencing, not tooling.
-- Use DART/Microsoft IR published guidance as a source of security best practices in a recommended strategy, alongside [[Microsoft Cybersecurity Reference Architectures (MCRA)|MCRA]], [[Zero Trust]], and [[Microsoft Cloud Security Benchmark (MCSB)|MCSB]] — IR playbooks are one of the guidance sets [[Security Adoption Framework (SAF)|SAF]] integrates.
+- Put "when do we engage external responders" into the security strategy.
+- Know the three-step ransomware approach, and the split between containment and hardening.
 
 ---
 
 ## Exam Tips
 
-- "Widespread human-operated ransomware, internal team cannot determine scope" → engage **Microsoft Incident Response / DART**, and prioritize identity recovery first.
-- "Reduce the time to engage external IR expertise during a breach" → an **IR retainer** purchased in advance, not a faster procurement process.
-- "Determine whether an undetected compromise already exists" → **proactive compromise assessment**, not a vulnerability scan and not a penetration test.
-- MSRC is the wrong answer to any customer-breach scenario — it handles Microsoft product vulnerabilities.
-- Answers that restore systems without hardening the initial access vector are incomplete — DART's guidance always pairs recovery with hardening.
-- "Recovery order after a domain-wide compromise" → identity systems first (see [[Ransomware Resiliency and BCDR]]), and rebuild Tier 0 rather than clean it.
-
----
+- "Widespread ransomware, internal team can't determine scope" → **Microsoft Incident Response (DART)**.
+- "First step of the ransomware investigation" → **assess the current situation**, not restore.
+- "Contain infected machines" → **isolate**, don't power off.
+- "Invalidate forged Kerberos tickets" → reset **`krbtgt` twice**.
+- MSRC is the wrong answer to any customer-breach scenario.
+- Restoring without closing the entry point is incomplete.
 
 ## Common Exam Confusion
 
-- **DART vs. MSRC** — customer incident response vs. Microsoft product vulnerability response.
-- **DART vs. CRSP** — investigate/evict vs. rebuild/harden, both under Microsoft Incident Response.
-- **IR playbook (procedure) vs. Sentinel playbook (Logic App)** — see [[Playbooks and Automation Rules]].
-- **Microsoft Incident Response vs. Microsoft Unified** — Unified is the *support contract* through which services including IR are delivered; it isn't the IR team.
-- **Proactive compromise assessment vs. penetration test** — "are we already breached?" vs. "can we be breached?"
+- **DART vs. MSRC**: customer incidents vs. Microsoft product vulnerabilities.
+- **DART and CRSP**: two former names for what is now one team.
+- **IR playbook vs. Sentinel playbook**: document vs. automation.
 
 ---
 
 ## Keywords
 
-- DART (Detection and Response Team), Microsoft Incident Response
-- CRSP (Compromise Recovery Security Practice)
-- Reactive vs. proactive IR services
-- Incident response retainer, Microsoft Unified
-- Compromise assessment, IR readiness assessment, tabletop exercise
-- Assess the situation → identify affected LOB apps → determine compromise recovery
-- Tactical containment vs. strategic hardening
-- Tier 0 rebuild, krbtgt rotation (twice), golden ticket
-- Do not pay the ransom
+- DART, CRSP, Microsoft Incident Response, Defender Experts Cybersecurity Incident Response
+- Assess the situation, affected line-of-business apps, compromise recovery
+- Isolate but don't turn off, known good domain controller
+- `krbtgt` reset twice, golden ticket
+- Tactical containment vs. post-incident hardening
 - Human-operated ransomware
 
 ---
@@ -187,14 +171,9 @@ Not covered by AZ-500, which stops at configuring detection and response tooling
 
 ## References
 
+- [Microsoft Incident Response ransomware approach and best practices](https://learn.microsoft.com/en-us/security/ransomware/incident-response-playbook-dart-ransomware-approach) — Microsoft Learn
+- [Detect and respond to ransomware in Azure](https://learn.microsoft.com/en-us/azure/security/fundamentals/ransomware-detect-respond) — Microsoft Learn
+- [Reset the krbtgt password](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password) — Microsoft Learn
 - [Microsoft Incident Response](https://www.microsoft.com/en-us/security/business/microsoft-incident-response) — Microsoft
-- [DART ransomware approach and best practices](https://learn.microsoft.com/en-us/security/ransomware/dart-ransomware-approach) — Microsoft Learn
 - [Human-operated ransomware](https://learn.microsoft.com/en-us/security/ransomware/human-operated-ransomware) — Microsoft Learn
-- [Incident response playbooks](https://learn.microsoft.com/en-us/security/operations/incident-response-playbooks) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-The DART name has been folded into the **Microsoft Incident Response** brand, and the split of services between DART, CRSP, Microsoft Unified, and retainer offerings has been repackaged more than once. Exam items may still use "DART" as the primary term. Re-verify current branding and the reactive/proactive service list against Microsoft's incident response page close to exam date.

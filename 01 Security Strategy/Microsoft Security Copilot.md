@@ -6,13 +6,18 @@ domain:
   - ops-identity-compliance
 aliases:
   - Security Copilot
-status: needs-verification
 ---
 # Microsoft Security Copilot
 
+> [!IMPORTANT]
+> - **An AI helper for the security team**: it summarizes incidents, writes queries and explains scripts.
+> - **Security Copilot = for the SOC. Microsoft 365 Copilot = for office work.**
+> - **It's paid for in compute units (SCUs).** Plan capacity first, or the cost surprises you. Microsoft 365 E5 includes some.
+> - **Must do exactly the same steps every time → playbook, not AI.**
+
 ## Purpose
 
-Generative-AI assistant for the SOC — natural-language investigation, incident summarization, and (increasingly) autonomous agents — embedded directly in Defender XDR, Sentinel, Entra, Intune, Purview, and Defender for Cloud, plus a standalone portal; billed as provisioned capacity (Security Compute Units), not per-seat.
+Generative-AI assistant for the SOC — natural-language investigation, incident summarization, and (increasingly) autonomous agents — embedded directly in Defender XDR, Sentinel, Entra, Intune, Purview, and Defender for Cloud, plus a standalone portal; paid for in Security Compute Units (SCUs), not per seat. Microsoft 365 E5 and E7 include a monthly SCU allowance.
 
 ---
 
@@ -22,13 +27,13 @@ Generative-AI assistant for the SOC — natural-language investigation, incident
 - Runs within existing RBAC and tenant boundaries: a user only sees what their existing role already permits across the underlying product, so adding Security Copilot doesn't grant new access — closing the same "does AI expand the blast radius" question architects ask about Microsoft 365 Copilot, but answered oppositely (see Comparison).
 - Consumption-based Security Compute Unit (SCU) billing decouples cost from headcount — pay for provisioned throughput, not per-analyst seats, which matters when only a subset of the SOC needs AI-assisted triage at any moment.
 - Promptbooks turn a senior analyst's investigation pattern into a repeatable, shareable sequence — institutional knowledge encoded once, reused by junior analysts without a training cycle.
-- **Agents** (Phishing Triage, Conditional Access Optimization, Purview Data Security, Vulnerability Remediation, Threat Intelligence Briefing) extend Security Copilot from "answer my question" to "monitor and act with configurable autonomy" — the architectural shift from assistant to semi-autonomous SOC operator.
+- **Agents** (see Agents below) extend Security Copilot from "answer my question" to "monitor and act with configurable autonomy" — the architectural shift from assistant to semi-autonomous SOC operator.
 
 ---
 
 ## Standalone vs. Embedded Experiences
 
-- **Embedded** — a scoped Security Copilot experience surfaced directly inside [[Microsoft Defender XDR]] (incident summarization, guided response, script/file deobfuscation, device timeline), [[Microsoft Sentinel]] (natural-language-to-KQL, incident investigation), [[Entra ID]] (identity/Conditional Access investigation), [[Intune]] (device policy troubleshooting), [[Purview]] (DSPM triage agents), and [[Microsoft Defender for Cloud]] (posture/recommendation summarization). No separate login — same workflow the analyst is already in.
+- **Embedded** — a scoped Security Copilot experience surfaced directly inside [[Microsoft Defender XDR]] (incident summarization, guided response, script/file deobfuscation, device timeline), [[Microsoft Sentinel]] (natural-language-to-KQL, incident investigation), [[Entra ID]] (identity/Conditional Access investigation), [[Intune]] (device policy troubleshooting), [[Purview]] (DLP and insider risk triage agents), and [[Microsoft Defender for Cloud]] (posture/recommendation summarization). No separate login — same workflow the analyst is already in.
 - **Standalone** — a dedicated Security Copilot portal for building custom prompts and promptbooks, running cross-product investigations, and reviewing session history that spans multiple embedded surfaces.
 - Both draw from the same provisioned SCU capacity and the same plugin/skill architecture — the split is *where* the analyst interacts with it, not two separate products.
 
@@ -36,7 +41,18 @@ Generative-AI assistant for the SOC — natural-language investigation, incident
 
 ## Agents
 
-- Pre-built, Microsoft-authored agents that run with a defined scope and permission set, not a general-purpose chat session — e.g., **Phishing Triage agent** (Defender XDR), **Alert Triage agents for Purview DSPM**, **Conditional Access Optimization agent** (Entra), **Vulnerability Remediation agent**, **Threat Intelligence Briefing agent**.
+- Pre-built agents with a defined scope and permission set, not a general chat session. They use SCUs like any other feature; no extra license.
+
+| Agent | Where | Does |
+| --- | --- | --- |
+| **Phishing Triage**, now extended as **Security Alert Triage** | [[Microsoft Defender XDR\|Defender]] | Classifies user-reported phishing; wider identity and cloud alerts are in preview |
+| **Conditional Access Optimization** | [[Entra ID\|Entra]] | Finds policy gaps and overlaps, suggests one-click fixes |
+| **Vulnerability Remediation** | [[Intune]] | Prioritizes vulnerabilities using Defender data. Doesn't apply patches itself. |
+| **Triage agents** for DLP and for [[Insider Risk Management]] | [[Purview]] | Rank alerts by risk |
+| **Posture agent** (DSPM) | [[Purview]] | Finds sensitive data by natural-language search |
+| **Threat Intelligence Briefing** | Standalone portal, Defender | Organization-specific threat reports |
+
+- **Identity**: an agent runs with its own [[Microsoft Entra Agent ID|Entra agent identity]] (least privilege, Microsoft-built agents) or with a connected user account, whose access it inherits.
 - Configurable autonomy — an agent can be scoped to act automatically on high-confidence findings or require analyst approval before acting, the same human-in-the-loop dial as [[Microsoft Defender XDR|Defender XDR's AIR automation levels]].
 - Distinct from a [[Microsoft Sentinel|Sentinel]] SOAR playbook: an agent reasons over natural-language context and unstructured signal to decide *what* to do; a playbook executes a deterministic, pre-defined action sequence once triggered. See Comparison.
 
@@ -44,7 +60,12 @@ Generative-AI assistant for the SOC — natural-language investigation, incident
 
 ## Licensing and Capacity
 
-- Billed via **Security Compute Units (SCUs)** — provisioned capacity purchased in units and billed hourly for as long as it's provisioned, independent of actual usage (the same provisioned-throughput pattern architects should recognize from other Azure services) — not a per-user license.
+| Capacity model | Who | How it works |
+| --- | --- | --- |
+| **Provisioned** | Without E5/E7 | Minimum 1 SCU, billed **per hour whether used or not**. Unused SCUs expire each hour. |
+| **Overage** | Add-on to provisioned | Billed on use. Set a cap or leave unlimited. For spikes. |
+| **Inclusion** | **Microsoft 365 E5 / E7** | **400 SCUs per month per 1,000 users**, up to 10,000. Set up automatically, no hourly bill, no rollover. Phased rollout since November 2025. |
+
 - Capacity is managed at the **workspace** level; an admin provisions SCUs, assigns RBAC (who can use vs. who can manage plugins/capacity), and can scale capacity up or down as SOC demand changes.
 - Standing up Security Copilot without planning SCU capacity ahead of a rollout is the concrete architecture mistake the exam tests — uncontrolled cost (capacity billed regardless of idle time) and uncontrolled access (no workspace RBAC) both follow from skipping this step.
 
@@ -55,7 +76,7 @@ Generative-AI assistant for the SOC — natural-language investigation, incident
 - Reducing SOC mean-time-to-triage on Defender XDR/Sentinel incidents via natural-language investigation and auto-generated incident summaries.
 - Lowering the KQL skill bar for junior analysts — natural-language-to-KQL query generation inside Sentinel.
 - Standardizing a senior analyst's investigation pattern into a reusable promptbook other analysts can run.
-- Offloading well-scoped, repetitive triage (phishing submissions, DSPM data-risk alerts, Conditional Access policy gaps) to an agent with a human-approval gate, freeing analyst time for novel investigation.
+- Offloading well-scoped, repetitive triage (phishing submissions, DLP and insider risk alerts, Conditional Access policy gaps) to an agent with a human-approval gate, freeing analyst time for novel investigation.
 - Producing audience-ready incident summaries or exposure reports without an analyst manually authoring them each time.
 
 ---
@@ -65,7 +86,7 @@ Generative-AI assistant for the SOC — natural-language investigation, incident
 - As a substitute for a workspace capacity/RBAC plan — provisioning SCUs without a plan produces uncontrolled cost and access sprawl (see Licensing and Capacity).
 - As a deterministic, guaranteed-outcome automation mechanism — for that, use a Sentinel SOAR playbook or Defender XDR's AIR/Attack Disruption; Security Copilot and its agents reason probabilistically and should carry a defined confidence/approval threshold, not be trusted unsupervised for hard, compliance-mandated actions.
 - Confusing it with Microsoft 365 Copilot to "cover AI adoption" in one line item — they're different products, different billing models, different risk profiles (see Comparison).
-- Expecting free or unlimited usage — SCU capacity is a real, hourly cost that must be sized and monitored like any other provisioned Azure resource.
+- Expecting unlimited usage. Provisioned SCUs are an hourly cost, and the E5/E7 allowance is capped each month.
 
 ---
 
@@ -80,13 +101,13 @@ flowchart TD
     Embedded --> Sent["Sentinel:<br/>NL-to-KQL, investigation"]
     Embedded --> EntraE["Entra:<br/>identity/CA investigation"]
     Embedded --> IntuneE["Intune:<br/>device policy troubleshooting"]
-    Embedded --> PurviewE["Purview:<br/>DSPM triage agents"]
+    Embedded --> PurviewE["Purview:<br/>DLP and insider risk triage agents"]
     Embedded --> DfCE["Defender for Cloud:<br/>posture summarization"]
 
     Standalone --> Prompt["Custom prompts + promptbooks"]
     Standalone --> Cross["Cross-product investigation<br/>+ session history"]
 
-    Workspace --> Agents["Agents<br/>(Phishing Triage, CA Optimization,<br/>Purview DSPM, Vuln Remediation,<br/>Threat Intel Briefing)"]
+    Workspace --> Agents["Agents<br/>(Phishing Triage, CA Optimization,<br/>Purview triage, Vuln Remediation,<br/>Threat Intel Briefing)"]
     Agents -->|configurable autonomy| Approval["Auto-act on high confidence<br/>OR analyst approval gate"]
 ```
 
@@ -128,7 +149,7 @@ Not covered at all — Security Copilot didn't exist as a GA product during AZ-5
 
 - Know Security Copilot as a **capacity-billed (SCU), embedded-first** capability — not a per-seat license and not a standalone product most SOCs would license in isolation.
 - Distinguish embedded vs. standalone experiences, and know both draw from the same workspace capacity — a common exam framing is "where does the analyst do X," testing whether you know which surface a given task lives on.
-- Recognize **agents** as the newest architectural layer — a step beyond conversational Q&A toward semi-autonomous, approval-gated action — and know the named examples (Phishing Triage, Conditional Access Optimization, Purview DSPM triage, Vulnerability Remediation, Threat Intelligence Briefing).
+- Recognize **agents** as the newest architectural layer — a step beyond conversational Q&A toward semi-autonomous, approval-gated action — and know the named examples (Phishing Triage, Conditional Access Optimization, Purview triage (DLP, insider risk), Vulnerability Remediation, Threat Intelligence Briefing).
 - Tie workspace planning (SCU sizing, RBAC) to cost/access governance — the exam's "what goes wrong if you skip planning" angle, same pattern as any provisioned-capacity Azure resource.
 - Understand Security Copilot as the "AI as a defense capability" half of [[AI and Copilot Security Architecture]]'s two-directional AI framing — the other half being AI as a workload to secure.
 
@@ -158,7 +179,7 @@ Not covered at all — Security Copilot didn't exist as a GA product during AZ-5
 - Microsoft Security Copilot, Security Compute Units (SCU)
 - Embedded vs. standalone Security Copilot experiences
 - Promptbooks, plugins/skills
-- Security Copilot agents: Phishing Triage, Conditional Access Optimization, Purview DSPM triage, Vulnerability Remediation, Threat Intelligence Briefing
+- Security Copilot agents: Phishing Triage, Conditional Access Optimization, Purview triage (DLP, insider risk), Vulnerability Remediation, Threat Intelligence Briefing
 - Workspace RBAC, capacity provisioning
 - Natural-language-to-KQL, incident summarization, guided response
 - Configurable autonomy, human-in-the-loop approval gate
@@ -187,11 +208,9 @@ Not covered at all — Security Copilot didn't exist as a GA product during AZ-5
 - [What is Microsoft Security Copilot?](https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot) — Microsoft Learn
 - [Microsoft Security Copilot agents](https://learn.microsoft.com/en-us/copilot/security/agents-overview) — Microsoft Learn
 - [Microsoft Security Copilot pricing and licensing](https://learn.microsoft.com/en-us/copilot/security/manage-usage) — Microsoft Learn
-- [Promptbooks in Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/promptbooks) — Microsoft Learn
+- [Promptbooks in Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/using-promptbooks) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Security Copilot's agent lineup (Phishing Triage, Conditional Access Optimization, Purview DSPM triage, Vulnerability Remediation, Threat Intelligence Briefing) and SCU pricing were expanding quickly as of writing (2026-08-11) — re-verify the current agent catalog, GA vs. preview status, and exact SCU pricing/billing mechanics close to exam date.
+- [Security Compute Units and capacity](https://learn.microsoft.com/en-us/copilot/security/security-compute-units-capacity) — Microsoft Learn
+- [Security Copilot for Microsoft 365 E5 and E7](https://learn.microsoft.com/en-us/copilot/security/security-copilot-inclusion) — Microsoft Learn
+- [Security Copilot agents in Purview](https://learn.microsoft.com/en-us/purview/copilot-in-purview-agents-overview) — Microsoft Learn
+- [Phishing Triage Agent](https://learn.microsoft.com/en-us/defender-xdr/phishing-triage-agent) — Microsoft Learn

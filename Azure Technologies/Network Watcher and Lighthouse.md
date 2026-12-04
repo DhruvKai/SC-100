@@ -5,7 +5,6 @@ type: cheat-sheet
 domain:
   - infrastructure
   - ops-identity-compliance
-status: needs-verification
 ---
 
 # Network Watcher and Lighthouse
@@ -18,9 +17,12 @@ Auto-enabled per region the first time a VNet is created there (a `NetworkWatche
 
 - **VNet/NSG flow logs** — the actual log source; mechanics and the NSG→VNet flow log migration already covered in [[Azure Security Logging]], not repeated here. **Traffic Analytics** is the analytics layer built on top of flow logs, visualizing traffic patterns and surfacing anomalies.
 - **IP flow verify** — tests whether a specific packet (source/destination IP/port, protocol) would be allowed or denied by the NSG rules in effect, without generating real traffic — the fast answer to "is this NSG rule actually blocking my traffic."
+- **NSG diagnostics** — same question, but shows **every** NSG and [[Azure Virtual Network Manager]] rule the traffic passes through.
+- **Effective security rules** — lists all rules applied to a network interface, from both NIC and subnet NSGs.
 - **Next hop** — shows what the effective next hop is for traffic from a VM toward a given destination (useful for diagnosing an unexpected route table entry).
 - **Connection troubleshoot / Connection monitor** — one-time connectivity test vs. continuous, scheduled monitoring between a source and destination (VM, FQDN, URI) — troubleshoot is point-in-time, monitor is ongoing.
 - **Packet capture** — on-demand packet-level capture on a VM, triggerable manually or by an alert, for deep protocol-level troubleshooting.
+- **VPN troubleshoot** — diagnoses a [[VPN Gateway]] or its connections.
 - **Topology** — visualizes the resources and relationships within a VNet.
 
 ### Exam Notes
@@ -90,9 +92,3 @@ AZ-500 already covers using Network Watcher's individual tools (flow logs, IP fl
 
 - [Azure Network Watcher overview](https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview) — Microsoft Learn
 - [What is Azure Lighthouse?](https://learn.microsoft.com/en-us/azure/lighthouse/overview) — Microsoft Learn
-
----
-
-## Verification Flag
-
-Network Watcher's tool list has shifted before (some capabilities have been deprecated/consolidated); re-verify the current tool set against the live overview page close to exam date.

@@ -23,18 +23,41 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need which framework applies at all (Zero Trust/CAF/WAF/MCSB/MCRA/SAF/SFI/CASR)? | [[Frameworks Cheat Sheet]] |
 | Need the WAF Security pillar's 12-point checklist or its antipatterns/tradeoffs? | [[Azure Well-Architected Framework (WAF)]] |
 | Need common Zero Trust rollout mistakes to sanity-check a design against? | [[Zero Trust]] |
-| Need CAF's Govern methodology (policy MVP, Five Disciplines of Cloud Governance)? | [[Cloud Adoption Framework (CAF)]] |
+| Need CAF's Govern cycle (team → risks → policies → enforce → monitor)? | [[Cloud Adoption Framework (CAF)]] |
+| How many **Bastions** for these VNets? | Fewest VNets that cover all others by **direct** peering; ignore VM count — [[Azure Bastion]] |
+| How many **key vaults**? | Applications × environments × regions — [[Key Vault]] |
+| How many **subscriptions** for dev/test/prod? | Ideally one per application environment — [[Azure Landing Zones]] |
 | Need who owns what across on-prem/IaaS/PaaS/SaaS (or the AI-specific version)? | [[Shared Responsibility Model]] / [[AI and Copilot Security Architecture]] |
 | Need to evaluate or secure an OT/ICS/SCADA network? | [[OT and ICS Security]] |
 | Need to find internet-facing assets the org doesn't know it owns (shadow IT, subdomain takeover, post-M&A)? | [[External Attack Surface Management (EASM)]] |
 | Need to replace VPN or apply identity-aware control to network traffic? | [[Global Secure Access]] (concept: [[Identity as the Security Perimeter]]) |
+| Need to review a network design, or choose between SSE and Azure network controls? | Person → SSE, resource → Azure network controls — [[Evaluating Network Security and SSE Solutions]] |
+| Need to stop **foreign accounts** on our devices vs. **our accounts** in foreign tenants? | Tenant restrictions v2 vs. outbound cross-tenant settings — [[Evaluating Network Security and SSE Solutions]] |
+| Need to connect many branches and regions? | [[Azure Virtual WAN]] |
+| Need a private line to Azure, or to encrypt one? | [[Azure ExpressRoute]] + IPsec, or MACsec with ExpressRoute Direct |
+| Need network rules that application teams can't override? | Security admin rules — [[Azure Virtual Network Manager]] |
+| Need the same firewall policy in many hubs? | [[Azure Firewall Manager]] |
+| Need one boundary around many PaaS services, including outbound? | [[Network Security Perimeter]] |
+| Need users to **request** access that expires, or managers to **recertify** it? | Entitlement management / access reviews — [[Microsoft Entra ID Governance]] |
+| Need phishing-resistant sign-in for admins? | Authentication strength — [[Authentication Methods and Strengths]] |
+| Need an Azure resource to call another without a secret? | [[Managed Identities]] |
+| Need a different local admin password on every PC? | [[Windows LAPS]] |
+| Need LDAP or Kerberos in Azure without running domain controllers? | [[Microsoft Entra Domain Services]] |
+| Need to know which weakness leads to a critical asset? | Attack paths and choke points — [[Microsoft Security Exposure Management]] |
+| Need protection from phishing links and attachments? | [[Microsoft Defender for Office 365]] |
+| Need EDR on laptops and servers? | Plan 2 — [[Microsoft Defender for Endpoint]] |
+| Need to stop sensitive data leaving vs. spot a risky employee? | [[Purview Data Loss Prevention]] vs. [[Insider Risk Management]] |
+| Need to know who did what in Microsoft 365, and keep it for years? | [[Purview Audit]] |
+| Need to hide SQL rows, characters, or everything even from the DBA? | Row-level security / dynamic masking / Always Encrypted — [[Azure SQL Security]] |
+| Need storage nobody can change or delete? | Immutable storage — [[Azure Storage Security]] |
+| Need to read Cosmos DB items without account keys? | Data plane RBAC — [[Azure Cosmos DB Security]] |
 | Need to give partners, other tenants or customers access to your apps? | [[External Identities (B2B and B2C)]] |
 | Need to control which programs/scripts can run on Windows? | [[App Control for Business and AppLocker]] |
 | Need a model for privileged access / to replace the AD tier model? | Enterprise Access Model — [[Privileged Access Tier Models]] |
 | Need on-prem AD users in Entra ID (hybrid identity)? | [[Entra Connect and Cloud Sync]] |
 | Need to manage Android devices? | [[Android Enterprise]] (via [[Intune]]) |
 | Need to back up Azure VMs / on-prem servers, or make backups ransomware-proof? | [[Recovery Services Vault]] |
-| Need to scope what an identity/workload can actually do (RBAC, managed identity, tenancy)? | [[Identity and Access Management (IAM)]] |
+| Need to scope what an identity/workload can actually do (RBAC, [[Managed Identities\|managed identity]], tenancy)? | [[Identity and Access Management (IAM)]] |
 | Need to reduce standing privilege (JIT, bundled access, over-provisioned permissions)? | [[Securing Privileged Access]] |
 | Need runtime protection for a running VM/container/database, not just config scoring? | [[Cloud Workload Protection (CWPP)]] |
 | Need to prioritize findings across posture + workload + data + permissions signals, or explain Defender for Cloud as a CNAPP? | [[CSPM and CWPP]] |
@@ -44,7 +67,8 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need to secure the pipeline itself (secrets, code, dependencies, IaC)? | [[DevOps Security]] |
 | Need to discover, classify, handle (DLP/retention), or encrypt organizational data? | [[Data Classification and Protection]] |
 | Need to translate a named regulation into technical/organizational controls, or respond to litigation/legal hold? | [[Compliance and Privacy]] |
-| Need to fulfill an individual's data access/erasure request, or detect privacy-specific risk (overexposure, cross-border transfer)? | [[Priva]] |
+| Need to detect privacy-specific risk (personal data overexposure, cross-border transfer)? | [[Priva]] Privacy Risk Management |
+| Need to fulfill an individual's data access/erasure request? | [[eDiscovery]] (older questions: [[Priva]] Subject Rights Requests, retired 9 May 2026) |
 | Need autonomous attack containment, verdict-based remediation, or cross-workload Defender admin delegation? | [[Microsoft Defender XDR]] |
 | Need to store/protect secrets, keys, or certificates (including HSM-backed)? | [[Key Vault]] |
 | Need to discover shadow SaaS usage or control an app's session in real time? | [[SaaS Application Discovery and Control]] |
@@ -65,8 +89,8 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need App Service-specific hardening (Easy Auth, deployment slots) beyond generic PaaS network controls? | [[Securing IaaS and PaaS Services]] |
 | Need to know which Microsoft 365 SKU or add-on a required control needs (E3 vs. E5 vs. E5 Security/Compliance)? | [[Microsoft 365 Licensing]] |
 | Need to stop a single compromised backup admin from deleting backups or disabling soft delete? | [[Resource Guard]] (Multi-User Authorization) |
-| Need external incident response expertise, a compromise assessment, or an IR retainer? | [[Microsoft Incident Response (DART)]] |
-| Need to know where to *start* with Zero Trust — a prioritized backlog with named owners? | [[Rapid Modernization Plan (RaMP)]] |
+| Need external incident response expertise beyond the internal SOC? | [[Microsoft Incident Response (DART)]] |
+| Need ordered quick wins: admin accounts first, or a rapid plan for user access, data governance and security operations? | [[Rapid Modernization Plan (RaMP)]] |
 | Need to automate SOC response — and to pick between an automation rule, a playbook, and native XDR response? | [[Playbooks and Automation Rules]] |
 | Need to specify security requirements for on-prem AD DS or reduce its attack surface? | [[Securing Active Directory Domain Services (AD DS)]] |
 | Need to explain how a Secure Score is calculated, or turn a score target into a remediation plan? | [[Secure Score Mechanics]] |
@@ -129,7 +153,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Continuous export at resource-group level, to Logic Apps, or cross-tenant? | **Defender for Cloud REST API** — [[Defender for Cloud REST API]] |
 | Which MCSB control is "protect identity and authentication systems"? | **IM-2**: restrict privileged roles, strong auth for privileged access, audit high-risk activity — [[Microsoft Cloud Security Benchmark (MCSB)]] |
 | Deploy Microsoft's updated security baseline across endpoints? | **Intune security baselines** (not OSA, a framework) — [[Intune]] |
-| BitLocker on Entra-joined Windows 11 VDI VMs, no agent, OS-level? | **Intune disk encryption policy** (not ConfigMgr, SSE or Defender for Storage) — [[Intune]] |
+| BitLocker on Entra-joined Windows 11 VDI VMs, no agent, OS-level? | **Intune disk encryption policy** (not ConfigMgr, SSE or [[Azure Storage Security\|Defender for Storage]]) — [[Intune]] |
 | IoT Hub firewall ports? | **MQTT 8883, AMQP 5671, anything over WebSockets/HTTPS 443** — [[IoT Device Authentication and Transport Security]] |
 | Manage client data on mobile devices? | **Conditional Access + app protection policies** (not UEBA) — [[Securing Server and Client Endpoints]] |
 | Moving APIs to Azure Functions: what do you get automatically? | **No infrastructure to manage + pay per execution.** Not HSM secrets (Key Vault), not hardened containers, not CDN — [[Azure Functions]] |
@@ -153,7 +177,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Sentinel: visualize / automate response / Python-ML hunting? | **Workbook / playbook / notebook** — [[Sentinel Workbooks, Playbooks and Notebooks]] |
 | Discover sensitive data, label it, stop it leaking, retain it, prove compliance? | **Purview** (data). Threats, attacks or app discovery → Defender, never Purview — [[Purview]] |
 | "Discovery + threat behaviour analysis" of cloud apps? | **Defender for Cloud Apps** (Cloud Discovery + anomaly detection), NOT Purview — [[SaaS Application Discovery and Control]] |
-| Departing employee stealing data vs. compromised account in a cloud app? | **Purview Insider Risk Management** vs. **Defender for Cloud Apps anomaly detection** — [[Purview]] |
+| Departing employee stealing data vs. compromised account in a cloud app? | **Purview [[Insider Risk Management]]** vs. **Defender for Cloud Apps anomaly detection** — [[Purview]] |
 | Global routing for a non-HTTP (TCP/UDP) app, or DNS-based failover across regions/on-prem? | **Traffic Manager** (Priority = DR, Performance = latency, Geographic = sovereignty) — [[Azure Traffic Manager]] |
 | Global HTTP(S) app needing WAF / TLS offload / caching? | **Front Door**, not Traffic Manager (DNS only, no data path) — [[Front Door and Application Gateway]] |
 | Model to stop lower-privileged systems controlling higher ones (cloud + on-prem + partners + APIs)? | **Enterprise Access Model** (not RaMP = roadmap, not Zero Trust = principles, not PIM = control) — [[Privileged Access Tier Models]] |
@@ -645,6 +669,19 @@ Benchmark of controls for Azure resources                        → MCSB
 ```
 
 → [[Privileged Access Tier Models]]
+
+### Entra ID Protection vs. Defender for Identity
+
+```
+Attack on ON-PREMISES AD (domain controllers, Kerberos, NTLM, lateral movement)
+  → Defender for Identity (sensors on DCs, alerts for the SOC)
+Risky CLOUD sign-in or leaked password (Entra ID)
+  → Entra ID Protection (risk score, needs P2)
+       Act on the risk: MFA, password change, block → Conditional Access
+Hybrid: both, joined in Defender XDR
+```
+
+→ [[Microsoft Defender for Identity]], [[Identity Protection]]
 
 ### Identity sync vs. External ID
 

@@ -12,7 +12,6 @@ aliases:
   - Webhook
   - Azure Monitor alerts
   - Alert processing rules
-status: needs-verification
 ---
 
 # Azure Monitor Alerts and Action Groups
@@ -52,15 +51,16 @@ flowchart LR
 | **Secure webhook** | Same, but authenticated with a **Microsoft Entra ID** token | Doesn't support basic auth. Use it when the endpoint must verify the caller. |
 | **Logic App** | Runs a Logic App workflow | Use when the target expects another schema (e.g. Teams). The Logic App reshapes the payload. |
 | **Azure Function** | Calls a function endpoint (key stored in the action) | Rotating the function key means re-creating the action |
-| **Automation runbook** | Runs an [[Azure Automation]] PowerShell/Python runbook | Learn: the only action type that supports **Private Link / network security perimeter** |
-| **Event Hub** | Publishes the alert to an [[Azure Event Hubs\|event hub]] stream | For a downstream consumer/SIEM |
+| **Automation runbook** | Runs an [[Azure Automation]] PowerShell/Python runbook | Authenticate with a [[Managed Identities\|managed identity]] |
+| **Event Hub** | Publishes the alert to an [[Azure Event Hubs\|event hub]] stream | For a downstream consumer/SIEM. The **only** action type that supports **Private Link / [[Network Security Perimeter\|network security perimeter]]** |
 | **ITSM** | Creates a ticket in a connected ITSM tool | ServiceNow etc. |
 
 ---
 
 ## Scope for SC-100
 
-- **Defender for Cloud security alerts don't use action groups.** Their automation is **workflow automation → Logic Apps** ([[Defender for Cloud Workflow Automation]]), and their notification is **email notifications** (security contacts) in environment settings.
+- **Defender for Cloud security alerts have their own automation path**: **workflow automation → Logic Apps** ([[Defender for Cloud Workflow Automation]]), and their notification is **email notifications** (security contacts) in environment settings.
+- Those alerts also appear in the **Activity Log** (Security category), so an Activity Log alert on them is possible. The documented answer is still workflow automation.
 - **Sentinel incidents** use **automation rules → playbooks** ([[Playbooks and Automation Rules]]), not action groups.
 - Action groups belong to **Azure Monitor alerts**: platform/operational signals, Activity Log alerts (e.g. "alert when someone deletes a Key Vault or changes an NSG"), service health, and log search alerts on a Log Analytics workspace.
 
@@ -152,10 +152,3 @@ AZ-500 covers creating alert rules, action groups and Activity Log alerts for se
 - [Action groups](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups) — Microsoft Learn
 - [Alert processing rules](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-processing-rules) — Microsoft Learn
 - [Common alert schema](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-common-schema) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- "Automation runbook is the only action type that supports Private Link / network security perimeter" comes from a search summary of the Action groups page, not a full read. Re-check it on the live page.
-- "Defender for Cloud security alerts don't use action groups" reflects the documented automation path (workflow automation + email notifications). Security alerts also land in the Activity Log, so an Activity Log alert on them may be possible. Confirm before treating it as absolute.

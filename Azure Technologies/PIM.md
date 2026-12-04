@@ -7,14 +7,19 @@ domain:
 aliases:
   - Privileged Identity Management
   - Microsoft Entra PIM
-status: needs-verification
 ---
 
 # Microsoft Entra Privileged Identity Management (PIM)
 
+> [!IMPORTANT]
+> - **PIM makes admin rights temporary.** You're allowed to be an admin, but only after you ask, and only for a few hours.
+> - **Eligible = must activate first. Active = already on.** Make almost everything eligible.
+> - Keep permanent active roles for **emergency access accounts** only.
+> - Needs **Entra ID P2** or [[Microsoft Entra ID Governance|Entra ID Governance]].
+
 ## Purpose
 
-Time-based and approval-based just-in-time (JIT) role activation for Entra ID roles, Azure RBAC roles, and group membership — requires **Microsoft Entra ID P2** (see [[Entra ID]]). PIM's *architectural role* against entitlement management and CIEM is covered in [[Securing Privileged Access]]; this page is the mechanism itself, in full depth.
+Time-based and approval-based just-in-time (JIT) role activation for Entra ID roles, Azure RBAC roles, and group membership — requires **Microsoft Entra ID P2** or **Entra ID Governance** (see [[Entra ID]]). PIM's *architectural role* against entitlement management and CIEM is covered in [[Securing Privileged Access]]; this page is the mechanism itself, in full depth.
 
 ---
 
@@ -65,6 +70,9 @@ This distinction is precisely what the failed practice question tests:
 
 ## Role Settings (a.k.a. PIM Policies)
 
+> [!TIP]
+> MFA, justification, approval and ticket number are **separate switches**. You can require all of them at once.
+
 Configured per role by a **Privileged Role Administrator** (Entra admin center → **ID Governance → Privileged Identity Management → Microsoft Entra roles → Roles → [role] → Role settings**). Settings are entirely independent per role — configuring Global Administrator doesn't touch Exchange Administrator.
 
 ### Activation settings (apply only to eligible assignments, at activation time)
@@ -73,7 +81,7 @@ Configured per role by a **Privileged Role Administrator** (Entra admin center �
 | --- | --- |
 | **Activation maximum duration** | Slider, **1–24 hours** — how long an activated assignment stays active before it must be reactivated. |
 | **Require MFA on activation** | User must satisfy Entra multifactor authentication before activating. May be skipped if already satisfied via strong credentials or MFA earlier in the session. |
-| **Require Microsoft Entra Conditional Access authentication context on activation** (public preview) | Ties activation to a Conditional Access policy — e.g., require a specific Authentication Strength, an Intune-compliant device, or Terms of Use acceptance. Layer this with **Authentication Strengths** when you need re-authentication with a *different* method than the one used to sign in to the machine (e.g., signed in with Windows Hello, but activation forces passwordless Authenticator). A 10-minute reauthentication grace window applies across Entra roles, Azure resource roles, and PIM for Groups once satisfied once. |
+| **Require Microsoft Entra Conditional Access authentication context on activation** | Ties activation to a Conditional Access policy — e.g., require a specific Authentication Strength, an Intune-compliant device, or Terms of Use acceptance. Layer this with **Authentication Strengths** when you need re-authentication with a *different* method than the one used to sign in to the machine (e.g., signed in with Windows Hello, but activation forces passwordless Authenticator). A 10-minute reauthentication grace window applies across Entra roles, Azure resource roles, and PIM for Groups once satisfied once. |
 | **Require justification on activation** | Free-text business reason required to activate. |
 | **Require ticket information on activation** | A support ticket number field — informational only, **not validated against any ticketing system**. |
 | **Require approval to activate** | Gates activation behind a designated approver. Approvers need **no role themselves**. Select **at least one, recommended at least two**. **If none are configured, active Privileged Role Administrators/Global Administrators become the default approvers.** |
@@ -143,11 +151,15 @@ Privileged Role Administrator, Security Administrator, and Security Reader do **
 - **Users** — the normal case for both Entra roles and Azure roles.
 - **Groups** — for Entra roles, must be a **cloud-only, role-assignable group**; for Azure roles, any Entra security group works.
 - **Service principals** — **cannot** be assigned *eligible* for Entra roles, Azure roles, or PIM for Groups. They can only receive a **time-limited active** assignment.
+- **AI agents and agent identities** (preview, Microsoft 365 E7) — supported for Azure roles and groups, **not** for Entra roles. See [[Microsoft Entra Agent ID]].
 - Max **500 role-assignable groups** per Entra tenant.
 
 ---
 
 ## PIM for Groups
+
+> [!TIP]
+> **One activation, many roles.** Make group membership eligible, and the group carries all the access.
 
 - Solves a real productivity problem: a user eligible for 5–6 Entra roles individually has to activate each one separately; add tens/hundreds of Azure resource role assignments and it becomes unworkable.
 - Instead, put the group itself under PIM: grant the **group** permanent active access to multiple roles, and make the **user's membership/ownership of that group** the one thing that's eligible/JIT. One activation → access to everything the group grants.
@@ -252,7 +264,7 @@ AZ-500 already covers enabling PIM, assigning eligible roles, and basic activati
 - Require MFA / justification / ticket information / approval on activation
 - Require MFA / justification on active assignment (creation)
 - Allow permanent eligible/active assignment vs. expire after
-- Conditional Access authentication context on activation (preview), Authentication Strengths
+- Conditional Access authentication context on activation, Authentication Strengths
 - Emergency access ("break glass") accounts
 - Extend vs. renew
 - PIM for Groups, role-assignable group, SCIM provisioning trigger
@@ -282,9 +294,3 @@ AZ-500 already covers enabling PIM, assigning eligible roles, and basic activati
 - [Configure Microsoft Entra role settings in PIM](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings) — Microsoft Learn
 - [Plan a Privileged Identity Management deployment](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-deployment-plan) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Conditional Access authentication context on PIM activation is called out as **public preview** as of the source documentation — re-verify its GA status, and re-check the activation maximum duration bound (currently 1–24 hours) and the 1000-recipient notification cap, against Microsoft Learn close to exam date.

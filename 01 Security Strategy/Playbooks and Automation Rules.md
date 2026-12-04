@@ -12,6 +12,11 @@ aliases:
 
 # Playbooks and Automation Rules
 
+> [!IMPORTANT]
+> - **Automation rule = the dispatcher. Playbook = the worker.**
+> - Close, assign, tag or route an incident → **automation rule** (free). Reach another system, such as a firewall or ticketing tool → **playbook** (Logic Apps, billed).
+> - Built-in containment with nothing to build → **Defender XDR**.
+
 ## Purpose
 
 Distinguishes the three things "automation" means in a Microsoft SOC — [[Microsoft Sentinel]] **automation rules** (incident-level triage logic), **playbooks** ([[Logic Apps]] workflows that take action), and **built-in autonomous response** in [[Microsoft Defender XDR]] — plus the unrelated fourth meaning: an **incident response playbook** as a written human procedure.
@@ -85,7 +90,7 @@ flowchart TD
 | Typical actions | Change status/severity, assign owner, add tags/tasks, **run playbook** | Anything a Logic App connector can reach — Microsoft and third-party |
 | Scope control | Conditions on incident/entity properties; applies across many analytics rules; supports execution **order** and an **expiration date** | Scoped by whatever invokes it (automation rule, manual run) |
 | Cost | No additional charge | Billed as Logic Apps — per action/connector execution |
-| Identity | Runs as Sentinel's own automation identity | The Logic App authenticates via **managed identity** or a stored API connection ([[Identity and Access Management (IAM)]]) |
+| Identity | Runs as Sentinel's own automation identity | The Logic App authenticates via **[[Managed Identities\|managed identity]]** or a stored API connection ([[Identity and Access Management (IAM)]]) |
 | Permissions | Managed within Sentinel RBAC | Sentinel needs **Microsoft Sentinel Automation Contributor** on the playbook's resource group to run it |
 | Best at | Triage, routing, suppression, orchestration | Enrichment, notification, cross-system response |
 

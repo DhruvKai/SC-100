@@ -24,7 +24,7 @@ Fully managed message broker with **queues** (point-to-point) and **topics/subsc
 | --- | --- |
 | **Features** | FIFO **sessions**, **dead-letter queue**, **duplicate detection**, **transactions**, scheduled/deferred messages |
 | **Tiers** | Basic (queues only), Standard (topics), **Premium** (dedicated capacity, private endpoints, CMK, geo-replication/geo-DR) |
-| **Auth** | **Entra ID RBAC** (Data Sender / Data Receiver / Data Owner) + managed identity preferred; SAS keys can be **disabled** |
+| **Auth** | **Entra ID RBAC** (Data Sender / Data Receiver / Data Owner) + [[Managed Identities\|managed identity]] preferred; SAS keys can be **disabled** |
 | **Network** | Private endpoints and VNet integration: **Premium** tier |
 | **Encryption** | At rest by default; **CMK** needs Premium |
 

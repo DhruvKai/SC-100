@@ -9,12 +9,14 @@ aliases:
   - Secure Score calculation
   - Microsoft Secure Score
   - secure score scoring
-status: needs-verification
 ---
 
 # Secure Score Mechanics
 
-> **Finding this heavy?** Start with the simplified [[Secure Score Cheat Sheet]]: recommendations vs. score, which portal, common misconceptions. Come back here for the maths.
+> [!IMPORTANT]
+> - **The score is a percentage: points earned out of points possible.** Add more resources and it can drop, even if nothing got worse.
+> - **A resource earns points only when it passes everything in that control.**
+> - Finding this heavy? Start with the simplified [[Secure Score Cheat Sheet]]. Come back here for the maths.
 
 ## Purpose
 
@@ -58,7 +60,7 @@ Recommendations are grouped into **security controls**; each control carries a *
 Security control score = (Max score ÷ Total resources) × Healthy resources
 ```
 
-- The result is **rounded down** to the nearest integer.
+- Control scores are **decimals**, not whole numbers. Learn's own examples show 0.31 and 3.33 points.
 - A resource counts as **healthy for a control only when it passes every recommendation in that control** — partial remediation of one resource earns nothing, but remediating some resources earns proportional credit.
 - **Current score** for a subscription = sum of all achieved control scores.
 - **Secure Score percentage** = achieved points ÷ maximum possible points, expressed as a percentage.
@@ -66,10 +68,10 @@ Security control score = (Max score ÷ Total resources) × Healthy resources
 **Worked example** — control "Remediate vulnerabilities" (max 6 points), 20 in-scope resources, 12 healthy:
 
 ```
-(6 ÷ 20) × 12 = 3.6 → 3 points of 6
+(6 ÷ 20) × 12 = 3.6 of 6 points
 ```
 
-Fixing 3 more resources → `(6 ÷ 20) × 15 = 4.5 → 4 points`. Note the jump costs three resources for one point: **controls with many resources move slowly**, which is why picking a control with a small resource population is often the fastest legitimate gain.
+Fixing 3 more resources → `(6 ÷ 20) × 15 = 4.5`. Each healthy resource is worth `6 ÷ 20 = 0.3` points: **controls with many resources move slowly**, so a control with few resources is often the fastest legitimate gain.
 
 **Weighting** — the highest-value controls are the ones Microsoft considers most consequential:
 
@@ -77,9 +79,10 @@ Fixing 3 more resources → `(6 ÷ 20) × 15 = 4.5 → 4 points`. Note the jump 
 | --- | --- |
 | 10 | Enable MFA |
 | 8 | Secure management ports (JIT / no open RDP-SSH) |
-| 6 | Remediate vulnerabilities; apply system updates |
-| 4 | Encrypt data in transit; restrict unauthorized network access; enable auditing and logging |
-| 1–3 | Lower-impact hygiene controls |
+| 6 | Apply system updates; remediate vulnerabilities |
+| 4 | Remediate security configurations; manage access and permissions; encryption at rest; encrypt data in transit; restrict unauthorized network access |
+| 1–3 | Adaptive application control (3); DDoS protection (2); endpoint protection (2); auditing and logging (1) |
+| 0 | Enable enhanced security features (Defender plans); implement security best practices |
 
 **Multi-subscription and management group scores** are **resource-weighted, not averaged** — a 40-resource subscription pulls the combined score far harder than a 4-resource one. Averaging subscription percentages gives the wrong answer.
 
@@ -87,13 +90,15 @@ Fixing 3 more resources → `(6 ÷ 20) × 15 = 4.5 → 4 points`. Note the jump 
 
 - Only recommendations from the built-in **[[Microsoft Cloud Security Benchmark (MCSB)|MCSB]] initiative** contribute to Secure Score by default — see [[Azure Policy]] for why the initiative *is* the assessment engine.
 - **Preview recommendations do not affect the score** — they appear, flagged, and only start counting at GA (which is itself a common cause of an unexplained drop).
-- **Exempted** resources and **disabled** recommendations leave the calculation entirely — they change the denominator, so exempting unhealthy resources raises the score without changing risk.
+- **Exemptions come in two types.** *Mitigated* counts the resource as **healthy**. *Waiver* (risk accepted) **removes it** from the calculation. Either way the score can rise without the risk changing.
 - Recommendations from other regulatory standards or custom initiatives are reported separately and don't move the classic Secure Score.
+- Since **30 June 2026**, over 200 AWS and GCP recommendations also count, so multicloud scores may have shifted.
+- Each control is recalculated **every eight hours**. Recommendations update more often, so the counts can briefly disagree.
 - Enabling a paid Defender plan usually **surfaces new recommendations**, which can lower the score before it raises it.
 
 ### Classic vs. risk-based
 
-Defender for Cloud also exposes a newer, risk-based **Cloud Secure Score** in the Microsoft Defender portal, which weights findings by asset criticality and exploitability rather than by flat control weights and resource ratios. Same product, different prioritization logic — know both exist (see [[Security Scoring Dashboards]]).
+Defender for Cloud also exposes a newer, risk-based **Cloud Secure Score** in the Microsoft Defender portal, which weights findings by asset risk factors and criticality rather than by flat control weights. Learn calls them completely different models, so the two numbers aren't comparable — know both exist (see [[Security Scoring Dashboards]]).
 
 ---
 
@@ -107,7 +112,7 @@ Microsoft Secure Score % = achieved points ÷ total possible points
 
 - Points are awarded **fully or partially** — an action covering users, devices, or mailboxes gives credit proportional to coverage (MFA enforced for 60% of users ≈ 60% of that action's points).
 - Actions span **identity, devices, apps, and data** — sourced from [[Entra ID]], [[Microsoft Defender XDR|Defender for Office 365 / Endpoint / Identity / Cloud Apps]], [[Intune]], and [[Purview]]. Which products you own determines the **total possible** — the denominator, so licensing changes shift the percentage ([[Microsoft 365 Licensing]]).
-- The score **refreshes roughly every 24 hours**; remediation is not reflected instantly.
+- Points usually appear about **24 hours** after a change (Learn says 24–48 hours in places).
 - Includes **comparison benchmarks** against organizations of similar size/industry — the feature leadership usually asks about.
 
 ### Improvement action statuses
@@ -133,7 +138,7 @@ Recommendations currently span: [[Entra ID]], Exchange Online, [[Securing Micros
 
 Two separate permission models govern access to the Microsoft Secure Score in the Defender portal:
 
-- **Microsoft Defender Unified RBAC** (current, portal-only) — create a custom role with the **Exposure Management (read)** or **Exposure Management (manage)** permission, under the *Security posture* category, scoped to the **Microsoft Security Exposure Management** data source. Takes effect immediately on assignment; GraphAPI access (including Defender for Identity's own Secure Score) still requires the legacy Entra-role model below until Microsoft extends GraphAPI support.
+- **Microsoft Defender Unified RBAC** (current, portal-only) — create a custom role with the **Exposure Management (read)** or **Exposure Management (manage)** permission, under the *Security posture* category, scoped to the **[[Microsoft Security Exposure Management]]** data source. Takes effect immediately on assignment; GraphAPI access (including Defender for Identity's own Secure Score) still requires the legacy Entra-role model below until Microsoft extends GraphAPI support.
 - **Microsoft Entra global roles** (legacy, still fully supported) — if a user isn't assigned a Defender Unified RBAC custom role, their Entra role determines Secure Score access:
 
 | Access level | Roles |
@@ -152,7 +157,7 @@ flowchart TD
     subgraph DFC["Defender for Cloud Secure Score"]
         P["Azure Policy: MCSB initiative"] --> R["Recommendations<br/>(one per policy definition)"]
         R --> C["Security controls<br/>(each with a max point value)"]
-        C --> F["(Max ÷ total resources) × healthy resources<br/>rounded down"]
+        C --> F["(Max ÷ total resources) × healthy resources"]
         F --> SS["Current score → % of maximum<br/>(resource-weighted across subscriptions)"]
     end
 
@@ -191,7 +196,7 @@ flowchart TD
 | --- | --- |
 | **Defender for Cloud Secure Score vs. Microsoft Secure Score** | Control-weighted ratio over *resources* (Azure/multicloud config) vs. summed points over *improvement actions* (identity/device/app/M365). Same brand word, different math, different portal. |
 | **Control score vs. recommendation** | Points attach to the **control**, not the individual recommendation — remediating one recommendation in a control gives nothing unless the resource then passes all of that control's recommendations. |
-| **Exemption vs. remediation** | Remediation makes a resource healthy (numerator up). Exemption removes it from scope (denominator down). Both raise the score; only one reduces risk. |
+| **Exemption vs. remediation** | Remediation fixes the resource. Exemption counts it as healthy (mitigated) or drops it from scope (waiver). All can raise the score; only remediation is verified to reduce risk. |
 | **"Risk accepted" vs. "resolved through third party"** | Both are decisions not to use the Microsoft control. Risk accepted earns **no** points; resolved through third party / alternate mitigation earns **full** points on an unverified assertion. |
 | **Percentage vs. points** | The percentage is scale-free and comparable over time; raw points depend on how many controls are in scope. A percentage can fall while points rise (new controls entered scope). |
 | **Secure Score vs. Regulatory Compliance %** | Secure Score is benchmarked to MCSB by default; the compliance percentage maps the same underlying assessments to a named external standard ([[Security Posture Assessments]]). |
@@ -218,13 +223,13 @@ AZ-500 covers reading Secure Score, acting on recommendations, and exempting a r
 
 ## Exam Tips
 
-- The Defender for Cloud formula is `(max score ÷ total resources) × healthy resources`, rounded down — a scenario asking why remediating a few resources produced no score change is testing the rounding and the all-recommendations-per-control rule.
+- The Defender for Cloud formula is `(max score ÷ total resources) × healthy resources`. "We fixed one recommendation and the score didn't move" is testing the rule that a resource must pass **all** recommendations in the control.
 - Combined scores across subscriptions are **resource-weighted**, never an average of percentages.
 - **Preview recommendations don't count** toward the score; a score drop right after a preview feature went GA is expected behaviour, not a regression.
 - **Enable MFA** is the highest-weighted control (10 points) — "fastest single improvement" scenarios usually point there or to securing management ports (8).
 - Exempting resources raises the score **without** reducing risk — an answer choosing exemption to "improve posture" is a distractor unless the scenario justifies the exemption.
 - In Microsoft Secure Score, **"risk accepted" earns no points** while **"resolved through third party"/"alternate mitigation" earn full points** — a frequently tested asymmetry.
-- Microsoft Secure Score's **total possible points depend on licensed products** — buying more licenses can lower the percentage by adding actions.
+- Microsoft Secure Score's **total possible points depend on the products you own**: adding a product adds its actions and can lower the percentage. The plan or edition of that product doesn't change its list.
 - Microsoft Secure Score updates on roughly a **24-hour** cycle — "why hasn't the score changed yet" is usually this.
 - "Which role gives read/write access to Microsoft Secure Score?" → **Security Administrator, Exchange Administrator, or SharePoint Administrator** — not just Security Administrator. A scenario needing Secure Score write access *and* a workload-specific task (e.g., Exchange recipient management) is very likely testing whether you know Exchange Administrator already covers both, making it the least-privilege answer over Security Administrator or Global Administrator. Full role comparison in [[Microsoft Entra Built-in Roles]].
 
@@ -242,7 +247,7 @@ AZ-500 covers reading Secure Score, acting on recommendations, and exempting a r
 
 ## Keywords
 
-- `(Max score ÷ total resources) × healthy resources`, rounded down
+- `(Max score ÷ total resources) × healthy resources`
 - Security control, max score, healthy vs. unhealthy resources
 - Current score, maximum score, Secure Score percentage
 - Resource-weighted aggregation across subscriptions/management groups
@@ -285,9 +290,4 @@ AZ-500 covers reading Secure Score, acting on recommendations, and exempting a r
 - [Microsoft Secure Score](https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score) — Microsoft Learn
 - [Assess your security posture with Microsoft Secure Score](https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score-improvement-actions) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Control weightings, the exact set of scored controls, and the improvement-action status semantics (particularly whether "risk accepted" ever contributes points) have all been revised by Microsoft over time, and the risk-based Cloud Secure Score in the Defender portal uses a different, less-documented model. Re-verify the point values and status behaviour against the current Microsoft Learn scoring pages before relying on specific numbers in an exam answer.
+- [Exempt resources from recommendations](https://learn.microsoft.com/en-us/azure/defender-for-cloud/exempt-resource) — Microsoft Learn

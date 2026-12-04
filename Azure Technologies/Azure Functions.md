@@ -9,7 +9,6 @@ aliases:
   - Functions
   - Function App
   - Serverless
-status: needs-verification
 ---
 
 # Azure Functions
@@ -34,7 +33,7 @@ Serverless, event-driven compute. You deploy **code** (functions) triggered by H
 | Plan | Billing | Scale | Network isolation | Notes |
 | --- | --- | --- | --- | --- |
 | **Flex Consumption** | Per execution (+ optional always-ready) | Event-driven, fast | **VNet integration**, private endpoints | Microsoft's recommended serverless plan |
-| **Consumption** (classic) | **Per execution only**, scales to zero | Event-driven | Limited (no VNet integration) | Linux Consumption is being retired in favour of Flex |
+| **Consumption** (legacy) | **Per execution only**, scales to zero | Event-driven | Limited (no VNet integration) | **No private endpoints either.** Linux Consumption retires **30 September 2028**, so move to Flex |
 | **Premium** (Elastic Premium) | Always-on pre-warmed instances (**pay even when idle**) | Event-driven, no cold start | VNet integration, private endpoints | Supports **custom containers** |
 | **Dedicated** (App Service plan) | Fixed plan cost | Manual/autoscale | As App Service | Reuse existing App Service capacity. Supports containers. |
 | **Azure Container Apps** | Container Apps billing | KEDA-based | Container Apps environment | Functions packaged as **containers** |
@@ -49,11 +48,11 @@ Serverless, event-driven compute. You deploy **code** (functions) triggered by H
 | --- | --- |
 | **Managed identity** | The function authenticates to Key Vault, Storage, SQL etc. with no stored credential ([[Identity and Access Management (IAM)]]) |
 | **Key Vault references** | App settings point to secrets in [[Key Vault]] (`@Microsoft.KeyVault(...)`). **Opt-in, not the default.** |
-| **Default secret storage** | Function/host **keys** live in the app's **Azure Storage account** (encrypted). App settings are encrypted at rest by the platform. **Not HSM-backed by default.** |
+| **Default secret storage** | Function/host **keys** live in **Blob storage** in the app's storage account by default (encrypted). `AzureWebJobsSecretStorageType` can move them, for example to Key Vault. App settings are encrypted at rest by the platform. **Not HSM-backed by default.** |
 | **HTTP auth levels** | `anonymous` / `function` / `admin` keys. Keys are **shared secrets**, so put **App Service Authentication (Easy Auth / Entra ID)** or [[API Management and Security\|API Management]] in front for real auth. |
 | **Network** | Access restrictions, **private endpoints**, VNet integration (Flex, Premium, Dedicated) |
 | **Edge protection** | [[Front Door and Application Gateway\|Front Door]] + [[Azure Web Application Firewall\|WAF]] for internet-facing APIs |
-| **Threat detection** | Defender for App Service covers Functions on App Service–based plans |
+| **Posture** | Serverless protection in **Defender CSPM** finds Function Apps, misconfigurations and vulnerable packages. It skips apps with public network access disabled. See [[Microsoft Defender for Cloud]]. |
 
 ---
 
@@ -79,7 +78,7 @@ Serverless, event-driven compute. You deploy **code** (functions) triggered by H
 | Statement | Answer | Why |
 | --- | --- | --- |
 | The company is not required to manage infrastructure for the APIs | **Yes** ✅ | Serverless PaaS. Microsoft patches the OS and runtime, which fixes the root cause (an unpatched Linux VM). |
-| The company's app secrets are stored in highly secure HSMs | **No** (I said Yes) | By default, keys and app settings are stored **encrypted in Azure Storage / the platform**, **not in HSMs**. HSM-backed storage only happens if *you* add **Key Vault references** to a **Premium Key Vault or Managed HSM**. Moving to Functions doesn't do that. |
+| The company's app secrets are stored in highly secure HSMs | **No** (I said Yes) | By default, keys and app settings are stored **encrypted in [[Azure Storage Security\|Azure Storage]] / the platform**, **not in HSMs**. HSM-backed storage only happens if *you* add **Key Vault references** to a **Premium Key Vault or Managed HSM**. Moving to Functions doesn't do that. |
 | The company can deploy API workloads using hardened containers | **No** (I said Yes) | The design is **code-only serverless**: you deploy functions, not containers. Container hosting exists (Premium/Dedicated custom containers, Container Apps), but it's a different hosting choice, not an impact of "migrate to Functions", and "hardened containers" is a container-security design ([[Container and Kubernetes Security]]). |
 | Web assets are stored on CDNs, not VMs | **No** ✅ | Functions runs code on the Functions platform. Nothing moves static assets to a CDN; that's a separate [[Azure CDN]] / Front Door decision. |
 | The company only pays for resources when code is executing | **Yes** ✅ | Consumption/Flex billing is **per execution**, so idle = (almost) no cost. |
@@ -105,7 +104,7 @@ Serverless, event-driven compute. You deploy **code** (functions) triggered by H
 
 ## AZ-500 Overlap
 
-AZ-500 covers managed identities, Key Vault references, App Service/Functions authentication and network access restrictions. Assume the configuration.
+AZ-500 covers [[Managed Identities|managed identities]], Key Vault references, App Service/Functions authentication and network access restrictions. Assume the configuration.
 
 ## What's New in SC-100
 
@@ -167,10 +166,4 @@ AZ-500 covers managed identities, Key Vault references, App Service/Functions au
 - [Azure Functions hosting options](https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale) — Microsoft Learn
 - [Securing Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/security-concepts) — Microsoft Learn
 - [Use Key Vault references](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- Hosting-plan details are from training knowledge: Flex Consumption as the recommended plan, the Linux Consumption retirement, and which plans support VNet integration and containers. Re-check them on the hosting options page.
-- Default key storage (Azure Storage account blob, via `AzureWebJobsSecretStorageType`) is from training knowledge. Re-check it on the Functions security concepts page.
+- [Serverless protection in Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/serverless-protection) — Microsoft Learn

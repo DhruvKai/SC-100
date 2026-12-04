@@ -4,9 +4,13 @@ tags:
 type: concept
 domain:
   - infrastructure
-status: needs-verification
 ---
 # Shared Responsibility Model
+
+> [!IMPORTANT]
+> - **Your data, your users and their access are always your job**, even in SaaS.
+> - **The building and the hardware are always Microsoft's job** in the cloud.
+> - **The operating system is the test:** you patch it in IaaS, Microsoft does in PaaS and SaaS.
 
 ## Purpose
 
@@ -16,7 +20,7 @@ The customer/Microsoft ownership split across on-premises, IaaS, PaaS, and SaaS 
 
 ## Why Architects Choose It
 
-- It's the single source of truth for "who configures this control" — this vault repeatedly splits responsibility per deployment model (e.g., NSGs/JIT for IaaS vs. Private Link/managed identity for PaaS in [[Securing IaaS and PaaS Services]]); this note is where that split is defined once instead of re-derived per service.
+- It's the single source of truth for "who configures this control" — this vault repeatedly splits responsibility per deployment model (e.g., NSGs/JIT for IaaS vs. Private Link/[[Managed Identities|managed identity]] for PaaS in [[Securing IaaS and PaaS Services]]); this note is where that split is defined once instead of re-derived per service.
 - [[Cloud Adoption Framework (CAF)|CAF]]'s Govern **Security Baseline** discipline assumes this model — a landing zone's enforced policy set only needs to cover what the customer actually owns at each deployment layer present in the estate.
 - Compliance scoping (Compliance Manager, regulatory assessments — see [[Compliance and Privacy]]) explicitly maps controls to "Microsoft-managed" vs. "customer-managed." Misreading the split produces either an audit gap (assuming Microsoft covers something it doesn't) or a wasted control (duplicating something Microsoft already handles).
 - Moving a workload up the stack (VM → App Service → SaaS) reduces the customer's *operational* burden but never its accountability for data, identity, and access — a distinction the exam tests directly.
@@ -42,16 +46,16 @@ The customer/Microsoft ownership split across on-premises, IaaS, PaaS, and SaaS 
 
 | Responsibility | On-premises | IaaS | PaaS | SaaS |
 | --- | --- | --- | --- | --- |
-| Data, endpoints, accounts, access management | Customer | Customer | Customer | Customer |
-| Identity and directory infrastructure | Customer | Customer | Customer | Shared |
-| Applications | Customer | Customer | Customer | Microsoft |
+| Customer data, configurations and settings, identities and users | Customer | Customer | Customer | Customer |
+| Client devices | Customer | Customer | Customer | Shared |
+| Applications | Customer | Customer | Shared | Shared |
 | Network controls | Customer | Customer | Shared | Microsoft |
 | Operating system | Customer | Customer | Microsoft | Microsoft |
 | Physical hosts / network / datacenter | Customer | Microsoft | Microsoft | Microsoft |
 
 - The top row never moves — data and access are always the customer's job, regardless of deployment model. This is the row the exam tests most, because it's the one intuition gets wrong.
 - The bottom row is the mirror image — physical infrastructure is Microsoft's job the moment a workload leaves on-premises, regardless of deployment model.
-- Everything in between (identity infra, application, network, OS) is where responsibility actually shifts as you move up the stack — this is what [[Securing IaaS and PaaS Services]] operationalizes into concrete controls (NSG/JIT vs. Private Link/managed identity).
+- Everything in between (client devices, application, network, OS) is where responsibility actually shifts as you move up the stack — this is what [[Securing IaaS and PaaS Services]] operationalizes into concrete controls (NSG/JIT vs. Private Link/managed identity).
 
 ---
 
@@ -60,8 +64,8 @@ The customer/Microsoft ownership split across on-premises, IaaS, PaaS, and SaaS 
 ```mermaid
 flowchart TD
     Q1["What deployment model is the workload?"] --> IaaS["IaaS: customer owns OS, network, app, data"]
-    Q1 --> PaaS["PaaS: customer owns app, data;<br/>Microsoft owns OS, shares network"]
-    Q1 --> SaaS["SaaS: customer owns data/access only"]
+    Q1 --> PaaS["PaaS: customer owns data and identities;<br/>shares app and network; Microsoft owns OS"]
+    Q1 --> SaaS["SaaS: customer owns data, identities, configuration;<br/>shares app and client devices"]
     IaaS --> Baseline["Scope landing zone security baseline<br/>(CAF Govern) to what's actually customer-owned"]
     PaaS --> Baseline
     SaaS --> Baseline
@@ -74,9 +78,9 @@ flowchart TD
 | Compare | Difference |
 | --- | --- |
 | IaaS vs. PaaS | Customer stops owning OS/runtime patching moving from IaaS to PaaS — Microsoft manages the host, OS, and runtime; the customer still owns the application, data, and identity. |
-| PaaS vs. SaaS | Customer stops owning application code/runtime moving from PaaS to SaaS — Microsoft owns the entire application; the customer still owns data, access, and (for identity infra) a shared responsibility. |
+| PaaS vs. SaaS | Customer stops owning application code/runtime moving from PaaS to SaaS — Microsoft runs the application, but the application row stays **shared**: the customer still configures it, and owns data, identities and access. |
 | Shared Responsibility Model vs. [[Zero Trust]] | The model defines *who* configures a given control by deployment layer; Zero Trust defines *how* every configured control should behave (verify explicitly, least privilege, assume breach) — orthogonal, not competing. |
-| Shared Responsibility Model vs. CAF Govern Security Baseline | The model defines the ownership boundary; CAF's Security Baseline discipline (see [[Cloud Adoption Framework (CAF)]]) is the concrete policy enforcement of the customer's portion of that boundary. |
+| Shared Responsibility Model vs. CAF Govern Security Baseline | The model defines the ownership boundary; the policies set in CAF Govern (see [[Cloud Adoption Framework (CAF)]]) are the concrete enforcement of the customer's portion of that boundary. |
 
 ---
 
@@ -136,9 +140,4 @@ AZ-500 (and typically AZ-900/SC-900 before it) already assumes this model as pre
 
 - [Shared responsibility in the cloud](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-The responsibility table is transcribed from training-knowledge recall of Microsoft's standard shared-responsibility diagram, not a live re-read of the current Learn page — re-verify row groupings and exact wording against [Shared responsibility in the cloud](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility) before treating it as exam-final.
+- [AI shared responsibility model](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility-ai) — Microsoft Learn

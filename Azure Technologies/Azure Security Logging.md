@@ -4,10 +4,14 @@ tags:
 type: cheat-sheet
 domain:
   - ops-identity-compliance
-status: needs-verification
 ---
 
 # Azure Security Logging
+
+> [!IMPORTANT]
+> - **Activity log** = who created, changed or deleted a resource. **Resource log** = what happened inside it. **Entra logs** = who signed in and what changed in the directory.
+> - **Nothing is sent anywhere until you add a diagnostic setting.** Do it at scale with Azure Policy.
+> - **Inside a server you need an agent**: Azure Monitor Agent plus a data collection rule. Outside Azure, add Azure Arc.
 
 Six core log sources architects combine into a centralized logging design.
 
@@ -30,6 +34,9 @@ Six core log sources architects combine into a centralized logging design.
 - VM guest logs require the Azure Monitor Agent (AMA); Arc-enabled servers extend the same collection to hybrid/on-prem and multicloud VMs.
 
 ## Azure Monitor Data Source Categories
+
+> [!TIP]
+> No install needed → **Azure platform**. Agent → **infrastructure**. SDK in the code → **application**. You push it by REST API → **custom**.
 
 The exam sorts monitoring data **by the tier it comes from**. Practice questions use the older Learn taxonomy (left column). The current Learn page groups the same data slightly differently (right column).
 
@@ -65,6 +72,9 @@ The exam sorts monitoring data **by the tier it comes from**. Practice questions
 
 ## Diagnostic Settings
 
+> [!TIP]
+> **Search it** → Log Analytics. **Keep it cheaply** → Storage. **Stream it to another tool** → Event Hubs.
+
 The resource-level configuration object that actually routes platform logs/metrics to a destination — nothing above reaches Sentinel or long-term storage without one.
 
 - **Destinations** — a Log Analytics workspace (for Sentinel/KQL analysis), a Storage account (cheap long-term/compliance retention), an Event Hub (streaming out to a SIEM or partner tool, see [[Azure Event Hubs]]), or a partner integration — one diagnostic setting can target **multiple destinations simultaneously**.
@@ -78,17 +88,17 @@ The resource-level configuration object that actually routes platform logs/metri
 - **AMA is the single, unified successor** to the legacy Log Analytics Agent (MMA/OMS agent) and the Diagnostics extension — both are **retired** (Log Analytics Agent retirement completed August 31, 2024). Any current design should name AMA, not a legacy agent.
 - **A Data Collection Rule (DCR) is what tells AMA *what* to collect and *where to send it*** — which Windows Event Log channels, which Syslog facilities, which performance counters, routed to which Log Analytics workspace/table. The agent alone collects nothing without an associated DCR.
 - **Multi-homing** — one VM can have multiple DCRs associated for different collection purposes (e.g., one DCR feeding Sentinel's security events table, a separate DCR feeding a performance-monitoring workspace).
-- **Does Defender for Cloud need it?** Defender for Servers Plan 2 **auto-provisions** AMA plus a Defender-managed DCR scoped to its own security telemetry needs — largely automatic, not something an architect hand-builds. See [[Cloud Workload Protection (CWPP)]] for the plan itself.
-- **Does Sentinel need it?** Yes, explicitly, and it's *not* automatic — Sentinel's Windows Security Events, Syslog/CEF, and most current data connectors are DCR-based, replacing the legacy agent-based connector type. Onboarding these sources requires the architect to actively define/associate the DCR (which event IDs, which facilities) — this is the real contrast: Defender for Cloud mostly manages its own DCR for you, Sentinel data connectors require you to configure it. See [[Microsoft Sentinel]].
+- **Does Defender for Cloud need it?** Mostly **no**. [[Cloud Workload Protection (CWPP)|Defender for Servers]] uses the **[[Microsoft Defender for Endpoint|Defender for Endpoint]]** agent plus **agentless scanning**. AMA is needed only for the Plan 2 **free 500 MB/day data allowance**, and for [[Azure SQL Security|Defender for SQL]] servers on machines.
+- **Does Sentinel need it?** Yes, explicitly, and it's *not* automatic — Sentinel's Windows Security Events, Syslog/CEF, and most current data connectors are DCR-based, replacing the legacy agent-based connector type. Onboarding these sources requires the architect to actively define/associate the DCR (which event IDs, which facilities). See [[Microsoft Sentinel]].
 
 ## Exam Notes
 
-- SC-100 objective explicitly calls out designing **centralized logging and auditing, including Microsoft Purview Audit** — these six sources are the raw inputs; the architecture decision is where they converge (typically a Log Analytics workspace feeding [[Microsoft Sentinel]]).
+- SC-100 objective explicitly calls out designing **centralized logging and auditing, including [[Purview Audit|Microsoft Purview Audit]]** — these six sources are the raw inputs; the architecture decision is where they converge (typically a Log Analytics workspace feeding [[Microsoft Sentinel]]).
 - "Design monitoring to support hybrid and multicloud environments" → Azure Monitor Agent + [[Azure Arc]] is the expected answer for non-Azure/on-prem VM log collection.
 - A scenario needing traffic-flow visibility should point to VNet flow logs, not classic NSG flow logs — watch for exam content still referencing the older name.
 - These sources are the connectors that feed [[Microsoft Sentinel]] analytics rules and [[Microsoft Defender for Cloud]] posture assessments — the AZ-500-level knowledge is _where each log comes from_; the SC-100 addition is _designing which sources centralize where_ for hybrid/multicloud coverage.
 - "Enable logging across a large resource portfolio without manual per-resource configuration" → diagnostic settings deployed via [[Azure Policy]] (`DeployIfNotExists`), not a manual rollout.
-- "Onboard Windows Security Events to Sentinel" → requires defining/associating a DCR explicitly; don't assume it's automatic the way Defender for Servers Plan 2's own AMA provisioning is.
+- "Onboard Windows Security Events to Sentinel" → **AMA plus a DCR that you define and associate**. Turning on Defender for Servers doesn't do it for you.
 - A scenario naming the legacy **Log Analytics Agent (MMA)** or "Diagnostics extension" is describing a retired mechanism — the current answer is always AMA + DCR.
 
 ## Comparison
@@ -96,7 +106,7 @@ The resource-level configuration object that actually routes platform logs/metri
 | Compare | Difference |
 | --- | --- |
 | Legacy Log Analytics Agent (MMA) vs. Azure Monitor Agent (AMA) | MMA/OMS agent and the Diagnostics extension are **retired** (August 31, 2024). AMA is the single current agent for all VM guest log/metric collection, Azure and Arc-enabled alike — any current design names AMA, never MMA. |
-| Defender for Servers' DCR vs. Sentinel's DCR | Defender for Servers Plan 2 auto-provisions its own AMA + DCR for security telemetry — largely hands-off. Sentinel's DCR-based connectors (Windows Security Events, Syslog/CEF) require the architect to explicitly define and associate the DCR — not automatic. Same underlying mechanism (AMA + DCR), different operational burden. |
+| Defender for Servers vs. Sentinel: data collection | Defender for Servers uses the Defender for Endpoint agent and agentless scanning, with no AMA for core protection. Sentinel's Windows Security Events and Syslog/CEF connectors need **AMA + DCR**, which you define. |
 | Diagnostic settings vs. Azure Policy-enforced diagnostic settings | A diagnostic setting configured manually applies to one resource. Enforcing diagnostic settings via [[Azure Policy]] (`DeployIfNotExists`) applies the same configuration automatically to every matching resource in scope, including new ones as they're created — the portfolio-scale answer. |
 
 ## Related
@@ -122,7 +132,4 @@ The resource-level configuration object that actually routes platform logs/metri
 - [Data collection rules (DCR) overview](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/data-collection-rule-overview) — Microsoft Learn
 - [Diagnostic settings overview](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings) — Microsoft Learn
 - [Azure Monitor data sources and data collection methods](https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/data-sources) — Microsoft Learn
-
-## Verification Flag
-
-AMA/DCR is an actively-evolving area — the exact set of Sentinel connectors still on legacy agent-based collection (vs. fully migrated to DCR-based) shifts over time, and Microsoft has periodically extended/changed agent retirement dates. Re-verify current connector status and dates against the live Azure Monitor Agent/DCR overview pages close to exam date.
+- [Defender for Servers data ingestion benefit](https://learn.microsoft.com/en-us/azure/defender-for-cloud/data-ingestion-benefit) — Microsoft Learn

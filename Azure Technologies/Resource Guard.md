@@ -8,10 +8,14 @@ aliases:
   - Multi-User Authorization
   - MUA
   - Multi-user authorization for Azure Backup
-status: needs-verification
 ---
 
 # Resource Guard
+
+> [!IMPORTANT]
+> - **Two keys, two people.** The backup admin can't turn off protection unless the security team also allows it.
+> - It only works if **someone else owns it**: a different subscription, or best of all a different tenant.
+> - A resource lock isn't the same thing. The person with rights on the resource can simply remove the lock.
 
 ## Purpose
 
@@ -42,7 +46,7 @@ A separate Azure resource that enforces **Multi-User Authorization (MUA)** on a 
 - As a substitute for **immutability or soft delete** — MUA governs *who may perform* the destructive operation; immutable vaults and soft delete govern *whether the data can be destroyed at all*. Layer all three.
 - Without [[PIM]] or an equivalent JIT/approval path — if the Backup admin permanently holds the Resource Guard role, MUA is theatre. The design only works when the second permission is time-bound and approved.
 - With the Resource Guard in the same subscription and under the same admins as the vault — a compromise of that admin boundary defeats it.
-- For non-backup resources — this is an Azure Backup / Azure Site Recovery construct, not a general-purpose approval gate. Org-wide "deny this action" belongs to [[Azure Policy]]; accidental-deletion protection belongs to resource locks.
+- For non-backup resources — this is an Azure Backup construct, not a general-purpose approval gate. Org-wide "deny this action" belongs to [[Azure Policy]]; accidental-deletion protection belongs to resource locks.
 
 ---
 
@@ -79,26 +83,42 @@ The Resource Guard must be in the **same region** as the vault it protects.
 
 ## Protected (Critical) Operations
 
-Operations that MUA can gate, chosen when the Resource Guard is created:
+> [!TIP]
+> Two operations are **always** protected: **disabling soft delete** and **removing MUA**. Otherwise an attacker would just turn the guard off first.
 
-| Operation | Why it matters |
-| --- | --- |
-| **Disable soft delete** | Always protected (mandatory) — removes the recovery window for deleted backup items. |
-| **Remove MUA protection / unregister the Resource Guard** | Always protected (mandatory) — otherwise an attacker simply turns off the control first. |
-| Modify backup policy (reduce retention) | Silently shortens the recoverable history without deleting anything visibly. |
-| Modify protection / stop backup **with delete data** | The direct path to destroying recovery points. |
-| Delete a protected backup instance | Same, at the item level (Backup vaults). |
+| Operation | Recovery Services vault | Backup vault |
+| --- | --- | --- |
+| **Disable soft delete** | **Mandatory** | **Mandatory** |
+| **Remove MUA protection** | **Mandatory** | **Mandatory** |
+| Delete protection / delete backup instance | Optional | Optional |
+| Modify or change backup policy | Optional | Optional (off by default) |
+| Modify protection | Optional | — |
+| Disable immutability | Optional | Optional |
+| Modify encryption settings | Optional | Optional |
+| Stop backup and retain data | Optional | Optional |
+| Get backup security PIN, delete hybrid container | Optional | — |
+| Restore | Optional (off by default) | Optional (off by default) |
 
-The two mandatory operations are the ones that would otherwise let an attacker disarm the rest — everything else is optional and selected per Resource Guard.
+The two mandatory operations are the ones that would let an attacker disarm the rest. You can't exclude them.
 
 ---
 
 ## Roles and the JIT Flow
 
-- The Backup admin needs an explicit role **on the Resource Guard** (Azure Backup provides dedicated MUA roles — an admin-level role to create/manage the Resource Guard and an operator-level role that can authorize protected operations but cannot delete the Resource Guard itself; `Contributor` on the Resource Guard also satisfies the check).
-- Correct pattern: assign that role as a **[[PIM]]-eligible** assignment requiring approval, MFA, and justification, with a short activation window — see [[Securing Privileged Access]].
-- Cross-tenant: the Backup admin must be able to authenticate into the Resource Guard's tenant (guest identity plus PIM there, or delegated access via [[Network Watcher and Lighthouse|Azure Lighthouse]]).
-- Anti-pattern: granting Owner/Contributor on the Resource Guard's *subscription* to the same team that owns the vault — it re-merges the duties MUA was meant to split.
+> [!TIP]
+> Backup admin: **Reader** every day, **Backup MUA Operator** for a short time through PIM. Never Contributor, because Contributor can delete the guard.
+
+| Who | Access on the Resource Guard | Why |
+| --- | --- | --- |
+| **Security admin** | Standing: **Backup MUA Admin** | Gatekeeper, approves requests |
+| **Backup admin** | Standing: **Reader** only | Enough to link the vault to the Resource Guard |
+| **Backup admin, during approved work** | Just-in-time: **Backup MUA Operator**, through [[PIM]] | Runs protected operations, can't delete the Resource Guard |
+
+- The backup admin must **never hold standing** Contributor, Backup MUA Admin or Backup MUA Operator on the Resource Guard.
+- Don't grant **Contributor** or **Backup MUA Admin** for JIT. Both can delete the Resource Guard.
+- Configure **approvers** in PIM. Without them, requests are approved automatically.
+- Cross-tenant: the backup admin is added as a **guest** in the Resource Guard's tenant.
+- Anti-pattern: giving the vault's team Owner or Contributor on the Resource Guard's *subscription*. That re-merges the duties MUA was meant to split.
 
 ---
 
@@ -154,7 +174,7 @@ AZ-500 covers Recovery Services vaults, backup RBAC roles (Backup Contributor/Op
 - A Resource Guard in the same subscription, owned by the same admins, is a distractor — the answer must include the ownership separation.
 - Resource Guard and vault must be in the **same region**; the Resource Guard is a distinct ARM resource, not a vault setting.
 - Disabling soft delete and removing MUA are always protected operations — an answer implying an attacker could simply turn MUA off first is wrong.
-- MUA also applies to **[[Azure Site Recovery]]**, not just Azure Backup.
+- "Which role does the backup admin activate?" → **Backup MUA Operator**, just-in-time. Standing access is **Reader** only.
 
 ---
 
@@ -177,7 +197,7 @@ AZ-500 covers Recovery Services vaults, backup RBAC roles (Backup Contributor/Op
 - JIT authorization via PIM, approval + justification
 - Disable soft delete, stop backup with delete data, reduce retention
 - Immutable vault, soft delete, Cross Region Restore
-- Azure Site Recovery MUA
+- Backup MUA Admin, Backup MUA Operator, Reader on the Resource Guard
 
 ---
 
@@ -203,9 +223,3 @@ AZ-500 covers Recovery Services vaults, backup RBAC roles (Backup Contributor/Op
 - [Configure multi-user authorization using Resource Guard](https://learn.microsoft.com/en-us/azure/backup/multi-user-authorization-concept) — Microsoft Learn
 - [Immutable vaults for Azure Backup](https://learn.microsoft.com/en-us/azure/backup/backup-azure-immutable-vault-concept) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-The exact set of protected operations differs between Recovery Services vaults and Backup vaults, and Azure Backup's dedicated MUA role names (vs. plain `Contributor` on the Resource Guard) have been revised since the feature shipped. Re-verify the mandatory-vs-optional operation list and the current role names against Microsoft Learn before relying on them for an exam answer.

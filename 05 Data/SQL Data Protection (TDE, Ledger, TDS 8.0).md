@@ -13,6 +13,10 @@ aliases:
 ---
 # SQL Data Protection (TDE, Ledger, TDS 8.0)
 
+> [!IMPORTANT]
+> - **TDE** = stolen disk or backup is useless. **Always Encrypted** = even the DBA can't read it. **Ledger** = nobody can change history unnoticed. **TDS 8.0** = encrypted from the first byte on the wire.
+> - **Hide the data → encryption. Prove it wasn't changed → Ledger.**
+
 ## Purpose
 
 The SQL-engine-native security features [[Data Classification and Protection]] only names in passing — **Transparent Data Encryption (TDE)**, **Ledger**, and **TDS 8.0 strict encryption** — what each actually protects, what it doesn't, and which compliance requirement each one specifically satisfies.
@@ -30,11 +34,14 @@ The SQL-engine-native security features [[Data Classification and Protection]] o
 
 ## Transparent Data Encryption (TDE)
 
+> [!TIP]
+> **With your own key, losing the key means losing the database.** Never delete old key versions, because old backups need them.
+
 Encrypts the database and log **files at rest** — the answer to "someone steals the disk or a backup tape."
 
 - **Mechanism**: a symmetric **Database Encryption Key (DEK)** encrypts data/log pages in real time on write, decrypts on read into memory. Encryption is page-level; it doesn't grow the database.
 - **Key hierarchy**: the DEK itself is protected by either a **service-managed certificate** (Microsoft owns and rotates it, zero customer effort — the default) or a **customer-managed key (CMK)** — called the **TDE protector** — held in [[Key Vault]] or Managed HSM.
-- **Customer-managed TDE (BYOK/CMK)**: the TDE protector is an asymmetric (or, on Premium/Managed HSM, symmetric AES) key you generate in, import into, or transfer from an on-prem HSM into Key Vault. The server (SQL Database/Synapse: server-level; Managed Instance: instance-level) uses its **managed identity** to send each database's DEK to Key Vault to be wrapped/unwrapped — the key material itself never leaves Key Vault.
+- **Customer-managed TDE (BYOK/CMK)**: the TDE protector is an asymmetric (or, on Premium/Managed HSM, symmetric AES) key you generate in, import into, or transfer from an on-prem HSM into Key Vault. The server (SQL Database/Synapse: server-level; Managed Instance: instance-level) uses its **[[Managed Identities|managed identity]]** to send each database's DEK to Key Vault to be wrapped/unwrapped — the key material itself never leaves Key Vault.
 - **Revocation is real and immediate in effect**: pull the server's access to the TDE protector (disable/delete the key, or revoke its Key Vault permission) and the database moves to an **Inaccessible** state within roughly 10 minutes (network-type failures) to 30 minutes (permission/4xx-type failures) — the only action left is deleting the database. This is the actual mechanism behind "compliance requires us to be able to revoke access to our data."
 - **Rotation** is an online operation (seconds — it only re-wraps the DEK, not the whole database) and can be automated: the server polls Key Vault for new key versions and rotates within 24 hours of a new version appearing.
 - **Backups stay bound to the key version active when they were taken** — restoring an old backup requires the *original* TDE protector version still being present in Key Vault, which is why Microsoft's guidance is to **never delete old key versions**, even after switching to a new one or reverting to service-managed keys.
@@ -43,6 +50,9 @@ Encrypts the database and log **files at rest** — the answer to "someone steal
 ---
 
 ## Ledger
+
+> [!TIP]
+> **Ledger is a security camera, not a lock.** It proves tampering happened. It doesn't stop it.
 
 Cryptographic **tamper-evidence** for row-level data history — the answer to "prove to an auditor this data was never altered, including by our own DBAs."
 
@@ -187,7 +197,7 @@ AZ-500 already covers enabling TDE with service-managed keys and basic Key Vault
 - [[Identity and Access Management (IAM)]] — managed identity used by the server to reach Key Vault.
 - [[Securing IaaS and PaaS Services]]
 - [[Confidential Computing Enclaves]] — Always Encrypted *with secure enclaves* and the wider encryption-in-use landscape; Azure Confidential Ledger as a digest store.
-- [[Cloud Workload Protection (CWPP)]] — Defender for SQL runtime/vulnerability protection layered on top of these static controls.
+- [[Cloud Workload Protection (CWPP)]] — [[Azure SQL Security|Defender for SQL]] runtime/vulnerability protection layered on top of these static controls.
 - [[Azure Synapse Analytics]] — dedicated SQL pool TDE vs. workspace CMK double encryption.
 
 ---

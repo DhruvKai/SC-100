@@ -24,7 +24,7 @@ The **Microsoft Azure Recovery Services (MARS) agent** backs up files, folders, 
 - **Semi-offline by design**: no continuous connection, scheduled backups only (≤3/day), and data leaves the source solely as a compressed, encrypted VHD. An attacker with a foothold on the source network cannot browse or delete the recovery points — they live in the vault, reachable only through the agent's registered identity + security PIN.
 - **Customer-held encryption passphrase**: data is encrypted on the source before upload with a passphrase **Microsoft never stores**. Combined with [[Key Vault]] passphrase escrow, this is customer-controlled key material by default.
 - **Security PIN + soft delete** gate destructive operations — the hybrid analogue of [[Resource Guard|Multi-User Authorization]] for the legacy backup path.
-- Low protected-instance cost + Azure Storage; well suited to branch offices and domain-controller **system state** protection for [[Ransomware Resiliency and BCDR|forest recovery]].
+- Low protected-instance cost + [[Azure Storage Security|Azure Storage]]; well suited to branch offices and domain-controller **system state** protection for [[Ransomware Resiliency and BCDR|forest recovery]].
 
 ---
 
@@ -103,7 +103,7 @@ flowchart TD
 | **Soft delete** (14 days) | Deleted backup data is retained 14 days at no cost; with security features on, deletion is *delayed*, not immediate. |
 | **Security features for hybrid backups** | Vault toggle that enables soft delete + security PIN for MARS/MABS/DPM. **Cannot be disabled once enabled.** |
 | **Immutable vault** | Immutability applies to MARS recovery points. |
-| **Networking** | Outbound HTTPS 443 only, to `AzureBackup` / `Storage` / `AzureActiveDirectory`; ExpressRoute Microsoft peering or private endpoints supported. |
+| **Networking** | Outbound HTTPS 443 only, to `AzureBackup` / `Storage` / `AzureActiveDirectory`; [[Azure ExpressRoute\|ExpressRoute]] Microsoft peering or private endpoints supported. |
 
 ---
 

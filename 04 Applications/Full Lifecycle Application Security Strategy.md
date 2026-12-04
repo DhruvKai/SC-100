@@ -12,6 +12,10 @@ aliases:
 
 # Full Lifecycle Application Security Strategy
 
+> [!IMPORTANT]
+> - **Security in every step: requirements, design, build, pipeline, production, retirement.** Not a test at the end.
+> - **No written requirement = nothing to test against.** Start there.
+
 ## Purpose
 
 An architect's strategy for embedding security into **every SDLC phase**: requirements → design → develop/test → pipeline → production → maintain/decommission. Based on the [[Azure Well-Architected Framework (WAF)]] Security pillar.
@@ -70,7 +74,7 @@ flowchart LR
 | Practice | What it means |
 | --- | --- |
 | **Define the security dimension of the architecture** | Overlay controls on **isolation boundaries** using your segmentation strategy. Specify **identity types per component**, **encryption at rest/in transit**, **network controls**. |
-| **Evaluate platform-provided affordances** | Use the [[Shared Responsibility Model]] and don't rebuild what Azure provides: [[Front Door and Application Gateway\|Application Gateway / Front Door]] WAF instead of custom WAF code, [[Key Vault]] for secrets, **managed identities** for service-to-service auth |
+| **Evaluate platform-provided affordances** | Use the [[Shared Responsibility Model]] and don't rebuild what Azure provides: [[Front Door and Application Gateway\|Application Gateway / Front Door]] WAF instead of custom WAF code, [[Key Vault]] for secrets, **[[Managed Identities\|managed identities]]** for service-to-service auth |
 | **Select approved frameworks and supply chain components** | Keep an **approved/prohibited dependency list**, enforced with **pipeline guardrails** and **automated dependency scanning** |
 | **Define security design patterns** | Patterns for segmentation, strong authorization and uniform app security, e.g. the **Quarantine pattern** (verify/block software that could introduce vulnerabilities). See WAF security design patterns. |
 | **Perform threat modeling** | Initial model in design to confirm choices meet requirements and expose gaps. Use specialists for **highly sensitive** workloads. **Continuous**, not one-time. See [[Threat Modeling]]. |

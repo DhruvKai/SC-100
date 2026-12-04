@@ -12,10 +12,14 @@ aliases:
   - SGX enclaves
   - Application enclaves
   - Encryption in use
-status: needs-verification
 ---
 
 # Confidential Computing Enclaves
+
+> [!IMPORTANT]
+> - **Protects data while it's being used**, even from the cloud operator.
+> - **Can't change the app → confidential VM. Want to trust only a small piece of code → enclave.**
+> - **Attestation = proof the locked room is real** before you hand over the secret.
 
 ## Purpose
 
@@ -49,8 +53,8 @@ Hardware-isolated regions of CPU and memory (Intel **SGX**) where code and data 
 
 | VM series | Hardware | EPC max |
 | --- | --- | --- |
-| **DCsv2** | Intel SGX | 168 MiB |
-| **DCsv3 / DCdsv3** | Intel SGX | 256 GB |
+| **DCsv2** | Intel SGX | 168 MiB (**series retired 30 June 2026**) |
+| **DCsv3 / DCdsv3** | Intel SGX | 256 GB (retirement announced for 31 October 2029) |
 
 - **Dev tools** (open-source): **Open Enclave SDK**, **Intel SGX SDK**, **EGo SDK**, **Confidential Consortium Framework (CCF)**.
 
@@ -68,7 +72,7 @@ Hardware-isolated regions of CPU and memory (Intel **SGX**) where code and data 
 - **Lift-and-shift with no code changes** → **Confidential VMs** (AMD SEV-SNP / Intel TDX).
 - Only need boot integrity (Secure Boot/vTPM) → **Trusted Launch** (not confidential computing itself; see [[Trusted Platform Module (TPM)]]).
 - Only need column-level DBA-blind encryption in SQL → **Always Encrypted** (optionally *with secure enclaves*) ([[SQL Data Protection (TDE, Ledger, TDS 8.0)]]).
-- Large memory workloads on DCsv2 (168 MiB EPC). Use DCsv3 or confidential VMs.
+- Most new workloads: Learn says VM-level SEV-SNP or TDX gives the **preferred balance** of security and adoption speed. SGX needs enclave-aware code.
 
 ---
 
@@ -78,7 +82,7 @@ Hardware-isolated regions of CPU and memory (Intel **SGX**) where code and data 
 Need data protected while in use?
   ↓
 Can you change/partition the code?
-  ├─ Yes → Application enclave (Intel SGX, DCsv2/DCsv3) — smallest TCB
+  ├─ Yes → Application enclave (Intel SGX, DCsv3) — smallest TCB
   └─ No  → Confidential VM (AMD SEV-SNP DCasv5/ECasv5, Intel TDX DCesv6/ECesv6)
 
 Containers?
@@ -104,12 +108,12 @@ Managed HSM / Azure Confidential Ledger
 
 | Offering | Isolation level | Code changes | Hardware |
 | --- | --- | --- | --- |
-| **Application enclaves** | Process/app partition | **Yes** (SDK/framework) | Intel SGX (DCsv2, DCsv3/DCdsv3) |
+| **Application enclaves** | Process/app partition | **Yes** (SDK/framework) | Intel SGX (DCsv3/DCdsv3) |
 | **Confidential VMs** | Whole VM | **No** (rehost) | AMD SEV-SNP (DCasv5/ECasv5), Intel TDX (DCesv6/ECesv6) |
 | Confidential GPU VMs | VM + GPU TEE | No | NCCadsH100v5 |
 | Confidential AKS nodes | Worker node (CVM) | No | AMD SEV-SNP |
 | Confidential containers (ACI) | Container group | No (CCE policy) | — |
-| Always Encrypted w/ secure enclaves | Database engine | Minimal | VBS / SGX |
+| Always Encrypted w/ secure enclaves | Database engine | Minimal | [[Azure SQL Security\|Azure SQL Database]]: **VBS**, or SGX on DC-series (**SGX support ends 31 October 2027**). SQL Server: VBS |
 | Azure Confidential Ledger | Service | — | Tamper-evident store |
 | Microsoft Azure Attestation | Service | — | Verifies TEEs |
 | Key Vault Managed HSM | Service | — | Single-tenant HSM ([[Key Vault]]) |
@@ -144,10 +148,10 @@ AZ-500 covers encryption at rest/in transit, Key Vault, Azure Disk Encryption an
 ## Exam Tips
 
 - "Protect data **while processed**, even from cloud operators/admins" → confidential computing.
-- "Smallest TCB / only trust the app code" → **SGX enclave** (DCsv2/DCsv3).
+- "Smallest TCB / only trust the app code" → **SGX enclave** (DCsv3).
 - "Lift-and-shift, no code changes, protect in use" → **confidential VM**.
 - "Verify the enclave before sending secrets" → **Microsoft Azure Attestation**.
-- "Enclave memory size" → EPC: DCsv2 168 MiB, DCsv3 up to 256 GB.
+- "Enclave memory size" → EPC: DCsv3 up to 256 GB (the retired DCsv2 had 168 MiB).
 - "Host = untrusted, enclave = trusted" — partition the app accordingly.
 
 ## Common Exam Confusion
@@ -155,7 +159,8 @@ AZ-500 covers encryption at rest/in transit, Key Vault, Azure Disk Encryption an
 - **Enclave vs. confidential VM**: code changes + smallest TCB vs. no changes + larger TCB.
 - **Trusted Launch vs. confidential VM**: boot integrity vs. memory encryption.
 - **Always Encrypted vs. enclaves**: SQL-specific vs. general-purpose.
-- **DCsv2/DCsv3 (SGX, enclaves) vs. DCasv5/ECasv5 (SEV-SNP, CVMs)**: DC*s* = SGX; DC*as* = AMD confidential VM.
+- **Always Encrypted VBS vs. SGX enclaves**: VBS protects against DBAs and works on most hardware, with no attestation in Azure SQL Database. SGX needs DC-series hardware and Azure Attestation, and is being phased out. Recommend VBS for new designs.
+- **DCsv3 (SGX, enclaves) vs. DCasv5/ECasv5 (SEV-SNP, CVMs)**: DC*s* = SGX; DC*as* = AMD confidential VM.
 
 ---
 
@@ -193,10 +198,6 @@ AZ-500 covers encryption at rest/in transit, Key Vault, Azure Disk Encryption an
 - [Build with SGX enclaves](https://learn.microsoft.com/en-us/azure/confidential-computing/confidential-computing-enclaves) — Microsoft Learn
 - [Confidential computing development tools](https://learn.microsoft.com/en-us/azure/confidential-computing/application-development) — Microsoft Learn
 - [Azure confidential computing products](https://learn.microsoft.com/en-us/azure/confidential-computing/overview-azure-products) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- The TCB comparison (enclave = smallest TCB; CVM = guest OS inside the TCB) is standard Azure confidential computing guidance, but it isn't stated on the three pages fetched. Re-check against the confidential computing overview.
-- Always Encrypted secure enclave types (VBS vs. SGX) differ between Azure SQL Database and SQL Server. Verify before quoting.
+- [Trusted computing base in Azure confidential computing](https://learn.microsoft.com/en-us/azure/confidential-computing/trusted-compute-base) — Microsoft Learn
+- [Plan for secure enclaves in Azure SQL Database](https://learn.microsoft.com/en-us/azure/azure-sql/database/always-encrypted-enclaves-plan) — Microsoft Learn
+- [DCsv2 size series (retired)](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/general-purpose/dcsv2-series) — Microsoft Learn

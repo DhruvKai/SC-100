@@ -8,7 +8,6 @@ aliases:
   - Security recommendations
   - Defender for Cloud recommendation
   - Recommendation details
-status: needs-verification
 ---
 
 # Defender for Cloud Recommendations
@@ -33,7 +32,7 @@ The actionable output of [[Microsoft Defender for Cloud]] posture assessment. Ea
 | Element | What it tells you |
 | --- | --- |
 | Description | The issue and why it matters |
-| **Tactics and techniques (MITRE ATT&CK)** | How an attacker could exploit this weakness (e.g. open management ports → Initial Access / brute force) |
+| **Tactics and techniques (MITRE ATT&CK)** | How an attacker could exploit this weakness (e.g. open management ports → Initial Access / brute force). Mapped for Azure, AWS and GCP recommendations, and also shown on attack path nodes. |
 | Severity | Critical / High / Medium / Low (static classification) |
 | **Risk level** *(Defender CSPM)* | Context-aware: internet exposure, data sensitivity, lateral movement, attack paths |
 | Risk factors / Attack paths | Environmental context, number of attack paths the finding is part of |
@@ -77,7 +76,7 @@ The actionable output of [[Microsoft Defender for Cloud]] posture assessment. Ea
 | Option | Verdict | Why |
 | --- | --- | --- |
 | **Review the associated Defender for Cloud recommendation** | ✅ | The recommendation maps the weakness to **MITRE ATT&CK tactics and techniques** |
-| Review the vulnerability in Azure Resource Graph Explorer | ❌ | ARG **queries** posture data at scale (KQL). It returns data, not ATT&CK context. |
+| Review the vulnerability in Azure Resource Graph Explorer | ❌ | ARG **queries** findings at scale with KQL. It can return the ATT&CK mapping too, but it's the tool for many resources, not the place to understand one finding. |
 | Review the Quick Fix recommendations | ❌ | Quick fix **remediates**. It doesn't explain exploitation. |
 | Review the security initiative for VM management ports | ❌ | An initiative **groups policy definitions** for assignment. It's the rule set, not the attacker analysis. |
 
@@ -110,7 +109,7 @@ flowchart LR
 | --- | --- |
 | Recommendation vs. security initiative/standard | The initiative is the **rule set** (grouped [[Azure Policy]] definitions). The recommendation is the **finding** generated when a resource fails a rule. |
 | Recommendation vs. Quick fix | Quick fix is one **action inside** a recommendation that auto-remediates. It isn't analysis. |
-| Recommendation vs. [[Azure Resource Graph]] | Portal finding with context, MITRE mapping and remediation vs. a KQL engine for querying findings across subscriptions. |
+| Recommendation vs. [[Azure Resource Graph]] | Portal finding with context, MITRE mapping and remediation vs. a KQL engine for querying findings (including their ATT&CK mapping) across subscriptions. |
 | Recommendation vs. security alert | Posture weakness (preventive, CSPM) vs. detected threat activity (CWPP/detection). Alerts also map to MITRE, but they record something that already happened. |
 | Severity vs. risk level | Static classification vs. context-aware prioritization (needs **Defender CSPM**). **Risk prioritization doesn't affect Secure Score.** |
 | Exempt vs. disable rule | Exemption is the supported, auditable waiver. Disable rules are being deprecated. |
@@ -126,7 +125,7 @@ AZ-500 covers reading and remediating recommendations, Quick fix, exemptions and
 - Use recommendations as the **bridge between posture and threat modeling**: MITRE ATT&CK mapping, attack paths, risk factors.
 - **Governance at scale**: owners, SLAs, grace periods, Enforce/Deny to stop recurrence.
 - Grouped → individual recommendation transition (new individual items show as **Preview** and don't affect Secure Score yet).
-- Recommendations also surface in the Defender portal under **Exposure Management → Recommendations → Cloud**.
+- Recommendations also surface in the Defender portal under **[[Microsoft Security Exposure Management|Exposure Management]] → Recommendations → Cloud**.
 
 ---
 
@@ -183,10 +182,5 @@ AZ-500 covers reading and remediating recommendations, Quick fix, exemptions and
 - [Review security recommendations](https://learn.microsoft.com/en-us/azure/defender-for-cloud/review-security-recommendations) — Microsoft Learn
 - [Security recommendations](https://learn.microsoft.com/en-us/azure/defender-for-cloud/security-recommendations) — Microsoft Learn
 - [Security policies, standards and recommendations](https://learn.microsoft.com/en-us/azure/defender-for-cloud/security-policy-concept) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- The current Learn pages (2025–2026) no longer list "Tactics and techniques" as a named field on the recommendation page. The MITRE ATT&CK mapping comes from the earlier recommendation-details page and the exam explanation. Check the live portal.
-- The exam explanation says "a security initiative contains at least two policy definitions". Azure Policy docs describe an initiative only as a *group* of definitions, so don't rely on the minimum.
+- [Identify and remediate attack paths](https://learn.microsoft.com/en-us/azure/defender-for-cloud/how-to-manage-attack-path) — Microsoft Learn
+- [Defender for Cloud release notes archive (ATT&CK mapping)](https://learn.microsoft.com/en-us/azure/defender-for-cloud/release-notes-archive) — Microsoft Learn

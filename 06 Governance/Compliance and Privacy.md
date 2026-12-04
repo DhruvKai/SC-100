@@ -7,6 +7,11 @@ domain:
 ---
 # Compliance and Privacy
 
+> [!IMPORTANT]
+> - **Are we following the law, and can we prove it?** → **Compliance Manager** for the organization, **Defender for Cloud** for cloud resources.
+> - **Stop it happening** → **Azure Policy**. It's the only one of the three that blocks.
+> - **Personal data handled badly** → **Priva**. **Keep evidence for a court case** → **eDiscovery** hold.
+
 ## Purpose
 
 Translating external regulatory and legal requirements into technical controls, choosing among [[Purview]]'s compliance solutions, [[Priva|Microsoft Priva]]'s privacy-specific tools, [[Azure Policy]], and Defender for Cloud's regulatory dashboard.
@@ -17,7 +22,7 @@ Translating external regulatory and legal requirements into technical controls, 
 
 - Regulatory requirements (GDPR, HIPAA, PCI-DSS, etc.) are legal obligations, not optional configuration — architecture must translate them into enforceable controls, not just documentation.
 - Compliance (organizational obligations) and privacy (individual data-subject rights) are related but distinct problems requiring different tools — conflating them leaves gaps, since meeting an org-wide compliance standard doesn't automatically satisfy an individual's privacy rights.
-- Purview centralizes organizational compliance solutions (audit, eDiscovery, records management); Priva specifically automates privacy risk detection and subject rights requests — picking the right tool for the right obligation matters.
+- Purview centralizes organizational compliance solutions (audit, eDiscovery, records management); Priva specifically detects risky handling of personal data — picking the right tool for the right obligation matters.
 - Azure Policy and the Defender for Cloud regulatory compliance dashboard operationalize the infrastructure side — already covered in [[Security Posture Assessments]]; this note covers the data/legal side those don't reach.
 
 ---
@@ -26,7 +31,7 @@ Translating external regulatory and legal requirements into technical controls, 
 
 - Translating a named regulation into specific technical and organizational controls.
 - Responding to legal holds, litigation, or regulatory investigations ([[eDiscovery]]).
-- Automating subject rights requests — access or erasure — at scale (Priva Subject Rights Requests).
+- Answering an individual's access or erasure request → **[[eDiscovery]]** search, export and delete. Priva Subject Rights Requests **retired on 9 May 2026**.
 - Detecting privacy risk in how personal data is stored or shared before it becomes an incident (Priva Privacy Risk Management).
 - Meeting record-keeping and retention/disposal obligations (Data Lifecycle Management, Records Management).
 
@@ -35,7 +40,7 @@ Translating external regulatory and legal requirements into technical controls, 
 ## When NOT to Use
 
 - As a substitute for legal counsel — these tools operationalize requirements a legal/compliance team defines; architects don't originate regulatory interpretation.
-- Treating Priva's individual-rights scope as interchangeable with Purview's organizational compliance scope — a subject rights request isn't an eDiscovery case, and a compliance audit isn't a privacy risk assessment.
+- Treating Priva and Purview compliance as interchangeable — a compliance audit isn't a privacy risk assessment.
 - Relying on Compliance Manager's score alone as proof of compliance — scoring mechanics and that caveat are already covered in [[Security Scoring Dashboards]].
 
 ---
@@ -56,7 +61,7 @@ flowchart TD
     Comp --> RM["Records Management"]
 
     Priva["Microsoft Priva<br/>(privacy-specific)"] --> PRM["Privacy Risk Management"]
-    Priva --> SRR["Subject Rights Requests"]
+    ED --> DSR["Individual access / erasure requests"]
 ```
 
 ---
@@ -65,7 +70,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Q1["Responding to an individual's data access/erasure request?"] -->|Yes| SRR2["Priva Subject Rights Requests"]
+    Q1["Responding to an individual's data access/erasure request?"] -->|Yes| SRR2["Purview eDiscovery<br/>(older questions: Priva Subject Rights Requests)"]
     Q1 -->|No| Q2["Detecting risky personal-data handling patterns?"]
     Q2 -->|Yes| PRM2["Priva Privacy Risk Management"]
     Q2 -->|No| Q3["Responding to litigation/regulatory investigation?"]
@@ -82,8 +87,8 @@ flowchart TD
 
 | Compare | Difference |
 | --- | --- |
-| Purview compliance solutions vs. Microsoft Priva | Purview compliance addresses organizational obligations (audit, legal hold, retention, records); Priva addresses individual privacy rights (subject rights requests) and proactive privacy risk detection. |
-| [[eDiscovery]] vs. Subject Rights Requests | eDiscovery collects evidence for legal cases/investigations across the organization; Subject Rights Requests fulfills an individual's specific data access/erasure request under privacy law. Full eDiscovery case/hold/review-set model — and the retired classic Standard/Premium naming — in its own note. |
+| Purview compliance solutions vs. Microsoft Priva | Purview compliance addresses organizational obligations (audit, legal hold, retention, records); Priva detects privacy risk in how personal data is shared, moved and kept. |
+| [[eDiscovery]] vs. Subject Rights Requests | Subject Rights Requests handled one person's access or erasure request until it retired on 9 May 2026. eDiscovery now covers both that and legal cases. Full model in its own note. |
 | Compliance Manager vs. Defender for Cloud Regulatory Compliance dashboard | Compliance Manager scores organizational/process controls (often attestation-based, spans Microsoft 365 + multicloud); the Defender for Cloud dashboard scores technical resource configuration — full detail in [[Security Posture Assessments]]. Compliance Manager's own control/assessment/group/template object model is detailed in [[Purview Compliance Manager]]. |
 
 ---
@@ -97,7 +102,7 @@ AZ-500 doesn't cover Purview compliance solutions or Priva at all — it's scope
 ## What's New for SC-100
 
 - Recognize compliance and privacy as related but distinct architecture problems requiring different Purview/Priva tools, not a single "compliance" bucket.
-- Know Priva's two products by name — Privacy Risk Management and Subject Rights Requests — as the exam's privacy-specific answer, distinct from Purview's org-wide compliance solutions.
+- Know Priva as **Privacy Risk Management**. Recognize **Subject Rights Requests** as its retired second product, which older questions may still name.
 - Translate a named regulation into the specific Purview/Priva/Azure Policy combination that satisfies it, rather than citing the regulation alone as an answer.
 - Compliance Manager now explicitly spans multicloud with 360+ prebuilt regulatory assessments — treat it as the cross-cloud compliance posture tool, not an Azure-only one.
 
@@ -105,7 +110,7 @@ AZ-500 doesn't cover Purview compliance solutions or Priva at all — it's scope
 
 ## Exam Tips
 
-- "An individual is requesting their data be deleted" points to Priva Subject Rights Requests, not eDiscovery.
+- "An individual is requesting their data be deleted" → **eDiscovery** today. If the options include **Priva Subject Rights Requests**, the question predates the retirement and that's the expected answer (study judgment).
 - "Detect employees oversharing personal data externally" points to Priva Privacy Risk Management, not DLP alone, though the two can complement each other.
 - "Preserve content for litigation" points to eDiscovery legal hold, not Records Management, which handles planned retention/disposal rather than litigation preservation.
 
@@ -113,7 +118,7 @@ AZ-500 doesn't cover Purview compliance solutions or Priva at all — it's scope
 
 ## Common Exam Confusion
 
-- **Priva vs. Purview compliance solutions** — individual privacy rights vs. organizational compliance obligations.
+- **Priva vs. Purview compliance solutions** — personal data risk vs. organizational compliance obligations.
 - **eDiscovery vs. Records Management** — reactive legal collection vs. proactive retention/disposal policy.
 - **Compliance Manager vs. Defender for Cloud Regulatory Compliance** — process/attestation scoring vs. technical resource configuration scoring.
 
@@ -122,7 +127,7 @@ AZ-500 doesn't cover Purview compliance solutions or Priva at all — it's scope
 ## Keywords
 
 - Purview compliance solutions: Audit, Communication Compliance, Compliance Manager, Data Lifecycle Management, eDiscovery, Records Management
-- Microsoft Priva: Privacy Risk Management, Subject Rights Requests (SRR)
+- Microsoft Priva: Privacy Risk Management; Subject Rights Requests (SRR, retired 9 May 2026)
 - Data subject access request (DSAR)
 - Legal hold vs. retention label
 - Translating regulatory requirements into technical controls
@@ -134,13 +139,15 @@ AZ-500 doesn't cover Purview compliance solutions or Priva at all — it's scope
 - [[Purview]] — Purview's own product orientation map lives there; this note covers the Risk & Compliance area in depth.
 - [[Purview Compliance Manager]] — control/assessment/group/regulatory-template object model behind the Compliance Manager score referenced here.
 - [[eDiscovery]] — case/hold/review-set model behind the eDiscovery mentions here.
-- [[Priva]] — full product depth (Privacy Risk Management, Subject Rights Requests) lives there; this note covers the comparison against Purview.
+- [[Priva]] — full product depth (Privacy Risk Management, and what replaced Subject Rights Requests) lives there; this note covers the comparison against Purview.
 - [[Security Posture Assessments]]
 - [[Security Scoring Dashboards]]
 - [[Azure Policy]]
 - [[Microsoft Cloud Security Benchmark (MCSB)]]
 - [[AI and Copilot Security Architecture]]
 - [[Data Security Posture Management (DSPM)]]
+- [[Purview Audit]]
+- [[Insider Risk Management]]
 
 ---
 
@@ -151,3 +158,4 @@ AZ-500 doesn't cover Purview compliance solutions or Priva at all — it's scope
 - [[Exam Objectives]]
 - https://aka.ms/compliance
 - https://aka.ms/servicetrust
+- [Office 365 data subject requests for GDPR and CCPA](https://learn.microsoft.com/en-us/compliance/regulatory/gdpr-dsr-office365) — Microsoft Learn

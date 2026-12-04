@@ -6,14 +6,35 @@ domain:
   - best-practices
 aliases:
   - CAF
-status: needs-verification
 ---
 
 # Cloud Adoption Framework (CAF)
 
+> [!IMPORTANT]
+> - **CAF is the plan for moving a whole organization to Azure**: what to do, and in what order.
+> - **Whole organization → CAF. One workload → WAF.**
+> - **Ready** builds the foundation. **Govern** sets and enforces the rules. **Secure** protects against attackers.
+
 ## Purpose
 
-CAF is Microsoft's structured roadmap of seven methodologies for adopting and operating Azure; architects use it to sequence *when* and *how* security and governance get embedded into that lifecycle.
+CAF is Microsoft's structured roadmap (Strategy, Plan, Ready, Adopt, Govern, Secure, Manage) for adopting and operating Azure; architects use it to sequence *when* and *how* security and governance get embedded into that lifecycle.
+
+---
+
+## Memory Hooks
+
+| If the question says… | Think |
+| --- | --- |
+| "Adopting Azure", "cloud adoption journey", "migration strategy" | **CAF** |
+| "Across the organization", "a portfolio of workloads", "centralized controls" | **CAF**, not WAF |
+| "Landing zone", "prepare the environment" | **Ready** |
+| "Assess cloud risks", "governance team", "enforce policies" | **Govern** |
+| "Security posture modernization", "incident preparedness", "CIA triad" | **Secure** |
+| "Monitor hybrid and multicloud", "day-to-day operations" | **Manage** |
+| "Skills gaps", "migration plan" | **Plan** |
+| "Business case", "motivations", "outcomes" | **Strategy** |
+
+**Not this one:** improving one application (WAF), or a list of controls to score (MCSB).
 
 ---
 
@@ -44,6 +65,10 @@ CAF is Microsoft's structured roadmap of seven methodologies for adopting and op
 
 ## Architecture
 
+> [!TIP]
+> - The first four are a **journey**: Strategy (why), Plan (who and what), Ready (build the landing zone), Adopt (move in).
+> - The last three are **habits** that never stop: Govern, Secure, Manage.
+
 ```mermaid
 flowchart LR
     subgraph Foundational["Foundational (sequential)"]
@@ -67,78 +92,72 @@ flowchart LR
 | Adopt       | Migrate/modernize/build — security requirements carried into each workload                                                                                      |
 | Govern      | Risk assessment, policy, compliance ([[Azure Policy]]); tracked via [[Security Scoring Dashboards]]                                                             |
 | Secure      | Active protection — SecOps, threat protection ([[Microsoft Defender for Cloud]], [[Microsoft Sentinel]]); posture measured via [[Security Posture Assessments]] |
-| Manage      | Ongoing operations and optimization — the **Unified Operations model** below is its named architecture for hybrid/multicloud monitoring                        |
+| Manage      | Ongoing operations and optimization — **Ready, Administer, Monitor, Protect**; covers hybrid/multicloud monitoring (below)                        |
+
+> The SC-100 Learn module lists these seven methodologies. The live CAF overview now shows six **foundation** areas (Strategy, Plan, Ready, Govern, Secure, Manage) plus **adoption scenarios** in place of one Adopt step.
 
 **Secure** and **Govern** are distinct, parallel methodologies — Govern is risk/compliance controls, Secure is active threat protection.
 
 ---
 
-## Manage Methodology: Unified Operations Model
+## Manage Methodology: Ready, Administer, Monitor, Protect
 
-CAF's named answer to "design monitoring to support hybrid and multicloud environments" — a specific model, not a generic "monitor everything" instruction.
+> [!TIP]
+> Don't build a second monitoring setup for AWS or on-premises. **Stretch the Azure one outward with Azure Arc.**
 
-```mermaid
-flowchart TD
-    subgraph Processes["Customer processes"]
-        Govern2["Govern:<br/>Cost Management, Security Baseline,<br/>Resource Consistency, Identity Baseline,<br/>Deployment Acceleration"]
-        Manage2["Manage:<br/>Inventory & Visibility, Operational Compliance,<br/>Protection & Recovery, Platform Operations,<br/>Workload Operations"]
-    end
+CAF Manage has four steps, which Microsoft abbreviates to **RAMP**. Don't confuse it with the [[Rapid Modernization Plan (RaMP)]], which is a set of security quick wins.
 
-    Processes --> UOS["Unified Operations Solution"]
+| Step | What it covers |
+| --- | --- |
+| **Ready** | Split management responsibilities between the platform team and workload teams |
+| **Administer** | Run the estate day to day |
+| **Monitor** | One monitoring approach across Azure, other clouds, on-premises and edge |
+| **Protect** | Reliability (backup, DR, business continuity) and security operations |
 
-    subgraph Tiers["Control tiers (applied uniformly)"]
-        Basic["Basic features:<br/>search/index/tag, template/automate,<br/>access & security boundaries"]
-        Enhanced["Enhanced visibility:<br/>performance & inventory, security & compliance,<br/>applications & dependencies"]
-        Automated["Automated controls:<br/>environment & in-guest policy,<br/>configuration & updates, protection & recovery"]
-    end
+**Design monitoring for hybrid and multicloud** (exam objective):
 
-    UOS --> Tiers
+- [[Azure Arc]] collects data from other clouds, on-premises and edge.
+- Azure Monitor is the main monitoring platform, on a Log Analytics workspace.
+- [[Microsoft Sentinel]] adds SIEM and SOAR on that workspace. [[Microsoft Defender for Cloud]] adds posture and workload protection.
+- **Centralized** monitoring suits a small estate. **Shared management** suits enterprises: the platform team monitors health, security, compliance and cost, and workload teams monitor their own workloads.
 
-    Tiers --> Primary["Primary Cloud Controls<br/>(Azure-native servers, containers, apps, data)"]
-    Tiers -->|extended via Azure Arc| HybridExt["Hybrid & Multicloud Extension<br/>(hybrid, multicloud, edge datacenters/facilities)"]
-```
-
-- **Govern** and **Manage** are two parallel customer-process tracks, each with five named disciplines (above) — they run continuously against whatever the **Unified Operations Solution** layer below them controls.
-- The **Unified Operations Solution** applies the *same three control tiers* regardless of where a resource actually lives: **Basic features** (search/index/tag, template/automate, access boundaries), **Enhanced visibility** (performance/inventory, security/compliance, app dependencies), and **Automated controls** (environment/in-guest policy, config/updates, protection and recovery).
-- **Primary Cloud Controls** is those three tiers applied natively to Azure-hosted resources. **Hybrid & Multicloud Extension** is the *same* three tiers stretched out to hybrid, multicloud, and edge resources — the mechanism that makes this possible is [[Azure Arc]], which projects non-Azure resources into Azure Resource Manager so they're addressable by the identical policy/RBAC/monitoring tooling as native resources (technical detail in [[Azure Arc]]; SIEM-side ingestion once that data lands is [[Security Operations]]).
-- The architectural point: **one control plane, extended outward** — not a separate monitoring stack per cloud/environment. That's the direct answer whenever a scenario says "hybrid and multicloud monitoring."
+> **Legacy:** the *Unified Operations* model (Primary Cloud Controls extended by a Hybrid & Multicloud Extension) isn't on the CAF Manage page, and its old page now opens a different article. Its idea still holds: **one control plane extended outward with Azure Arc**, not a separate stack per cloud.
 
 ---
 
 ## Govern Methodology
 
-CAF's named answer to "how do we turn business risk into enforced, auditable policy" — an iterative governance process, not a one-time policy document.
+> [!TIP]
+> **Find the risk, write the rule, enforce the rule, check the rule.** Azure Policy enforces. Defender for Cloud checks.
+
+Turns business risk into enforced, auditable policy. It is a cycle, not a one-time policy document.
 
 ```mermaid
 flowchart LR
-    Risk["Business risks"] --> Policy["Policy & compliance statements"]
-    Policy --> Process["Processes<br/>(Cloud Governance Team)"]
-    Process --> MVP["Governance MVP<br/>(minimum viable policy set)"]
-    MVP -->|deploy via Azure Policy,<br/>management groups, landing zone templates| Enforce["Enforced guardrails"]
-    Enforce -->|monitor drift, incorporate<br/>new risks/workloads| MVP
+    Team["1. Build a cloud<br/>governance team"] --> Risk["2. Assess<br/>cloud risks"]
+    Risk --> Policy["3. Document<br/>governance policies"]
+    Policy --> Enforce["4. Enforce<br/>governance policies"]
+    Enforce --> Monitor["5. Monitor<br/>cloud compliance"]
+    Monitor -->|steps 2-5 repeat| Risk
 ```
 
-- **Corporate policy** is built top-down: identified business risks drive policy and compliance statements, which drive the processes a **Cloud Governance Team** actually runs — governance starts from risk, not from a tooling checklist.
-- The **governance MVP** (minimum viable product) is the deliberately small first policy set enforced from day one in the landing zone, then iterated — mirrors the Ready phase's platform landing zone, but for policy rather than infrastructure.
-- Enforcement is continuous: [[Azure Policy]] and management-group-scoped guardrails catch drift as new workloads land, feeding findings back into the next MVP iteration rather than a fixed, never-revisited policy set.
+- Order matters: **team, risks, policies, enforcement, monitoring**. Policy comes from risk, never the other way round.
+- The governance team reports to a named executive sponsor, such as the CIO or CTO.
+- Enforce with [[Azure Policy]] at management group scope. Track compliance in [[Microsoft Defender for Cloud]].
+- Example policy categories on Learn: regulatory compliance, security, cost management, operations, data, resource management, AI.
 
-**Five Disciplines of Cloud Governance** — the corporate policy areas Govern organizes work into:
-
-| Discipline | Governs |
-| --- | --- |
-| Cost Management | Budgets, cost allocation, showback/chargeback |
-| Security Baseline | Minimum security controls every subscription/workload must meet ([[Azure Policy]], MCSB — see [[Microsoft Cloud Security Benchmark (MCSB)]]) |
-| Resource Consistency | Naming, tagging, resource organization so resources are discoverable and manageable at scale |
-| Identity Baseline | Consistent [[Entra ID]] configuration — directory structure, role assignment conventions, guest access rules |
-| Deployment Acceleration | Standardized deployment mechanisms (IaC templates, landing zone blueprints) so new resources land pre-compliant instead of being remediated after the fact |
-
-- Each discipline gets its own maturity assessment and toolchain — Security Baseline is Govern's specific link to [[Azure Policy]]-driven Secure Score (see [[Security Posture Assessments]]), distinct from the Secure methodology's active threat protection.
+> **Legacy:** the *Five Disciplines of Cloud Governance* (Cost Management, Security Baseline, Resource Consistency, Identity Baseline, Deployment Acceleration) and the *governance MVP* aren't on the current Govern pages. Recognize them in old practice questions only.
 
 ---
 
-## Secure Methodology: The Five Security Disciplines (legacy, still examined)
+## Secure Methodology: The Five Security Disciplines (legacy)
 
-> The current Secure methodology on Learn (Sept 2025) is organized around **posture modernization, incident preparedness and response, the CIA triad, and posture sustainment** across every CAF phase. The older Secure methodology used the **five security disciplines** below, and **practice and exam questions still name them**. Don't mix them up with Govern's five governance disciplines (Cost Management, Security Baseline, etc.).
+> [!TIP]
+> Pick the discipline by **what is being changed**, not by **who is asking**. Developers adopting DevOps → Innovation security, even when SecOps asks the question.
+
+> **Learn this first:** the current Secure methodology, on Learn and in the SC-100 module, has four areas: **security posture modernization, incident preparedness and response, the CIA triad, and security posture sustainment**. They apply across every CAF phase.
+>
+> The **five security disciplines** below come from the older version. The Secure overview and the SC-100 units checked on 2026-12-04 don't name them, but practice questions do.
 
 | Discipline | What it covers | Exam trigger words |
 | --- | --- | --- |
@@ -197,7 +216,7 @@ flowchart TD
 | CAF vs. [[Azure Well-Architected Framework (WAF)]] | CAF sequences the org-wide adoption lifecycle; WAF evaluates an individual workload's architecture across five pillars — full comparison in the WAF note. |
 | CAF vs. [[Zero Trust]] | CAF is a lifecycle/governance roadmap; Zero Trust is the trust-verification principle applied within controls CAF introduces. |
 | Platform landing zone vs. application landing zone | Platform = shared services (identity, connectivity, management); application = hosts a specific workload. Full architecture in [[Azure Landing Zones]]. |
-| Primary Cloud Controls vs. Hybrid & Multicloud Extension | Same three control tiers (Basic features/Enhanced visibility/Automated controls) in both cases — the difference is *reach*, not different tooling. Primary Cloud Controls apply natively to Azure-hosted resources; the Hybrid & Multicloud Extension applies the identical tiers to non-Azure resources once [[Azure Arc]] has projected them into Azure Resource Manager. |
+| CAF Manage "RAMP" vs. [[Rapid Modernization Plan (RaMP)]] | Ready, Administer, Monitor, Protect (cloud operations) vs. prioritized security quick wins. |
 
 ---
 
@@ -217,8 +236,8 @@ AZ-500 already covers the individual controls that populate Govern and Secure �
 - Use [[Security Posture Assessments]] and [[Security Scoring Dashboards]] as the recurring measurement layer for the Secure and Govern methodologies — CAF sequences *when* they run, those notes cover *what the numbers mean*.
 - Once a landing zone hits baseline security, use a [[Cloud Adoption Security Review (CASR)]] to self-assess (or have Microsoft assess) maturity against the Secure methodology specifically.
 - CAF's AI adoption lifecycle adds a dedicated Secure AI track — see [[AI and Copilot Security Architecture]] for the architecture decisions it drives.
-- Know the Unified Operations model by name for "design monitoring to support hybrid and multicloud environments" — the answer is extending the *same* Basic/Enhanced/Automated control tiers outward via [[Azure Arc]], not standing up a separate monitoring stack per cloud.
-- Recognize Govern's five disciplines (Cost Management, Security Baseline, Resource Consistency, Identity Baseline, Deployment Acceleration) and Manage's five (Inventory & Visibility, Operational Compliance, Protection & Recovery, Platform Operations, Workload Operations) as named, testable process groups, not generic "governance" and "operations" labels.
+- For "design monitoring to support hybrid and multicloud environments", extend one monitoring platform outward with [[Azure Arc]] instead of running one stack per cloud.
+- Know the Govern cycle in order: governance team, assess risks, document policies, enforce, monitor compliance.
 
 ---
 
@@ -227,7 +246,7 @@ AZ-500 already covers the individual controls that populate Govern and Secure �
 - Know which methodology a scenario belongs to: landing zone setup = Ready; ongoing policy/compliance = Govern; active detection/response = Secure.
 - Distractors often mislabel Secure-phase controls (Defender for Cloud, Sentinel) as Govern-phase, or vice versa — check whether the scenario is about *risk/compliance* or *active protection*.
 - "Recommend a strategy based on CAF and WAF" questions expect you to name the specific methodology or pillar, not just "use CAF."
-- "Design monitoring to support hybrid and multicloud environments" → the Unified Operations model: same control tiers, extended via Azure Arc — not a separate tool per environment.
+- "Design monitoring to support hybrid and multicloud environments" → Azure Arc + Azure Monitor/Log Analytics + Sentinel + Defender for Cloud, not a separate tool per environment.
 - "Dev team adopting DevOps / increase pace of innovation" → **Innovation security** discipline (see [[DevOps Security]]). Don't pick Security Operations just because SecOps is the one asking.
 
 ---
@@ -237,25 +256,24 @@ AZ-500 already covers the individual controls that populate Govern and Secure �
 - **CAF Govern vs. Secure** — Govern manages risk and compliance controls; Secure operationalizes active threat protection. Easy to conflate since both sound like "security."
 - **CAF vs. [[Azure Well-Architected Framework (WAF)]]** — CAF is the org-wide roadmap; WAF is per-workload guidance across five pillars. See the WAF note for the acronym collision with [[Azure Web Application Firewall]].
 - **Platform landing zone vs. application landing zone** — shared foundation vs. workload-specific environment built on it.
-- **Primary Cloud Controls vs. Hybrid & Multicloud Extension** — same control tiers, different reach; see Comparison above.
-- **Govern's five disciplines vs. Secure's five security disciplines** — Cost Management / Security Baseline / Resource Consistency / Identity Baseline / Deployment Acceleration vs. Access control / Security operations / Asset protection / Security governance / Innovation security. "Security Baseline" (Govern) ≠ "Security governance" (Secure).
+- **Manage "RAMP" vs. RaMP**: cloud operations steps vs. security quick wins.
+- **Two legacy lists of five** — governance disciplines (Cost Management, Security Baseline, …) vs. security disciplines (Access control, Security operations, …). Neither is on the current pages.
 
 ---
 
 ## Keywords
 
-- Seven methodologies: Strategy, Plan, Ready, Adopt, Govern, Secure, Manage
+- Strategy, Plan, Ready, Adopt, Govern, Secure, Manage
 - Foundational (sequential) vs. operational (parallel) methodologies
 - Landing zone — platform vs. application
 - DevSecOps process alignment
 - Secure methodology vs. Govern methodology
 - Adoption lifecycle sequencing
-- Unified Operations model, Unified Operations Solution
-- Primary Cloud Controls, Hybrid & Multicloud Extension
-- Govern's five disciplines, Manage's five disciplines
-- Security disciplines: access control, security operations, asset protection, security governance, innovation security
+- Manage: Ready, Administer, Monitor, Protect
+- Secure: posture modernization, incident preparedness and response, CIA triad, posture sustainment
+- Govern: team → assess risks → document policies → enforce → monitor compliance
+- Legacy security disciplines: access control, security operations, asset protection, security governance, innovation security
 - Innovation security → DevSecOps, shift decisions to workload teams
-- Basic features / Enhanced visibility / Automated controls (control tiers)
 
 ---
 
@@ -286,14 +304,6 @@ AZ-500 already covers the individual controls that populate Govern and Secure �
 - [Cloud Adoption Framework for Microsoft - Cloud Adoption Framework | Microsoft Learn](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/)
 - [Security Teams, Roles, and Functions - Cloud Adoption Framework | Microsoft Learn](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/secure/teams-roles)
 - [Secure Overview - Cloud Adoption Framework | Microsoft Learn](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/secure/overview)
+- [Cloud Adoption Framework: Monitor](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/monitor) — Microsoft Learn
+- [SC-100 module: CAF and WAF](https://learn.microsoft.com/en-us/training/modules/design-solutions-align-cloud-adoption-framework-well-architected-framework/) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-The Unified Operations model (Govern/Manage discipline names, the Basic features/Enhanced visibility/Automated controls tiers, Primary Cloud Controls vs. Hybrid & Multicloud Extension) was transcribed from a Microsoft Learn training-module diagram, not cross-checked against the live CAF Manage methodology page. Re-verify exact discipline names and diagram terminology against [Cloud Adoption Framework: Manage](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/) before treating it as exam-final wording.
-
-The five security disciplines (Access control, Security operations, Asset protection, Security governance, Innovation security) are from the **older** CAF Secure methodology and the practice-exam explanation. The live Secure overview (Sept 2025) no longer lists them, so re-check which framing the live exam uses.
-
-The Govern Methodology section (governance MVP process, Cloud Governance Team, Five Disciplines of Cloud Governance) is transcribed from training-knowledge recall, not a live re-read of the current page — re-verify against [Cloud Adoption Framework: Govern](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/govern/) before treating discipline names/process steps as exam-final wording.

@@ -12,6 +12,11 @@ aliases:
 ---
 # AdminSDHolder and SDProp
 
+> [!IMPORTANT]
+> - **AdminSDHolder is the master copy of permissions for admin accounts. SDProp pastes it over them every hour.**
+> - **Change the master copy and you own every admin account.** That's why attackers want it.
+> - **Leaving an admin group doesn't clean the account up.** `adminCount=1` stays until you fix it.
+
 ## Purpose
 
 The AD DS mechanism that structurally protects privileged (Control-plane) accounts and groups from permission tampering — why their ACLs silently "reset," why it's an attacker persistence technique, and the operational cleanup it creates.

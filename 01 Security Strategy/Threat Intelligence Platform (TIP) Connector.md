@@ -10,7 +10,6 @@ aliases:
   - tiIndicators
   - Upload API
   - Threat Intelligence Upload API
-status: needs-verification
 ---
 
 # Threat Intelligence Platform (TIP) Connector
@@ -38,7 +37,7 @@ Legacy [[Microsoft Sentinel]] data connector that lets a TIP or custom app **pus
 
 ## When NOT to use
 
-- **Any new integration.** It was deprecated and stopped collecting data in **June 2026**.
+- **Any new integration.** It's deprecated: Microsoft's date for it to stop collecting data was **June 2026**. The setup page is still online, so don't read it as current guidance.
 - When the requirement says **industry-accepted formats/protocols** → [[STIX and TAXII Connectors|STIX/TAXII]]. Graph tiIndicators is a Microsoft API.
 - When you need STIX objects other than indicators (threat actors, attack patterns, relationships). tiIndicators **doesn't support other STIX objects**.
 
@@ -168,9 +167,3 @@ You already know app registrations, client secrets, application vs. delegated Gr
 - [Connect your threat intelligence platform to Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/connect-threat-intelligence-tip) — Microsoft Learn (read 2026-10-20)
 - [Threat intelligence in Microsoft Sentinel — upload API](https://learn.microsoft.com/en-us/azure/sentinel/understand-threat-intelligence) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Learn (updated 2026-08-08) still says the TIP connector "will be deprecated and will stop collecting data in **June 2026**", but that date has passed. Re-check whether the connector page has been removed or the date changed, and whether exam questions still reference it.

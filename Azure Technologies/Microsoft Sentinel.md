@@ -6,10 +6,14 @@ domain:
   - ops-identity-compliance
 aliases:
   - Sentinel
-status: needs-verification
 ---
 
 # Microsoft Sentinel
+
+> [!IMPORTANT]
+> - **Sentinel collects logs from everywhere, finds attacks in them and starts the response.** It's the SIEM and SOAR.
+> - **Connector** brings data in. **Analytics rule** finds the problem. **Automation rule** sorts it. **Playbook** acts on it. **Workbook** shows it.
+> - Sentinel now lives in the **Defender portal** with Defender XDR.
 
 Cloud-native SIEM + SOAR. Ingests logs into a Log Analytics/Data Lake workspace, correlates them into incidents, and automates response.
 
@@ -31,7 +35,7 @@ Cloud-native SIEM + SOAR. Ingests logs into a Log Analytics/Data Lake workspace,
 - Ingestion priced per GB (or via Microsoft Defender/E5 entitlements)
 - Retention and hunting can span both the "analytics" tier (hot, query-ready) and the data lake tier (cheaper, long-term)
 - Incidents can be created by Sentinel's own analytics rules, or ingested from [[Microsoft Defender XDR]]
-- **Portal**: Sentinel is now managed through the **Microsoft Defender portal** as part of the unified security operations platform, not the Azure portal. Since July 2026 the Azure portal experience redirects automatically; it fully retires March 31, 2027.
+- **Portal**: Sentinel is now managed through the **Microsoft Defender portal** as part of the unified security operations platform, not the Azure portal. Many new customers since July 2025 are onboarded and redirected there automatically. Azure portal support ends **March 31, 2027** (moved from July 2026).
 
 ## Convergence: Sentinel and Defender
 
@@ -39,7 +43,7 @@ Sentinel and [[Microsoft Defender XDR]] are no longer two products an architect 
 
 - **One portal, one incident queue** — not a Sentinel console feeding data into a Defender console; both surfaces render from the same Defender portal, and (with a single Primary workspace, see [[Security Operations]]) share one correlated incident list.
 - **One licensing motion** — Sentinel ingestion can be covered by Microsoft Defender/E5 entitlements rather than purchased as a fully separate SIEM product.
-- **New capability investment ships Defender-portal-first** — [[Microsoft Security Copilot|Security Copilot]] integration, Security Exposure Management, and unified RBAC are being built as one platform's features, not bolted onto Sentinel and Defender XDR independently.
+- **New capability investment ships Defender-portal-first** — [[Microsoft Security Copilot|Security Copilot]] integration, [[Microsoft Security Exposure Management|Security Exposure Management]], and unified RBAC are being built as one platform's features, not bolted onto Sentinel and Defender XDR independently.
 - **What this doesn't mean**: Sentinel's SIEM capability (broad-source ingestion, long-term retention, custom analytics/hunting over raw logs) isn't disappearing — it's the reason Sentinel still exists *inside* the unified platform even as XDR's native, deep signal-source detection stays a distinct capability layered under the same product. The architecture reason to add Sentinel is unchanged (see [[Security Operations]]); what changed is that it's no longer a separate product to stand up and connect.
 
 ## Exam Notes
@@ -49,27 +53,3 @@ Sentinel and [[Microsoft Defender XDR]] are no longer two products an architect 
 - MITRE ATT&CK coverage mapping is done via Sentinel's analytics rule gallery — know this maps to the exam's "evaluate threat detection coverage" objective.
 - SOAR = Sentinel (detection + orchestration); XDR = Defender suite (endpoint-level detection + native response) — a scenario asking to "automate a multi-system response" points to Sentinel playbooks.
 - Automation rules and playbooks are **not** interchangeable: rules do triage/routing for free, playbooks do cross-system work and are billed as Logic Apps. Full breakdown in [[Playbooks and Automation Rules]].
-
-## Verification Flag
-
-The Sentinel/Defender convergence is an active, ongoing process, not a completed one-time rename — Microsoft continues to shift capability and packaging between the two names. Re-verify current portal behavior, licensing bundling, and exactly which capabilities are Sentinel-branded vs. Defender-branded close to exam date.
-
-## Related
-
-- [[Microsoft Defender XDR]]
-- [[Microsoft Defender for Cloud]]
-- [[Microsoft Security Copilot]]
-- [[Zero Trust]]
-- [[Security Operations]]
-- [[Threat Intelligence]]
-- [[STIX and TAXII Connectors]]
-- [[Threat Intelligence Platform (TIP) Connector]]
-- [[Threat Intelligence Management in Sentinel]]
-- [[Playbooks and Automation Rules]]
-- [[Sentinel Workbooks, Playbooks and Notebooks]]
-- [[Sentinel Analytics Rule Types]]
-- [[Logic Apps]]
-- [[Azure Event Hubs]]: used instead of Sentinel when data must reach a third-party SIEM
-- [[Defender for Cloud Workflow Automation]]: Defender for Cloud's own Logic App automation
-- [[Secure Score Mechanics]]
-- [[Exam Objectives]]

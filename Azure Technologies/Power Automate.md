@@ -8,7 +8,6 @@ domain:
 aliases:
   - Microsoft Power Automate
   - Power Platform
-status: needs-verification
 ---
 
 # Power Automate
@@ -28,7 +27,7 @@ Citizen-developer workflow automation: cloud flows (connectors), desktop flows (
 | **Flow types** | Cloud flows (automated / instant / scheduled), desktop flows (RPA), business process flows |
 | **Connectors** | Hundreds of Microsoft and third-party connectors; runs using the maker's **connections** |
 | **Environments** | Containers for apps/flows/data; separate dev/test/prod |
-| **Power Platform DLP (data) policies** | Classify connectors as **Business / Non-business / Blocked** to stop data mixing between them |
+| **Power Platform data policies** (older name: DLP policies) | Classify connectors as **Business / Non-business / Blocked** to stop data mixing between them |
 | **Managed Environments** | Extra governance: sharing limits, usage insights, solution checker |
 
 ## Security Concerns for Architects
@@ -53,7 +52,7 @@ Citizen-developer workflow automation: cloud flows (connectors), desktop flows (
 ## Exam Tips
 
 - **Security automation = Logic Apps**, not Power Automate.
-- **"Stop flows moving business data to non-business connectors"** → **Power Platform DLP policy**, not Purview DLP.
+- **"Stop flows moving business data to non-business connectors"** → **Power Platform DLP policy**, not [[Purview Data Loss Prevention|Purview DLP]].
 
 ## AZ-500 Overlap
 
@@ -67,7 +66,7 @@ Citizen-developer workflow automation: cloud flows (connectors), desktop flows (
 
 | Compare | Difference |
 | --- | --- |
-| **Power Automate vs. Logic Apps** | Power Platform citizen tool vs. Azure resource (ARM, RBAC, managed identity, VNet); security playbooks use Logic Apps |
+| **Power Automate vs. Logic Apps** | Power Platform citizen tool vs. Azure resource (ARM, RBAC, [[Managed Identities\|managed identity]], VNet); security playbooks use Logic Apps |
 | **Power Platform DLP vs. [[Purview]] DLP** | Controls which **connectors** can share data vs. detects and blocks **sensitive content** |
 | **Power Automate vs. [[Azure Automation]]** | Low-code SaaS flows vs. PowerShell/Python runbooks for infrastructure |
 
@@ -86,7 +85,3 @@ Citizen-developer workflow automation: cloud flows (connectors), desktop flows (
 
 - [Power Automate documentation](https://learn.microsoft.com/en-us/power-automate/): Microsoft Learn
 - [Data policies (DLP) in Power Platform](https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention): Microsoft Learn
-
-## Verification Flag
-
-- Power Platform has been renaming "DLP policies" to "data policies" in the admin center. Check which name current Learn pages and the exam use.

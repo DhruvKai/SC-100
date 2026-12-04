@@ -6,7 +6,6 @@ domain:
   - infrastructure
 aliases:
   - TPM
-status: needs-verification
 ---
 # Trusted Platform Module (TPM)
 
@@ -19,7 +18,7 @@ The hardware root of trust that anchors device integrity attestation — the fou
 ## Why Architects Choose It
 
 - Software-only attestation can be spoofed by a compromised OS reporting on itself; a TPM is a discrete (dTPM) or firmware-based (fTPM) component that stores keys and boot measurements outside the OS's reach, so a compromised OS can't lie about its own integrity.
-- It's the hardware prerequisite for Credential Guard/Virtualization-Based Security (VBS), which isolate credential material (LSASS secrets) even from a kernel-level compromise — without it, protection falls back to a weaker, software-only level.
+- It strengthens Credential Guard, which uses Virtualization-Based Security (VBS) to isolate LSASS secrets even from a kernel-level compromise. Credential Guard **requires VBS and Secure Boot**; a TPM is **recommended, not required**, because it binds the keys to the hardware.
 - TPM 2.0 is a baseline hardware requirement Microsoft ties directly into the current OS baseline (Windows 11) — architecturally, "no TPM" now means "can't run the current baseline," not just "reduced security posture."
 - Feeds real signal into [[Zero Trust]]'s "verify explicitly" principle for the Endpoints pillar — a device-compliance check in [[Conditional Access]] is only as trustworthy as the attestation chain underneath it, and that chain starts at the TPM, not at the compliance policy itself.
 
@@ -36,7 +35,7 @@ The hardware root of trust that anchors device integrity attestation — the fou
 
 ## When NOT to Use
 
-- Treating TPM presence alone as "the device is secure" — TPM proves the boot chain wasn't tampered with; it says nothing about patch level, malware presence, or app-level risk, which still need Intune compliance policy and Defender for Endpoint.
+- Treating TPM presence alone as "the device is secure" — TPM proves the boot chain wasn't tampered with; it says nothing about patch level, malware presence, or app-level risk, which still need Intune compliance policy and [[Microsoft Defender for Endpoint|Defender for Endpoint]].
 - Assuming TPM state alone satisfies "Require compliant device" — Conditional Access checks the Intune compliance *policy result*, which takes attestation as one input alongside patch status, encryption, and antivirus health, not TPM by itself.
 - Legacy/off-lease hardware without TPM 2.0 — compensating controls (MAM instead of full device trust, tighter network segmentation) are the fallback design, not a Zero Trust violation on their own; see [[Securing Server and Client Endpoints]].
 
@@ -77,6 +76,21 @@ flowchart TD
 
 ---
 
+## Is a TPM Actually Required?
+
+| Windows feature | TPM required? |
+| --- | --- |
+| Windows 11 | **Yes, TPM 2.0** |
+| Measured Boot, Device Health Attestation | **Yes** (2.0 recommended) |
+| Device Encryption (automatic) | **Yes, 2.0** |
+| BitLocker | No, but recommended |
+| Credential Guard | No, but recommended |
+| Windows Hello for Business | No, but recommended |
+| Windows Server | Optional, except Host Guardian Service scenarios |
+
+- TPM 2.0 needs **native UEFI** mode, not legacy BIOS.
+- Credential Guard is **on by default** from Windows 11 22H2 and Windows Server 2025 on eligible domain-joined devices that aren't domain controllers.
+
 ## Comparison
 
 | Compare | Difference |
@@ -106,7 +120,7 @@ AZ-500 covers BitLocker and Windows Hello for Business at a configuration level 
 
 - "Prove a device's boot chain wasn't tampered with before granting access" → TPM + Secure Boot + Measured Boot feeding Device Health Attestation, not antivirus status alone.
 - "BitLocker key should release automatically only if the device hasn't been tampered with" → TPM-backed key protector, not a password-only protector.
-- "Isolate LSASS/credential material from a kernel-level compromise" → Credential Guard/VBS, which depends on TPM for its strongest protection level.
+- "Isolate LSASS/credential material from a kernel-level compromise" → Credential Guard/VBS. A TPM makes it stronger but isn't a prerequisite.
 - Don't treat "device has a TPM" as equivalent to "device is compliant" — compliance is the broader Intune policy result; TPM attestation is one input into it.
 
 ---
@@ -149,13 +163,9 @@ AZ-500 covers BitLocker and Windows Hello for Business at a configuration level 
 ## References
 
 - [Trusted Platform Module technology overview](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview) — Microsoft Learn
-- [Secure Boot and Trusted Boot](https://learn.microsoft.com/en-us/windows/security/operating-system-security/system-security/secure-the-windows-boot-process) — Microsoft Learn
+- [Secure the Windows boot process](https://learn.microsoft.com/en-us/windows/security/operating-system-security/system-security/secure-the-windows-10-boot-process) — Microsoft Learn
 - [Device Health Attestation](https://learn.microsoft.com/en-us/windows/security/hardware-security/how-hardware-based-root-of-trust-helps-protect-windows) — Microsoft Learn
 - [BitLocker overview](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Current exact hardware requirements for Credential Guard/VBS assurance levels and any Windows/Intune attestation changes — Microsoft revises these periodically. Re-verify close to exam date.
+- [TPM recommendations (which features need a TPM)](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/tpm-recommendations) — Microsoft Learn
+- [Credential Guard overview](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/) — Microsoft Learn

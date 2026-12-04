@@ -6,7 +6,6 @@ domain:
   - ops-identity-compliance
 aliases:
   - Blueprints
-status: needs-verification
 ---
 
 # Azure Blueprints
@@ -193,10 +192,3 @@ AZ-500 does not require deep Blueprints knowledge — by the time AZ-500 was las
 - [Azure Deployment Stacks](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deployment-stacks) — Microsoft Learn
 - [Azure Policy overview](https://learn.microsoft.com/en-us/azure/governance/policy/overview) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-- Retirement date (31 Jan 2027, phased from 31 Jul 2026) and replacements (Deployment Stacks recommended, Template Specs) were verified on the Blueprints overview on 2026-11-30.
-- Still to check: whether the exam item pool still expects Blueprints for "deploy a compliant environment" questions. That's an exam-strategy inference. Re-check against current practice-exam explanations.

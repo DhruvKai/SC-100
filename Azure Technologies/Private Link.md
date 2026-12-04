@@ -7,6 +7,11 @@ domain:
 ---
 # Azure Private Link
 
+> [!IMPORTANT]
+> - **Private Link gives a cloud service a private address inside your network**, so traffic never uses the public endpoint.
+> - **Private endpoint** = you're the **customer** of a service. **Private Link service** = you're **offering** one.
+> - It exists but doesn't work? **Check DNS first**: the name probably still points to the public address.
+
 Gives a PaaS resource (or a customer's own service) a private IP inside a consumer's VNet, removing it from the public endpoint path entirely. The *when to use it vs. Service Endpoint* decision already lives in [[Securing IaaS and PaaS Services]] — this page is the mechanism itself.
 
 ## Core Capabilities
@@ -15,7 +20,7 @@ Gives a PaaS resource (or a customer's own service) a private IP inside a consum
 - **Private Link Service** — the *provider* side: exposes a Standard Load Balancer-fronted service (the customer's own app/service, not just Microsoft PaaS) to other consumers via Private Link — this is how an organization offers Private Link connectivity to its own multi-tenant service across subscriptions or tenants.
 - **Private DNS integration** — resolution of the resource's public FQDN to its new private IP depends on an **Azure Private DNS zone** (`privatelink.<service>.<suffix>`), either auto-registered via the private endpoint's DNS zone group or resolved from on-prem via conditional forwarding.
 - **Connection approval workflow** — **Auto-approve** when the consumer has sufficient RBAC on the target resource (same tenant/subscription); **Manual approve** when the provider must explicitly accept each connection request (typical for cross-tenant Private Link Service scenarios) — least-privilege by default for anything outside the provider's own control boundary.
-- **Reach** — a private endpoint is reachable from peered VNets, on-prem over ExpressRoute/VPN, and across regions — anywhere the private IP is routable, unlike a Service Endpoint which stops at the Azure backbone.
+- **Reach** — a private endpoint is reachable from peered VNets, on-prem over [[Azure ExpressRoute|ExpressRoute]]/VPN, and across regions — anywhere the private IP is routable, unlike a Service Endpoint which stops at the Azure backbone.
 
 ## Architecture
 
@@ -70,6 +75,9 @@ flowchart LR
 - [[Zero Trust]]
 - [[API Management and Security]]
 - [[Exam Objectives]]
+- [[Network Security Perimeter]] — controls the public side of PaaS services
+- [[Azure Storage Security]]
+- [[Azure SQL Security]]
 
 ## References
 

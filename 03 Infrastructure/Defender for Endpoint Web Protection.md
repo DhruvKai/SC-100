@@ -11,21 +11,20 @@ aliases:
   - Network Protection
   - Custom Indicators
   - MDE Web Protection
-status: needs-verification
 ---
 
 # Defender for Endpoint Web Protection
 
 ## Purpose
 
-Defender for Endpoint's browser-focused protection (**web threat protection + web content filtering + custom indicators**). It blocks phishing, exploit and malware sites on the device itself, wherever the device is connected.
+[[Microsoft Defender for Endpoint|Defender for Endpoint]]'s browser-focused protection (**web threat protection + web content filtering + custom indicators**). It blocks phishing, exploit and malware sites on the device itself, wherever the device is connected.
 
 ---
 
 ## Why architects choose it
 
 - **Enforced on the endpoint, not the network.** It protects remote/roaming laptops off-VPN without a proxy or gateway.
-- **Browser coverage:** Microsoft Edge natively via SmartScreen; **Chrome, Firefox** and other browsers via **network protection** under the hood.
+- **Browser coverage:** Microsoft Edge through built-in **SmartScreen**; Chrome, Firefox and other processes through **network protection**, which must be in block mode for them.
 - Category-based **web content filtering** and URL/domain **custom indicators** are managed in one place, with reporting in [[Microsoft Defender XDR]].
 - Uses MDE licences already purchased, so no extra infrastructure.
 
@@ -54,7 +53,7 @@ Defender for Endpoint's browser-focused protection (**web threat protection + we
 | --- | --- |
 | **Web threat protection** | Blocks phishing, exploit hosting, malware, untrusted/low-reputation sites |
 | **Web content filtering** | Blocks by **category** of website |
-| **Custom indicators** | Admin-defined allow/block for specific **URLs/domains, IPs, files (hashes), certificates** |
+| **Custom indicators** | Admin-defined allow/block for specific **URLs/domains, IPs, files (hashes), certificates**. On HTTPS sites, a **full URL path** can only be blocked in Edge. Other browsers block the whole domain. |
 | **Network protection** (dependency) | OS-level, blocks outbound connections to malicious domains/IPs from **any process**. It extends SmartScreen beyond Edge and powers web protection in third-party browsers |
 
 ---
@@ -139,9 +138,3 @@ Defender for Endpoint's browser-focused protection (**web threat protection + we
 - [Web protection](https://learn.microsoft.com/en-us/defender-endpoint/web-protection-overview) — Microsoft Learn
 - [Protect your network (network protection)](https://learn.microsoft.com/en-us/defender-endpoint/network-protection) — Microsoft Learn
 - [Create indicators](https://learn.microsoft.com/en-us/defender-endpoint/manage-indicators) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- The browser-coverage detail (Edge via SmartScreen; third-party browsers via network protection) is from training-knowledge recall. Re-check the web protection overview for current OS/browser support (including macOS/Linux).

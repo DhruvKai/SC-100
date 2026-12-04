@@ -9,7 +9,6 @@ aliases:
   - Synapse Analytics
   - Synapse security baseline
   - Azure Synapse Analytics security baseline
-status: needs-verification
 ---
 
 # Azure Synapse Analytics
@@ -23,7 +22,7 @@ Microsoft's analytics workspace (dedicated + serverless SQL pools, Apache Spark 
 ## Why architects choose it
 
 - Analytics platforms **concentrate sensitive data** from many sources, so Synapse is a top DSPM / data-exfiltration concern.
-- Most security features are **customer-configured and off by default**: managed VNet, private endpoints, CMK, Defender for SQL, auditing, Entra-only auth. Designing them in is the architect's job.
+- Most security features are **customer-configured and off by default**: managed VNet, private endpoints, CMK, [[Azure SQL Security|Defender for SQL]], auditing, Entra-only auth. Designing them in is the architect's job.
 - Two irreversible **creation-time decisions** (managed VNet, double encryption with CMK) must be made up front.
 
 ---
@@ -49,7 +48,7 @@ Microsoft's analytics workspace (dedicated + serverless SQL pools, Apache Spark 
 | NS-2 | Disable public network access (toggle + IP firewall rules) | ✅ | Off | Customer |
 | **IM-1** Centralized identity | Entra ID auth for data plane | ✅ | Off | Customer |
 | IM-1 | Local auth (SQL auth) for data plane | ✅ | Off | Customer (**restrict/disable**) |
-| **IM-3** App identities | Managed identities | ✅ | **On** | Microsoft |
+| **IM-3** App identities | [[Managed Identities\|Managed identities]] | ✅ | **On** | Microsoft |
 | IM-3 | Service principals | ✅ | **On** | Microsoft |
 | **IM-7** Conditional access | Conditional Access for data plane | ✅ | Off | Customer |
 | **IM-8** Credentials/secrets | Key Vault integration for secrets (linked services, `mssparkutils`) | ✅ | Off | Customer |
@@ -189,7 +188,7 @@ You know SQL firewall rules, private endpoints, TDE/CMK, Defender for SQL, Entra
 
 ## What's new in SC-100
 
-- Using **service security baselines** (MCSB) to design and assess PaaS data services. Exam objective: "data security for Azure SQL, **Azure Synapse Analytics**, Cosmos DB".
+- Using **service security baselines** (MCSB) to design and assess PaaS data services. Exam objective: "data security for Azure SQL, **Azure Synapse Analytics**, [[Azure Cosmos DB Security|Cosmos DB]]".
 - **Exfiltration-resistant analytics**: managed VNet + DEP + approved tenants + VNET IR.
 - **Key ownership** with operational risk: CMK rotation can make pools inaccessible if old keys are disabled too early.
 
@@ -240,6 +239,14 @@ You know SQL firewall rules, private endpoints, TDE/CMK, Defender for SQL, Entra
 
 ---
 
+## Reading the Baseline
+
+- It's built on **MCSB v1.0**, and Learn warns it "may contain outdated guidance". Use it for which controls exist, not for current product names.
+- Its LT-1 text mentions Defender for Key Vault. The offering that applies to Synapse is **Defender for SQL**.
+- Learn now tells people new to data warehousing to start with **Microsoft Fabric Data Warehouse**. Know Synapse for existing estates and older questions.
+
+---
+
 ## References
 
 - [Azure security baseline for Azure Synapse Analytics](https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/azure-synapse-analytics-security-baseline) — Microsoft Learn (read 2026-10-20)
@@ -248,11 +255,3 @@ You know SQL firewall rules, private endpoints, TDE/CMK, Defender for SQL, Entra
 - [Synapse role-based access control](https://learn.microsoft.com/en-us/azure/synapse-analytics/security/synapse-workspace-synapse-rbac) — Microsoft Learn
 - [Azure Synapse connectivity settings](https://learn.microsoft.com/en-us/azure/synapse-analytics/security/connectivity-settings) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-- The baseline is built on **MCSB v1.0**, and Learn itself warns it "may contain outdated guidance". Re-check against current Synapse docs and MCSB v2 when available.
-- The LT-1 guidance text in the baseline mentions "Microsoft Defender for Key Vault" under Synapse, which looks like a copy-paste error. The referenced offering is **Defender for SQL**.
-- Microsoft now steers new data warehouse workloads to **Microsoft Fabric Data Warehouse**. Confirm whether exam questions still target Synapse.

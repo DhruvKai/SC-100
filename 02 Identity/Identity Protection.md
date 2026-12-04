@@ -6,9 +6,15 @@ domain:
   - ops-identity-compliance
 aliases:
   - Entra ID Protection
-status: needs-verification
 ---
 # Identity Protection
+
+> [!IMPORTANT]
+> - **User risk = this account may be stolen. Sign-in risk = this login looks wrong.**
+> - User risk → **change the password**. Sign-in risk → **ask for MFA** or block.
+> - **It only detects.** Conditional Access does the blocking.
+> - Risk policies need **Entra ID P2**.
+> - **Cloud sign-ins → Entra ID Protection. On-premises AD DS → [[Microsoft Defender for Identity|Defender for Identity]].**
 
 ## Purpose
 
@@ -27,9 +33,12 @@ The risk-detection engine behind Conditional Access's risk-based policies — Id
 
 ## Risk Types
 
+> [!TIP]
+> **Atypical travel = real-time. Impossible travel = offline** (from Defender for Cloud Apps). Leaked credentials are offline too.
+
 - **User risk** — the likelihood a specific *identity* has been compromised: leaked credentials (username/password found in a public breach dump), Microsoft threat intelligence on the account, anomalous user activity, possible attempts to abuse a Primary Refresh Token, or an admin manually confirming a user as compromised.
-- **Sign-in risk** — the likelihood a specific *authentication attempt* isn't the legitimate user: anonymous IP address (Tor/anonymizer), atypical travel (impossible travel between two sign-in locations in the available time), unfamiliar sign-in properties, a malware-linked IP address, or password spray.
-- **Real-time vs. offline detections** — some detections (anonymous IP, unfamiliar properties) evaluate at sign-in time and can block immediately; others (leaked credentials, atypical travel) are computed via offline analysis and surface after the fact — an architecture can't assume every risk is caught before access is granted.
+- **Sign-in risk** — the likelihood a specific *authentication attempt* isn't the legitimate user: anonymous IP address (Tor/anonymizer), atypical travel (two distant sign-ins, judged against the user's past behaviour), unfamiliar sign-in properties, a malware-linked IP address, or password spray.
+- **Real-time vs. offline detections** — real-time ones are scored during sign-in and can be stopped by Conditional Access: anonymous IP address, unfamiliar sign-in properties, **atypical travel**, verified threat actor IP. Offline ones surface later (up to 48 hours): **leaked credentials**, **impossible travel**, malicious IP address, attacker in the middle. Some are either (password spray, anomalous token). An architecture can't assume every risk is caught before access is granted.
 - **Risk levels** — Low, Medium, High (plus "no risk detected") — the level a detection produces is what a risk-based Conditional Access policy actually conditions on, not the raw detection type itself.
 
 ---
@@ -89,7 +98,9 @@ flowchart TD
 | --- | --- |
 | User risk vs. sign-in risk | User risk asks "has this identity likely been compromised" (persists across sessions until remediated). Sign-in risk asks "does this specific attempt look illegitimate" (evaluated per sign-in). A leaked-password detection is user risk; an impossible-travel detection is sign-in risk. |
 | Identity Protection vs. Conditional Access | Full breakdown already in [[Conditional Access]] — Identity Protection detects and scores risk; Conditional Access is the policy engine that consumes the score to grant, challenge, or block. Not repeated here. |
-| Real-time vs. offline risk detection | Real-time detections (anonymous IP, unfamiliar sign-in properties) block within the sign-in flow itself. Offline detections (leaked credentials, atypical travel) are computed after the fact and can't prevent the original sign-in — only later ones. |
+| Real-time vs. offline risk detection | Real-time detections (anonymous IP, unfamiliar sign-in properties, atypical travel) can be acted on within the sign-in flow. Offline detections (leaked credentials, impossible travel) are computed afterwards and can't prevent the original sign-in, only later ones. |
+| **Atypical travel vs. impossible travel** | Atypical: Entra's own detection, **real-time**, P2. Impossible: from **[[Microsoft Defender\|Defender for Cloud Apps]]**, **offline**, needs that license as well (or Microsoft 365 E5). |
+| **Entra ID Protection vs. [[Microsoft Defender for Identity]]** | **Cloud** sign-in and user risk, scored by Entra ID and used by Conditional Access, vs. attacks on **on-premises AD DS**, seen by sensors on domain controllers and sent to the SOC. Hybrid organizations need both. Full side-by-side in [[Microsoft Defender for Identity]]. |
 
 ---
 
@@ -122,6 +133,7 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 - **User risk vs. sign-in risk** — identity-level/persistent vs. attempt-level/per-session; full breakdown above.
 - **Identity Protection vs. Conditional Access** — detection/scoring vs. policy enforcement; see [[Conditional Access]] for the full comparison.
 - **Real-time vs. offline detections** — some block the current attempt, others only inform future ones.
+- **Entra ID Protection vs. Defender for Identity** — cloud logins vs. on-premises domain controllers. Kerberos, NTLM or "lateral movement" in the question → Defender for Identity.
 
 ---
 
@@ -151,6 +163,8 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 - [[Identity and Access Management (IAM)]]
 - [[Identity as the Security Perimeter]]
 - [[Microsoft 365 Licensing]]
+- [[Authentication Methods and Strengths]]
+- [[Insider Risk Management]] — the right person doing wrong things, not a stolen account
 
 ---
 
@@ -159,9 +173,4 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 - [What is Identity Protection?](https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection) — Microsoft Learn
 - [Risk detections reference](https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Exact detection names and their real-time-vs-offline classification are periodically revised by Microsoft; re-verify the current detection list and licensing (P1/P2 boundary) against the live Identity Protection risk detections reference close to exam date.
+- [Risk detection types and levels](https://learn.microsoft.com/en-us/entra/id-protection/concept-risk-detection-types) — Microsoft Learn

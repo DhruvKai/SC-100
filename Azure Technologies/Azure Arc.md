@@ -8,13 +8,19 @@ domain:
 
 # Azure Arc
 
+> [!IMPORTANT]
+> - **Arc gives a server outside Azure an Azure ID badge**, so Azure Policy, RBAC, Defender and Update Manager work on it.
+> - **Arc manages it where it is. Azure Migrate moves it.**
+> - **Arc is the first step, not the protection.** Connect with Arc, then turn on Defender for Servers.
+> - AWS or GCP **account** posture → connector. One **server or cluster** → Arc.
+
 Projects non-Azure resources (on-prem servers, multicloud VMs, Kubernetes clusters, SQL Server, VMware/SCVMM) into Azure Resource Manager as first-class Azure resources — the onboarding mechanism that extends [[Azure Policy]], RBAC, [[Microsoft Defender for Cloud]], and [[Microsoft Sentinel]] to anything outside Azure.
 
 ## Core Capabilities
 
 - **Arc-enabled servers** — install the **Connected Machine agent** on a Windows/Linux VM (on-prem, AWS, GCP, any hypervisor); the server gets an Azure Resource ID, resource group, tags, and RBAC scope, and becomes eligible for Azure Policy, Update Manager, Change Tracking, and Defender for Servers.
 - **Arc-enabled Kubernetes** — onboards any CNCF-conformant cluster (on-prem, other cloud, edge) for centralized **GitOps configuration**, Azure Policy, and Defender for Containers — without moving the cluster's control plane into Azure.
-- **Arc-enabled SQL Server** — extends Defender for SQL, automated patching/backup, and best-practice assessment to SQL Server running anywhere, not just Azure SQL/managed instances.
+- **Arc-enabled SQL Server** — extends [[Azure SQL Security|Defender for SQL]], automated patching/backup, and best-practice assessment to SQL Server running anywhere, not just Azure SQL/managed instances.
 - **Arc-enabled data services** — SQL Managed Instance and PostgreSQL Hyperscale run *on* Arc-enabled infrastructure (on-prem/Azure Local), giving cloud-consistent PaaS data services in a customer's own datacenter.
 - **Azure Local (formerly Azure Stack HCI)** — Arc is the control plane for Azure Local clusters; VMs on it are managed the same way as Arc-enabled servers.
 - **Arc-enabled VMware vSphere/SCVMM** — projects VM inventory from those platforms into Azure for unified VM lifecycle operations (start/stop/resize) alongside native Azure VMs.
@@ -55,8 +61,8 @@ flowchart LR
 
 - "Extend Defender for Cloud/Sentinel/Azure Policy to on-prem or AWS/GCP VMs" → Azure Arc onboarding is always the first step; a scenario skipping straight to "enable Defender for Servers" on a non-Azure VM is missing the Arc prerequisite.
 - Full posture-management decision flow (when multicloud connectors vs. Arc apply) already lives in [[Security Posture Assessments]] — this page is the mechanism, that page is the decision.
-- Ties to "design monitoring to support hybrid and multicloud environments" — Azure Monitor Agent running on an Arc-enabled server is the expected collection path into [[Microsoft Sentinel]] (see [[Azure Security Logging]]). Arc is the specific mechanism behind CAF's named **Unified Operations model** for that exam objective — full model in [[Cloud Adoption Framework (CAF)]].
-- A scenario needing management traffic to avoid the public internet entirely points to Azure Arc Private Link Scope, not a VPN/ExpressRoute-only answer.
+- Ties to "design monitoring to support hybrid and multicloud environments" — Azure Monitor Agent running on an Arc-enabled server is the expected collection path into [[Microsoft Sentinel]] (see [[Azure Security Logging]]). Arc is how CAF's Manage guidance extends monitoring beyond Azure — details in [[Cloud Adoption Framework (CAF)]].
+- A scenario needing management traffic to avoid the public internet entirely points to Azure Arc Private Link Scope, not a VPN/[[Azure ExpressRoute|ExpressRoute]]-only answer.
 - "Unified management and governance across on-prem, Kubernetes, AWS, GCP" → **Azure Policy on non-Azure resources** + **deploy/manage containerized apps across Kubernetes clusters (GitOps)**. Reject migrate-everything, Azure-only and "autoscale AWS VMs via ARM" options.
 
 ## Keywords

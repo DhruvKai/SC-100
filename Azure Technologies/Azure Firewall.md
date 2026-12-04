@@ -8,6 +8,11 @@ domain:
 
 # Azure Firewall
 
+> [!IMPORTANT]
+> - **A managed firewall in the middle of your network** that all traffic can be routed through.
+> - Three rule types: **DNAT** = let someone in. **Network rule** = IP address and port. **Application rule** = website name, outbound.
+> - **Premium** adds TLS inspection and intrusion detection (IDPS).
+
 Managed, stateful, highly-available L3–L7 PaaS firewall deployed in its own dedicated subnet. The *when to use it vs. NSG/WAF/NVA* decisions are already covered in [[Securing IaaS and PaaS Services]] and [[Network Security Architecture]]; this page is the rule/deployment mechanics.
 
 ## Core Capabilities
@@ -53,6 +58,9 @@ flowchart TD
 
 ## Rule Types: Detailed Architecture Decision
 
+> [!TIP]
+> Ask **who starts the connection**. Outside coming in → **DNAT**. Inside going out to a domain name → **application rule**. Anything else → **network rule**.
+
 ### The three rule types side by side
 
 | | **DNAT (NAT) rule** | **Network rule** | **Application rule** |
@@ -66,6 +74,9 @@ flowchart TD
 | **Exam trigger** | "access **from the internet**", "public IP", "translate", "publish" | "IP address", "port", "TCP/UDP", "non-HTTP", "RDP/SSH/SQL" | "**FQDN**", "domain", "URL", "web category", "outbound HTTP(S)" |
 
 ### Processing order (verified on Learn)
+
+> [!TIP]
+> **Always DNAT, then network, then application.** First match wins, so a broad "allow 443 to any" network rule makes your website filtering useless.
 
 ```
 Threat intelligence filtering (if enabled): first, can block before any rule
@@ -144,7 +155,7 @@ Which direction is the traffic initiated from?
 - "Internet users/contractors reach a private server" → **DNAT + network rule**. "Your server reaches a partner on a custom TCP port" → **network rule** only.
 - An "allow 443 to any" **network rule** bypasses every FQDN application rule (network rules are evaluated first and are terminating).
 - "Filter **inbound** HTTP(S) by URL/OWASP" → **WAF**, not a firewall application rule (application rules don't apply inbound).
-- SKU tier selection (Basic/Standard/Premium), Firewall Manager centralization, and the NVA trade-off are covered in [[Network Security Architecture]] — this page assumes that decision is already made.
+- SKU tier selection (Basic/Standard/Premium), [[Azure Firewall Manager|Firewall Manager]] centralization, and the NVA trade-off are covered in [[Network Security Architecture]] — this page assumes that decision is already made.
 
 ## Comparison
 
@@ -181,6 +192,9 @@ AZ-500 already covers deploying Azure Firewall, configuring NAT/network/applicat
 - [[Front Door and Application Gateway]]
 - [[Azure Bastion]] — secure admin access instead of DNAT-publishing RDP/SSH
 - [[Exam Objectives]]
+- [[Azure Firewall Manager]]
+- [[Azure Virtual WAN]] — firewall in a secured virtual hub
+- [[Azure Virtual Network Manager]]
 
 ## References
 

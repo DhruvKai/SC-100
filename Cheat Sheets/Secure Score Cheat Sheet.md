@@ -7,15 +7,14 @@ domain:
 aliases:
   - Secure Score simplified
   - Secure Score vs recommendations
-status: needs-verification
 ---
 
 # Secure Score Cheat Sheet (Simplified)
 
-> **In plain English:**
-> - **Recommendations** = the **to-do list**: "this storage account allows public access, fix it like this."
-> - **Secure Score** = the **grade** that to-do list adds up to: "you're at 62%."
-> - There are **several** "secure scores". The exam tests whether you pick the one for the right **thing** (Azure resources vs. Microsoft 365 / identity) and the right **portal**.
+> [!IMPORTANT]
+> - **Recommendations = the to-do list. Secure Score = the grade.**
+> - **Azure, AWS, GCP resources** → Defender for Cloud score. **Users, devices, email, Microsoft 365** → Microsoft Secure Score.
+> - **A named standard (ISO, PCI, NIST)** → neither. Use the regulatory compliance dashboard.
 
 Deep dives: [[Secure Score Mechanics]] (the maths) · [[Security Scoring Dashboards]] (which score for which audience) · [[Defender for Cloud Recommendations]] (the to-do list).
 
@@ -52,7 +51,7 @@ Deep dives: [[Secure Score Mechanics]] (the maths) · [[Security Scoring Dashboa
 | --- | --- | --- | --- |
 | **Defender for Cloud Secure Score** (classic) | **Azure portal** → Defender for Cloud | **Azure, AWS, GCP resources** (VMs, storage, SQL, networks) against **MCSB** | "Azure subscriptions", "cloud resources", "multicloud", "MCSB" |
 | **Cloud Secure Score** (risk-based) | **Microsoft Defender portal** | The same cloud resources, but weighted by **risk level, asset risk factors and criticality** | "Defender portal" + cloud resources, "risk-based", "asset criticality" |
-| **Microsoft Secure Score** | **Microsoft Defender portal** (security.microsoft.com) | **Identity, endpoints, M365 apps, SaaS**: Entra ID, Exchange, SharePoint, Teams, Defender for Endpoint / Identity / Office / Cloud Apps, Purview IP, plus Okta, Salesforce, GitHub… | "MFA", "Microsoft 365", "users", "devices", "email", "identity posture" |
+| **Microsoft Secure Score** | **Microsoft Defender portal** (security.microsoft.com) | **Identity, endpoints, M365 apps, SaaS**: Entra ID, Exchange, SharePoint, Teams, [[Microsoft Defender for Endpoint\|Defender for Endpoint]] / Identity / Office / Cloud Apps, Purview IP, plus Okta, Salesforce, GitHub… | "MFA", "Microsoft 365", "users", "devices", "email", "identity posture" |
 
 Things that are **not** a Secure Score but get confused with it:
 
@@ -87,7 +86,7 @@ What are you scoring?
 | "Score dropped, so something got worse" | Often the **denominator** changed: a new subscription, a **preview recommendation went GA**, a new Defender plan, more resources. |
 | "Fixing one recommendation raises the score" | Points come per **control**. The resource must pass **all** recommendations in that control. |
 | "Preview recommendations lower my score" | Preview recommendations **don't count**. |
-| "Exempting a resource is remediation" | Exemption removes it from the calculation. The score goes **up**, but the risk is **unchanged**. |
+| "Exempting a resource is remediation" | **Mitigated** exemption counts it as healthy, **waiver** removes it from the calculation. The score can go **up**, but nothing was fixed in Azure. |
 | "Combined score for many subscriptions = average of percentages" | It's **resource-weighted**. |
 | "Classic score already uses risk prioritisation" | Learn: risk prioritisation **doesn't** affect the **classic** score. The risk-based one is the **Cloud Secure Score** in the Defender portal. |
 | "Only Azure recommendations affect the score" | Since **30 June 2026**, **AWS and GCP** recommendations also count. |
@@ -127,8 +126,4 @@ What are you scoring?
 
 - [Secure score in Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls) — Microsoft Learn
 - [Microsoft Secure Score](https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score) — Microsoft Learn
-
-## Verification Flag
-
-- GA vs. preview status of the risk-based **Cloud Secure Score** wasn't stated on the Learn page (checked 2026-11-30).
-- "Secure Score and recommendations are free in Foundational CSPM; attack paths and risk prioritisation need Defender CSPM" is from training knowledge. Re-check on the Defender for Cloud CSPM plan comparison page.
+- [CSPM plans: Foundational vs. Defender CSPM](https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management) — Microsoft Learn

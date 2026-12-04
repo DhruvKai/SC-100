@@ -10,6 +10,11 @@ aliases:
 
 # CSPM and CWPP
 
+> [!IMPORTANT]
+> - **CSPM finds the unlocked door. CWPP catches the burglar.** You need both.
+> - **CNAPP** = the name for both together, plus identity and data risk. In Microsoft terms, that's **Defender for Cloud**.
+> - **New subscription → CSPM first.**
+
 ## Purpose
 
 How [[Security Posture Assessments|CSPM]] (prevent misconfiguration) and [[Cloud Workload Protection (CWPP)|CWPP]] (detect/respond to active threats) combine into one risk-reduction lifecycle inside [[Microsoft Defender for Cloud]] — Microsoft's CNAPP (Cloud-Native Application Protection Platform). This note is the synthesis; each capability's own depth lives in its dedicated note.
@@ -31,7 +36,7 @@ Defender EASM answers a different question than CSPM, CWPP, DSPM, or CIEM: *what
 
 - **Discovery, not assessment** — Defender EASM's proprietary discovery engine recursively maps infrastructure from known seed assets (domains, IP blocks, ASNs, WHOIS records) to uncover previously unknown or unmonitored properties: forgotten subdomains, shadow-IT web apps, stale third-party dependencies, dev/test environments never decommissioned.
 - **Inventory and risk insights** — discovered assets are classified as recent (active) or historic, then scored for vulnerabilities, compliance gaps, and infrastructure risk — an **Attack Surface** view, distinct from Secure Score.
-- **Feeds the same correlated risk view** — EASM findings feed Security Exposure Management (see [[Security Posture Assessments]]) and the Cloud Security Graph alongside CSPM/CWPP/DSPM/CIEM, so an unknown internet-facing asset with a real vulnerability gets prioritized the same way a known one would.
+- **Feeds the same correlated risk view** — EASM findings feed [[Microsoft Security Exposure Management|Security Exposure Management]] (see [[Security Posture Assessments]]) and the Cloud Security Graph alongside CSPM/CWPP/DSPM/CIEM, so an unknown internet-facing asset with a real vulnerability gets prioritized the same way a known one would.
 - Full depth — what actually counts as external attack surface (subdomain takeover, certificate sprawl, DNS hygiene, post-M&A exposure) and how to defend each category — lives in [[External Attack Surface Management (EASM)]]; this section stays at "where EASM fits among CSPM/CWPP/DSPM/CIEM."
 
 ---

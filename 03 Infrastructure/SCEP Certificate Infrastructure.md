@@ -22,7 +22,7 @@ On-premises PKI plumbing (**AD CS Enterprise CA + NDES + Certificate Connector f
 
 ## Why architects choose it
 
-- **Certificate-based authentication** (phishing-resistant, no shared secrets) for Wi-Fi/VPN/resources on Intune-managed devices.
+- **Certificate-based authentication** ([[Authentication Methods and Strengths|phishing-resistant]], no shared secrets) for Wi-Fi/VPN/resources on Intune-managed devices.
 - **Private key is generated on the device** and never leaves it. That's the security advantage of SCEP over PKCS.
 - Reuses an existing **Microsoft AD CS** PKI. Supports **third-party CAs** too (no connector needed for those).
 

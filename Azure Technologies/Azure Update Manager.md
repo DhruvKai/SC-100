@@ -10,10 +10,13 @@ aliases:
   - Update Management
   - Azure Automation Update Management
   - Update Management Center
-status: needs-verification
 ---
 
 # Azure Update Manager
+
+> [!IMPORTANT]
+> - **One place to patch servers**: Azure, on-premises and other clouds (through Azure Arc).
+> - **Servers → Azure Update Manager. Laptops → Intune.**
 
 ## Purpose
 
@@ -27,7 +30,7 @@ A native Azure service that assesses and installs Windows and Linux **server** u
 - **Per-resource Azure RBAC** and ARM-based operations, instead of access scoped to an Automation account/workspace.
 - **[[Azure Policy]] support**: enforce periodic assessment and patch schedules at scale, and report compliance.
 - Covers **Windows and Linux** in one tool. [[Microsoft Configuration Manager]] can't patch Linux.
-- No license needed. It's the named SC-100 answer for "evaluate solutions for security updates" (see [[Security Updates and Patch Management]]).
+- **Free for Azure VMs.** Other Arc-enabled servers are charged **per server per month**, unless **Defender for Servers Plan 2** covers the subscription. It's the named SC-100 answer for "evaluate solutions for security updates" (see [[Security Updates and Patch Management]]).
 
 ---
 
@@ -75,6 +78,8 @@ flowchart LR
 ---
 
 ## Legacy: Azure Automation Update Management + Configuration Manager
+
+> Retired on 31 August 2024, and Learn has removed the integration page. This section is kept for older questions only.
 
 > **Retired 31 August 2024** (along with the Log Analytics/MMA agent). Replaced by Azure Update Manager. **Still appears in exam questions.**
 
@@ -193,10 +198,3 @@ Enabling Update Management/Update Manager, creating schedules and reading compli
 - [Azure Update Manager overview](https://learn.microsoft.com/en-us/azure/update-manager/overview) — Microsoft Learn
 - [Patching guidance: Configuration Manager to Azure Update Manager](https://learn.microsoft.com/en-us/azure/update-manager/guidance-migration-azure) — Microsoft Learn
 - [Evaluate solutions for security updates](https://learn.microsoft.com/en-us/training/modules/design-resiliency-strategy-common-cyberthreats-like-ransomware/5-security-updates) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- The legacy "Integrate Update Management with Configuration Manager" Learn page now redirects to the AUM overview, so the legacy prerequisites above come from the retired doc (as remembered) and the exam explanation. They couldn't be re-read live.
-- AUM pricing: free for Azure VMs. Arc-enabled servers are charged per server/month unless covered (e.g. Defender for Servers Plan 2). Verify current terms.

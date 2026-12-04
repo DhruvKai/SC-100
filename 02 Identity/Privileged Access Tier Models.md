@@ -15,7 +15,11 @@ aliases:
 ---
 # Privileged Access Tier Models
 
-> **In plain English:** the **Enterprise Access Model (EAM)** is Microsoft's map of *who can control what*. It sorts every account, device and system into **3 planes** (what you protect) and **3 pathways** (how people and apps get in). The rule is that a lower plane must never be able to control a higher one. It replaced the old AD **Tier 0/1/2** model.
+> [!IMPORTANT]
+> - **The Enterprise Access Model is a map of who can control what.** A lower plane must never be able to control a higher one.
+> - Three planes: **Control** (identity), **Management** (IT tools across many workloads), **Data/Workload** (one app and its data).
+> - **Planes = what you protect. Pathways = how people and apps get in.**
+> - It replaced the AD **Tier 0/1/2** model. Tier 0 in an old question → **Control plane**.
 
 ## Cheat Sheet: Enterprise Access Model
 
@@ -61,6 +65,9 @@ Hierarchy: **Control → Management → Data/Workload**. Control flows downward 
 | How hard a **device** must be locked down | Security levels: Enterprise / Specialized / Privileged (below; they *implement* EAM) |
 
 ### Place a role in 5 seconds
+
+> [!TIP]
+> Ask **how much breaks if this account is stolen**: everything → Control. Many workloads → Management. One app → Data/Workload.
 
 ```
 Can it change identity, auth or access policy?           → CONTROL plane   (Privileged device level)
@@ -162,9 +169,12 @@ Section-by-section notes on Microsoft Learn's *Enterprise access model* page (so
 - The systems must be **managed and maintained by IT staff, developers or others**. That creates **privileged access pathways**.
 - These give a **high level of control over business-critical assets**, so they "**must be stringently protected against compromise**."
 - In the diagram the privileged pathway sits **over** the control, management and data/workload planes, because it's how humans reach the levers of every plane.
-- Implementation lives in [[Securing Privileged Access]]: PAWs, PIM/JIT, separate admin accounts, phishing-resistant MFA.
+- Implementation lives in [[Securing Privileged Access]]: PAWs, PIM/JIT, separate admin accounts, [[Authentication Methods and Strengths|phishing-resistant MFA]].
 
 ### 7. What consistent access control requires
+
+> [!TIP]
+> **Trust nothing, apply policy everywhere, and stop anyone climbing up.**
 
 The page lists three requirement groups that apply to **all** pathways:
 
@@ -177,6 +187,9 @@ The page lists three requirement groups that apply to **all** pathways:
 - "**Abuse of legitimate processes**" is important. Escalation doesn't need an exploit. A misconfigured delegation, an over-permissioned automation account or a helpdesk reset path into an admin account is enough.
 
 ### 8. Evolution from the AD tier model
+
+> [!TIP]
+> **Tier 0 grew. Tier 1 and Tier 2 each split in two.**
 
 - The **AD tier model** focused on **containing unauthorized escalation of privilege in an on-premises Windows Server Active Directory** environment.
 - The EAM **incorporates those elements** and adds **full access management requirements of a modern enterprise**: on-premises, **multiple clouds**, **internal or external user access**, and more.
@@ -272,6 +285,9 @@ flowchart LR
 
 ## Enterprise / Specialized / Privileged Security Levels
 
+> [!TIP]
+> **A safe account on an unsafe laptop isn't safe.** The more damage the role could do, the more locked down its device: Enterprise → Specialized → Privileged (no web browsing or email).
+
 Microsoft's privileged-access strategy assigns every account and device one of three security levels — the mechanism that actually *implements* plane containment day to day:
 
 | Level | Who it's for | Device behavior |
@@ -363,13 +379,13 @@ AZ-500 assumes familiarity with Azure RBAC scope hierarchy, Entra ID roles, and 
 
 ## Related Services
 
-- [[Securing Privileged Access]] — PIM, entitlement management, CIEM, PAWs built on top of this model.
+- [[Securing Privileged Access]] — PIM, [[Microsoft Entra ID Governance|entitlement management]], CIEM, PAWs built on top of this model.
 - [[Securing Active Directory Domain Services (AD DS)]] — the on-prem Control-plane/Tier-0 estate this model contains.
 - [[AdminSDHolder and SDProp]] — the AD mechanism that structurally protects Control-plane accounts.
 - [[Identity and Access Management (IAM)]] — Azure RBAC/Entra role mechanics that implement plane boundaries.
 - [[PIM]] — the JIT activation mechanism for the authorized elevation path.
 - [[Conditional Access]]
-- [[Rapid Modernization Plan (RaMP)]] — stages privileged-access work across 30/90/beyond.
+- [[Rapid Modernization Plan (RaMP)]] — orders privileged-access work, starting with emergency accounts and PIM.
 - [[Ransomware Resiliency and BCDR]] — names identity systems as the #1 recovery priority.
 - [[Zero Trust]]
 

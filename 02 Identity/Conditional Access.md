@@ -7,6 +7,12 @@ domain:
 ---
 # Conditional Access
 
+> [!IMPORTANT]
+> - **If this person, on this device, with this risk → then allow, ask for MFA, or block.**
+> - **All matching policies apply together.** One unexpected block is often a second policy.
+> - Start in **report-only**, and always exclude the **emergency access accounts**.
+> - Needs **P1**. Policies based on **risk** need **P2**.
+
 ## Purpose
 
 Conditional Access is [[Entra ID]]'s policy engine that grants, blocks, or limits access at sign-in time based on identity, device, location, and risk signals.
@@ -26,7 +32,7 @@ Conditional Access is [[Entra ID]]'s policy engine that grants, blocks, or limit
 - Enforcing MFA, compliant-device, or session controls for specific apps, users, or risk levels.
 - Blocking legacy authentication that can't support modern signal evaluation.
 - Gating high-impact directory actions (role changes, CA policy edits) behind step-up verification.
-- Restricting or monitoring sign-ins from workload identities (service principals, managed identities).
+- Restricting or monitoring sign-ins from workload identities (service principals, [[Managed Identities|managed identities]]).
 
 ---
 
@@ -105,6 +111,9 @@ flowchart TD
 ---
 
 ## Comparison
+
+> [!TIP]
+> **Identity Protection** smells the risk. **Conditional Access** decides at the door. **RBAC** says what you can do inside. **PIM** says for how long you're an admin.
 
 | Compare | Difference |
 | --- | --- |
@@ -189,6 +198,9 @@ AZ-500 already covers building individual policies: assignments (users, cloud ap
 - [[Administrative Units]] — can't be targeted by CA
 - [[Microsoft Entra Built-in Roles]] — the only role type CA can target
 - [[App Control for Business and AppLocker]] — distractor in the admin-MFA scenario
+- [[Authentication Methods and Strengths]] — which MFA methods a policy accepts
+- [[Evaluating Network Security and SSE Solutions]]
+- [[Insider Risk Management]] — insider risk as a condition (preview)
 
 ---
 

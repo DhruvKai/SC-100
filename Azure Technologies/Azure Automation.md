@@ -10,7 +10,6 @@ aliases:
   - Runbooks
   - Automation runbook
   - Hybrid Runbook Worker
-status: needs-verification
 ---
 
 # Azure Automation
@@ -25,8 +24,8 @@ Cloud script automation: **runbooks** (PowerShell/Python) run on a schedule, by 
 
 - **Script-based ops tasks** admins already write in PowerShell: start/stop VMs, rotate a setting, clean up resources, run a script inside a server.
 - **Hybrid reach**: Hybrid Runbook Workers run runbooks on on-prem / Arc-enabled machines, where a Logic App can't execute code.
-- **Managed identity** for authentication. The old Run As accounts are retired.
-- **Private networking**: the only Azure Monitor action group action type documented as supporting Private Link ([[Azure Monitor Alerts and Action Groups]]).
+- Use the **extension-based** Hybrid Runbook Worker. The agent-based version retired on 31 August 2024.
+- **Managed identity** for authentication. Run As accounts retired on **30 September 2023**.
 
 ---
 
@@ -41,7 +40,7 @@ Cloud script automation: **runbooks** (PowerShell/Python) run on a schedule, by 
 - **Defender for Cloud workflow automation** → it triggers **Logic Apps only**. A Logic App can call a runbook if you really need script steps ([[Defender for Cloud Workflow Automation]]).
 - **Sentinel SOAR** → playbooks (Logic Apps) ([[Playbooks and Automation Rules]]).
 - **Patching** → [[Azure Update Manager]]. Azure Automation Update Management retired 31 Aug 2024.
-- **Configuration drift / baselines** → Azure Machine Configuration ([[Azure Policy]] guest configuration) rather than Automation State Configuration (DSC).
+- **Configuration drift / baselines** → Azure Machine Configuration ([[Azure Policy]] guest configuration) rather than Automation State Configuration (DSC), which retires on **30 September 2027** (the Linux version already retired in 2023).
 - **Low-code multi-system workflows with connectors** → [[Logic Apps]].
 
 ---
@@ -59,7 +58,7 @@ Cloud script automation: **runbooks** (PowerShell/Python) run on a schedule, by 
 
 ## AZ-500 Overlap
 
-AZ-500 touches Automation accounts, managed identities for runbooks and the legacy Update Management. That's assumed.
+AZ-500 touches Automation accounts, [[Managed Identities|managed identities]] for runbooks and the legacy Update Management. That's assumed.
 
 ## What's New in SC-100
 
@@ -108,9 +107,5 @@ AZ-500 touches Automation accounts, managed identities for runbooks and the lega
 
 - [Azure Automation overview](https://learn.microsoft.com/en-us/azure/automation/overview) — Microsoft Learn
 - [Hybrid Runbook Worker overview](https://learn.microsoft.com/en-us/azure/automation/automation-hybrid-runbook-worker) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- The Run As account retirement (Sept 2023) and the State Configuration (DSC) retirement / move to Machine Configuration are from training knowledge, and DSC dates have shifted before. Re-check them on the Azure Automation overview and retirement pages.
+- [Migrate from Run As accounts to managed identities](https://learn.microsoft.com/en-us/azure/automation/migrate-run-as-accounts-managed-identity) — Microsoft Learn
+- [Azure Automation State Configuration overview](https://learn.microsoft.com/en-us/azure/automation/automation-dsc-overview) — Microsoft Learn

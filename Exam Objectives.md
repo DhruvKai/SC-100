@@ -2,7 +2,6 @@
 tags:
   - sc100
 type: index
-status: needs-verification
 ---
 
 # Exam Objectives
@@ -16,7 +15,8 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 ## Source
 
 - [Study guide for Exam SC-100](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-100) — Microsoft Learn
-- Skills measured as of **July 28, 2026** (page last updated 2026-06-29)
+- Skills measured as of **October 21, 2026** (checked 2026-12-04; change log says "Minor" for security operations and Microsoft 365; same topics and weightings as the July copy)
+- Preparing for the exam: [[Study Plan]]
 - Passing score: 700+
 
 ---
@@ -62,8 +62,8 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 ### [[Security Operations]]
 
 - Detection and response: [[Microsoft Defender XDR]] and [[Microsoft Sentinel]] ([[Security Operations|XDR/SIEM]])
-- Centralized [[Azure Security Logging|logging]] and auditing, including Microsoft Purview Audit ([[Purview]])
-- [[Cloud Adoption Framework (CAF)|Monitoring across hybrid and multicloud]] (Unified Operations model, extended via [[Azure Arc]])
+- Centralized [[Azure Security Logging|logging]] and auditing, including [[Purview Audit|Microsoft Purview Audit]]
+- [[Cloud Adoption Framework (CAF)|Monitoring across hybrid and multicloud]] (one platform, extended via [[Azure Arc]])
 - [[Security Operations|SOAR solution using Microsoft Sentinel and Microsoft Defender XDR]]
 - [[Security Operations|Incident response, threat hunting, incident management workflows]]
 - [[Security Operations|Threat detection coverage via MITRE ATT&CK (Enterprise, Mobile, ICS)]]
@@ -82,17 +82,17 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 ### [[Securing Privileged Access]]
 
 - [[Securing Privileged Access|Privileged role assignment/delegation via enterprise access model]]
-- Security/governance of [[Entra ID]], including [[PIM]], [[Securing Privileged Access|entitlement management, access reviews]]
+- Security/governance of [[Entra ID]], including [[PIM]], [[Microsoft Entra ID Governance|entitlement management, access reviews]]
 - [[Securing Privileged Access|Security/governance of AD DS, resilience to common attacks]]
 - [[Securing Privileged Access|Securing cloud tenant administration (SaaS + multicloud)]]
 - [[Securing Privileged Access|Cloud infrastructure entitlement management (CIEM)]]
-- [[Securing Privileged Access|Access review management solution evaluation]]
+- [[Microsoft Entra ID Governance|Access review management solution evaluation]]
 - [[Securing Privileged Access|Secure workstations for privileged access, including remote access]]
 
 ### [[Compliance and Privacy|Regulatory compliance]]
 
 - Translate compliance requirements into security controls
-- Compliance via [[Purview]], privacy via [[Priva]]
+- Compliance via [[Purview]] ([[Priva]] isn't named in the outline; kept as background)
 - [[Azure Policy]] solutions for security/compliance
 - Alignment with regulatory standards/benchmarks via [[Microsoft Defender for Cloud]]
 
@@ -108,7 +108,7 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 - [[Cloud Workload Protection (CWPP)|Cloud workload protection plans]] in [[Microsoft Defender for Cloud]]
 - [[Azure Arc|Hybrid/multicloud integration via Azure Arc]]
 - [[CSPM and CWPP|Microsoft Defender External Attack Surface Management (Defender EASM)]]
-- Microsoft Security Exposure Management: attack paths, attack surface reduction, initiatives
+- [[Microsoft Security Exposure Management]]: attack paths, attack surface reduction, initiatives
 
 ### [[Securing Server and Client Endpoints]]
 
@@ -117,7 +117,7 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 - [[Securing Server and Client Endpoints|IoT and embedded system security]]
 - [[Securing Server and Client Endpoints|OT/ICS security via Microsoft Defender for IoT]]
 - [[Securing Server and Client Endpoints|Security baselines for server/client endpoints]]
-- [[Securing Server and Client Endpoints|Windows LAPS evaluation]]
+- [[Windows LAPS|Windows LAPS evaluation]]
 
 ### SaaS, PaaS, IaaS security requirements
 
@@ -128,7 +128,7 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 - [[Container and Kubernetes Security|Container orchestration security requirements]]
 - [[AI and Copilot Security Architecture|Azure AI services security]]
 
-### [[Identity as the Security Perimeter|Network security and Security Service Edge (SSE)]]
+### [[Evaluating Network Security and SSE Solutions|Network security and Security Service Edge (SSE)]]
 
 - [[Network Security Architecture|Network design evaluation against security requirements]]
 - [[Global Secure Access|Microsoft Entra Internet Access as secure web gateway]]
@@ -142,10 +142,10 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 ### [[Securing Microsoft 365]]
 
 - [[Securing Microsoft 365|Productivity/collaboration security posture (Secure Score)]]
-- [[Securing Microsoft 365|Microsoft Defender for Office 365]] and [[SaaS Application Discovery and Control|Microsoft Defender for Cloud Apps]]
+- [[Microsoft Defender for Office 365]] and [[SaaS Application Discovery and Control|Microsoft Defender for Cloud Apps]]
 - Device management via [[Intune]]
 - Data security in Microsoft 365 via [[Purview]]
-- [[AI and Copilot Security Architecture|Data security/compliance in Microsoft Copilot for Microsoft 365]]
+- [[AI and Copilot Security Architecture|Data security/compliance in Microsoft 365 Copilot]]
 
 ### Securing applications
 
@@ -154,7 +154,7 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 - [[Full Lifecycle Application Security Strategy|Full lifecycle application security strategy]]
 - [[DevOps Security|Standards/practices for secure application development]]
 - Map technologies to application security requirements
-- [[Identity and Access Management (IAM)|Workload identities for authenticating/accessing Azure resources]]
+- [[Managed Identities|Workload identities for authenticating/accessing Azure resources]]
 - [[API Management and Security|API management and security]]
 - [[Azure Web Application Firewall]] (WAF)
 
@@ -165,8 +165,8 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 - [[Data Classification and Protection|Encryption at rest/in transit, including Key Vault and infrastructure encryption]]
 - [[Confidential Computing Enclaves|Encryption in use — confidential computing (SGX enclaves, confidential VMs)]]
 - [[AI and Copilot Security Architecture|Data security for AI workloads]]
-- [[Data Security Posture Management (DSPM)|Data security for Azure SQL, Azure Synapse Analytics, Azure Cosmos DB]] — see also [[Azure Synapse Analytics]]
-- [[Data Security Posture Management (DSPM)|Data security for Azure Storage]]
+- [[Data Security Posture Management (DSPM)|Data security for Azure SQL, Azure Synapse Analytics, Azure Cosmos DB]] — see also [[Azure SQL Security]], [[Azure Synapse Analytics]], [[Azure Cosmos DB Security]]
+- [[Azure Storage Security|Data security for Azure Storage]]
 - [[Cloud Workload Protection (CWPP)|Microsoft Defender for Storage and Microsoft Defender for Databases]]
 
 ---
@@ -195,9 +195,3 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 - [[API Management and Security]]
 - [[Trusted Platform Module (TPM)]]
 - [[Securing Microsoft 365]]
-
----
-
-## Verification Flag
-
-Content is a verbatim summary of the official Microsoft Learn study guide fetched 2026-07-29. Re-verify before relying on it if your exam date is far in the future — Microsoft revises skills-measured outlines periodically (see "Updates to the exam" on the source page).

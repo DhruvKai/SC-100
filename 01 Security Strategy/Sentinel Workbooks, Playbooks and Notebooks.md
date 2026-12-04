@@ -10,16 +10,17 @@ aliases:
   - Workbooks vs playbooks vs notebooks
   - Jupyter notebooks
   - MSTICPy
-status: needs-verification
 ---
 
 # Sentinel Workbooks, Playbooks and Notebooks
 
+> [!IMPORTANT]
+> - **Workbook = look. Playbook = do. Notebook = code.**
+> - **Dashboard → workbook. Automatic response → playbook. Python or machine learning → notebook.**
+
 ## Purpose
 
 The three similarly named [[Microsoft Sentinel]] tools: **workbooks** *show* data (dashboards), **playbooks** *act* on incidents (automation), and **notebooks** *analyze* data in code (advanced hunting).
-
-> Memory hook: **Work**book = look, **Play**book = do, **Note**book = code.
 
 ---
 
@@ -38,7 +39,7 @@ The three similarly named [[Microsoft Sentinel]] tools: **workbooks** *show* dat
 | Verb | **Visualize / monitor / report** | **Automate / respond / orchestrate** | **Hunt / investigate / analyze** |
 | Built on | **Azure Monitor Workbooks** | **[[Logic Apps]]** workflow + Microsoft Sentinel connector | **Jupyter** notebooks on an **Azure Machine Learning** workspace, or the **Sentinel data lake** (VS Code, PySpark) |
 | You write | KQL queries + parameters + visuals | Low-code designer steps (connectors, conditions) | **Python** (+ KQL via Kqlmagic / MSTICPy) |
-| Started by | A person opening it | **Automation rule** (incident/alert), or manually (incident, alert, entity) | A person running it. Data lake notebooks can run as **scheduled jobs**. |
+| Started by | A person opening it | **Automation rule** (incident/alert), or manually. In the Defender portal, only on an **incident**; manual runs on an alert or entity aren't supported. | A person running it. Data lake notebooks can run as **scheduled jobs**. |
 | Output | Interactive charts, grids, maps, tiles | Actions in other systems + comments back on the incident | Analysis, ML results, custom visuals. Data lake jobs can write results to tables. |
 | Changes anything? | No, read-only | **Yes**: disables users, blocks IPs, opens tickets | Not normally. It's analysis. |
 | Cost | No extra charge beyond the data queried | **Logic Apps** per execution | **Azure ML compute** (VM) / data lake compute |
@@ -52,14 +53,14 @@ The three similarly named [[Microsoft Sentinel]] tools: **workbooks** *show* dat
 - **What**: interactive dashboards over the Log Analytics workspace (and other Azure Monitor sources) built from **KQL** with parameters, tabs and drill-downs.
 - **Templates → My workbooks**: install a workbook template from the **Content hub** (inside a solution or standalone), then **save** it to create your own editable copy. Customize the copy, not the template.
 - **Typical SC-100 uses**: SOC operational metrics (MTTR, incident volume), **threat intelligence** reporting (the Threat Intelligence workbook over `ThreatIntelIndicators`, see [[Threat Intelligence Management in Sentinel]]), **compliance/Zero Trust posture** workbooks, data-connector health and ingestion **cost/usage** monitoring.
-- **Defender portal**: workbook templates and saved workbooks are viewable in the Defender portal. Creating/editing and some visualizations may still need the Azure portal ("Open in Azure"), which retires for Sentinel on 31 Mar 2027.
+- **Defender portal**: view, create and edit under **Dashboards & reports → Workbooks**. Some visualizations, plus print and Save as PDF, still need **Open in Azure**.
 - **Not**: an alerting tool (that's analytics rules) or an executive BI platform (Power BI suits cross-source business reporting and external sharing).
 
 ## Playbooks
 
 - **What**: a [[Logic Apps]] workflow with a Microsoft Sentinel trigger: **incident**, **alert** or **entity** (manual from an entity page).
 - **Attach via automation rules**, not per analytics rule. Automation rules decide *when*. Playbooks do the *work*. Full design detail: [[Playbooks and Automation Rules]].
-- **Identity**: the Logic App's **managed identity** (least privilege) for downstream actions. Sentinel itself needs **Microsoft Sentinel Automation Contributor** on the playbook's resource group.
+- **Identity**: the Logic App's **[[Managed Identities|managed identity]]** (least privilege) for downstream actions. Sentinel itself needs **Microsoft Sentinel Automation Contributor** on the playbook's resource group.
 - **Network**: Logic Apps **Standard** for VNet integration when the playbook must reach private endpoints.
 - **Same engine as [[Defender for Cloud Workflow Automation]]**: both are Logic Apps, with different triggers (Sentinel incident vs. Defender for Cloud alert/recommendation).
 - **Not**: a written IR procedure (an *incident response playbook* document, see [[Microsoft Incident Response (DART)]]), and not a substitute for native [[Microsoft Defender XDR]] AIR / attack disruption.
@@ -67,7 +68,7 @@ The three similarly named [[Microsoft Sentinel]] tools: **workbooks** *show* dat
 ## Notebooks
 
 - **What**: **Jupyter** notebooks (Python) for hunting and investigation that go **beyond what KQL and the portal provide**: machine learning, custom visualizations (timelines, process trees), and joining **external or on-prem data** with Sentinel data.
-- **Classic notebooks**: run on an **Azure Machine Learning workspace** (kernel on an Azure VM / compute). Users need access to **both** the Sentinel workspace and the Azure ML workspace.
+- **Classic notebooks** (Defender portal: **Investigation & response → Notebooks**): run on an **Azure Machine Learning workspace** (kernel on an Azure VM / compute). Users need access to **both** the Sentinel workspace and the Azure ML workspace.
 - **MSTICPy**: Microsoft's open-source Python library for security data retrieval, enrichment (TI, geo-IP, WHOIS), analysis and visualization. Most Sentinel notebook templates use it.
 - **Kqlmagic**: runs KQL from Sentinel directly inside a notebook.
 - **Sentinel data lake notebooks**: Jupyter in **VS Code** with the **Microsoft Sentinel extension**, using **PySpark** on Spark compute over **data lake tier** tables. They can run as **scheduled jobs** (parameterized) and write results with `save_as_table()` to lake or analytics tier tables. Good for large-volume, long-lookback, low-and-slow analysis.
@@ -97,8 +98,8 @@ The three similarly named [[Microsoft Sentinel]] tools: **workbooks** *show* dat
 | **Analytics rule** | KQL/ML detection that creates alerts/incidents | Workbook (shows, doesn't detect) |
 | **Automation rule** | Free triage/orchestration: trigger → conditions → actions (incl. run playbook) | Playbook (does the cross-system work) |
 | **Hunting query** | Saved KQL run on demand to look for threats | Notebook (Python, ML, external data) |
-| **Livestream** | Hunting query run continuously, with a notification on new matches | Analytics rule (creates incidents) |
-| **Bookmark** | Saved query result kept as evidence, can be promoted to an incident | Watchlist |
+| **Livestream** (removed) | Used to run a hunting query continuously and notify on matches. **No longer available**: use KQL jobs, analytics rules or playbooks. | Analytics rule (creates incidents) |
+| **Bookmark** | Saved query result kept as evidence, can be promoted to an incident. Available in the Sentinel hunting page (**Hunts**), **not in Advanced hunting**. | Watchlist |
 | **Watchlist** | Imported reference data (CSV, e.g. VIP users, known IPs) joined in KQL | Threat intelligence indicators |
 | **Advanced hunting** (Defender portal) | Unified KQL hunting across XDR + Sentinel data | Notebooks (code-based) |
 
@@ -162,7 +163,7 @@ AZ-500 introduces Sentinel workbooks (use a template), playbooks (Logic App atta
 - Playbook, Logic App, incident/alert/entity trigger, automation rule, Microsoft Sentinel Automation Contributor
 - Notebook, Jupyter, Azure Machine Learning workspace, MSTICPy, Kqlmagic
 - Sentinel data lake, VS Code Microsoft Sentinel extension, PySpark, notebook jobs
-- Hunting query, livestream, bookmark, watchlist
+- Hunting query, bookmark, watchlist (livestream removed)
 
 ---
 
@@ -191,11 +192,4 @@ AZ-500 introduces Sentinel workbooks (use a template), playbooks (Logic App atta
 - [Jupyter notebooks with Microsoft Sentinel hunting capabilities](https://learn.microsoft.com/en-us/azure/sentinel/notebooks) — Microsoft Learn (updated Apr 2026)
 - [Get started with Jupyter notebooks and MSTICPy](https://learn.microsoft.com/en-us/azure/sentinel/notebook-get-started) — Microsoft Learn
 - [Sentinel data lake notebooks overview](https://learn.microsoft.com/en-us/azure/sentinel/datalake/notebooks-overview) — Microsoft Learn (updated Jun 2026)
-
----
-
-## Verification Flag
-
-- **Defender portal workbook editing**: sources disagree. Some say editing still needs the Azure portal, others call Defender-portal editing a preview. Re-check close to exam date, since the Azure portal retires for Sentinel on 31 Mar 2027.
-- **Classic (Azure ML) notebooks after the portal move**: the Learn notebooks page doesn't say how they're surfaced in the Defender portal, or whether they're being superseded by data lake notebooks. Re-verify.
-- **Livestream** availability in the Defender portal, and the exact workbook template names (Zero Trust/compliance, usage), are from training knowledge. Check the Content hub catalog.
+- [Transition Microsoft Sentinel to the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender) — Microsoft Learn

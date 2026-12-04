@@ -16,6 +16,10 @@ aliases:
 
 # Application Security Testing
 
+> [!IMPORTANT]
+> - **SAST reads the code. DAST attacks the running app. IAST watches from inside while testing. SCA checks other people's packages.**
+> - **Fuzzing throws garbage at it. Regression testing checks that a fix didn't break something else.** Both are automated, so both are cheap.
+
 ## Purpose
 
 Choosing the right testing technique (**SAST, DAST, IAST, RASP, fuzzing, regression testing**) to catch code vulnerabilities before release, while keeping testing overhead low.

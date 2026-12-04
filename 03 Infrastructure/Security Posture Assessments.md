@@ -6,10 +6,15 @@ domain:
   - infrastructure
 aliases:
   - CSPM
-status: needs-verification
 ---
 
 # Security Posture Assessments
+
+> [!IMPORTANT]
+> - **Posture = are my doors locked? Protection = is someone breaking in?** This note is about the doors.
+> - **Foundational CSPM is free**: recommendations and a score. **Defender CSPM is paid**: attack paths, agentless scanning, sensitive data, governance rules.
+> - **Fix the attack path first**, not the longest list.
+> - AWS and GCP accounts → **connector**. Servers outside Azure → **Azure Arc**.
 
 ## Purpose
 
@@ -53,19 +58,22 @@ Defender for Cloud's CSPM layer has **two plans**, available across Azure, AWS, 
 | --- | --- | --- |
 | Cost | **Free** | Paid, billed per resource type onboarded |
 | Asset inventory, Secure Score, MCSB recommendations, workflow automation, data export | ✔ | ✔ |
-| Attack path analysis, Security Exposure Management/Cloud Security Explorer (risk hunting) | ✘ | ✔ |
+| Attack path analysis, [[Microsoft Security Exposure Management\|Security Exposure Management]]/Cloud Security Explorer (risk hunting) | ✘ | ✔ |
 | Agentless VM/container vulnerability and secrets scanning | ✘ | ✔ |
 | [[Data Security Posture Management (DSPM)\|Data security posture management]], sensitive data scanning | ✘ | ✔ |
 | [[Container and Kubernetes Security\|AI security posture, API security posture, AKS security dashboard]] | ✘ | ✔ |
 | [[External Attack Surface Management (EASM)\|External attack surface management]], internet exposure analysis | ✘ | ✔ |
-| Regulatory compliance assessments (named standards) | ✘ | ✔ |
+| Regulatory compliance assessments (named standards beyond MCSB), risk prioritization | ✘ | ✔ |
 | Custom recommendations, governance rules (remediation at scale), critical assets protection | ✘ | ✔ |
 
-**Important timing fact**: starting **October 27, 2026**, Foundational CSPM moves to an **opt-in model** — it will no longer be enabled by default for new Azure subscriptions (it stays free and available on request). Subscriptions that already have it enabled before that date keep it unless deliberately turned off. AWS/GCP connector onboarding is unaffected by this change. Given this vault's current date, this cutover is imminent — treat "posture assessment isn't showing up on a brand-new subscription" as expected behavior after that date, not a misconfiguration.
+**Opt-in, unclear:** in July 2026 Microsoft announced that Foundational CSPM would become opt-in for new Azure subscriptions from 27 October 2026. Checked 4 December 2026, the announcement and its page are gone from Learn, and the setup guide still says opening Defender for Cloud gives a subscription Foundational CSPM. Don't rely on either default: **confirm the plan is on** for each new subscription, or enforce it with [[Azure Policy]].
 
 ---
 
 ## Multicloud Connector Authentication (AWS)
+
+> [!TIP]
+> **No AWS keys are stored.** Entra proves who is asking, and AWS hands out a short-lived pass.
 
 Connecting an AWS account or AWS management account uses AWS's **native connector**, authenticated via **OIDC federation** — no long-lived AWS access keys are stored anywhere in Defender for Cloud.
 
@@ -171,7 +179,6 @@ AZ-500 already covers enabling [[Microsoft Defender for Cloud]] on a single subs
 - CWPP (Cloud Workload Protection Platform)
 - CNAPP (Cloud-Native Application Protection Platform)
 - Foundational CSPM (free) vs. Defender CSPM (paid)
-- Foundational CSPM opt-in cutover — October 27, 2026
 - AWS native connector, OIDC federation, AWS STS short-lived credentials
 - Audience validation, token digital signature validation, certificate thumbprint validation, role-level trust conditions
 - Management account vs. single account onboarding
@@ -210,9 +217,4 @@ AZ-500 already covers enabling [[Microsoft Defender for Cloud]] on a single subs
 - [Connect your AWS account](https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-aws) — Microsoft Learn
 - [Authentication architecture for AWS connectors](https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-authentication-architecture-aws) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-The Foundational CSPM opt-in cutover (October 27, 2026), the exact CSPM feature-tier table, and the AWS OIDC token validation condition list are all recent, actively-revised Microsoft documentation. Re-verify the cutover date/status, plan feature matrix, and validation condition list against Microsoft Learn close to exam date.
+- [Enable Defender for Cloud on a subscription](https://learn.microsoft.com/en-us/azure/defender-for-cloud/connect-azure-subscription) — Microsoft Learn

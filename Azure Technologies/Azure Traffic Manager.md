@@ -6,7 +6,6 @@ domain:
   - infrastructure
 aliases:
   - Traffic Manager
-status: needs-verification
 ---
 
 # Azure Traffic Manager
@@ -213,10 +212,3 @@ On-prem + Azure failover    → Traffic Manager external endpoints (Front Door a
 - [Traffic Manager endpoint monitoring](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-monitoring): Microsoft Learn
 - [Load-balancing options](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/load-balancing-overview): Azure Architecture Center
 - [Set up Traffic Manager with Site Recovery](https://learn.microsoft.com/en-us/azure/site-recovery/concepts-traffic-manager-with-site-recovery): Microsoft Learn
-
----
-
-## Verification Flag
-
-- **Probe defaults** (30 s / 10 s fast, 3 tolerated failures) and the **HTTPS probes don't validate certificates** behaviour were written from memory. Re-check them on the endpoint monitoring page.
-- **Geographic routing doesn't fail over automatically, so use nested profiles**: re-check the exact wording on the routing methods page.

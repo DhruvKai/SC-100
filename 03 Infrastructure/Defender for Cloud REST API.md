@@ -7,7 +7,6 @@ domain:
 aliases:
   - Defender for Cloud API
   - Microsoft.Security REST API
-status: needs-verification
 ---
 # Defender for Cloud REST API
 
@@ -245,11 +244,5 @@ AZ-500 doesn't test the Defender for Cloud REST API directly — API-driven auto
 - [Set up continuous export in the Azure portal](https://learn.microsoft.com/en-us/azure/defender-for-cloud/continuous-export) — Microsoft Learn
 - [Export alerts and recommendations with continuous export](https://learn.microsoft.com/en-us/azure/defender-for-cloud/benefits-of-continuous-export) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-The REST operation-group list reflects the composite API surface at the time this note was written; Defender for Cloud's API surface (new plans, new operation groups) evolves frequently. Re-verify the current operation-group list and API version against Microsoft Learn close to exam date.
-
-Continuous export: the live Learn pages (2026) confirm portal = subscription with Event Hubs/Log Analytics tabs, and REST API = required for cross-tenant targets. The **resource-group scope** and **Logic Apps destination** for the REST API come from the older "continuous export via REST API" Learn content and the practice-exam explanation. Re-check them against the current `Automations` REST reference.
+- [Continuous export with the REST API](https://learn.microsoft.com/en-us/azure/defender-for-cloud/continuous-export-rest-api) — Microsoft Learn
+- [Automations: create or update](https://learn.microsoft.com/en-us/rest/api/defenderforcloud/automations/create-or-update) — Microsoft Learn

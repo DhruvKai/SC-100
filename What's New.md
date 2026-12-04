@@ -15,6 +15,102 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-12-04
+
+**Added**
+
+- [[Study Plan]] — six-week revision plan: closed-book drills, week-by-week note order, go/no-go thresholds, scenario-question method, error log.
+- [[Corrected Facts]] — every note that was wrong or out of date: what it said, what's correct, what Microsoft renamed or retired, and a ten-question check.
+- [[Evaluating Network Security and SSE Solutions]] — Exam objective walkthrough: who connects to what, ten-question design review, SSE (Internet Access, Microsoft services, Private Access), four cross-tenant controls.
+- [[Microsoft Defender for Endpoint]] — Endpoint prevention and EDR: Plan 1 prevents, Plan 2 also detects, investigates and manages vulnerabilities; device risk feeds Conditional Access through Intune.
+- [[Microsoft Defender for Office 365]] — Email and collaboration protection: Safe Links, Safe Attachments, impersonation (Plan 1); Threat Explorer, automated investigation, attack simulation (Plan 2).
+- [[Microsoft Security Exposure Management]] — One map of assets across endpoint, identity and cloud: attack paths, choke points, critical assets, initiatives.
+- [[Microsoft Entra ID Governance]] — Entitlement management (request), access reviews (recertify), lifecycle workflows (join, move, leave).
+- [[Authentication Methods and Strengths]] — Which sign-in methods are phishing-resistant, and how Conditional Access requires them; Temporary Access Pass for onboarding.
+- [[Managed Identities]] — Credential-free identity for Azure resources: system-assigned (one resource) vs. user-assigned (shared).
+- [[Windows LAPS]] — Unique, rotated local administrator password per device, backed up to Entra ID or AD DS, not both.
+- [[Microsoft Entra Domain Services]] — Microsoft-run AD domain in Azure for legacy LDAP, Kerberos and NTLM apps; no Domain Admin, no schema changes.
+- [[Azure Virtual WAN]] — Microsoft-managed global transit network; a secured virtual hub is one with a firewall in it; routing intent inspects hub-to-hub traffic.
+- [[Azure ExpressRoute]] — Private circuit to Microsoft, not encrypted by default; MACsec (Direct only) or IPsec on top.
+- [[Azure Virtual Network Manager]] — Connectivity, security admin rules (checked before NSGs) and routing for many VNets at once.
+- [[Network Security Perimeter]] — One boundary around PaaS services: public access denied by default, inbound and outbound rules, transition and enforced modes.
+- [[Azure Firewall Manager]] — Central firewall, WAF and DDoS policy; base and local firewall policies; secured virtual hubs.
+- [[Azure Storage Security]] — Entra ID over keys, user delegation SAS, immutable storage, soft delete, Defender for Storage malware scanning.
+- [[Azure SQL Security]] — Layered Azure SQL protection: row-level security, dynamic masking, Always Encrypted, auditing, Defender for SQL.
+- [[Azure Cosmos DB Security]] — Separate control plane and data plane RBAC, private endpoints, continuous backup, Defender (NoSQL API only).
+- [[Purview Data Loss Prevention]] — Detects sensitive content leaving and warns or blocks, across Microsoft 365, devices, on-premises files and AI apps.
+- [[Insider Risk Management]] — Finds risky behaviour by trusted users over time, pseudonymized; Adaptive Protection tightens DLP and Conditional Access.
+- [[Purview Audit]] — Microsoft 365 activity log: Standard 180 days, Premium 1 year for the main services, 10 years with an add-on.
+
+**Updated**
+
+Checked against Microsoft Learn, verification flags cleared:
+
+- [[Rapid Modernization Plan (RaMP)]] — rewritten: the 11 privileged access steps in order; removed the 30/90-day stages, which aren't on the page.
+- [[Microsoft Incident Response (DART)]] — rewritten from the current ransomware approach page; current team names, containment steps, `krbtgt` timing.
+- [[Cloud Adoption Framework (CAF)]] — current Govern cycle, Manage steps and Secure areas; older "disciplines" and Unified Operations marked legacy.
+- [[Azure Well-Architected Framework (WAF)]] — corrected the Security checklist: SE:08 is hardening, SE:09 secrets, SE:10 monitoring, SE:12 incident response.
+- [[Resource Guard]] — full protected-operations table; the backup admin activates Backup MUA Operator, never Contributor.
+- [[Recovery Services Vault]] — Site Recovery vault can be in any region except the source.
+- [[Azure Bastion]] — new "How many Bastions?" method; Developer SKU, peering and session limits; private-only doesn't use Private Link.
+- [[DDoS Protection]], [[Network Security Architecture]] — current tier names, 15-IP cost crossover, Network Protection exclusives.
+- [[AI and Copilot Security Architecture]] — Microsoft Foundry name and roles, Security Copilot and Agent 365 licensing.
+- [[Global Secure Access]], [[Azure Web Application Firewall]], [[DevOps Security]], [[Security Updates and Patch Management]] — claims confirmed, small additions.
+- [[Priva]] — rewritten: Subject Rights Requests retired 9 May 2026, so individual data requests now go through [[eDiscovery]].
+- [[Shared Responsibility Model]] — corrected the table: identities are always the customer's; applications are shared in PaaS and SaaS.
+- [[Attack Chain Models]] — ATT&CK now has 15 tactics: Defense Evasion split into Stealth and Defense Impairment; Sentinel still uses version 18.
+- [[Secure Score Mechanics]] — control scores are decimals, auditing and logging is worth 1 point, mitigated vs. waiver exemptions.
+- [[Identity Protection]] — atypical travel is real-time, impossible travel is offline.
+- [[Microsoft Defender for Identity]] — the v3.x sensor runs as LocalSystem, not a gMSA.
+- [[Entra ID]] — what P2 includes vs. what needs Entra ID Governance.
+- [[PIM]], [[Microsoft Entra Agent ID]] — licensing; authentication context status.
+- [[Microsoft Entra Built-in Roles]] — confirmed; Defender Unified RBAC added.
+- [[Securing Active Directory Domain Services (AD DS)]] — NTLM, SMB signing and Windows LAPS status.
+- [[API Management and Security]] — tier table rewritten: Basic v2 has no private networking, full isolation needs Premium or Premium v2.
+- [[Trusted Platform Module (TPM)]] — new "is a TPM required?" table; Credential Guard only recommends one.
+- [[IoT Device Authentication and Transport Security]] — IoT Hub doesn't check revocation lists, so disable the device identity; TLS dates.
+- [[OT and ICS Security]] — the on-premises management console is retired; air-gapped sites use locally managed sensors.
+- [[Confidential Computing Enclaves]] — SGX retirement dates; recommend VBS enclaves.
+- [[Microsoft 365 Licensing]] — Defender Suite and Purview Suite names replace E5 Security and E5 Compliance.
+- [[Microsoft 365 Customer Key]], [[Data Security Posture Management (DSPM)]] — availability key, licensing, scope.
+- [[Threat Modeling]] — current SDL steps, STRIDE mapping, OWASP LLM 2025 names.
+- [[Azure Security Logging]] — Defender for Servers doesn't install the Azure Monitor Agent; Sentinel connectors need an agent and a DCR.
+- [[Azure Monitor Alerts and Action Groups]], [[Azure Automation]] — Event Hubs, not runbooks, is the action type that supports Private Link; DSC and Run As dates.
+- [[Azure Functions]], [[Azure App Service]], [[Azure CDN]] — retirement dates for Linux Consumption, Spring Apps and the CDN products.
+- [[Azure Event Hubs]] — Basic tier limits, customer-managed key requirements.
+- [[Intune]] — baseline list, policies that reach Windows Server, Intune Suite and Autopatch licensing.
+- [[Azure Update Manager]] — pricing for Azure VMs vs. Arc-enabled servers.
+- [[Purview]], [[eDiscovery]], [[Microsoft Defender for Cloud]] — data request, licensing and CIEM wording.
+- [[Network Watcher and Lighthouse]], [[Virtual Network TAP]], [[Power Automate]], [[Logic Apps]], [[Azure Synapse Analytics]] — missing tools, preview limits, current names.
+- [[Container and Kubernetes Security]], [[Defender for Endpoint Web Protection]], [[Defender for Cloud Workflow Automation]] — network policy engines, browser differences, Logic Apps type.
+- [[Microsoft Sentinel]], [[Sentinel Workbooks, Playbooks and Notebooks]], [[Threat Intelligence]], [[Threat Intelligence Platform (TIP) Connector]], [[Threat Intelligence Management in Sentinel]] — Azure portal end date, Livestream removed, connector dates.
+- [[Microsoft Security Copilot]] — agents and capacity models.
+- [[Zero Trust]], [[Cloud Adoption Security Review (CASR)]], [[Security Posture Assessments]], [[Secure Score Cheat Sheet]] — study judgment labelled, sources and plan table checked.
+- [[Sentinel Analytics Rule Types]], [[Shift left (WAF)]], [[Defender for Cloud REST API]], [[Defender for Cloud Recommendations]], [[Azure Blueprints]], [[Azure Traffic Manager]] — confirmed, no significant changes.
+
+Also updated:
+
+- [[Key Vault]] — new "How many vaults?" method: applications × environments × regions.
+- [[Azure Landing Zones]] — new "How many subscriptions?" section and why environments get their own.
+- [[Exam Objectives]] — checked against the October 21, 2026 outline.
+- [[Compliance and Privacy]], [[Securing Privileged Access]], [[Double Key Encryption (DKE)]] — Priva, Permissions Management and suite name changes.
+- [[Architecture Decisions]], [[Frameworks Cheat Sheet]], [[services]], [[Ransomware Resiliency and BCDR]], [[Security Adoption Framework (SAF)]], [[Security Operations]], [[Privileged Access Tier Models]], [[Azure Arc]] — same corrections carried over.
+
+Plain-language summary boxes: one under the title, and one under sections that are hard to remember.
+
+- Frameworks: [[Zero Trust]], [[Cloud Adoption Framework (CAF)]], [[Azure Well-Architected Framework (WAF)]], [[Security Adoption Framework (SAF)]], [[Microsoft Cybersecurity Reference Architectures (MCRA)]], [[Microsoft Cloud Security Benchmark (MCSB)]], [[Secure Future Initiative (SFI)]], [[Cloud Adoption Security Review (CASR)]], [[Frameworks Cheat Sheet]].
+- The same for the main notes on ransomware, privileged access, networking, security operations, identity, compliance, posture, endpoints, applications and data.
+
+Memory hooks and corrections:
+
+- [[Rapid Modernization Plan (RaMP)]], [[Frameworks Cheat Sheet]], [[Attack Chain Models]] and the other framework notes — "if the question says…, think…" tables. RaMP now covers both plans: Zero Trust, and privileged access.
+- [[Security Adoption Framework (SAF)]], [[Azure Landing Zones]] — SAF component list and the meaning of the Local management group corrected.
+- [[Microsoft Defender for Identity]], [[Identity Protection]] — new comparison: on-premises AD attacks vs. risky cloud sign-ins.
+- [[Microsoft Defender for Cloud]], [[Cloud Workload Protection (CWPP)]] — EDR is in both Defender for Servers plans, not only Plan 2.
+- [[Key Vault]], [[Data Classification and Protection]] — Premium keys are FIPS 140-3 Level 3; Azure Dedicated HSM is retiring and Azure Cloud HSM is its successor.
+- [[Global Secure Access]] — baseline security profile, and what a remote network can't do.
+- [[Exam Objectives]], [[Architecture Decisions]], [[Azure Services Index]] and the section pages — linked to the new notes.
+
 ## 2026-11-30
 
 **Added**

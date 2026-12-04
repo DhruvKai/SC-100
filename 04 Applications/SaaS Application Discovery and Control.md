@@ -7,19 +7,26 @@ domain:
   - apps-data
 aliases:
   - CASB
+  - Defender for Cloud Apps
+  - Microsoft Defender for Cloud Apps
 ---
 
 # SaaS Application Discovery and Control
 
+> [!IMPORTANT]
+> - **Defender for Cloud Apps is the guard between your users and cloud apps.**
+> - **Cloud Discovery** = which apps are people using? **App governance** = which apps did people give access to? **App Control** = what can they do inside the app, right now?
+> - **Access policy stops the session starting. Session policy stops one action inside it**, such as a download.
+
 ## Purpose
 
-Finding unsanctioned SaaS usage (Shadow IT) and applying real-time, in-session control over both sanctioned and unsanctioned apps — via **Microsoft Defender for Cloud Apps (CASB)** — the discovery-and-control layer for application security, distinct from network-perimeter controls. The Microsoft 365-specific counterpart — mail/collaboration threat protection via Defender for Office 365 — is covered in [[Securing Microsoft 365]], not repeated here.
+Finding unsanctioned SaaS usage (Shadow IT) and applying real-time, in-session control over both sanctioned and unsanctioned apps — via **Microsoft Defender for Cloud Apps (CASB)** — the discovery-and-control layer for application security, distinct from network-perimeter controls. The Microsoft 365-specific counterpart — mail/collaboration threat protection via [[Microsoft Defender for Office 365|Defender for Office 365]] — is covered in [[Securing Microsoft 365]], not repeated here.
 
 ---
 
 ## Why Architects Choose It
 
-- Employees adopt SaaS apps organically; without discovery, security has no visibility into what's actually in use or how risky it is — **Cloud Discovery** closes that blind spot using existing traffic logs or Defender for Endpoint's network signal, with no new network appliance required.
+- Employees adopt SaaS apps organically; without discovery, security has no visibility into what's actually in use or how risky it is — **Cloud Discovery** closes that blind spot using existing traffic logs or [[Microsoft Defender for Endpoint|Defender for Endpoint]]'s network signal, with no new network appliance required.
 - Not every discovered app deserves equal trust — the **Cloud App Catalog** risk-scores tens of thousands of apps against enterprise-readiness criteria (security, compliance, legal), turning sanction/unsanction into a scored, repeatable decision instead of a gut call.
 - **OAuth App Governance** addresses a *different* risk surface than network discovery: third-party apps a user has already *consented to* connect to Microsoft 365 data. A sanctioned tenant and a risky OAuth grant are independent problems, and one control doesn't cover the other.
 - **Conditional Access App Control** puts real-time session control (block a download, apply a sensitivity label, require step-up auth) in the actual traffic path of a session — the mechanism that turns a Conditional Access decision into enforced, in-session behavior for a cloud app, not just an allow/block at sign-in.
@@ -144,7 +151,7 @@ flowchart TD
 | Access policy vs. session policy | Access policies gate whether a session is allowed to *start*. Session policies control specific actions *during* an already-started session (block/allow download, DLP, monitor). A scenario needing to prevent access outright needs an access policy; one needing to allow access but restrict in-session actions needs a session policy. |
 | Connector-based integration vs. Conditional Access App Control (reverse proxy) | A built-in app connector gives deep, API-based visibility and app-specific control actions. Reverse-proxy "any app" mode gives broader coverage (works on apps with no native connector) but shallower, more generic session control. |
 | Defender for Cloud Apps vs. [[Purview]] | Defender for Cloud Apps discovers **apps** (shadow IT) and detects **threat behaviour** (anomaly detection). Purview discovers and protects **data** (classification, labels, DLP) and has no threat analytics. "Discovery + threat behaviour analysis" → Defender for Cloud Apps. MDA reuses Purview labels/DLP inside SaaS apps. |
-| Anomaly detection vs. Purview Insider Risk Management | Anomaly detection: compromised or malicious **sessions** (impossible travel, ransomware activity). Insider Risk: **trusted employees** misusing data (departing user, HR signals). |
+| Anomaly detection vs. Purview [[Insider Risk Management]] | Anomaly detection: compromised or malicious **sessions** (impossible travel, ransomware activity). Insider Risk: **trusted employees** misusing data (departing user, HR signals). |
 | Conditional Access App Control vs. Global Secure Access | Full comparison already in [[Identity as the Security Perimeter]] — App Control governs the SaaS session *after* sign-in (in-session policies); Global Secure Access governs the network *path* to a resource pre-connection. Complementary layers, not repeated here. |
 
 ---
@@ -206,6 +213,7 @@ AZ-500 does not cover Defender for Cloud Apps, Cloud Discovery, OAuth App Govern
 - [[Identity and Access Management (IAM)]]
 - [[Securing Microsoft 365]]
 - [[Defender for Endpoint Web Protection]]
+- [[Evaluating Network Security and SSE Solutions]] — where the CASB sits next to SWG and ZTNA
 
 ---
 

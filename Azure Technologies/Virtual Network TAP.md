@@ -11,7 +11,6 @@ aliases:
   - TAP
   - Port Mirroring
   - SPAN
-status: needs-verification
 ---
 
 # Virtual Network TAP
@@ -24,9 +23,9 @@ Continuously mirrors VM network traffic (headers **and** payloads) to a collecto
 
 ## Why architects choose it
 
-- **Passive** visibility. The mirror is a copy, so production traffic flow is never interrupted or slowed by the analyser.
+- **Passive** visibility. The mirror is a copy, so the analyser isn't in the traffic path. Adding or removing a source VM can cause up to **60 seconds** of downtime.
 - Gives **full packet capture (PCAP)** of east-west VM traffic, which NSG flow logs (metadata only) cannot.
-- Adds a **detection** layer to existing prevention controls ([[Azure Firewall]], NSGs, Defender for Endpoint) as part of defence in depth.
+- Adds a **detection** layer to existing prevention controls ([[Azure Firewall]], NSGs, [[Microsoft Defender for Endpoint|Defender for Endpoint]]) as part of defence in depth.
 - Lets a third-party NDR/IDS appliance analyse traffic the same way it would on-prem, which is useful for hybrid estates after an acquisition.
 - Cloud-native replacement for the physical **TAP/SPAN** port you can't plug into in Azure.
 
@@ -58,7 +57,8 @@ flowchart LR
     Coll --> SIEM["Microsoft Sentinel"]
 ```
 
-- TAP resource is attached to the **source VM NIC**. The destination is an **NVA collector** or an **internal load balancer** in front of collectors.
+- TAP resource is attached to the **source VM NIC**. The destination is a collector **VM's NIC** or a **load balancer** in front of collectors, in the same or a peered VNet.
+- **Public preview**, in selected regions only. No IPv6, and no VNets with virtual network encryption.
 - The collector is called a **collector**. It typically uses PCAP to record headers and payloads.
 
 ---
@@ -143,9 +143,3 @@ Pattern: **"passively monitor traffic"** → TAP. **"isolate/contain"** → segm
 - [Virtual network TAP](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-tap-overview) — Microsoft Learn
 - [Recommendations for building a segmentation strategy](https://learn.microsoft.com/en-us/azure/well-architected/security/segmentation) — Microsoft Learn
 - [Windows Sandbox](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- VNet TAP availability has changed over time: it was originally a preview, paused, then re-introduced as a preview. Re-check its current GA/preview status, region availability, and supported destinations (NVA vs. internal load balancer) against the Learn overview.

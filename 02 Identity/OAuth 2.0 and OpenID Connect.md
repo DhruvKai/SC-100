@@ -15,6 +15,10 @@ aliases:
 
 # OAuth 2.0 and OpenID Connect
 
+> [!IMPORTANT]
+> - **OAuth = what the app may do. OpenID Connect = who the user is.**
+> - **Owner says yes. Client asks. Authorization server gives the token. Resource server checks it.**
+
 ## Purpose
 
 The four-party OAuth 2.0 delegation model (authorization server, client, resource owner, resource server) and how OpenID Connect layers authentication on top of it — the recurring "match the role to the process" exam pattern for centralizing custom-app auth on Entra ID.
@@ -41,7 +45,7 @@ The four-party OAuth 2.0 delegation model (authorization server, client, resourc
 ## When NOT to Use
 
 - Pure authentication with no delegated resource access — OIDC alone (or just Entra ID sign-in) is sufficient; don't reach for full OAuth scope negotiation if nothing downstream needs delegated API access.
-- Machine-to-machine calls with no user present — see the client credentials flow and managed identity, not the authorization code flow below.
+- Machine-to-machine calls with no user present — see the client credentials flow and [[Managed Identities|managed identity]], not the authorization code flow below.
 - As a substitute for knowing SAML — legacy/enterprise SSO scenarios may still expect SAML; OAuth/OIDC is the modern federated answer, not the only one ([[Entra ID]]).
 
 ---

@@ -13,10 +13,14 @@ aliases:
   - E5 Compliance
   - EMS
   - Business Premium
-status: needs-verification
 ---
 
 # Microsoft 365 Licensing
+
+> [!IMPORTANT]
+> - **E3 prevents. E5 also detects, investigates and automates.**
+> - **Risk-based sign-in, PIM, Defender for Identity, auto-labeling, insider risk → think E5** or its add-ons.
+> - **Azure resources aren't covered by any Microsoft 365 license.** They need Defender for Cloud plans.
 
 ## Purpose
 
@@ -38,9 +42,18 @@ E5  =  E3  +  Advanced security  +  Advanced compliance  +  Advanced identity
 | --- | --- | --- |
 | **Identity** | [[Entra ID]] **P1** — [[Conditional Access]] | Entra ID **P2** — [[Identity Protection]] risk policies, [[PIM]] |
 | **Devices** | [[Intune]] **P1** (MDM/MAM) | Intune P1 + more Intune Suite features (see note below) |
-| **Security** | Baseline only — Defender for Endpoint **P1**, Defender for Office 365 **P1** (new in 2026) | Full [[Microsoft Defender XDR]] suite — Defender for Endpoint **P2**, Defender for Office 365 **P2**, [[Microsoft Defender for Identity]], Defender for Cloud Apps |
+| **Security** | Baseline only — [[Microsoft Defender for Endpoint\|Defender for Endpoint]] **P1**, [[Microsoft Defender for Office 365\|Defender for Office 365]] **P1** (new in 2026) | Full [[Microsoft Defender XDR]] suite — Defender for Endpoint **P2**, Defender for Office 365 **P2**, [[Microsoft Defender for Identity]], Defender for Cloud Apps |
 | **Compliance** | Manual sensitivity labels, basic DLP, core eDiscovery/Audit | [[Purview]] advanced — auto-labeling, Insider Risk, Communication Compliance, [[eDiscovery]]/Audit **Premium** |
 | **Productivity** | Office apps, Exchange, SharePoint, Teams, Windows Enterprise E3 | + Teams Phone, Audio Conferencing, Power BI Pro, Windows Enterprise E5 |
+
+**Names changed (1 October 2025), contents didn't**
+
+| Old name (older questions) | Current name |
+| --- | --- |
+| Microsoft 365 **E5 Security** | **Microsoft Defender Suite** |
+| Microsoft 365 **E5 Compliance** | **Microsoft Purview Suite** |
+
+This note keeps the old names, because practice questions still use them.
 
 **Watch out for these traps**
 
@@ -48,7 +61,7 @@ E5  =  E3  +  Advanced security  +  Advanced compliance  +  Advanced identity
 - **Intune comes with both tiers.** E3 does not mean "no device management." From 2026 both tiers get more Intune Suite features:
   - E3 gets Remote Help and Advanced Analytics.
   - E5 also gets Endpoint Privilege Management, Enterprise App Management and Cloud PKI.
-- **E3 is not "no security."** It includes Defender for Endpoint P1. Defender for Office 365 P1 is rolling out to M365/O365 E3 from June 2026. What E3 lacks is **detection and response** (EDR, hunting, AIR, identity/SaaS threat detection).
+- **E3 is not "no security."** It includes Defender for Endpoint P1. Defender for Office 365 P1 is now included in E3 too (2026 packaging update). Older questions assume E3 has only Exchange Online Protection. What E3 lacks is **detection and response** (EDR, hunting, AIR, identity/SaaS threat detection).
 - **E5 now includes a [[Microsoft Security Copilot]] allowance**: 400 SCUs/month per 1,000 paid E5 users, capped at 10,000/month. Anything above the allowance is still billed separately.
 - Neither tier covers Azure resources. That needs [[Microsoft Defender for Cloud]] and [[Microsoft Sentinel]], billed on an Azure subscription (see below).
 
@@ -56,7 +69,7 @@ E5  =  E3  +  Advanced security  +  Advanced compliance  +  Advanced identity
 
 ## Why Architects Choose It
 
-- Almost every control this vault recommends has a **license floor**. A design that assumes Defender for Identity, [[PIM]], or Insider Risk Management on an E3 tenant is not a design — it's an unfunded purchase order.
+- Almost every control this vault recommends has a **license floor**. A design that assumes Defender for Identity, [[PIM]], or [[Insider Risk Management]] on an E3 tenant is not a design — it's an unfunded purchase order.
 - The exam repeatedly frames scenarios as *"the organization has Microsoft 365 E3 and wants X — what should you recommend?"* The correct answer is often **an add-on**, not a different product.
 - Licensing is a genuine architecture constraint: the cheapest path to a requirement may be an E5 add-on on existing E3 seats rather than a full E5 uplift for every user, or an Azure-billed product ([[Microsoft Defender for Cloud]], [[Microsoft Sentinel]]) that no M365 SKU includes at all.
 - Per-user licensing means **partial coverage is a real design option** — E5 for admins and high-risk users, E3 for the rest — but only for capabilities licensed per-user, not for tenant-wide ones.
@@ -121,7 +134,7 @@ flowchart TD
 | --- | --- | --- |
 | [[Entra ID]] | P1 — [[Conditional Access]], hybrid identity, SSPR writeback | **P2** — [[Identity Protection]], [[PIM]] |
 | Endpoint ([[Securing Server and Client Endpoints]]) | Defender for Endpoint **Plan 1** (next-gen AV, ASR rules, manual response) | Defender for Endpoint **Plan 2** (EDR, Advanced Hunting, TVM, automated investigation) |
-| Email/collab ([[Securing Microsoft 365]]) | Exchange Online Protection; **Defender for Office 365 Plan 1** rolling out to E3 from June 2026 (Safe Links/Attachments, anti-phishing) | **Defender for Office 365 Plan 2** (Threat Explorer, Attack Simulation Training, AIR) |
+| Email/collab ([[Securing Microsoft 365]]) | Exchange Online Protection; **Defender for Office 365 Plan 1** since the 2026 packaging update (Safe Links/Attachments, anti-phishing) | **Defender for Office 365 Plan 2** (Threat Explorer, Attack Simulation Training, AIR) |
 | Identity threat detection | — | **Defender for Identity** (on-prem AD DS sensor — see [[Securing Active Directory Domain Services (AD DS)]]) |
 | SaaS/CASB | — | **Defender for Cloud Apps** ([[SaaS Application Discovery and Control]]) |
 | [[Intune]] | Plan 1 (MDM/MAM); from 2026 also Remote Help + Advanced Analytics | Plan 1 + the E3 additions + **Endpoint Privilege Management, Enterprise App Management, Cloud PKI** (2026 Intune Suite roll-in) |
@@ -137,7 +150,7 @@ The [[Entra ID]] P1 → P2 boundary is not "no risk vs. risk" — Free and P1 bo
 | Capability | Free / M365 Apps | Entra ID **P1** | Entra ID **P2** |
 | --- | --- | --- | --- |
 | **Sign-in & user risk policies** (via [[Identity Protection]] or risk-based [[Conditional Access]]) | No | **No** | Yes |
-| Microsoft-managed / automatic risk remediation | No | No | Yes |
+| Microsoft-managed risk remediation | No | No | Yes |
 | MFA registration policy | No | No | Yes |
 | **Risky users** report | Limited — medium/high only, no details drawer or history | Limited — same as Free | Full |
 | **Risky sign-ins** report | Limited — no risk detail or risk level shown | Limited — same as Free | Full |
@@ -172,7 +185,7 @@ The most-missed exam boundary — these are **Azure subscription-billed**, not p
 | [[Microsoft Sentinel]] | Per GB ingested / commitment tiers. **Exception**: the Sentinel benefit for M365 E5/A5/F5/G5 grants a free daily data allowance for eligible M365 connectors — a discount, not inclusion. |
 | [[Microsoft Security Copilot]] | Provisioned SCUs (Security Compute Units), hourly. **Exception**: since Ignite 2025, M365 E5 includes an allowance (400 SCUs/month per 1,000 paid users, max 10,000/month) — usage above it is still billed. |
 | [[OT and ICS Security\|Defender for IoT]] (OT) | Per site/device on an Azure subscription. |
-| [[Entra ID]] Governance, Entra Suite (Private/Internet Access), Permissions Management | Separate Entra add-on SKUs — see [[Identity as the Security Perimeter]]. |
+| [[Entra ID]] Governance, Entra Suite (Private/Internet Access) | Separate Entra add-on SKUs — see [[Identity as the Security Perimeter]]. |
 | [[Priva]], Purview data governance (Unified Catalog) | Separate SKU / pay-as-you-go. |
 | [[Intune]] Suite | Was a separate add-on; from 2026 most Suite features roll into M365 E3/E5 (see tier table). Check current licensing for anything not listed there. |
 
@@ -242,7 +255,7 @@ AZ-500 largely assumes licenses already exist and focuses on configuring the con
 - **Defender for Business vs. Defender for Endpoint** — SMB-simplified vs. full EDR with Advanced Hunting.
 - **Defender for Endpoint Plan 1 vs. Plan 2** — prevention/ASR vs. EDR + hunting + TVM (mirrors the [[Securing Microsoft 365|Defender for Office 365]] Plan 1/Plan 2 split).
 - **"We have E5, so we're covered for Azure"** — E5 covers users and M365 data; Azure resources need [[Microsoft Defender for Cloud]].
-- **Entra ID P2 vs. Entra ID Governance** — P2 is in E5; Entitlement Management and tenant-wide Access Reviews are a *separate* add-on even on E5 (see [[Entra ID]]).
+- **Entra ID P2 vs. [[Microsoft Entra ID Governance|Entra ID Governance]]** — P2 (in E5) already includes PIM, standard access reviews and access packages. **Lifecycle Workflows** and advanced governance features need Entra ID Governance, even on E5 (see [[Entra ID]]).
 - **Entra ID P1 "shows risky users" vs. P2 risk policies** — P1 (and Free) expose only *limited* risky-users / risky-sign-ins reports with no risk detail or level; **risk policies and risk-based Conditional Access require P2**. "We can see risk on P1" is not the same as "we can act on it."
 
 ---
@@ -251,7 +264,7 @@ AZ-500 largely assumes licenses already exist and focuses on configuring the con
 
 - Office 365 E1/E3/E5 vs. Microsoft 365 E3/E5
 - Enterprise Mobility + Security (EMS) E3/E5
-- Microsoft 365 E5 Security add-on / E5 Compliance add-on
+- Microsoft 365 E5 Security (Microsoft Defender Suite) / E5 Compliance (Microsoft Purview Suite)
 - Business Premium, 300-seat cap, Defender for Business
 - F1/F3 frontline, F5 Security, A3/A5, G3/G5
 - Defender for Endpoint Plan 1 vs. Plan 2
@@ -284,14 +297,10 @@ AZ-500 largely assumes licenses already exist and focuses on configuring the con
 
 - [Microsoft 365 plans for business](https://www.microsoft.com/en-us/microsoft-365/enterprise/microsoft365-plans-and-pricing) — Microsoft
 - [Microsoft 365 Enterprise service descriptions](https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance) — Microsoft Learn
-- [Microsoft Defender for Endpoint Plan 1 and Plan 2](https://learn.microsoft.com/en-us/defender-endpoint/defender-endpoint-plan-1-2) — Microsoft Learn
+- [Defender for Endpoint Plan 1](https://learn.microsoft.com/en-us/defender-endpoint/defender-endpoint-plan-1) — Microsoft Learn
 - [Microsoft Sentinel benefit for Microsoft 365 E5](https://learn.microsoft.com/en-us/azure/sentinel/billing) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-**2026 repackaging in flight** — Defender for Office 365 P1 into E3 (rolling out from June 2026), the Intune Suite features rolling into E3/E5 (by roughly Aug 2026), and the Security Copilot SCU allowance in E5 were checked against Microsoft announcements and secondary sources in Sept 2026. The exam question bank may still reflect the *pre-2026* boundaries (e.g. "E3 = EOP only", "Intune Suite is always an add-on"). Re-check the exact per-SKU split against the Microsoft 365 service description.
-
-Microsoft repackages M365 SKUs and add-ons regularly — plan contents, add-on names, and the exact feature-to-tier boundary (especially Defender for Endpoint P1 in E3, Intune plan naming, and what the Entra Suite absorbs) shift between releases. Re-verify each capability against the current Microsoft 365 service description and licensing guidance close to exam date, and treat the tables above as a structural map rather than a billing source of truth.
+- [Microsoft Defender service description](https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description) — Microsoft Learn
+- [Microsoft Purview service description](https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description) — Microsoft Learn
+- [Defender for Office 365 plans](https://learn.microsoft.com/en-us/defender-office-365/mdo-about) — Microsoft Learn
+- [Entra ID Protection license requirements](https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection) — Microsoft Learn

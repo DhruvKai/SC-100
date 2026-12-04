@@ -18,11 +18,11 @@ aliases:
 
 # External Identities (B2B and B2C)
 
-> **In plain English:**
-> - **B2B collaboration** = invite a partner in as a **guest**, so they get an account in *your* directory.
-> - **B2B direct connect** = two Entra tenants **trust each other**. Users from the other tenant work in your **Teams shared channels** without a guest account.
-> - **B2C / External ID (external tenant)** = a **separate** directory for your **customers** to sign up to your app.
-> - Not to be confused with **Entra Sync**, which copies *your own employees* from on-prem AD into Entra ID. See [[Entra Connect and Cloud Sync]].
+> [!IMPORTANT]
+> - **Partner → B2B collaboration**: they get a guest account in your directory.
+> - **Teams shared channels without guest accounts → B2B direct connect**: both organizations must switch it on.
+> - **Customers of your app → External ID, external tenant**: a separate directory. Azure AD B2C is the older version.
+> - **Your own company's other tenants → cross-tenant synchronization.**
 
 ## Purpose
 
@@ -46,7 +46,7 @@ Choose how people **outside your workforce** (partners, other tenants of your co
 
 ## B2B Collaboration (you already know this, so only exam-relevant points)
 
-- Guest = a **real user object** in your tenant. That means you can put it in groups, assign apps, run **access reviews**, and include it in **entitlement management** (connected organizations).
+- Guest = a **real user object** in your tenant. That means you can put it in groups, assign apps, run **access reviews**, and include it in **[[Microsoft Entra ID Governance|entitlement management]]** (connected organizations).
 - Your **Conditional Access** applies. Use **inbound trust settings** to accept MFA and device claims from the partner's tenant, so guests don't register MFA twice.
 - Controlled in two places:
   - **External collaboration settings**: who can invite, guest user access level, **allow/deny domain lists**.
@@ -72,6 +72,10 @@ Choose how people **outside your workforce** (partners, other tenants of your co
 - **Not for** Microsoft accounts, Google, or other non-Entra identities.
 
 ## Cross-Tenant Access Settings (the control panel for both)
+
+> [!TIP]
+> - **Inbound** = their people coming to us. **Outbound** = our people going to them. **Trust settings** = accept the MFA they already did at home.
+> - **Tenant restrictions** are different: they stop **foreign accounts** being used on **our** devices and network.
 
 | Setting | What it controls |
 | --- | --- |
@@ -177,7 +181,7 @@ Who needs access?
 - Direct connect for anything **outside Teams shared channels**, or with non-Entra partners, or across clouds.
 - B2C for **new** deployments, since it's no longer sold. Use External ID.
 - Putting **customers** in the **workforce** tenant as guests.
-- Guest accounts to let a partner **manage Azure resources at scale**. Use [[Network Watcher and Lighthouse\|Azure Lighthouse]].
+- Guest accounts to let a partner **manage Azure resources at scale**. Use [[Network Watcher and Lighthouse|Azure Lighthouse]].
 
 ---
 
@@ -239,6 +243,7 @@ You know guest invitations, external collaboration settings, guest access restri
 - [[Network Watcher and Lighthouse]]
 - [[Securing Microsoft 365]]
 - [[Entra Connect and Cloud Sync]] — syncs YOUR workforce from on-prem AD; External ID is for outsiders.
+- [[Evaluating Network Security and SSE Solutions]] — inbound, outbound, trust and tenant restrictions side by side
 
 ---
 

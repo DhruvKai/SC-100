@@ -8,6 +8,12 @@ domain:
 
 # Azure Policy
 
+> [!IMPORTANT]
+> - **Azure Policy sets the rules for resources. RBAC sets the rules for people.**
+> - **Deny** blocks it. **Audit** only reports it. **Modify** changes it. **DeployIfNotExists** adds what's missing.
+> - **Initiative** = many policies in one bundle. Assign it at a management group to cover everything below.
+> - **Old resources don't fix themselves.** They need a **remediation task**.
+
 Resource-configuration enforcement and compliance engine — the mechanism underneath Defender for Cloud's Secure Score, not a separate, parallel scoring system. **Azure Policy drives Secure Score**: every recommendation and score in [[Security Posture Assessments]] is built from an Azure Policy initiative evaluating actual resource compliance, not a bespoke check Defender for Cloud invents on its own.
 
 ## Core Capabilities
@@ -19,6 +25,9 @@ Resource-configuration enforcement and compliance engine — the mechanism under
 - **Remediation tasks** — for Modify/DINE effects, a remediation task retroactively fixes *already-existing* non-compliant resources; assigning the policy alone only affects resources created or updated going forward.
 
 ## Azure Policy Drives Secure Score
+
+> [!TIP]
+> **Policy does the checking, Secure Score shows the result.**
 
 - Defender for Cloud's recommendations and Secure Score aren't a separate scoring engine — they're generated from the **MCSB initiative**, an Azure Policy initiative automatically assigned to every onboarded subscription.
 - Each Secure Score recommendation corresponds to **one policy definition** inside that initiative; a resource's policy **compliance state** (compliant/non-compliant) *is* the pass/fail signal behind the recommendation and the score.

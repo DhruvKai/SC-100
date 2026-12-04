@@ -9,10 +9,14 @@ aliases:
   - Agent ID
   - Agent identity
   - Agent identity blueprint
-status: needs-verification
 ---
 
 # Microsoft Entra Agent ID
+
+> [!IMPORTANT]
+> - **Every AI agent gets its own ID badge**, so you can control it, log it and switch it off like a user.
+> - **Blueprint** = the template. **Agent identity** = one agent made from it.
+> - The identity is available to all Entra customers. **Conditional Access and governance for agents need extra licensing** (Microsoft Agent 365).
 
 ## Purpose
 
@@ -24,7 +28,7 @@ An identity and security framework that extends [[Entra ID]] to **AI agents**. I
 
 - Agents are a new class of **non-human identity** that act autonomously. Shared app registrations/service principals don't scale or govern well.
 - **Agent identity blueprints** act as templates that create many agent identities with **parent–child relationships**, so one policy set covers a whole fleet.
-- Existing Entra controls extend to agents: [[Conditional Access]], [[Identity Protection]] (risky agents), identity governance (lifecycle, access reviews), network controls (Global Secure Access) and sign-in/audit logs.
+- Existing Entra controls extend to agents: [[Conditional Access]], [[Identity Protection]] (risky agents), identity governance (lifecycle, [[Microsoft Entra ID Governance|access reviews]]), network controls (Global Secure Access) and sign-in/audit logs.
 - Works with **Microsoft and non-Microsoft agents**: third-party platforms (e.g. AWS Bedrock, n8n) via the Entra ID Auth SDK sidecar or [[Workload Identity Federation]].
 - Standard protocols: **OAuth 2.0**, **MCP** (Model Context Protocol), **A2A** (agent-to-agent). See [[OAuth 2.0 and OpenID Connect]].
 
@@ -42,7 +46,7 @@ An identity and security framework that extends [[Entra ID]] to **AI agents**. I
 ## Licensing
 
 - Agent ID (creating and managing agent identities and blueprints) is **available to all Entra customers**.
-- **Extending Entra security features to agents** (CA, ID Protection, governance) requires **Microsoft Agent 365**. It's included in **Microsoft 365 E7** and is an add-on for E5/A5/Business Premium (or the Defender Suite + Purview Suite). See [[Microsoft 365 Licensing]].
+- **Extending Entra security features to agents** (CA, ID Protection, governance) requires **Microsoft Agent 365**. **Conditional Access for agents** needs Microsoft 365 E7, or Agent 365 plus at least Entra ID P1 or Microsoft 365 E3. **ID Protection for agents** is moving to the same license (Learn says "starting soon"). Agent 365 is included in **Microsoft 365 E7** and is an add-on for E5/A5/Business Premium (or the Defender Suite + Purview Suite). See [[Microsoft 365 Licensing]].
 
 ---
 
@@ -85,7 +89,7 @@ flowchart LR
 
 ## AZ-500 Overlap
 
-None. This is new. AZ-500 covered service principals, managed identities and workload identity CA.
+None. This is new. AZ-500 covered service principals, [[Managed Identities|managed identities]] and workload identity CA.
 
 ## What's New in SC-100
 
@@ -138,9 +142,4 @@ None. This is new. AZ-500 covered service principals, managed identities and wor
 
 - [What is Microsoft Entra Agent ID?](https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id) — Microsoft Learn
 - [Conditional Access for agents](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id) — Microsoft Learn
-
----
-
-## Verification Flag
-
-This is a fast-moving surface. Licensing (Agent 365, Microsoft 365 E7) and GA/preview status of CA/ID Protection for agents were read from Learn in Sept 2026. Re-verify close to the exam.
+- [Risky agents in ID Protection](https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents) — Microsoft Learn

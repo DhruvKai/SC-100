@@ -11,14 +11,13 @@ aliases:
   - Azure Backup vault
   - Azure Backup
   - Immutable vault
-status: needs-verification
 ---
 # Recovery Services Vault
 
-> **In plain English:** a **Recovery Services vault** is the **safe in Azure where your backups live**. [[Azure Site Recovery]]'s disaster-recovery setup is also configured from one. You don't "use" the vault on its own: you use **Azure Backup** or **Site Recovery**, and the vault is where their data, policies and settings are stored.
->
-> - **Backup** = get *data* back to a point in time (ransomware, accidental deletion, corruption).
-> - **Site Recovery** = keep *running* by failing over whole VMs to another region (outage, disaster).
+> [!IMPORTANT]
+> - **A Recovery Services vault is the safe your backups live in.** You use Azure Backup or Site Recovery, and the vault holds their data, policies and settings.
+> - **Backup** = get data **back** to a point in time (ransomware, deletion, corruption).
+> - **Site Recovery** = keep **running** by failing over whole VMs (outage, disaster).
 
 ## Purpose
 
@@ -30,10 +29,13 @@ The Azure storage and management resource for Azure Backup (and Site Recovery). 
 
 ### Which vault?
 
+> [!TIP]
+> Azure VMs, databases **inside VMs**, file shares and on-premises → **Recovery Services vault**. Blobs, disks, AKS and PostgreSQL → **Backup vault**.
+
 | Vault | Protects |
 | --- | --- |
 | **Recovery Services vault** | **Azure VMs**, **SQL Server in Azure VMs**, **SAP HANA in Azure VMs**, **Azure Files**, **on-prem** via [[MARS Agent\|MARS agent]] / [[Microsoft Azure Backup Server (MABS)\|MABS]] / DPM. Also where **Site Recovery** replication is configured. |
-| **Backup vault** (newer) | **Azure Blobs**, **Azure Disks**, **Azure Database for PostgreSQL**, **AKS**, Cosmos DB, Data Lake Storage |
+| **Backup vault** (newer) | **Azure Blobs**, **Azure Disks**, **Azure Database for PostgreSQL**, **AKS**, [[Azure Cosmos DB Security\|Cosmos DB]], Data Lake Storage |
 
 Pick the vault by **workload**. They aren't interchangeable.
 
@@ -50,7 +52,7 @@ Pick the vault by **workload**. They aren't interchangeable.
 | "Encrypt backups with **our own key**" | **Customer-managed key** in [[Key Vault]]. Enable it **before** protecting any items. |
 | "Restore VMs in the **paired region** if the primary is down" | **GRS vault + Cross Region Restore** (opt-in) |
 | "Backup traffic must stay **private**" | **Private endpoints** on the vault (SQL/SAP HANA in VM, MARS, MABS/DPM) |
-| "One place to manage backup and DR across the estate" | **Resiliency** (single pane in the Azure portal) |
+| "One place to manage backup and DR across the estate" | **Resiliency in Azure** (extends what was Azure Business Continuity Center) |
 
 ### When is it NOT the answer?
 
@@ -60,11 +62,15 @@ Pick the vault by **workload**. They aren't interchangeable.
 | Disk/blob/PostgreSQL/AKS backup | **Backup vault** |
 | Replicate *storage data* across regions | [[Azure Storage Redundancy\|Storage redundancy]] (GRS/GZRS). That's replication, not backup: deletions and encryption replicate too. |
 | Global traffic failover | [[Azure Traffic Manager]] / [[Front Door and Application Gateway\|Front Door]] |
-| Point-in-time restore of Azure SQL Database (PaaS) | Built-in automated backups of the database service |
+| Point-in-time restore of [[Azure SQL Security\|Azure SQL Database]] (PaaS) | Built-in automated backups of the database service |
 
 ---
 
 ## Ransomware-Proof Vault Settings
+
+> [!TIP]
+> - **Soft delete** = undo a deletion. **Immutable and locked** = it can't be deleted early at all. **MUA** = one person alone can't switch protection off.
+> - **Choose redundancy on day one.** It locks once the first backup is configured.
 
 | Setting | What it does | Key fact |
 | --- | --- | --- |
@@ -107,7 +113,8 @@ Ransomware question about backups?
 ## Exam Tips
 
 - **Same region rule (Backup):** the vault must be in the **same region** as the resources it backs up.
-- **Opposite rule (Site Recovery, Azure-to-Azure):** the vault goes in the **target/DR region**, not the source region (see Verification Flag).
+- **Opposite rule (Site Recovery, region to region):** the vault can be in **any region except the source region**, so it survives the outage. It doesn't have to be the target region. Zone-to-zone DR has no such limit.
+- **Separate vaults** for production, non-production and development. A vault is scoped to one subscription, so subscription design drives vault count ([[Azure Landing Zones]]).
 - **Immutable *and locked*** is the only irreversible "attacker can't undo this" option. Unlocked immutability can be turned off.
 - **Backup Operator can't delete backups.** Use it for day-to-day backup staff.
 - Redundancy (GRS/LRS/ZRS) is a **day-one decision**. It locks once items are protected.
@@ -166,8 +173,4 @@ AZ-500 touched vault security lightly (soft delete, RBAC). Assumed known.
 - [Backup vaults overview](https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview) — Microsoft Learn
 - [Immutable vault concept](https://learn.microsoft.com/en-us/azure/backup/backup-azure-immutable-vault-concept) — Microsoft Learn
 - [Azure Backup best practices](https://learn.microsoft.com/en-us/azure/backup/guidance-best-practices) — Microsoft Learn
-
-## Verification Flag
-
-- **Site Recovery vault region:** the claim that an Azure-to-Azure Site Recovery vault goes in the target region (not the source region) comes from memory of the Site Recovery tutorials. The Backup pages read on 2026-11-30 don't cover it. Re-check in the Site Recovery docs.
-- **"Resiliency" naming:** Learn now calls the management pane "Resiliency". Older material says Backup center or Azure Business Continuity Center. Confirm which name the exam uses.
+- [Azure-to-Azure replication tutorial](https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-tutorial-enable-replication) — Microsoft Learn

@@ -7,6 +7,11 @@ domain:
 ---
 # Microsoft Defender (Family Overview)
 
+> [!IMPORTANT]
+> - **Defender is a family name.** The word after it tells you what it protects.
+> - **Endpoint** = devices. **Office 365** = email. **Identity** = on-premises AD. **Cloud Apps** = SaaS. **Cloud** = Azure, AWS and GCP resources. **IoT** = factories and smart devices.
+> - **Defender XDR** joins their alerts into one story.
+
 Umbrella brand for Microsoft's threat protection products. [[Microsoft Defender XDR]] is the unifying portal that correlates signals across the workload-specific products below into single incidents.
 ![Defender product map overview](../Images/Pasted%20image%2020260804162451.png)
 
@@ -17,13 +22,13 @@ Umbrella brand for Microsoft's threat protection products. [[Microsoft Defender 
 | --- | --- | --- |
 | [[Microsoft Defender XDR]] | Cross-workload | Unified incident correlation across endpoint, identity, email, and cloud apps — AIR, Attack Disruption, Advanced Hunting, Unified RBAC detailed in its own note |
 | [[Microsoft Defender for Cloud]] | Cloud resources | [[Security Posture Assessments\|CSPM]] (posture/Secure Score) + [[Cloud Workload Protection (CWPP)\|CWPP]] (workload protection) across hybrid/multicloud |
-| Defender for Endpoint | Devices | EDR — endpoint detection & response; endpoint architecture in [[Securing Server and Client Endpoints]] |
-| Defender for Office 365 | Email/collaboration | Phishing, malware, Safe Links/Attachments |
+| [[Microsoft Defender for Endpoint\|Defender for Endpoint]] | Devices | EDR — endpoint detection & response; endpoint architecture in [[Securing Server and Client Endpoints]] |
+| [[Microsoft Defender for Office 365\|Defender for Office 365]] | Email/collaboration | Phishing, malware, Safe Links/Attachments |
 | [[Microsoft Defender for Identity]] | On-prem AD DS | Sensor-based detection on domain controllers — full prerequisites and detection coverage in its own note |
 | Defender for Cloud Apps | SaaS apps | CASB — SaaS discovery, control, session policies; full depth in [[SaaS Application Discovery and Control]] |
 | Defender for IoT | OT/ICS/IoT | Device discovery and threat detection — Enterprise vs. OT editions in [[Securing Server and Client Endpoints]] |
-| Defender for Storage | Blob storage | Malware scanning, anomalous access detection |
-| Defender for Databases | SQL, Cosmos DB, etc. | Threat detection for database workloads |
+| [[Azure Storage Security\|Defender for Storage]] | Blob storage | Malware scanning, anomalous access detection |
+| Defender for Databases | SQL, [[Azure Cosmos DB Security\|Cosmos DB]], etc. | Threat detection for database workloads |
 | Defender for Containers | Containers | Image scanning + runtime protection (a Defender for Cloud plan) |
 | Defender EASM | Internet-facing assets | External attack surface discovery/monitoring — see [[CSPM and CWPP]] for how it feeds the Cloud Security Graph |
 

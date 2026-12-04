@@ -26,3 +26,5 @@ Written for readers who have already passed AZ-500 — see [CLAUDE.md](CLAUDE.md
 - [00 Home.md](00%20Home.md) — vault entry point
 - [Azure Services Index.md](Azure%20Services%20Index.md) — central link hub for all service notes
 - [Exam Objectives.md](Exam%20Objectives.md) — official SC-100 skills-measured outline
+- [Study Plan.md](Study%20Plan.md) — six-week revision plan with drills and go/no-go checks
+- [Corrected Facts.md](Cheat%20Sheets/Corrected%20Facts.md) — notes that were wrong or out of date, and the right answers

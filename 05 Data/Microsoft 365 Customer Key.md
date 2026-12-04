@@ -10,10 +10,14 @@ aliases:
   - Microsoft 365 service encryption with Customer Key
   - Data encryption policy
   - DEP
-status: needs-verification
 ---
 
 # Microsoft 365 Customer Key
+
+> [!IMPORTANT]
+> - **You own the master key Microsoft 365 uses to lock stored data.** Everything keeps working, because Microsoft can still use it.
+> - **Customer Key covers whole services. DKE covers chosen files.**
+> - **Its real power is leaving:** take the keys away and the data becomes unreadable.
 
 ## Purpose
 
@@ -59,6 +63,14 @@ Lets an organization supply and control the **root keys** that Microsoft 365 use
 
 ---
 
+## The Availability Key
+
+- A **third root key**, created with each DEP and held by Microsoft. You can't see it or use it directly.
+- **Purpose: recovery** if you lose both of your keys. You ask Microsoft Support to use it.
+- For **Exchange and multi-workload** it also covers short Key Vault outages. For **SharePoint and OneDrive** it's recovery only.
+- Revoking your keys when you leave deletes the availability key too, which **cryptographically deletes** the data.
+- **Licenses are checked periodically.** If the tenant falls short, data reverts to default service encryption.
+
 ## Why Architects Choose It
 
 - **Compliance requirement to manage (and be able to revoke) encryption keys** for M365 data at rest.
@@ -72,7 +84,8 @@ Lets an organization supply and control the **root keys** that Microsoft 365 use
 
 ```
 PREREQUISITES
-  1. Licensing (E5 / E5 Compliance / Information Protection & Governance add-on)
+  1. Licensing (Microsoft 365 E5, Office 365 E5, Purview Suite [was E5 Compliance],
+     or E5 Information Protection and Governance)
   2. Two NEW paid Azure subscriptions (same Entra tenant), different admins per key
   3. Register service principals (Customer Key Onboarding app, M365DataAtRestEncryption, Exchange Online)
   4. Key Vault per workload in EACH subscription (Premium recommended):
@@ -194,9 +207,5 @@ Key Vault, HSM-backed keys, soft delete and purge protection, and CMK for Azure 
 - [Set up Customer Key](https://learn.microsoft.com/en-us/purview/customer-key-set-up) — Microsoft Learn
 - [Overview of Customer Key](https://learn.microsoft.com/en-us/purview/customer-key-overview) — Microsoft Learn
 - [What is Microsoft 365 service encryption?](https://learn.microsoft.com/en-us/purview/office-365-service-encryption) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- The licensing SKUs, the availability-key description and DEP scopes are from training knowledge plus the setup page. Re-check them on the Customer Key overview and licensing pages.
+- [Understand the availability key](https://learn.microsoft.com/en-us/purview/customer-key-availability-key-understand) — Microsoft Learn
+- [Microsoft Purview service description (Customer Key licensing)](https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description) — Microsoft Learn

@@ -14,7 +14,6 @@ aliases:
   - Field Gateway
   - IoT Edge Gateway
   - Azure IoT Edge
-status: needs-verification
 ---
 
 # IoT Device Authentication and Transport Security
@@ -59,8 +58,8 @@ How an IoT device proves its identity to Azure IoT Hub/DPS and how its telemetry
 
 | Mechanism | Type | Revocation | Fit |
 | --- | --- | --- | --- |
-| **X.509 CA-signed** | Asymmetric, per-device cert chained to trusted CA | Per device (revoke/disable one) | **Recommended** for production fleets |
-| **X.509 self-signed (thumbprint)** | Asymmetric, per device | Per device, but manual thumbprint registration | Small scale/testing |
+| **X.509 CA-signed** | Asymmetric, per-device cert chained to trusted CA | Per device: **disable its identity** in the registry | **Recommended** for production fleets |
+| **X.509 self-signed (thumbprint)** | Asymmetric, per device | Per device, but manual thumbprint registration | Testing only; Learn doesn't recommend it for production |
 | **TPM attestation (DPS)** | Hardware-rooted key (endorsement key) | Per device | Hardware with TPM; strongest tamper resistance |
 | **Symmetric key / SAS token** | Shared secret | Rotate the key | Prototyping, small fleets, constrained devices |
 | **Microsoft Entra ID** | Identity for **services**, not devices | RBAC | Back-end apps accessing IoT Hub data plane |
@@ -170,7 +169,7 @@ Simple, infrequent telemetry, no cloud-to-device push needed?
 | --- | --- |
 | **X.509 vs. PSK/SAS** | X.509: asymmetric, private key never leaves device, per-device revocation, CA-based scale. PSK/SAS: shared secret, must be distributed and rotated, leak = replay/impersonation across every device sharing it. |
 | **TLS (transport) vs. IPsec (network layer)** | TLS: per-connection, app-layer encryption to IoT Hub; with client certs also authenticates the device. IPsec/VPN: encrypts network-to-network traffic; no per-device identity. See [[VPN Gateway]]. |
-| **TLS 1.2 vs. TLS 1.3** | 1.3 is faster and drops legacy ciphers, but the exam distractor pairs it with PSK — **the auth method outranks the TLS version**. TLS 1.2 is IoT Hub's minimum supported version. |
+| **TLS 1.2 vs. TLS 1.3** | 1.3 is faster and drops legacy ciphers, but the exam distractor pairs it with PSK — **the auth method outranks the TLS version**. IoT Hub ended TLS 1.0/1.1 support on 31 August 2025. TLS 1.3 is available on the newer `.device` and `.service` endpoints. |
 | **Field gateway vs. direct device connection** | Gateway: for legacy/constrained devices — protocol translation, identity translation, offloads crypto. Direct: modern devices with their own X.509 identity — fewer hops, end-to-end device identity. |
 | **IoT Edge transparent vs. translation gateway** | Transparent: downstream devices keep their **own** IoT Hub identities; gateway just relays. Protocol/identity translation: gateway speaks for devices that can't talk to IoT Hub themselves. |
 | **DPS vs. IoT Hub registration** | DPS: zero-touch, at-scale enrollment and hub assignment using X.509/TPM/symmetric key attestation. IoT Hub registry: manual per-device registration. |
@@ -186,6 +185,7 @@ Simple, infrequent telemetry, no cloud-to-device push needed?
 - Any option that **eliminates device-level authentication** is wrong — Zero Trust: verify every device.
 - Don't pick an answer for the newer TLS version if it's paired with PSK/shared keys.
 - "Individually revoke one compromised device without affecting others" → X.509 (per-device cert), not SAS.
+- **IoT Hub doesn't check certificate revocation lists.** Revoking the certificate at the CA doesn't block the device: disable the device identity, or the DPS enrollment.
 - "Zero-touch provisioning of millions of devices" → DPS.
 - "Hardware-protected device identity" → TPM attestation / key in HSM.
 - Ports: **MQTT 8883, AMQP 5671, anything over WebSockets or HTTPS 443**. Port 80 is never right.
@@ -249,15 +249,8 @@ Simple, infrequent telemetry, no cloud-to-device push needed?
 
 ## References
 
-- [Security in your IoT workload](https://learn.microsoft.com/en-us/azure/well-architected/iot/iot-security) — Microsoft Learn (Well-Architected)
+- [TLS support in IoT Hub](https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-tls-support) — Microsoft Learn
 - [Authenticate identities with X.509 certificates](https://learn.microsoft.com/en-us/azure/iot-hub/authenticate-authorize-x509) — Microsoft Learn
 - [Control access to IoT Hub by using Microsoft Entra ID](https://learn.microsoft.com/en-us/azure/iot-hub/authenticate-authorize-azure-ad) — Microsoft Learn
 - [How an IoT Edge device can be used as a gateway](https://learn.microsoft.com/en-us/azure/iot-edge/iot-edge-as-gateway) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-- **TLS versions:** "TLS 1.2 is IoT Hub's minimum supported version" and TLS 1.3 support status are from training-knowledge recall — re-check against the current IoT Hub TLS support page (Microsoft has been retiring TLS 1.0/1.1 and adding 1.3 support).
-- **Auth options table:** confirm the self-signed thumbprint and DPS attestation mechanism list against [Authenticate identities with X.509 certificates](https://learn.microsoft.com/en-us/azure/iot-hub/authenticate-authorize-x509) and current DPS docs.

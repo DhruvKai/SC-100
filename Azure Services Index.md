@@ -16,6 +16,16 @@ type: index
 
 [[Administrative Units]]
 
+[[Microsoft Entra ID Governance]]
+
+[[Authentication Methods and Strengths]]
+
+[[Managed Identities]]
+
+[[Microsoft Entra Domain Services]]
+
+[[Windows LAPS]]
+
 # Network
 
 [[Azure Firewall]]
@@ -36,6 +46,26 @@ type: index
 
 [[Virtual Network TAP]]
 
+[[Azure Virtual WAN]]
+
+[[Azure ExpressRoute]]
+
+[[Azure Virtual Network Manager]]
+
+[[Azure Firewall Manager]]
+
+[[Network Security Perimeter]]
+
+[[Global Secure Access]]
+
+# Threat Protection
+
+[[Microsoft Defender for Endpoint]]
+
+[[Microsoft Defender for Office 365]]
+
+[[Microsoft Security Exposure Management]]
+
 # Data
 
 [[Purview]]
@@ -49,6 +79,18 @@ type: index
 [[Azure Site Recovery]]
 
 [[Key Vault|Managed HSM]]
+
+[[Azure Storage Security]]
+
+[[Azure SQL Security]]
+
+[[Azure Cosmos DB Security]]
+
+[[Purview Data Loss Prevention]]
+
+[[Insider Risk Management]]
+
+[[Purview Audit]]
 
 # Compute and IoT
 

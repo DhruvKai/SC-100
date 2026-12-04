@@ -8,6 +8,11 @@ domain:
 
 # Front Door and Application Gateway
 
+> [!IMPORTANT]
+> - **Front Door = global front entrance. Application Gateway = the door to one region's network.**
+> - Both route web traffic, and both can carry a WAF. **Scope decides.**
+> - Global entrance **and** a backend with no public IP → **Front Door Premium** with Private Link.
+
 Two Azure Layer 7 (HTTP/S) reverse proxies that both attach the same [[Azure Web Application Firewall|Azure WAF]] policy engine — the architecture decision between them is **scope** (global edge vs. regional VNet), not features. The WAF-vs-Azure-Firewall placement decision is already covered in [[Network Security Architecture]]; this page covers which of *these two* should host it.
 
 ## Why Architects Choose It

@@ -8,10 +8,15 @@ domain:
 aliases:
   - Microsoft Endpoint Manager
   - MEM
-status: needs-verification
 ---
 
 # Microsoft Intune (formerly Microsoft Endpoint Manager)
+
+> [!IMPORTANT]
+> - **Intune manages devices and the apps on them**: phones, laptops and cloud PCs.
+> - **Enroll the device → MDM. Protect only the work apps → MAM.**
+> - **Intune says whether a device is healthy. Conditional Access uses that answer at sign-in.**
+> - **Laptops → Intune updates. Servers → Azure Update Manager.**
 
 Cloud-native unified endpoint management platform. **Microsoft Endpoint Manager (MEM)** was the 2019 umbrella brand for Intune + Configuration Manager together; Microsoft retired that marketing name starting late 2023, folding everything back under **Microsoft Intune** — a scenario or older material naming "MEM" or "the Endpoint Manager admin center" is describing the current Intune admin center under its previous name. MDM vs. MAM architecture is already covered in [[Securing Server and Client Endpoints]] — this page covers the rest of the platform.
 
@@ -22,11 +27,11 @@ Cloud-native unified endpoint management platform. **Microsoft Endpoint Manager 
 - **Co-management** — hybrid state where a device is enrolled in *both* ConfigMgr and Intune simultaneously, with individual **workloads** (compliance policies, device configuration, endpoint protection, resource access policies, client apps, Office Click-to-Run apps) independently "slid" from ConfigMgr authority to Intune authority as an org migrates — not an all-or-nothing cutover.
 - **Windows Autopilot** — zero-touch device provisioning: a device's hardware ID is pre-registered, so a new/reset machine self-enrolls into Entra ID and Intune out of the box, with the **Enrollment Status Page (ESP)** blocking user access until required compliance policies and apps finish provisioning.
 - **Endpoint Analytics** — proactive device health/performance telemetry (startup time, app reliability) to catch degrading endpoints before they become a support or security problem.
-- **Intune Suite** — a premium add-on bundling advanced capabilities including **Endpoint Privilege Management (EPM)**, Remote Help, Advanced Endpoint Analytics, Enterprise App Management, and Cloud PKI.
+- **Intune Suite** — an add-on to Intune Plan 1, also included in some Microsoft 365 bundles (E5 since the July 2026 packaging change), covering advanced capabilities including **Endpoint Privilege Management (EPM)**, Remote Help, Advanced Endpoint Analytics, Enterprise App Management, and Cloud PKI.
 - **Endpoint Privilege Management (EPM)** — lets a **standard (non-admin) user** elevate *specific, approved* applications or tasks to run with admin rights, without the user ever holding standing local admin — the local-device equivalent of the JIT-elevation pattern [[PIM]] applies at the directory/Azure RBAC layer.
 - **Software updates (Windows client)** — Intune's native update stack for Windows 10/11 devices:
   - **Update rings (Windows Update for Business policy)** — deferral periods, deadlines, and active hours for feature and quality updates, delivered straight from Microsoft with no on-prem infrastructure; **Delivery Optimization** lets peer devices cache content locally to reduce WAN usage.
-  - **Windows Autopatch** — a Microsoft-*managed* automation layer on top of update rings that also handles Microsoft 365 Apps update channels, Microsoft Edge, and Teams rollout; included with Windows Enterprise E3/E5 (part of Microsoft 365 E3/E5) — reduces update rings to something Microsoft operates for you rather than something you tune yourself.
+  - **Windows Autopatch** — a Microsoft-*managed* automation layer on top of update rings that also handles Microsoft 365 Apps update channels, Microsoft Edge, and Teams rollout; included with Microsoft 365 Business Premium, A3+, E3+ and F3, and also covers drivers, firmware and hotpatch — reduces update rings to something Microsoft operates for you rather than something you tune yourself.
   - **Driver and firmware update policies** — Intune can also manage Windows driver/firmware rollout alongside quality updates.
   - This is **client-only**. Server OS patching (Azure VMs, [[Azure Arc|Arc-enabled]], on-prem) is a different product — **[[Azure Update Manager]]** — see [[Security Updates and Patch Management]].
 
@@ -41,8 +46,8 @@ flowchart TD
     Autopilot -->|ESP blocks access until ready| Intune
 
     Intune --> Analytics["Endpoint Analytics<br/>(health/performance)"]
-    Intune -.Intune Suite add-on.-> EPM["Endpoint Privilege Management<br/>(JIT local admin elevation)"]
-    Intune -.Intune Suite add-on.-> CloudPKI["Cloud PKI"]
+    Intune -.Intune Suite.-> EPM["Endpoint Privilege Management<br/>(JIT local admin elevation)"]
+    Intune -.Intune Suite.-> CloudPKI["Cloud PKI"]
 ```
 
 ## Architecture Decisions
@@ -75,9 +80,9 @@ A common misread: Intune manages **Windows 10/11, macOS, iOS/iPadOS, Android and
 
 | Feature | What it is | Where |
 | --- | --- | --- |
-| **Security baselines** | Microsoft-recommended, pre-configured groups of settings. Types include **Windows** (10/11), **Defender for Endpoint**, **Microsoft Edge**, **Microsoft 365 Apps**, **Windows 365**. Microsoft publishes **new baseline versions**, and you **update the profile to the new version** (review the changes, then deploy). | Endpoint security → Security baselines |
+| **Security baselines** | Microsoft-recommended, pre-configured groups of settings. Types include **Windows** (10/11), **[[Microsoft Defender for Endpoint\|Defender for Endpoint]]**, **Microsoft Edge**, **Microsoft 365 Apps**, **Windows 365**, **HoloLens 2**. CIS and STIG baselines are **audit-only**. Microsoft publishes **new baseline versions**, and you **update the profile to the new version** (review the changes, then deploy). | Endpoint security → Security baselines |
 | **Disk encryption policy** | **BitLocker** profiles (Windows) and **FileVault** (macOS): encryption method, startup authentication, recovery key escrow to **Entra ID** | Endpoint security → Disk encryption |
-| **Endpoint security policies** | Antivirus, firewall, ASR, EDR, account protection. Can also reach **Windows Server** via **Defender for Endpoint security settings management** | Endpoint security |
+| **Endpoint security policies** | Antivirus, firewall, ASR, EDR, account protection. **Antivirus, ASR rules, EDR and firewall** also reach **Windows Server** that isn't enrolled in Intune, via **Defender for Endpoint security settings management**. Device control doesn't | Endpoint security |
 
 ### Exam Scenario (got wrong): Deploy an updated security baseline
 
@@ -101,7 +106,7 @@ A common misread: Intune manages **Windows 10/11, macOS, iOS/iPadOS, Android and
 | **Microsoft Intune** | ✅ | Entra-joined Windows 11 is MDM-manageable with the **built-in MDM client, no agent**. **Endpoint security → Disk encryption → BitLocker** profile manages encryption **inside the OS**, with recovery keys escrowed to Entra ID. |
 | Microsoft Endpoint Configuration Manager | ❌ (my pick) | Has BitLocker management, but **requires the ConfigMgr client agent** and on-prem site infrastructure (management point etc.). It's built around domain/hybrid estates, not cloud-only Entra-joined Azure VMs. Fails "no agent". |
 | Azure Storage Server-Side Encryption (SSE) | ❌ | AES-256 encryption of managed disks **at the storage/platform layer**. On by default and can't be disabled. **Not visible or manageable in the guest OS**, and it isn't BitLocker. Fails "manageable at the OS level". |
-| Microsoft Defender for Storage | ❌ | **Threat protection** for storage accounts (malware scanning, anomalous access, sensitive-data threat detection). It doesn't encrypt anything. |
+| Microsoft [[Azure Storage Security\|Defender for Storage]] | ❌ | **Threat protection** for storage accounts (malware scanning, anomalous access, sensitive-data threat detection). It doesn't encrypt anything. |
 
 **Decision rule:**
 
@@ -118,7 +123,7 @@ Encrypt Windows VM/desktop disks…
 
 - Co-management workloads move independently — an org can shift device configuration to Intune while ConfigMgr still owns app deployment, and vice versa, during the transition window.
 - Autopilot's Enrollment Status Page is what closes the "unmanaged window" gap — a device isn't usable until compliance and required app provisioning finish, not just until enrollment completes.
-- EPM is licensed via the **Intune Suite** add-on, not included in base Intune licensing — an explicit cost/scope decision, the same pattern as the Entra ID Governance add-on in [[Entra ID]].
+- EPM isn't in **Intune Plan 1**. It needs the **Intune Suite** or a bundle that includes it (such as Microsoft 365 E5 since July 2026) — an explicit cost/scope decision, the same pattern as the [[Microsoft Entra ID Governance|Entra ID Governance]] add-on in [[Entra ID]].
 - EPM elevates a *specific approved app or task*, not the user's whole session — a narrower blast radius than making someone a local admin outright.
 - Windows Autopatch doesn't replace update rings conceptually — it *is* Microsoft-managed update rings plus Microsoft 365 Apps/Edge/Teams rollout; choosing it trades tuning control for operational effort.
 - Configuration Manager stays relevant for software updates specifically where Intune has no on-prem content-caching equivalent at scale (very large, bandwidth-constrained, or disconnected sites) or where devices aren't Entra-joined/hybrid-joined and Intune-enrolled at all.
@@ -129,7 +134,7 @@ Encrypt Windows VM/desktop disks…
 - A scenario naming "Microsoft Endpoint Manager" or "the Endpoint Manager admin center" is testing the retired brand name — current architecture answers should say Intune.
 - "Migrate from Configuration Manager without a disruptive cutover" → co-management with workload sliding, not a forced full migration.
 - "New laptops should self-provision with zero on-site IT touch, and stay locked down until compliant" → Windows Autopilot + Enrollment Status Page.
-- "Let a developer run one specific installer that needs admin rights, without making them a local admin" → Endpoint Privilege Management, not Windows LAPS and not a standing local admin group membership.
+- "Let a developer run one specific installer that needs admin rights, without making them a local admin" → Endpoint Privilege Management, not [[Windows LAPS]] and not a standing local admin group membership.
 - "Patch Windows 10/11 clients with minimal ongoing admin effort" → Windows Autopatch, not a hand-tuned update ring or ConfigMgr.
 - "Patch Windows Server across Azure, Arc-enabled, and on-prem" → Azure Update Manager — naming Intune here is a distractor, Intune update rings don't cover Server SKUs.
 - "Branch office with poor bandwidth needs locally cached update content at scale" → keep/retain Configuration Manager's Software Update Point + Distribution Points, not pure cloud-delivered update rings.
@@ -156,7 +161,7 @@ AZ-500 doesn't cover Intune Suite, co-management workload sliding, Windows Autop
 - Configuration Manager (ConfigMgr), co-management, workload sliding
 - Windows Autopilot, Enrollment Status Page (ESP), hardware ID pre-registration
 - Endpoint Analytics
-- Intune Suite (premium add-on)
+- Intune Suite (add-on, or included in some Microsoft 365 bundles)
 - Endpoint Privilege Management (EPM), JIT local admin elevation
 - Cloud PKI
 - Update rings, Windows Update for Business policy, deferral/deadlines, active hours
@@ -190,9 +195,5 @@ AZ-500 doesn't cover Intune Suite, co-management workload sliding, Windows Autop
 - [What is Endpoint Privilege Management?](https://learn.microsoft.com/en-us/mem/intune/protect/epm-overview) — Microsoft Learn
 - [Manage Windows software updates in Intune](https://learn.microsoft.com/en-us/mem/intune/protect/windows-update-for-business-configure) — Microsoft Learn
 - [What is Windows Autopatch?](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/overview/windows-autopatch-overview) — Microsoft Learn
-
-## Verification Flag
-
-The list of Intune security baseline types, and which endpoint security policies reach Windows Server through Defender for Endpoint security settings management, are from training knowledge. Re-check the current list on Learn.
-
-Windows Autopatch's included licensing, its third-party/driver update coverage, and Intune's own application update management capability are all areas Microsoft actively expands — re-verify current scope and licensing against Microsoft Learn close to exam date.
+- [Intune security baselines](https://learn.microsoft.com/en-us/intune/device-security/security-baselines/overview) — Microsoft Learn
+- [Defender for Endpoint security settings management](https://learn.microsoft.com/en-us/mem/intune/protect/mde-security-integration) — Microsoft Learn

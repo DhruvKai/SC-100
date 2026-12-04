@@ -12,6 +12,11 @@ aliases:
 
 # Sensitivity Labels
 
+> [!IMPORTANT]
+> - **A sticker that stays on the file wherever it goes**, and can lock it too.
+> - **Label = what it does. Label policy = who gets it.** An unpublished label is invisible to users.
+> - **Sensitivity label = protect. Retention label = keep or delete.**
+
 ## Purpose
 
 The building block of **all Microsoft Purview Information Protection** solutions. You **create** labels (classification + protection settings) and **publish** them to users through **label policies**.
@@ -93,7 +98,7 @@ flowchart LR
 
 ### Protection policies (preview)
 
-- Apply to items **outside Microsoft 365**: **Microsoft Fabric, Azure Storage, ADLS Gen2**.
+- Apply to items **outside Microsoft 365**: **Microsoft Fabric, [[Azure Storage Security|Azure Storage]], ADLS Gen2**.
 
 ---
 

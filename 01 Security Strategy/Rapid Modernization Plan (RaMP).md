@@ -8,96 +8,112 @@ aliases:
   - RaMP
   - Rapid Modernization Plan
   - Zero Trust RaMP
-status: needs-verification
 ---
 
 # Rapid Modernization Plan (RaMP)
 
+> [!IMPORTANT]
+> - **RaMP = "what do we do first?"** It's a checklist of quick wins, not a design and not a product.
+> - **There are two.** The **Zero Trust RaMP** covers the whole organization: user access, **data, compliance and governance**, and **modernizing security operations**. The **privileged access RaMP** covers admin accounts only.
+> - The words next to "RaMP" tell you which: *data, governance, modernize* → Zero Trust. *Admins, PIM, workstations* → privileged access.
+
 ## Purpose
 
-Microsoft's prioritized, initiative-based **checklists** that turn [[Zero Trust]] principles into a sequenced program of work — each initiative naming its deployment objectives, the accountable and responsible stakeholders, and the outcome, so an organization can start in days rather than after a year of architecture.
+Microsoft's ordered, checklist-style plans for getting the **most important security improvements in place quickly**.
+
+## Memory Hooks
+
+| If the question says… | Think |
+| --- | --- |
+| "Data, compliance and governance" as a modernization initiative | **Zero Trust RaMP** |
+| "Rapidly modernize", "quick wins", "key layers of protection, quickly" | **RaMP** |
+| "Checklist", "project plan with owners", "initiatives" instead of technology pillars | **Zero Trust RaMP** |
+| "Modernize security operations: streamline response, unify visibility, reduce manual effort" | **Zero Trust RaMP** |
+| "Ransomware recovery readiness" as a top priority | **Zero Trust RaMP**, data/compliance/governance initiative |
+| "What first for privileged accounts?" | **Privileged access RaMP**: emergency accounts, then PIM |
+| "Rapidly modernize your **security posture**", and RaMP isn't an option | **[[Zero Trust]] adoption framework**, first business scenario |
+
+**Not this one:** a target design for admin access (Enterprise Access Model), a score (MCSB), diagrams (MCRA).
+
+---
+
+## Two Plans, One Name
+
+| | **Zero Trust RaMP** | **Privileged access RaMP** |
+| --- | --- | --- |
+| Scope | Whole organization | Admin accounts |
+| Organized by | Initiatives | 11 ordered steps |
+| Status on Learn | **Removed.** Its address now opens other Zero Trust pages. Practice questions still use it. | Current |
+| Replaced by | Zero Trust adoption framework, scenario "Rapidly modernize your security posture" | — |
+
+### Zero Trust RaMP initiatives
+
+> [!TIP]
+> Three top priorities: **people, data, SOC**. Two as needed: **factory (OT), datacenter**.
+
+| Priority | Initiative | What it covers |
+| --- | --- | --- |
+| **Top** | **User access and productivity** | Explicitly validate trust for every access request: identities, endpoints, apps, network |
+| **Top** | **Data, compliance, and governance** | **Ransomware recovery readiness**, and data protection: know your data, protect it, prevent loss, least privilege |
+| **Top** | **Modernize security operations** | Streamline response, unify visibility, reduce manual effort |
+| As needed | OT and industrial IoT | Discover, protect, monitor |
+| As needed | Datacenter and DevOps security | Security hygiene, reduce legacy risk, DevOps integration, microsegmentation |
+
+> **Trap:** "governance" alone isn't enough. Governing **Azure adoption** with policy → [[Cloud Adoption Framework (CAF)|CAF]] Govern. Governing **data** with a product → [[Purview]]. Data and governance as part of a **rapid modernization plan** → Zero Trust RaMP.
 
 ---
 
 ## Why Architects Choose It
 
-- [[Zero Trust]] states principles; [[Microsoft Cybersecurity Reference Architectures (MCRA)|MCRA]] shows a target state; **RaMP answers "what do we do on Monday, and in what order"** — it is the sequencing layer between strategy and configuration.
-- Organized around **initiatives and outcomes**, not products. Each checklist is scoped to a risk ("ransomware recovery readiness", "explicitly validate trust") so progress is reported as risk reduced rather than features enabled.
-- Explicitly assigns **program members and key stakeholders** per initiative — a business-lead/accountable owner plus responsible technical owners. That project-management framing is unusual for Microsoft security guidance and is exactly what an architect is asked to produce.
-- Front-loads the controls with the highest return: privileged access, MFA/explicit validation, and backup recoverability come before broad platform re-architecture.
-- Time-boxed staging (notably the **privileged access RaMP**: 30 days → 90 days → beyond) makes an executive-legible roadmap out of a control catalogue.
+- It answers "**what do we do first?**", where [[Zero Trust]] gives principles and the enterprise access model gives the target design ([[Privileged Access Tier Models]]).
+- It names owners and steps, so the work can be assigned and tracked.
+- The privileged access plan **stops new risk from building up first**, then cleans up what is already there.
 
 ---
 
 ## When to Use
 
-- An organization has accepted Zero Trust as a direction and needs an ordered backlog rather than another framework.
-- Post-incident hardening — [[Microsoft Incident Response (DART)|DART]]-style recovery hands off into RaMP initiatives as the strategic half of the response.
-- Standing up a privileged access program: the **Securing privileged access RaMP** is the canonical starting checklist (see [[Securing Privileged Access]]).
-- Executive reporting where "% of initiative complete, owner named" is more useful than a Secure Score delta.
-
----
+- An organization needs visible security improvements quickly, in a sensible order.
+- An organization has standing admin privilege and needs an ordered plan.
+- Phase 2 of the ransomware plan, limiting the damage through privileged access ([[Ransomware Resiliency and BCDR]]).
+- Hardening after an incident ([[Microsoft Incident Response (DART)]]).
 
 ## When NOT to Use
 
-- As the target-state architecture — RaMP tells you *what to do next*, not *what the finished estate looks like*. That's [[Microsoft Cybersecurity Reference Architectures (MCRA)|MCRA]].
-- As a scored control baseline for compliance or audit — that's [[Microsoft Cloud Security Benchmark (MCSB)|MCSB]] and the Regulatory Compliance dashboard (see [[Security Posture Assessments]]).
-- For Azure subscription/landing zone sequencing — that's [[Cloud Adoption Framework (CAF)|CAF]]'s Ready/Govern/Secure methodologies (see [[Azure Landing Zones]]).
-- For evaluating a single workload's architecture trade-offs — that's the [[Azure Well-Architected Framework (WAF)|WAF]] Security pillar.
-- As a substitute for the full [[Security Adoption Framework (SAF)|SAF]] model when the ask is role-aware, end-to-end modernization across business scenarios and disciplines.
+- Target design for admin access → enterprise access model ([[Privileged Access Tier Models]]).
+- Long-term modernization across business, security and technology roles → [[Security Adoption Framework (SAF)]].
+- Capability map → [[Microsoft Cybersecurity Reference Architectures (MCRA)]].
+- Scored control baseline → [[Microsoft Cloud Security Benchmark (MCSB)]].
+- Azure adoption and landing zones → [[Cloud Adoption Framework (CAF)]].
 
 ---
 
-## Architecture
+## Privileged Access RaMP: The Roadmap, in Order
 
-```mermaid
-flowchart TD
-    ZT["Zero Trust<br/>(principles: verify explicitly,<br/>least privilege, assume breach)"] --> RAMP["RaMP<br/>(prioritized initiatives + checklists)"]
-    RAMP --> Init["Each initiative defines:"]
-    Init --> O1["Deployment objectives, in priority order"]
-    Init --> O2["Accountable owner (business/program lead)"]
-    Init --> O3["Responsible owners (technical teams)"]
-    Init --> O4["Outcome / definition of done"]
+> [!TIP]
+> Remember it as: **keep a spare key → stop permanent admins → find them all → split their accounts → watch for attacks → strengthen sign-in → give them clean workstations**.
 
-    RAMP --> Impl["Implementation guidance<br/>(product configuration)"]
-    MCRA["MCRA (target state)"] -.informs.-> RAMP
-    RAMP -.progress scored by.-> MCSB["MCSB / Secure Score"]
+| # | Step | Group |
+| --- | --- | --- |
+| 1 | **Emergency access accounts** | Separate and manage privileged accounts |
+| 2 | **Enable [[PIM]]** | Separate and manage privileged accounts |
+| 3 | Identify and categorize privileged accounts (Entra ID) | Separate and manage privileged accounts |
+| 4 | Separate accounts for on-premises AD admins | Separate and manage privileged accounts |
+| 5 | **[[Microsoft Defender for Identity]]** | Separate and manage privileged accounts |
+| 6 | Self-service password reset and combined registration | Improve credential management |
+| 7 | **Require MFA / passwordless** for privileged users | Improve credential management |
+| 8 | Block legacy authentication for privileged users | Improve credential management |
+| 9 | Application consent process (disable end-user consent) | Improve credential management |
+| 10 | Clean up account and sign-in risks | Improve credential management |
+| 11 | **Admin workstations** (privileged access workstations) | Initial deployment |
+
+```
+Break-glass accounts → PIM → find the admins → split AD admin accounts → detect identity attacks
+  → strengthen credentials (MFA, no legacy auth, consent) → admin workstations
 ```
 
-**Zero Trust RaMP initiative areas** (the checklist set, grouped):
-
-| Area | Initiative focus |
-| --- | --- |
-| User access and productivity | **Explicitly validate trust** for every access request — identities (MFA, passwordless), endpoints (device compliance), apps, and network. |
-| Data, compliance, governance | **Ransomware recovery readiness** — backup/BCDR and privileged access containment; and **data protection** — discovery, classification, labelling, DLP. |
-| Modernize security operations | Streamline response, unify visibility, and reduce manual effort in the SOC. |
-| Additional | Securing **OT and Industrial IoT**, and the underlying security foundations / privileged access work. |
-
-**Securing privileged access RaMP** — the most exam-relevant single checklist, staged by time horizon:
-
-| Horizon | Typical objectives |
-| --- | --- |
-| ~30 days | Separate, cloud-only administrative accounts; enforce MFA for all admins; emergency access ("break-glass") accounts; deploy [[PIM]] for critical roles. |
-| ~90 days | Privileged access workstations for Tier 0/Control-plane admins; [[Conditional Access]] policies gating admin access; secure the four elements — **accounts, devices, intermediaries, interfaces**. |
-| Beyond | Full enterprise access model rollout, elimination of standing privilege, continuous access reviews and CIEM right-sizing. |
-
----
-
-## Architecture Decisions
-
-```mermaid
-flowchart TD
-    Q1["What does the organization actually need?"] -->|An ordered backlog with owners| RAMP2["RaMP checklists"]
-    Q1 -->|A picture of the finished architecture| MCRA2["MCRA"]
-    Q1 -->|A scored, audit-mappable baseline| MCSB2["MCSB"]
-    Q1 -->|Azure adoption / landing zone sequencing| CAF2["CAF"]
-    Q1 -->|Role-aware, end-to-end modernization model| SAF2["SAF"]
-    RAMP2 --> Q2["Which initiative first?"]
-    Q2 -->|Admin accounts have standing privilege| PA["Securing privileged access RaMP<br/>(30/90/beyond)"]
-    Q2 -->|Backups unproven against ransomware| RR["Ransomware recovery readiness"]
-    Q2 -->|Access granted without device/identity signals| EV["Explicitly validate trust"]
-    Q2 -->|SOC drowning in manual triage| SO["Modernize security operations"]
-```
+- There are **no 30/90-day stages** on the current page. The "90 days" it mentions are review intervals.
+- The wider privileged access strategy also secures **accounts, devices, intermediaries and interfaces**, each with its own Learn page.
 
 ---
 
@@ -105,89 +121,76 @@ flowchart TD
 
 | Compare | Difference |
 | --- | --- |
-| **RaMP vs. [[Zero Trust]]** | Zero Trust is the principle set with no schedule. RaMP is the prioritized, owner-assigned execution plan for reaching it. |
-| **RaMP vs. [[Microsoft Cybersecurity Reference Architectures (MCRA)\|MCRA]]** | MCRA is target-state capability mapping (a deck for gap analysis). RaMP is the ordered task list that closes those gaps. |
-| **RaMP vs. [[Security Adoption Framework (SAF)\|SAF]]** | SAF is the umbrella, role-aware adoption model (business scenarios → security disciplines → technology pillars). RaMP is a tactical, checklist-level accelerator that lives inside that journey — narrower and faster. |
-| **RaMP vs. [[Cloud Adoption Framework (CAF)\|CAF]]** | CAF sequences **Azure adoption** (Strategy/Plan/Ready/Adopt/Govern/Secure/Manage) org-wide. RaMP sequences **security modernization** regardless of cloud or platform. |
-| **RaMP vs. [[Microsoft Cloud Security Benchmark (MCSB)\|MCSB]]** | RaMP is a plan (what to do next, who owns it). MCSB is a measurement (how compliant is the configuration, scored via Secure Score). |
-| **RaMP vs. [[Cloud Adoption Security Review (CASR)\|CASR]]** | RaMP drives work forward; CASR is a point-in-time review scoring how secure a landing zone already is. |
+| **RaMP vs. enterprise access model** | The order of work vs. the target design (control, management and data/workload planes). |
+| **RaMP vs. [[Zero Trust]]** | Ordered steps to get there vs. the principles behind them. |
+| **RaMP vs. [[Microsoft Cybersecurity Reference Architectures (MCRA)\|MCRA]]** | Plan of action vs. capability picture. |
+| **RaMP vs. [[Security Adoption Framework (SAF)\|SAF]]** | Quick wins vs. the long-term operating model for all security work. |
+| **RaMP vs. [[Cloud Adoption Framework (CAF)\|CAF]] Manage "RAMP"** | Security quick wins vs. Ready, Administer, Monitor, Protect (cloud operations). Same letters, unrelated. |
 
 ---
 
-## AZ-500 Review
+## AZ-500 Overlap
 
-Not covered by AZ-500 at all — RaMP is program sequencing and stakeholder assignment, not a configurable control. The underlying tasks (MFA, PIM, Conditional Access, backup hardening) are AZ-500 material; the prioritization and ownership framing is new.
+You know how to configure PIM, MFA and Conditional Access. SC-100 asks for the **order** and the reason behind it.
 
----
+## What's New in SC-100
 
-## What's New for SC-100
-
-- Recognize RaMP by its distinguishing features: **initiative-based checklists, prioritized deployment objectives, and named accountable/responsible stakeholders** — no other Microsoft framework assigns owners this way.
-- Know the **privileged access RaMP's 30/90/beyond staging** and its four elements to secure — accounts, devices, intermediaries, interfaces.
-- Place RaMP correctly among the frameworks: Zero Trust (principle) → SAF (umbrella model) → **RaMP (tactical sequencing)** → product implementation → MCSB/Secure Score (measurement). See [[Frameworks Cheat Sheet]].
-- Use RaMP as the answer whenever a scenario asks for **quick wins, a phased rollout, or "where do we start"** rather than a complete architecture.
+- Recommend a sequence, not a single control.
+- Place the privileged access RaMP inside the privileged access strategy and the ransomware plan.
 
 ---
 
 ## Exam Tips
 
-- "Where should the organization start with Zero Trust / what are the first 30 days?" → **RaMP**, not MCRA and not a full CAF adoption plan.
-- "Assign accountable and responsible owners to each security initiative" → RaMP checklists are the guidance that formalizes this.
-- "Reduce risk from standing administrative privilege quickly" → the **Securing privileged access RaMP**: separate admin accounts + MFA + [[PIM]] first, privileged access workstations next.
-- A scenario asking for a target-state capability diagram is MCRA, not RaMP — RaMP produces a backlog, not an architecture.
-- RaMP progress is not a score; a scenario asking to *measure* posture points to MCSB/Secure Score instead.
-
----
+- "Quickly reduce risk from admin accounts, what first?" → **emergency access accounts, then PIM**. Workstations come last.
+- "Roadmap to adopt the enterprise access model" → **RaMP**.
+- "Design that stops lower-privileged systems controlling higher ones" → enterprise access model, **not** RaMP.
+- "Measure posture" → Secure Score or MCSB, **not** RaMP.
 
 ## Common Exam Confusion
 
-- **RaMP vs. MCRA** — plan of action vs. target-state architecture.
-- **RaMP vs. SAF** — tactical checklist accelerator vs. the umbrella, role-aware adoption model it sits inside.
-- **RaMP vs. CAF Secure methodology** — security modernization anywhere vs. the security track of Azure's adoption lifecycle.
-- **Zero Trust RaMP vs. privileged access RaMP** — the broad multi-initiative checklist set vs. the specific, time-staged privileged access plan; the exam may mean either by "RaMP."
+- **Zero Trust RaMP vs. privileged access RaMP**: whole organization vs. admin accounts. See Two Plans, One Name.
+- **RaMP vs. Zero Trust adoption framework**: the older quick-win checklists vs. the current lifecycle (define strategy, plan, ready, adopt, govern and manage). The current exam outline names the adoption framework.
+- **RaMP vs. CAF RAMP**: see Comparison.
 
 ---
 
 ## Keywords
 
-- Rapid Modernization Plan, RaMP, Zero Trust RaMP
-- Initiatives, deployment objectives, checklists
-- Accountable / responsible stakeholders, program members
-- Quick wins, phased rollout, "where do we start"
-- 30 days / 90 days / beyond staging
-- Explicitly validate trust
-- Ransomware recovery readiness
-- Modernize security operations
-- Accounts, devices, intermediaries, interfaces (privileged access elements)
+- Rapid Modernization Plan, RaMP, quick wins
+- Zero Trust RaMP: user access and productivity; data, compliance, and governance; modernize security operations
+- Privileged access roadmap
+- Emergency access (break-glass) accounts
+- Separate admin accounts, PIM, Defender for Identity
+- MFA / passwordless for admins, block legacy authentication, application consent
+- Privileged access workstations
+- Accounts, devices, intermediaries, interfaces
 
 ---
 
 ## Related Services
 
-- [[Zero Trust]]
 - [[Securing Privileged Access]]
+- [[Privileged Access Tier Models]]
 - [[PIM]]
+- [[Microsoft Defender for Identity]]
 - [[Conditional Access]]
+- [[Zero Trust]]
 - [[Security Adoption Framework (SAF)]]
 - [[Microsoft Cybersecurity Reference Architectures (MCRA)]]
 - [[Cloud Adoption Framework (CAF)]]
 - [[Microsoft Cloud Security Benchmark (MCSB)]]
 - [[Ransomware Resiliency and BCDR]]
 - [[Microsoft Incident Response (DART)]]
-- [[Security Operations]]
 - [[Frameworks Cheat Sheet]]
 
 ---
 
 ## References
 
-- [Zero Trust Rapid Modernization Plan](https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-ramp-overview) — Microsoft Learn
-- [Securing privileged access rapid modernization plan (RaMP)](https://learn.microsoft.com/en-us/security/privileged-access-workstations/security-rapid-modernization-plan) — Microsoft Learn
-- [Privileged access: Strategy](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-strategy) — Microsoft Learn
+- [Security rapid modernization plan](https://learn.microsoft.com/en-us/security/privileged-access-workstations/security-rapid-modernization-plan) — Microsoft Learn
+- [Zero Trust Rapid Modernization Plan](https://web.archive.org/web/20250113215221/https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-ramp-overview) — archived copy of the removed Learn page
+- [Securing privileged access overview](https://learn.microsoft.com/en-us/security/privileged-access-workstations/overview) — Microsoft Learn
+- [Enterprise access model](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model) — Microsoft Learn
+- [Zero Trust adoption framework](https://learn.microsoft.com/en-us/security/zero-trust/adopt/zero-trust-adoption-overview) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Microsoft reorganizes the RaMP initiative list and its Learn navigation periodically — initiative names, groupings, and which checklists exist have changed between revisions, and some RaMP content has been folded into the broader security adoption model. Re-verify the current initiative set and the privileged access staging against Microsoft Learn close to exam date; treat the tables above as the structural pattern rather than a fixed list.

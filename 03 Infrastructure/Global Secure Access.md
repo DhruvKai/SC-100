@@ -6,6 +6,7 @@ domain:
   - infrastructure
   - identity
 aliases:
+  - GSA
   - Microsoft Entra Private Access
   - Entra Private Access
   - Private Access
@@ -19,15 +20,15 @@ aliases:
   - Secure Web Gateway
   - Universal Tenant Restrictions
   - Compliant Network
-status: needs-verification
 ---
 
 # Global Secure Access (Entra Internet Access and Private Access)
 
-> **In plain English:**
-> - **Entra Private Access** = a **VPN replacement**. Users reach **internal company apps** (file shares, RDP, on-prem web apps), but only the specific apps they're allowed, checked by Conditional Access every time.
-> - **Entra Internet Access** = a **cloud web filter**. It controls which **internet sites and SaaS** users can reach, based on **who** they are.
-> - **Global Secure Access** = the umbrella name for both. It's Microsoft's **Security Service Edge (SSE)**.
+> [!IMPORTANT]
+> - **Private Access = reach inside apps. Internet Access = control outside sites.** Global Secure Access is the name for both.
+> - **Private Access** replaces the VPN: users get only the apps they're allowed, checked by Conditional Access.
+> - **Internet Access** is a web filter that knows **who** the user is.
+> - It's for **people**. Traffic between Azure resources is a job for Azure Firewall, NSGs and Private Link.
 
 ## Purpose
 
@@ -50,7 +51,7 @@ User device
 ```
 
 - Profiles are evaluated in order: **Microsoft → Private → Internet**.
-- **Remote networks** (a branch office connecting without a client) work for **Microsoft traffic** and **Internet Access** profiles, **not** Private Access.
+- **Remote networks** (a branch office connecting without a client) work for **Microsoft traffic** and **Internet Access** profiles, **not** Private Access. Rules linked to a user need the client, so a remote network gets only the **baseline security profile**.
 - The client can run **side by side** with non-Microsoft SSE solutions.
 
 ---
@@ -59,10 +60,14 @@ User device
 
 ### 1. Microsoft Entra Private Access (ZTNA)
 
+> [!TIP]
+> - **Quick Access** = leave the VPN fast, same ranges as before. **Per-app access** = the real goal, with a separate policy for each app.
+> - Web app only, no client wanted → **Application Proxy**. SMB, RDP or anything else → **Private Access**.
+
 **Replaces:** traditional VPN / flat network access.
 
-- Reaches **any private resource, port and protocol**: TCP and UDP apps (file shares, RDP, SSH, internal web apps), on-prem or in any cloud.
-- A **Microsoft Entra private network connector** sits near the apps and **brokers** the connection. It's the connector family that [[Entra ID|Application Proxy]] uses, and Private Access builds on App Proxy.
+- Reaches **any private resource, port and protocol**: TCP and UDP apps (SMB 445, RDP 3389, SSH 22, internal web apps), on-prem or in any cloud.
+- A **Microsoft Entra private network connector** sits near the apps and **brokers** the connection. It uses **outbound connections only** (443, plus 80 for certificate revocation lists), so no inbound firewall ports are opened. It's the connector family that [[Entra ID|Application Proxy]] uses, and Private Access builds on App Proxy.
 - Two granularity levels:
 
 | Mode | What it is | Use |
@@ -80,11 +85,16 @@ User device
 - **Web content filtering**: **web category** filtering and **FQDN** filtering.
 - **TLS inspection** (decrypt and inspect HTTPS).
 - **Threat intelligence** filtering (block known-malicious destinations).
-- **Data loss prevention** on web traffic, plus AI-era controls: **prompt injection protection**, **Shadow AI discovery**.
+- **[[Purview Data Loss Prevention|Data loss prevention]]** on web traffic, plus AI-era controls: **prompt injection protection**, **Shadow AI discovery**.
 - **Security profiles** bundle the filtering rules. You **link a security profile to a Conditional Access policy**, so different users or groups get different filtering. That's what makes it **identity-aware**, unlike an IP-based proxy.
+- The **baseline profile** applies to all Internet Access traffic, at the lowest priority, with no Conditional Access policy needed.
 - License: P1/P2 prerequisite, plus **Entra Internet Access** standalone or **Entra Suite**.
 
 ### 3. Internet Access for Microsoft services (Microsoft traffic profile)
+
+> [!TIP]
+> - **Compliant network** = the traffic came through our secure edge. **Compliant device** = the laptop passed Intune. Different checks.
+> - Staff using **other companies' or personal tenants** on our devices → **Universal Tenant Restrictions**.
 
 **Included with Entra ID P1/P2**, so it's the cheapest entry point. Covers **Microsoft 365 traffic** (Exchange, SharePoint, Teams) and adds three exam-relevant features:
 
@@ -157,9 +167,9 @@ What's the user trying to reach?
 - **Resource-to-resource (east-west)** traffic inside Azure → [[Azure Firewall]], [[Network Security Group]]. GSA is **user-to-resource**.
 - **Workload / server egress** filtering (VMs reaching the internet) → [[Azure Firewall]].
 - **PaaS private connectivity** (VNet to storage/SQL) → [[Private Link]].
-- **Site-to-site** network links between datacenters and Azure → [[VPN Gateway]] / ExpressRoute.
+- **Site-to-site** network links between datacenters and Azure → [[VPN Gateway]] / [[Azure ExpressRoute|ExpressRoute]].
 - Admin **RDP/SSH to Azure VMs** with no public IP → [[Azure Bastion]].
-- **SaaS session control and shadow-IT discovery** → [[SaaS Application Discovery and Control\|Defender for Cloud Apps]] (complements GSA).
+- **SaaS session control and shadow-IT discovery** → [[SaaS Application Discovery and Control|Defender for Cloud Apps]] (complements GSA).
 
 ---
 
@@ -189,11 +199,11 @@ You know VPN Gateway, Azure Firewall, NSGs, Private Link, Bastion, App Proxy and
 | --- | --- |
 | **Private Access vs. Internet Access** | **Private** corporate apps (ZTNA, VPN replacement) **vs.** public **internet/SaaS** (SWG, web filtering) |
 | **Private Access vs. VPN Gateway (P2S)** | Per-app, CA-evaluated each request **vs.** flat network-layer access once connected — [[VPN Gateway]] |
-| **Private Access vs. Application Proxy** | Any **TCP/UDP** app, needs GSA client **vs.** **HTTP/HTTPS web apps only**, browser, no client |
+| **Private Access vs. Application Proxy** | Any **TCP/UDP** app, needs GSA client **vs.** **web apps and web APIs** (plus apps behind Remote Desktop Gateway), no GSA client |
 | **Private Access vs. Azure Bastion** | User access to many private apps anywhere **vs.** admin RDP/SSH into **Azure VMs** — [[Azure Bastion]] |
 | **Private Access vs. Private Link** | **Users** reaching private apps **vs.** **VNet** reaching PaaS privately — [[Private Link]] |
 | **Internet Access vs. Azure Firewall** | **User** browsing, identity-aware **vs.** **workload** traffic in Azure VNets — [[Azure Firewall]] |
-| **Internet Access vs. Defender for Endpoint web content filtering** | Cloud SWG linked to **CA**/identity, plus TLS inspection **vs.** **device**-based category blocking via MDE — [[Defender for Endpoint Web Protection]] |
+| **Internet Access vs. [[Microsoft Defender for Endpoint\|Defender for Endpoint]] web content filtering** | Cloud SWG linked to **CA**/identity, plus TLS inspection **vs.** **device**-based category blocking via MDE — [[Defender for Endpoint Web Protection]] |
 | **Global Secure Access vs. Defender for Cloud Apps** | Controls the **network path** **vs.** controls the **SaaS session / app discovery** after sign-in |
 | **Compliant Network vs. IP named locations** | Tied to **your tenant's** GSA, no IP maintenance, resists token replay **vs.** static egress IP list |
 | **Compliant Network vs. Compliant Device** | Traffic went through GSA **vs.** device passes Intune compliance |
@@ -229,6 +239,9 @@ You know VPN Gateway, Azure Firewall, NSGs, Private Link, Bastion, App Proxy and
 - [[Identity Protection]]
 - [[Intune]]
 - [[Entra ID]]
+- [[Evaluating Network Security and SSE Solutions]] — the whole exam objective in one note: design checklist, SSE, cross-tenant controls, practice questions.
+- [[Azure Virtual WAN]] — connects sites to each other, which remote networks don't
+- [[Purview Data Loss Prevention]] — rules behind "Scan with Purview" content policies
 
 ---
 
@@ -240,10 +253,6 @@ You know VPN Gateway, Azure Firewall, NSGs, Private Link, Bastion, App Proxy and
 - [Traffic forwarding profiles](https://learn.microsoft.com/en-us/entra/global-secure-access/concept-traffic-forwarding) — Microsoft Learn
 - [Universal tenant restrictions](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-universal-tenant-restrictions) — Microsoft Learn
 - [Compliant network check](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-compliant-network) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- The examples of Private Access protocols (RDP, SMB, SSH) and the "outbound-only connector" behaviour are from training knowledge. The Learn pages fetched on 2026-11-30 say only "any private resource, port, and protocol" / "TCP and UDP applications". Re-check on the Private Access and private network connector pages.
-- Application Proxy being HTTP/HTTPS-only: re-check on the Application Proxy overview.
+- [Private network connectors](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-connectors) — Microsoft Learn
+- [Quick Access (common ports)](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-quick-access) — Microsoft Learn
+- [Application proxy overview](https://learn.microsoft.com/en-us/entra/identity/app-proxy/overview-what-is-app-proxy) — Microsoft Learn

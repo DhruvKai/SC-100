@@ -8,7 +8,6 @@ aliases:
   - App Service
   - Azure Web Apps
   - Web App
-status: needs-verification
 ---
 
 # Azure App Service
@@ -39,7 +38,7 @@ Fully managed PaaS for hosting **web apps, REST APIs and mobile back ends**, wit
 ## When NOT to use
 
 - Event-driven, short-lived code (process an image, send a notification, handle a payment event) → **[[Azure Functions]]**.
-- Spring Boot microservices platform → **Azure Spring Apps** (retiring, so check status).
+- Spring Boot microservices platform → **Azure Spring Apps**. All plans entered retirement on 17 March 2025 and end on **31 March 2028**, so don't pick it for a new design. Learn points to [[Container and Kubernetes Security|Azure Container Apps or AKS]].
 - Full OS control, custom agents or lift-and-shift VMs → **VM Scale Sets** (autoscale but still IaaS).
 - Container orchestration at scale → AKS / Container Apps (see [[Container and Kubernetes Security]]).
 
@@ -113,7 +112,7 @@ Container orchestration                                  → AKS
 
 ## AZ-500 overlap
 
-- Known: App Service authentication, access restrictions, managed identities, TLS/certificates, Defender for App Service.
+- Known: App Service authentication, access restrictions, [[Managed Identities|managed identities]], TLS/certificates, Defender for App Service.
 - New: choosing App Service over IaaS/serverless as an architecture decision driven by operations and risk.
 
 ---
@@ -155,9 +154,3 @@ Container orchestration                                  → AKS
 - [Azure Functions overview](https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview) — Microsoft Learn
 - [What is Azure Spring Apps?](https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/overview) — Microsoft Learn
 - [Virtual Machine Scale Sets documentation](https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- Azure Spring Apps has an announced retirement. Re-check its status and dates; the exam may still list it as a distractor.

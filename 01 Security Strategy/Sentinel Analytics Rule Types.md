@@ -13,10 +13,14 @@ aliases:
   - NRT rules
   - Microsoft Security rules
   - Anomaly rules
-status: needs-verification
 ---
 
 # Sentinel Analytics Rule Types
+
+> [!IMPORTANT]
+> - **Scheduled** = my own query on a timer. **NRT** = the same, every minute.
+> - **Microsoft Security** = turn another Microsoft product's alerts into incidents.
+> - **Anomaly** = unusual for this user. **Fusion** = many small clues joined into one big attack.
 
 ## Purpose
 
@@ -186,10 +190,3 @@ AZ-500 covers creating Scheduled and NRT rules from templates, entity mapping an
 - [Automatically create incidents from Microsoft security alerts](https://learn.microsoft.com/en-us/azure/sentinel/create-incidents-from-alerts) — Microsoft Learn
 - [Use customizable anomalies to detect threats](https://learn.microsoft.com/en-us/azure/sentinel/soc-ml-anomalies) — Microsoft Learn
 - [Near-real-time (NRT) analytics rules](https://learn.microsoft.com/en-us/azure/sentinel/near-real-time-rules) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- Unified-platform behaviour is changing quickly. Re-check whether Fusion and Microsoft Security rules are still documented as "not available" in the Defender portal, and whether the Azure portal retirement date (31 Mar 2027) has moved.
-- The Anomaly vs. UEBA distinction in the Comparison table is from training knowledge, not a live re-read.

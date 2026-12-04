@@ -51,7 +51,7 @@ Device runtime that moves workloads (containerized **modules**) to the edge and 
 
 ## AZ-500 Overlap
 
-- Not core AZ-500. Known: certificates, TPM, managed identities as concepts.
+- Not core AZ-500. Known: certificates, TPM, [[Managed Identities|managed identities]] as concepts.
 
 ## What's New in SC-100
 

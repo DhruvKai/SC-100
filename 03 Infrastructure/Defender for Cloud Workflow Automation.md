@@ -9,7 +9,6 @@ aliases:
   - Workflow automation
   - Defender for Cloud automation
   - MDC workflow automation
-status: needs-verification
 ---
 
 # Defender for Cloud Workflow Automation
@@ -25,7 +24,7 @@ The built-in [[Microsoft Defender for Cloud]] feature that **runs a [[Logic Apps
 ## Why Architects Choose It
 
 - **Native trigger, no glue code**: Defender for Cloud fires the Logic App itself. Nobody has to poll the API, host a listener or parse a stream.
-- **Low-code remediation**: the Logic Apps designer plus 1,000+ connectors (Teams, Outlook, ServiceNow, Entra ID, ARM, Defender for Endpoint) do the work. Developers aren't needed, which is what "**minimize development effort**" points to.
+- **Low-code remediation**: the Logic Apps designer plus 1,000+ connectors (Teams, Outlook, ServiceNow, Entra ID, ARM, [[Microsoft Defender for Endpoint|Defender for Endpoint]]) do the work. Developers aren't needed, which is what "**minimize development effort**" points to.
 - **One mechanism for three event types**: alerts (threats), recommendations (posture) and regulatory compliance assessments (compliance).
 - **Scales by policy**: built-in Azure Policy `DeployIfNotExists` definitions roll the same automation out to every subscription under a management group ([[Azure Policy]]).
 - **Keeps the SOC out of posture work**: it routes cloud-posture findings to resource owners without sending everything through [[Microsoft Sentinel]].
@@ -55,7 +54,7 @@ flowchart LR
 | --- | --- |
 | **Triggers** (Logic Apps connector) | *When a Microsoft Defender for Cloud recommendation is created or triggered*, *When a Defender for Cloud Alert is created or triggered*, *When a Defender for Cloud regulatory compliance assessment is created or triggered* |
 | **Legacy trigger** | *When a response to a Microsoft Defender for Cloud alert is triggered* isn't supported by workflow automation. Use the newer alert trigger. |
-| **Logic App type** | Workflow automation triggers **Consumption** Logic Apps. Only Logic Apps that contain a Defender for Cloud trigger show in the list. |
+| **Logic App type** | Workflow automation triggers **Consumption** Logic Apps (the only type Learn names). Only Logic Apps that contain a Defender for Cloud trigger show in the list. |
 | **Conditions** | Alert severity / alert name, recommendation name / severity / state, compliance standard / control |
 | **Manual run** | Open an alert or recommendation and select **Trigger logic app**. Useful for analyst-initiated remediation. |
 | **At scale** | Azure Policy: *Deploy Workflow Automation for Microsoft Defender for Cloud alerts* / *…recommendations* / *…regulatory compliance* (DeployIfNotExists, assign at management group) |
@@ -69,7 +68,7 @@ flowchart LR
 | Person creating the workflow automation | **Security Admin** or **Owner** on the resource group, plus write permission on the target resource |
 | Person creating/editing the Logic App | **Logic App Contributor** |
 | Person who only runs existing Logic Apps | **Logic App Operator** (read/trigger, can't create or edit) |
-| The Logic App itself, acting on resources | Its **managed identity** with least-privilege RBAC, or connector sign-ins (Outlook/Teams) ([[Identity and Access Management (IAM)]]) |
+| The Logic App itself, acting on resources | Its **[[Managed Identities\|managed identity]]** with least-privilege RBAC, or connector sign-ins (Outlook/Teams) ([[Identity and Access Management (IAM)]]) |
 
 ---
 
@@ -117,7 +116,7 @@ flowchart LR
 | Defender for Cloud integration | **Native** (workflow automation, Trigger logic app) | None direct (call it from a Logic App) | **Continuous export** target | None native for Defender for Cloud alerts |
 | Development effort | **Lowest** | Highest | Medium-high (consumers) | Medium-high (receiver) |
 | Typical security use | Playbooks, remediation, notifications | Custom enrichment, complex parsing | Feed Splunk/QRadar/data lake | Notify an external tool or chat system |
-| Billing | Per action (Consumption) / plan (Standard) | Per execution (Consumption/Flex) / plan | Throughput/processing units | Action group pricing per notification |
+| Billing | Per execution (Consumption) / plan (Standard) | Per execution (Consumption/Flex) / plan | By provisioned throughput, whether used or not | Per notification |
 
 ### Defender for Cloud automation features
 
@@ -201,10 +200,3 @@ AZ-500 covers creating a workflow automation, choosing a trigger and building th
 - [Automate remediation responses (workflow automation)](https://learn.microsoft.com/en-us/azure/defender-for-cloud/workflow-automations) — Microsoft Learn (updated Oct 2026)
 - [Continuous export of Defender for Cloud data](https://learn.microsoft.com/en-us/azure/defender-for-cloud/continuous-export) — Microsoft Learn
 - [Logic Apps overview](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- The Learn page (updated 2026-10-09) says workflow automation "can trigger consumption logic apps" and doesn't mention Standard. A China-cloud mirror says Standard isn't supported. Re-check before treating "Consumption only" as an exam fact.
-- The billing row in the four-way comparison (action group per-notification pricing, Event Hubs units) is from training knowledge. Re-check it on the pricing pages if a cost question comes up.

@@ -7,58 +7,48 @@ domain:
 aliases:
   - Priva
   - Microsoft Priva
-status: needs-verification
+  - Privacy Risk Management
 ---
 # Microsoft Priva
 
+> [!IMPORTANT]
+> - **Priva looks for personal data being handled badly**: shared too widely, sent across borders, or kept too long.
+> - **Priva = people's privacy. Purview = the company's data duties.**
+
 ## Purpose
 
-Microsoft's privacy-management product — automating individual data-subject rights requests and proactively detecting privacy risk in how personal data is handled across the Microsoft 365 data estate — distinct from [[Purview]]'s organizational compliance solutions covered in [[Compliance and Privacy]].
+Microsoft's privacy product: finds **risky handling of personal data** (overshared, moved across boundaries, or kept too long) and helps data owners fix it.
+
+> **Subject Rights Requests retired on 9 May 2026.** Priva is now **Privacy Risk Management** only. Individual access and erasure requests go through [[Purview]] **[[eDiscovery]]**.
 
 ---
 
 ## Why Architects Choose It
 
-- Privacy law (GDPR, CCPA, and similar) creates individual-level obligations — respond to a named person's access/erasure request within a statutory deadline — that org-wide compliance tooling (audit, eDiscovery, records management) isn't built to fulfill at scale.
-- Automates two of the highest-effort manual privacy processes: discovering everywhere a specific individual's personal data lives across Exchange/SharePoint/OneDrive/Teams, and proactively spotting risky personal-data handling *before* it becomes a breach or complaint.
-- Shares the same Microsoft 365 content-search substrate as [[Purview]] eDiscovery for its discovery step, so an architect already familiar with eDiscovery search mechanics is learning a privacy-specific workflow wrapped around a known engine, not a second unrelated one.
-- Scoped specifically to *personal-data risk*, not general sensitive-data exposure — complements, rather than replaces, [[Data Security Posture Management (DSPM)|DSPM]]'s broader security-exposure lens on the same data estate.
+- GDPR, CCPA and similar laws care about **how personal data is handled**, not only whether it leaks.
+- It spots problems **before** a breach or complaint, and sends the fix to the person who owns the file.
+- It looks at personal data risk only, so it sits next to [[Data Security Posture Management (DSPM)|DSPM]], not in place of it.
 
 ---
 
 ## When to Use
 
-- Fulfilling a data subject access request (DSAR) or erasure request within a regulatory deadline — **Subject Rights Requests (SRR)**.
-- Proactively detecting personal data that's overexposed (broad sharing links, excessive group access), moving across a defined boundary (department, region/country), or going stale/unused and should be minimized — **Privacy Risk Management**.
-- Giving privacy/legal teams a purpose-built workflow (case tracking, SLA due dates, reviewer collaboration, redaction) instead of running DSARs as ad hoc eDiscovery cases.
-- Feeding remediation recommendations (reduce access, notify the data owner, escalate) directly to the people who can act on a specific file or site, not just a central compliance dashboard.
+| Policy type | Detects |
+| --- | --- |
+| **Data overexposure** | Personal data shared too broadly (open links, large groups) |
+| **Data transfer** | Personal data moving between departments, regions or outside the organization |
+| **Data minimization** | Personal data that's old or unused |
 
----
+- Giving users tips and remediation prompts inside Microsoft 365.
 
 ## When NOT to Use
 
-- As the answer for organization-wide compliance obligations — legal hold, litigation response, records retention/disposal — those are [[Purview]] eDiscovery and Data Lifecycle/Records Management, not Priva; see [[Compliance and Privacy]].
-- Expecting Priva to cover the full data estate — its scope is the Microsoft 365 collaboration data set (Exchange, SharePoint, OneDrive, Teams); it doesn't natively scan Azure data stores or third-party SaaS the way [[Data Security Posture Management (DSPM)|Purview DSPM]]'s unified experience does.
-- Treating Privacy Risk Management alerts as enforcement — like DSPM, it discovers and recommends; actually blocking or restricting sharing still runs through DLP/sensitivity labels ([[Data Classification and Protection]]).
-- As a substitute for legal interpretation of what a given regulation requires — Priva operationalizes a request/risk workflow a privacy/legal team has already defined the scope for.
+- **One person asks for a copy or deletion of their data** → [[eDiscovery]].
+- Legal hold, litigation → [[eDiscovery]]. Retention and disposal → Records Management ([[Compliance and Privacy]]).
+- **Blocking** a share → DLP and sensitivity labels ([[Data Classification and Protection]]).
+- Wider sensitive-data exposure, not specific to privacy → [[Data Security Posture Management (DSPM)|Purview DSPM]].
 
----
-
-## Architecture
-
-```mermaid
-flowchart TD
-    M365["Microsoft 365 data estate<br/>(Exchange, SharePoint, OneDrive, Teams)"]
-
-    Priva["Microsoft Priva"] --> PRM["Privacy Risk Management<br/>(overexposure / transfer / minimization policies)"]
-    Priva --> SRR["Subject Rights Requests<br/>(intake → discovery → review → fulfillment)"]
-
-    PRM -->|scans| M365
-    SRR -->|content search, shared engine with Purview eDiscovery| M365
-
-    PRM --> Alert["Risk alert + remediation<br/>recommendation to data owner"]
-    SRR --> SLA["SLA/due-date tracked<br/>export or deletion package"]
-```
+**Scope:** Exchange Online, SharePoint, OneDrive and Teams. Priva also evaluates data sources **registered through Purview**.
 
 ---
 
@@ -66,13 +56,12 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Q1["Individual requesting access to or<br/>erasure of their own data?"] -->|Yes| A1["Priva Subject Rights Requests"]
-    Q1 -->|No| Q2["Detecting risky personal-data handling —<br/>overexposure, cross-border transfer, stale retention?"]
+    Q1["One person wants access to,<br/>or erasure of, their own data?"] -->|Yes| A1["Purview eDiscovery<br/>(older questions: Priva Subject Rights Requests)"]
+    Q1 -->|No| Q2["Personal data overshared,<br/>transferred or kept too long?"]
     Q2 -->|Yes| A2["Priva Privacy Risk Management"]
-    Q2 -->|No| Q3["Legal hold, investigation,<br/>or org-wide retention/disposal?"]
+    Q2 -->|No| Q3["Legal hold or retention schedule?"]
     Q3 -->|Yes| A3["Purview eDiscovery / Records Management"]
-    Q3 -->|No| Q4["Scope is broader than M365<br/>(Azure, Fabric, third-party SaaS)?"]
-    Q4 -->|Yes| A4["Purview DSPM"]
+    Q3 -->|No| A4["General sensitive-data exposure:<br/>Purview DSPM"]
 ```
 
 ---
@@ -81,52 +70,45 @@ flowchart TD
 
 | Compare | Difference |
 | --- | --- |
-| Priva vs. [[Purview]] compliance solutions | Priva addresses individual privacy rights (subject requests) and proactive privacy-risk detection for personal data. Purview compliance addresses organizational obligations — audit, legal hold, retention, records — full breakdown in [[Compliance and Privacy]]. |
-| Priva Subject Rights Requests vs. Purview eDiscovery | Both search Microsoft 365 content with the same underlying engine, but SRR is purpose-built for one data subject's DSAR/erasure request with SLA tracking; eDiscovery is a general-purpose legal case/investigation workflow across many custodians. |
-| Priva Privacy Risk Management vs. [[Data Security Posture Management (DSPM)\|Purview DSPM]] | Both proactively flag risky data exposure in the M365 estate, but through different lenses: Privacy Risk Management flags *privacy-law-specific* patterns (personal-data overexposure, cross-border transfer, retention minimization); DSPM flags *general sensitive-data* security exposure across a wider estate (M365, Azure, Fabric, third-party SaaS). Overlapping on oversharing, but scoped and framed differently — pick based on whether the driver is privacy regulation or general data security posture. |
+| Priva vs. [[Purview]] compliance solutions | Personal data risk vs. organizational obligations (audit, hold, retention). See [[Compliance and Privacy]]. |
+| Priva vs. [[Data Security Posture Management (DSPM)\|Purview DSPM]] | Is the driver a **privacy law**, or general **data security**? Both flag oversharing. |
+| Priva vs. [[Data Classification and Protection\|DLP]] | Detects and recommends vs. blocks. |
+| Priva Subject Rights Requests (retired) vs. [[eDiscovery]] | SRR was a dedicated request workflow with due dates and redaction. eDiscovery now does the search, review, export and delete. |
 
 ---
 
-## AZ-500 Review
+## AZ-500 Overlap
 
-AZ-500 doesn't cover Priva at all — privacy-specific tooling is entirely new territory for SC-100, same as the rest of the Purview compliance/privacy stack (see [[Compliance and Privacy]]).
+None. AZ-500 doesn't cover Priva.
 
----
+## What's New in SC-100
 
-## What's New for SC-100
-
-- Recognize Priva as the exam's dedicated answer for *individual* privacy-rights scenarios — a named person's access/erasure request, or proactive personal-data risk detection — distinct from Purview's org-wide compliance solutions.
-- Know Priva's two core products by name and function: Privacy Risk Management (proactive risk detection via overexposure/transfer/minimization policies) and Subject Rights Requests (DSAR/erasure fulfillment workflow).
-- Understand Priva's scope boundary: Microsoft 365 collaboration data, not the full multicloud/SaaS data estate — a design requiring privacy-risk coverage of Azure or third-party SaaS data needs [[Data Security Posture Management (DSPM)|Purview DSPM]] instead or in addition.
-- Priva licensing is separate from Purview's compliance features bundled into Microsoft 365 E5 Compliance — treat it as its own add-on decision, not something that comes free with an existing compliance license (verify current SKU/bundling before the exam).
+- Separate privacy risk from compliance and from data security, and pick the matching tool.
+- The current SC-100 outline doesn't name Priva ([[Exam Objectives]]), so treat it as background.
+- Licensing: **Privacy Risk Management is an add-on**, even with Microsoft 365 E5.
 
 ---
 
 ## Exam Tips
 
-- "An individual is requesting a copy of, or deletion of, their personal data" → Priva Subject Rights Requests, not eDiscovery.
-- "Detect employees oversharing personal data externally, or personal data crossing a regional boundary" → Priva Privacy Risk Management.
-- A scenario needing privacy-risk coverage across Azure or third-party SaaS, not just Microsoft 365 → Purview DSPM, not Priva — Priva's scope is M365 collaboration data.
-- "Preserve content for litigation" or "retain records for N years" is not a Priva scenario — that's eDiscovery legal hold or Records Management.
-
----
+- "Detect personal data overshared or crossing a regional boundary" → **Priva Privacy Risk Management**.
+- "An individual requests a copy or deletion of their data" → **eDiscovery** today. If **Priva Subject Rights Requests** is offered as an option, the question predates the retirement and that's the expected answer (study judgment, not Microsoft guidance).
+- "Preserve content for litigation" → eDiscovery hold, never Priva.
 
 ## Common Exam Confusion
 
-- **Priva vs. Purview compliance solutions** — individual privacy rights vs. organizational compliance obligations; full comparison above.
-- **Priva Subject Rights Requests vs. eDiscovery** — purpose-built DSAR workflow with SLA tracking vs. general-purpose legal case/investigation tooling, both on the same search engine.
-- **Priva Privacy Risk Management vs. Purview DSPM** — privacy-law-specific risk lens on M365 data vs. general sensitive-data security exposure across a wider estate.
+- **Priva vs. eDiscovery**: risk detection vs. finding and exporting specific content.
+- **Priva vs. DSPM**: privacy law vs. general data security.
 
 ---
 
 ## Keywords
 
-- Microsoft Priva, Privacy Risk Management, Subject Rights Requests (SRR)
+- Microsoft Priva, Privacy Risk Management
+- Data overexposure, data transfer, data minimization
+- Personal data, GDPR, CCPA
 - Data subject access request (DSAR), right to erasure
-- Data overexposure / data transfer / data minimization policies
-- Privacy risk alert, remediation recommendation
-- SLA/due-date tracking, review set, redaction
-- Compliance portal (compliance.microsoft.com)
+- Subject Rights Requests (SRR, retired 9 May 2026)
 
 ---
 
@@ -134,10 +116,11 @@ AZ-500 doesn't cover Priva at all — privacy-specific tooling is entirely new t
 
 - [[Compliance and Privacy]]
 - [[Purview]]
+- [[eDiscovery]]
 - [[Data Security Posture Management (DSPM)]]
 - [[Data Classification and Protection]]
+- [[Microsoft 365 Licensing]]
 - [[Security Scoring Dashboards]]
-- [[Exam Objectives]]
 
 ---
 
@@ -145,11 +128,6 @@ AZ-500 doesn't cover Priva at all — privacy-specific tooling is entirely new t
 
 - [Microsoft Priva overview](https://learn.microsoft.com/en-us/privacy/priva/priva-overview) — Microsoft Learn
 - [Priva Privacy Risk Management](https://learn.microsoft.com/en-us/privacy/priva/risk-management) — Microsoft Learn
-- [Priva Subject Rights Requests](https://learn.microsoft.com/en-us/privacy/priva/subject-rights-requests-overview) — Microsoft Learn
+- [Microsoft Priva service description](https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-priva-service-description) — Microsoft Learn
+- [Office 365 data subject requests for GDPR and CCPA](https://learn.microsoft.com/en-us/compliance/regulatory/gdpr-dsr-office365) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Priva's licensing/SKU bundling, and any newer capabilities beyond Privacy Risk Management and Subject Rights Requests (Microsoft has previewed additional privacy-assessment and consent-tracking features under the Priva/Purview umbrella), may have changed since this note was written (2026-08-19). Re-verify the current product list, scope boundary (M365-only vs. expanded), and licensing before the exam.

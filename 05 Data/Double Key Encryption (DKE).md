@@ -10,6 +10,11 @@ aliases:
 ---
 # Double Key Encryption (DKE)
 
+> [!IMPORTANT]
+> - **Two keys to open the file, and you hold one of them.** Microsoft can never read it alone.
+> - **"Microsoft must never be able to read it" → DKE. "We manage the key" → Customer Key or BYOK.**
+> - **The price:** search, Copilot and co-authoring stop working. Use it for the top few percent only.
+
 ## Purpose
 
 The Purview Information Protection feature for the roughly 5% of an organization's data — the "crown jewels" — sensitive enough that **Microsoft itself must never be able to decrypt it**, even with full tenant admin/cloud-provider access.
@@ -44,7 +49,7 @@ The Purview Information Protection feature for the roughly 5% of an organization
 | Hide a **SQL column** from DBAs / the cloud provider | **Always Encrypted** — [[SQL Data Protection (TDE, Ledger, TDS 8.0)]] |
 | Control **Microsoft engineers' access** to your tenant during support | **Customer Lockbox** |
 | Org has no capacity to run a **highly available** key service (losing it = losing access to content) | Don't use DKE. Your DKE service is a dependency **you** operate. |
-| Licence below **Microsoft 365 E5** / E5 Compliance | Not available |
+| Licence below **Microsoft 365 E5** / Purview Suite (was E5 Compliance) | Not available |
 
 ### Side by side
 

@@ -9,10 +9,14 @@ aliases:
   - Azure WAF
   - Web Application Firewall
   - WAF policy
-status: needs-verification
 ---
 
 # Azure Web Application Firewall
+
+> [!IMPORTANT]
+> - **WAF reads the web request and blocks attacks hidden inside it**, such as SQL injection and cross-site scripting.
+> - It isn't a separate box. It's a policy attached to **Front Door** (global) or **Application Gateway** (regional).
+> - **Detection** = log only. **Prevention** = log and block.
 
 ## Purpose
 
@@ -34,7 +38,7 @@ A centralized **Layer 7 (HTTP/S)** filter that protects web apps from common exp
 
 | Host | Scope | Notes |
 | --- | --- | --- |
-| **Azure Front Door** (Standard/Premium, classic) | Global edge | Premium = managed rule sets + bot protection + Private Link to origin |
+| **Azure Front Door** (Standard/Premium, classic) | Global edge | **Standard = custom rules only** (incl. geo-filtering, rate limiting). **Premium** adds managed rule sets, bot protection and Private Link to origin |
 | **Application Gateway** (v2) | Regional, in VNet | Policy at **global / per-site (listener) / per-URI (path)** scope |
 | Application Gateway for Containers | Regional, AKS ingress | Kubernetes-native |
 | Azure CDN from Microsoft | Edge | WAF here is **preview** |
@@ -56,6 +60,9 @@ A centralized **Layer 7 (HTTP/S)** filter that protects web apps from common exp
 ---
 
 ## Rule Set Cheat Sheet: Managed vs. Custom vs. Bot Protection
+
+> [!TIP]
+> **How** they attack → **managed** rules. **Who, where or how often** → **custom** rules. **Robots** → **bot protection**.
 
 > **In plain English:** there are only **three** kinds of WAF rules.
 > - **Managed rule set** (DRS / CRS) = Microsoft's ready-made list of **known attack patterns**. These are the **injection / OWASP** attacks.
@@ -196,7 +203,7 @@ AZ-500 covers creating WAF policies, modes, managed/custom rules and associating
 
 - **WAF vs. Azure Firewall**: payload vs. network.
 - **WAF (firewall) vs. WAF (Well-Architected)**: read the context.
-- **Front Door Standard vs. Premium**: managed rule sets and bot protection need **Premium**.
+- **Front Door Standard vs. Premium**: managed rule sets and bot protection need **Premium**. Custom rules, geo-filtering and rate limiting work on **both**.
 
 ---
 
@@ -235,9 +242,3 @@ AZ-500 covers creating WAF policies, modes, managed/custom rules and associating
 - [App Gateway DRS/CRS rule groups and rules](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/application-gateway-crs-rulegroups-rules) — Microsoft Learn
 - [Front Door DRS rule groups](https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-drs) — Microsoft Learn
 - [Custom rules for App Gateway WAF v2](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/custom-waf-rules-overview) — Microsoft Learn
-
----
-
-## Verification Flag
-
-Rule groups, DRS 2.2 recommendation, CRS 3.2 legacy status, custom-rule evaluation order and anomaly scores were verified on the App Gateway / Front Door rule-set pages (2026-11-30). Still unverified: the Front Door **Standard** vs. Premium split for custom rules, rate limiting and bot protection (the tiers page returned 404). Re-check that on the Front Door WAF overview.

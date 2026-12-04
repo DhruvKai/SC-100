@@ -9,7 +9,6 @@ aliases:
   - Work with threat indicators
   - TI ingestion rules
   - ThreatIntelIndicators
-status: needs-verification
 ---
 
 # Threat Intelligence Management in Sentinel
@@ -52,7 +51,7 @@ How CTI is **created, curated, queried, visualized and exported** once it's in [
 
 | Portal | Path |
 | --- | --- |
-| **Defender portal** | **Threat intelligence → Intel explorer**. Combines TI objects **and Threat analytics reports** in one search experience. |
+| **Defender portal** | **Threat intelligence → Intel explorer** (older name: Intel management). Combines TI objects **and Threat analytics reports** in one search experience. |
 | Azure portal | Sentinel → **Threat management → Threat intelligence** (Azure portal Sentinel retires **March 31, 2027**) |
 
 **Role:** **Microsoft Sentinel Contributor** or higher to manage TI. Import/export also requires the **Threat Intelligence solution** + relevant connectors.
@@ -136,7 +135,7 @@ How CTI is **created, curated, queried, visualized and exported** once it's in [
 | Item | Detail |
 | --- | --- |
 | Table | **`ThreatIntelIndicators`** (+ **`ThreatIntelObjects`** for non-indicator STIX objects) under the **Microsoft Sentinel** schema |
-| Legacy table | `ThreatIntelligenceIndicator`. Ingestion stopped **July 31, 2025**, so update custom queries/rules/workbooks. |
+| Legacy table | `ThreatIntelligenceIndicator`. Ingestion stopped **July 31, 2025**, so update custom queries/rules/workbooks. One Learn workbook sample still queries it; don't copy that. |
 | Consumers | **Analytics**, **Hunting**, **Workbooks** all query `ThreatIntelIndicators` |
 | Where to query | Defender portal: **Advanced hunting**. Azure portal: **Logs**. |
 | Lifecycle | Every create/update/delete = a **new row**. Deduplicated on `Id` (latest `TimeGenerated`). Sentinel **re-ingests all TI every 7–10 days**, billed at standard ingestion rates. |
@@ -229,10 +228,3 @@ You know Sentinel analytics rules, workbooks and KQL hunting. New here: the TI *
 - [Work with threat intelligence in Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/work-with-threat-indicators?tabs=defender-portal) — Microsoft Learn (read 2026-10-20)
 - [Threat intelligence in Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/understand-threat-intelligence) — Microsoft Learn (ingestion rules, TLP, tables, lifecycle)
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-- The Learn page's workbook example still queries the **legacy** `ThreatIntelligenceIndicator` table, but the same page says data lives in `ThreatIntelIndicators`, and the legacy table stopped ingesting July 31, 2025. Treat `ThreatIntelIndicators` as current and re-check whether the example has been updated.
-- The Defender portal path was renamed to **Intel explorer** (previously "Intel management"). Confirm the name the exam uses.

@@ -10,6 +10,11 @@ aliases:
 ---
 # External Attack Surface Management (EASM)
 
+> [!IMPORTANT]
+> - **EASM looks at you from the internet, the way an attacker does**, and finds things you forgot you own.
+> - **EASM = assets I don't know about. CSPM = assets I already manage.**
+> - "Shadow IT", "forgotten subdomain", "we just bought a company" → **EASM**.
+
 ## Purpose
 
 Continuously discovering, inventorying, and risk-scoring every internet-facing asset attributable to an organization — including the ones it doesn't know it owns — using the same outside-in reconnaissance an attacker would perform.
@@ -50,7 +55,7 @@ Broader than "the servers we run" — anything internet-reachable and attributab
 - Standing up or maturing a cloud security program — run EASM alongside CSPM from day one, since CSPM can't see what EASM hasn't found yet.
 - Immediately after an acquisition — baseline the acquired company's actual internet-facing footprint before trusting or integrating any of it.
 - Investigating a suspected shadow-IT or forgotten-asset exposure — subdomain takeover, an abandoned dev environment, a leaked credential tied to a corporate domain.
-- Feeding Security Exposure Management/Cloud Security Graph a genuinely complete asset inventory, not just what's already inside a managed subscription.
+- Feeding [[Microsoft Security Exposure Management|Security Exposure Management]]/Cloud Security Graph a genuinely complete asset inventory, not just what's already inside a managed subscription.
 
 ---
 

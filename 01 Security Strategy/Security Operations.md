@@ -10,6 +10,11 @@ aliases:
 ---
 # Security Operations
 
+> [!IMPORTANT]
+> - **XDR = deep** (Microsoft signals). **SIEM = wide** (every log, kept for long). **SOAR = the hands** that act automatically.
+> - **Start with one Sentinel workspace.** Add more only for a named reason: data sovereignty, separate ownership, or several tenants.
+> - **Reacting to alerts is basic. Hunting for what the alerts missed is mature.**
+
 ## Purpose
 
 Architecting the SOC itself — how SIEM, XDR, SOAR, and centralized logging combine into one detection-and-response platform, how many [[Microsoft Sentinel]] workspaces an org needs, and how detection coverage is evaluated. Not how to configure any single tool — that's [[Microsoft Sentinel]] and [[Microsoft Defender]].
@@ -40,6 +45,9 @@ flowchart LR
 
 ## SIEM, SOAR, and XDR Solutions
 
+> [!TIP]
+> Only Microsoft products, no long retention → **XDR may be enough**. Firewalls, other clouds, custom apps or long retention → **add Sentinel**.
+
 Three layers, each solving a different part of detection and response — the architecture question is how to combine them, not which one to pick:
 
 - **XDR** ([[Microsoft Defender XDR]]) — native, deep detection/response within Microsoft's own signal sources (endpoint, identity, email, cloud apps). Its correlation engine auto-merges related alerts into a single incident before Sentinel ever sees it; AIR, Attack Disruption, Advanced Hunting, and Unified RBAC are detailed in its own note.
@@ -61,7 +69,7 @@ flowchart LR
 
 ## Why Architects Choose It
 
-- Layering SIEM/XDR/SOAR through the unified platform (above) closes detection gaps by design rather than by integration effort — Security Exposure Management (attack surface, initiatives) sits in the same Defender portal alongside them.
+- Layering SIEM/XDR/SOAR through the unified platform (above) closes detection gaps by design rather than by integration effort — [[Microsoft Security Exposure Management|Security Exposure Management]] (attack surface, initiatives) sits in the same Defender portal alongside them.
 - Workspace topology is itself an architecture decision, not a deployment step — sovereignty, data ownership, multi-tenant SOC (MSSP), and retention requirements each push toward a different multi-workspace model.
 - MITRE ATT&CK coverage evaluation turns "do we have enough detections" into a measurable gap analysis across three distinct threat surfaces (IT/cloud, mobile, OT/ICS) instead of a subjective judgment call.
 - SOAR automation ([[Logic Apps|playbooks]]) turns detection into consistent response, cutting mean time to respond (MTTR) without waiting on manual triage for every incident.
@@ -148,7 +156,7 @@ AZ-500 covers enabling Sentinel on a single workspace/subscription, creating ind
 - Evaluate threat detection coverage explicitly against MITRE ATT&CK's **three** matrices (Enterprise, Mobile, ICS), not just Enterprise — an explicit exam objective, and easy to under-scope if OT/ICS or mobile is in the estate.
 - Know *why* SIEM, XDR, and SOAR get layered together rather than choosing one — native depth (XDR) vs. cross-source breadth/retention (SIEM) vs. automated response (SOAR) — and that the Defender XDR connector plus a single Primary workspace is the concrete mechanism that unifies them in the Defender portal. Legacy separate-portal designs are outdated, see [[Microsoft Sentinel]].
 - Centralized logging/auditing design (which sources converge where) is covered in [[Azure Security Logging]]; this note covers what happens to that data once it lands — correlation, hunting, automation, coverage evaluation.
-- The org-wide framework for *why* hybrid/multicloud resources feed this platform at all — CAF's Unified Operations model, extended via [[Azure Arc]] — is covered in [[Cloud Adoption Framework (CAF)]]; this note picks up once that data reaches Sentinel/Defender XDR.
+- The org-wide framework for *why* hybrid/multicloud resources feed this platform at all — CAF Manage, extended via [[Azure Arc]] — is covered in [[Cloud Adoption Framework (CAF)]]; this note picks up once that data reaches Sentinel/Defender XDR.
 
 ---
 
@@ -215,6 +223,7 @@ AZ-500 covers enabling Sentinel on a single workspace/subscription, creating ind
 - [[Securing Active Directory Domain Services (AD DS)]]
 - [[Defender for Cloud Threat Intelligence Reports]]
 - [[Virtual Network TAP]]
+- [[Purview Audit]] — who did what in Microsoft 365
 
 ---
 

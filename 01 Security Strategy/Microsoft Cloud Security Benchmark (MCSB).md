@@ -10,10 +10,30 @@ aliases:
 ---
 # Microsoft Cloud Security Benchmark (MCSB)
 
+> [!IMPORTANT]
+> - **MCSB is the checklist of what good cloud security looks like.**
+> - MCSB **defines** it, Defender for Cloud **measures** it, Azure Policy **enforces** it.
+> - Its controls are already mapped to CIS, NIST and PCI DSS. That's a **head start** on compliance, not a certificate.
+
 ## Purpose
 
 MCSB is Microsoft's prescriptive, cross-cloud security control framework — synthesizing [[Cloud Adoption Framework (CAF)]], the Well-Architected Framework, and industry standards — that underpins the default scoring in [[Security Posture Assessments]].
 ![MCSB control domains](../Images/Pasted%20image%2020260802142723.png)
+
+---
+
+## Memory Hooks
+
+| If the question says… | Think |
+| --- | --- |
+| "Prescriptive controls", "which controls do we implement and monitor?" | **MCSB** |
+| "Mapped to NIST, PCI DSS, CIS, ISO 27001" | **MCSB** |
+| "Regulatory compliance dashboard", "default standard in Defender for Cloud" | **MCSB** |
+| "Control domains" (12 in version 2, including AI Security) | **MCSB** |
+| Codes such as **NS-1, IM-2, PA-7, DP-1, LT-1** | **MCSB** controls |
+| "Azure Security Benchmark" | MCSB's **old name** |
+
+**Not this one:** architecture diagrams (MCRA), a workload review (WAF), or proof that you comply with a regulation.
 
 ---
 
@@ -76,13 +96,17 @@ flowchart TD
 
 ## Identity Management (IM) Domain: Control-by-Control
 
+> [!TIP]
+> - **IM-2 protects the identity system itself**, so its answers are about **admins** and **monitoring**.
+> - **IM-3** = how **apps** sign in. **IM-6** = how **all users** sign in. **IM-7** = under **what conditions**.
+
 Exam questions quote a control's **"security principle"** bullets and ask which control they belong to. Learn the IM IDs:
 
 | ID | Control (MCSB v2 title) | Principle in one line | Classic distractor phrase |
 | --- | --- | --- | --- |
 | **IM-1** | Centralize identity and authentication (while ensuring isolation) | One identity system ([[Entra ID]]) for all cloud and non-cloud resources | "standardize on Entra ID" |
 | **IM-2** | **Protect identity and authentication systems** | **Restrict privileged roles and accounts. Require strong authentication for all privileged access. Monitor and audit high-risk activities.** | — |
-| **IM-3** | Manage application identities securely and automatically | **Managed identities** (or service principals where MI isn't possible) instead of human accounts or stored secrets | "use managed application identities" |
+| **IM-3** | Manage application identities securely and automatically | **[[Managed Identities\|Managed identities]]** (or service principals where MI isn't possible) instead of human accounts or stored secrets | "use managed application identities" |
 | **IM-4** | Authenticate server and services | Authenticate the remote server/service you connect to (TLS, certificates) | "verify server identity" |
 | **IM-5** | Use single sign-on (SSO) for application access | SSO for apps via Entra ID | "SSO" |
 | **IM-6** | Use strong authentication controls | MFA and **passwordless** for all users | "enforce passwordless / MFA for everyone" |

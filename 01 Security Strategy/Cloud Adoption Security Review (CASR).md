@@ -6,16 +6,32 @@ domain:
   - best-practices
 aliases:
   - CASR
-status: needs-verification
 ---
 
 # Cloud Adoption Security Review (CASR)
+
+> [!IMPORTANT]
+> - **CASR is a check-up for a landing zone that's already secure at a basic level.** It tells you what to improve next.
+> - **CASR checks the landing zone. The Well-Architected Review checks one workload.**
+> - It's one review on one day. **Defender for Cloud** checks all the time.
 
 ## Purpose
 
 CASR is a checklist-driven review that self-assesses (or Microsoft-assesses) an [[Azure Landing Zones|Azure landing zone]] that has already met baseline security, scoring it against the [[Cloud Adoption Framework (CAF)]] Secure methodology and returning prioritized recommendations.
 
+## Memory Hooks
+
+| If the question says… | Think |
+| --- | --- |
+| "Self-assess a **landing zone** against the CAF Secure methodology" | **CASR** |
+| "Baseline is in place, what do we improve next?" | **CASR** |
+| "Self-assessment or Microsoft-led review" | **CASR** |
+
+**Not this one:** a new, unsecured environment (CAF Ready first), continuous scoring (Defender for Cloud), or a compliance certificate.
+
 ---
+
+> **Source strength:** CASR is described in a Microsoft Tech Community post, not on the current CAF Secure pages. Treat it as a supporting tool; the CAF **Secure** methodology is the examinable part.
 
 ## Why Architects Choose It
 
@@ -28,7 +44,7 @@ CASR is a checklist-driven review that self-assesses (or Microsoft-assesses) an 
 
 ## When to Use
 
-- After a landing zone reaches baseline security, to identify the next optimization increment.
+- After a landing zone reaches baseline security, ideally **before workloads are deployed into it**, to identify the next optimization increment.
 - As a recurring governance checkpoint, on a cadence aligned with CAF's Govern/Secure methodologies.
 - Before a Microsoft-led CISO or [[Microsoft Cybersecurity Reference Architectures (MCRA)|MCRA]] workshop, to establish a starting baseline.
 - When independent, Microsoft-validated evidence of landing zone security maturity is needed (Microsoft-led path).
@@ -134,9 +150,3 @@ Not covered in AZ-500 at all — AZ-500 teaches the individual controls CASR che
 - [What is a Cloud Adoption Security Review?](https://techcommunity.microsoft.com/blog/azurearchitectureblog/what-is-a-cloud-adoption-security-review/3806510) — Microsoft Tech Community
 - [Cloud Adoption Framework Secure methodology](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/secure/overview) — Microsoft Learn
 - [[Exam Objectives]]
-
----
-
-## Verification Flag
-
-Primary source is a Microsoft Tech Community blog post (not a canonical Learn article), and the exact checklist categories live in an actively maintained GitHub project. Confirm current scope/categories before treating this as exam-final detail.
