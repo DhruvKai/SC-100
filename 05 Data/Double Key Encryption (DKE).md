@@ -180,6 +180,7 @@ AZ-500 doesn't cover Purview Information Protection or DKE at all. All of this �
 
 ## Related Services
 
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — why Azure "double encryption" is not DKE
 - [[Data Classification and Protection]] — where DKE sits among sensitivity-label protection options.
 - [[SQL Data Protection (TDE, Ledger, TDS 8.0)]] — the SQL-side "even the provider/DBA can't read this" analogs (Always Encrypted, TDE-CMK).
 - [[Key Vault]] — BYOK/CMK contrast, the single-key model DKE goes beyond.

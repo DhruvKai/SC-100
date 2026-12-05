@@ -94,6 +94,7 @@ AZ-500 covers encryption, firewalls and keys. Splitting control plane and data p
 
 ## Related Services
 
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — CMK is a second layer on top of service-managed keys
 - [[Azure SQL Security]]
 - [[Azure Storage Security]]
 - [[Managed Identities]]

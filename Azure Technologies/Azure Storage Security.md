@@ -40,7 +40,7 @@ How to control who can reach data in Azure Storage, from where, and how it survi
 | --- | --- |
 | **Network** | [[Private Link]], public access off, firewall, [[Network Security Perimeter]] |
 | **In transit** | Require secure transfer, minimum TLS version |
-| **At rest** | Always encrypted. Customer-managed key if you must control it. Infrastructure encryption for a second layer. |
+| **At rest** | Always encrypted. Customer-managed key if you must control it (anytime). Infrastructure encryption for a second layer (Microsoft key, **only at account creation**). See [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)\|encryption at rest options]]. |
 | **Recovery** | Soft delete for blobs **and** containers, versioning |
 | **Ransomware** | **Immutable storage** (WORM): time-based retention or legal hold |
 | **Detection** | **Defender for Storage**: malware scanning, unusual access, sensitive data threats |
@@ -110,6 +110,7 @@ You've configured SAS, keys, firewalls and encryption. SC-100 asks for the combi
 
 ## Related Services
 
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — CMK vs. infrastructure encryption across services
 - [[Managed Identities]]
 - [[Private Link]]
 - [[Network Security Perimeter]]

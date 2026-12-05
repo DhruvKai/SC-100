@@ -13,9 +13,37 @@ aliases:
 
 # Azure Synapse Analytics
 
+> [!IMPORTANT]
+> - **Synapse = one workspace that holds a data lake plus several engines that query it** (SQL, Spark, Data Explorer) and pipelines that move data in.
+> - **Encryption in Synapse has four places:** the **workspace** (double encryption with your CMK, only at creation), each **dedicated SQL pool** (TDE), the **data lake storage account** (its own CMK + infrastructure encryption), and **TLS** in transit.
+> - **In Synapse, "CMK" and "double encryption" are ONE setting.** Your CMK **is** the second layer.
+> - **Data lake files are protected by the storage account's own settings**, not the workspace switch.
+
 ## Purpose
 
 Microsoft's analytics workspace (dedicated + serverless SQL pools, Apache Spark pools, Data Explorer pools, pipelines). This note covers **every security technology in its MCSB security baseline**: network, identity, privileged access, data protection, policy, threat detection, logging, backup.
+
+---
+
+## What Synapse Is, Simply
+
+Think of a **factory for data**:
+
+| Part | Plain words | Where the data sits |
+| --- | --- | --- |
+| **Workspace** | The factory building. Security settings live here. | — |
+| **Primary storage (ADLS Gen2)** | The **warehouse floor / data lake**: files (CSV, Parquet, Delta) | An **Azure Storage account** you link at creation |
+| **Dedicated SQL pool** | A **reserved data warehouse**: you pay for fixed compute, and tables are stored **inside the pool** | Inside the pool (formerly "Azure SQL Data Warehouse") |
+| **Serverless SQL pool** | **Pay-per-query SQL** over files in the lake. Built in and always there. Stores no tables of its own. | Reads the lake |
+| **Apache Spark pool** | Big-data / Python / notebooks over the lake | Reads/writes the lake |
+| **Data Explorer pool** | Fast log and telemetry analytics | Its own storage |
+| **Pipelines + integration runtimes** | **Conveyor belts**: copy and transform data in from other sources (same engine as Data Factory) | Moves data. Stores datasets/linked-service definitions. |
+| **Synapse Studio** | The web UI where people build and run all of the above | — |
+
+Two flavours of "dedicated SQL pool" matter for encryption questions:
+
+- **Dedicated SQL pool in a Synapse workspace**: encryption follows the **workspace** settings.
+- **Standalone dedicated SQL pool (formerly SQL DW)**: lives on a **logical SQL server**, so encryption follows **Azure SQL** rules (TDE protector on the server).
 
 ---
 
@@ -135,7 +163,61 @@ Microsoft's analytics workspace (dedicated + serverless SQL pools, Apache Spark 
 
 ## Data protection
 
-### Encryption
+### Encryption: every place you can add it
+
+> [!TIP]
+> - **Workspace switch at creation = your CMK as layer 2 over everything in the workspace.** Miss it and you need a **new workspace**.
+> - **Dedicated SQL pool = turn TDE on per pool.**
+> - **Data lake = storage account settings.** CMK anytime, **infrastructure encryption only when the storage account is created.**
+> - Wider map across Azure: [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]].
+
+```
+Synapse workspace
+│
+├─ ① Workspace encryption (covers SQL pools, Spark, Data Explorer, pipelines)
+│     Layer 1: platform-managed key ............ always on, Microsoft
+│     Layer 2: YOUR customer-managed key ....... "double encryption using a CMK"
+│              set on the Security tab AT CREATION ONLY, key lives in Key Vault
+│
+├─ ② Each dedicated SQL pool: TDE ........ off by default, turn on per pool
+│     • workspace WITHOUT CMK → TDE uses a service-managed key
+│       (Learn calls this "double encryption" for the pool)
+│     • workspace WITH CMK    → still enable encryption per pool
+│
+├─ ③ Primary ADLS Gen2 storage account (lake files, Spark tables, serverless SQL reads)
+│     • Microsoft-managed key ............ default
+│     • Customer-managed key ............. storage account → Encryption, anytime
+│     • Infrastructure encryption ........ 2nd layer, Microsoft key, ONLY at
+│                                          storage account creation
+│
+└─ ④ In transit: TLS 1.2+ ............... on by default
+
+Standalone dedicated SQL pool (formerly SQL DW), not in a workspace:
+   TDE + CMK = TDE protector on the LOGICAL SQL SERVER (all its databases inherit it),
+   TDE must be enabled manually.
+```
+
+| I want... | Where | When |
+| --- | --- | --- |
+| **My own key** (CMK) for workspace data | Workspace → **Security tab** → *Enable double encryption using a customer-managed key* → pick a Key Vault key | **Workspace creation only** |
+| **Double encryption** for workspace data | **The same setting.** CMK is the second layer. | Workspace creation only |
+| Encrypt a **dedicated SQL pool** | **TDE** on that pool (portal or `ALTER DATABASE … SET ENCRYPTION ON`). A paused pool must be resumed first. | Anytime, per pool |
+| **My own key** for **data lake files** | **Storage account** → Encryption → customer-managed key | Anytime |
+| **Infrastructure / double encryption** for **data lake files** | **Storage account** → *Enable infrastructure encryption* | **Storage account creation only** |
+| CMK for a **standalone** dedicated SQL pool (formerly SQL DW) | **Logical SQL server** → TDE protector = Key Vault key | Anytime |
+| **Change/rotate** the workspace key | Workspace → **Encryption** page | Anytime (the on/off setting can't change) |
+
+#### Decoding the exam question
+
+> *"Synapse workspace with a SQL pool. Where do you configure the customer-managed key, and where do you configure double encryption?"*
+
+1. **Is it a workspace or a standalone pool (formerly SQL DW)?** Workspace → workspace Security tab. Standalone → logical server TDE protector.
+2. **Workspace:** CMK and double encryption are **the same switch** on the workspace, and **only at creation**. The key itself lives in **[[Key Vault]]** (same region, purge protection). The workspace's managed identity gets Get / Wrap / Unwrap.
+3. **"Infrastructure encryption" in an option?** That's a **storage account** setting (the data lake), and **only at storage account creation**.
+4. **"Existing workspace" in the question?** Learn: the setting "cannot be changed after the workspace is created". So the only route is **a new workspace** and moving the data.
+5. **TDE** is set **per dedicated SQL pool**, not on the workspace.
+
+#### Full detail
 
 | Layer | Detail |
 | --- | --- |
@@ -146,7 +228,9 @@ Microsoft's analytics workspace (dedicated + serverless SQL pools, Apache Spark 
 | Key permissions | Workspace managed identity needs **Get, WrapKey, UnwrapKey** (access policy "Application-only" or Key Vault RBAC) |
 | Activation | System-assigned MI → workspace **Pending** until you grant key access and **activate**. **User-assigned MI** avoids phased activation (not when Key Vault is behind a firewall). |
 | Rotation | Synapse **doesn't auto re-encrypt** on new key versions. Switch to a temp key → wait 15–30 min → switch back. **Keep old key versions enabled/unexpired** until all **dedicated SQL pools are online** and re-encrypted. Offline pools can't resume otherwise. |
-| **TDE** | Policy: *TDE on SQL databases should be enabled*. In workspaces **without** double encryption, **TDE with service-managed key** can be toggled per dedicated SQL pool. See [[SQL Data Protection (TDE, Ledger, TDS 8.0)]]. |
+| **TDE** | Policy: *TDE on SQL databases should be enabled*. In workspaces **without** double encryption, **TDE with service-managed key** can be toggled per dedicated SQL pool, and Learn says this key "is used to provide double encryption for the data in the dedicated SQL pools". In CMK workspaces, "each dedicated pool is not enabled for encryption by default", so enable it per pool. See [[SQL Data Protection (TDE, Ledger, TDS 8.0)]]. |
+| **Primary storage (ADLS Gen2)** | **Not** in Learn's list of components the workspace key encrypts. The Synapse security white paper: the analytic runtimes "don't have any permanent storage and rely on Azure Storage encryption technologies", and SSE is on for ADLS Gen2 and "cannot be disabled". Use the storage account's own encryption: CMK (anytime) and **infrastructure encryption** (only at account creation, always a Microsoft key). See [[Azure Storage Security]]. |
+| **Standalone dedicated SQL pool (formerly SQL DW)** | TDE protector set at the **logical server** and inherited by all its databases. Asymmetric key in Key Vault/Managed HSM. TDE must be **enabled manually**. |
 | Key management (DP-6) | [[Key Vault]]: KEK/DEK hierarchy, rotation/revocation schedule, BYOK from on-prem HSM |
 
 ### Classification and threat protection
@@ -175,6 +259,9 @@ Microsoft's analytics workspace (dedicated + serverless SQL pools, Apache Spark 
 | **Managed private endpoint vs. private endpoint** | Managed PE = **outbound** from the Synapse managed VNet to data sources (DEP). Private endpoint / Private Link Hub = **inbound** private access to the workspace/Studio. |
 | **Disable public access vs. IP firewall** | Disable = private endpoints only, firewall inactive. Firewall = allow-listed public IPs. |
 | **Platform keys vs. CMK double encryption vs. TDE** | Platform = default layer 1. CMK = workspace-wide layer 2, set at creation. TDE (service-managed) = per-pool option in non-CMK workspaces. |
+| **Workspace double encryption vs. storage infrastructure encryption** | Workspace: **your CMK** as layer 2 over SQL/Spark/Data Explorer/pipelines, set on the **workspace at creation**. Infrastructure: **Microsoft's key** as layer 2 on the **data lake storage account**, set at **storage account creation**. |
+| **Workspace dedicated pool vs. standalone pool (formerly SQL DW)** | Workspace pool: workspace key + per-pool TDE. Standalone: **TDE protector on the logical SQL server**. |
+| **Double encryption vs. [[Double Key Encryption (DKE)]]** | Synapse double encryption = two at-rest layers. DKE = Microsoft 365 labels, unrelated to Synapse. |
 | **System- vs. user-assigned MI for CMK** | System-assigned = phased activation (Pending). User-assigned = no phased activation, but not with a firewalled Key Vault. |
 | **Azure Backup vs. native restore points** | Azure Backup isn't supported. Use dedicated SQL pool restore points. |
 
@@ -202,6 +289,9 @@ You know SQL firewall rules, private endpoints, TDE/CMK, Defender for SQL, Entra
 - Data plane access control → **Synapse RBAC** (+ SQL permissions), **not Azure RBAC**.
 - Backup → **not Azure Backup**. Use native restore points.
 - CMK key vault → **purge protection** + same region. MI needs **Get/Wrap/Unwrap**.
+- **CMK = double encryption** in Synapse: one switch, workspace Security tab, at creation.
+- **Infrastructure encryption** → the **data lake storage account**, only at account creation.
+- **TDE** → per **dedicated SQL pool**. Standalone pool (formerly SQL DW) → TDE protector on the **logical server**.
 - Defender coverage → **Defender for SQL**.
 
 ---
@@ -216,6 +306,7 @@ You know SQL firewall rules, private endpoints, TDE/CMK, Defender for SQL, Entra
 - Synapse RBAC, Synapse Administrator, Synapse Studio Manage hub, Azure RBAC (management plane)
 - Customer Lockbox
 - Double encryption, customer-managed key, purge protection, WrapKey/UnwrapKey/Get, workspace activation, user-assigned managed identity, key rotation
+- Security tab, Encryption page, infrastructure encryption, ADLS Gen2 primary storage account, standalone dedicated SQL pool (formerly SQL DW), logical server TDE protector
 - TDE, SQL Data Discovery & Classification, Purview, Defender for SQL, SQL auditing, resource logs
 - Restore points, geo-backup, Azure Backup not supported
 
@@ -225,6 +316,10 @@ You know SQL firewall rules, private endpoints, TDE/CMK, Defender for SQL, Entra
 
 - [[Data Security Posture Management (DSPM)]] — exam objective: data security for Azure SQL / Synapse / Cosmos DB
 - [[SQL Data Protection (TDE, Ledger, TDS 8.0)]]
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]]: where CMK, double and infrastructure encryption apply across Azure
+- [[Azure Storage Security]]: data lake CMK and infrastructure encryption
+- [[Azure SQL Security]]: standalone dedicated SQL pool follows Azure SQL rules
+- [[Managed Identities]]: the workspace identity that reaches the CMK
 - [[Microsoft Cloud Security Benchmark (MCSB)]]
 - [[Private Link]]
 - [[Network Security Group]]
@@ -251,7 +346,9 @@ You know SQL firewall rules, private endpoints, TDE/CMK, Defender for SQL, Entra
 
 - [Azure security baseline for Azure Synapse Analytics](https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/azure-synapse-analytics-security-baseline) — Microsoft Learn (read 2026-10-20)
 - [Managed virtual network — Azure Synapse](https://learn.microsoft.com/en-us/azure/synapse-analytics/security/synapse-workspace-managed-vnet) — Microsoft Learn
-- [Azure Synapse Analytics encryption](https://learn.microsoft.com/en-us/azure/synapse-analytics/security/workspaces-encryption) — Microsoft Learn
+- [Azure Synapse Analytics encryption](https://learn.microsoft.com/en-us/azure/synapse-analytics/security/workspaces-encryption) — Microsoft Learn (re-read 2026-12-05)
+- [TDE for standalone dedicated SQL pools (formerly SQL DW)](https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/transparent-data-encryption-tde-overview) — Microsoft Learn (read 2026-12-05)
+- [Storage infrastructure encryption](https://learn.microsoft.com/en-us/azure/storage/common/infrastructure-encryption-enable) — Microsoft Learn (read 2026-12-05)
 - [Synapse role-based access control](https://learn.microsoft.com/en-us/azure/synapse-analytics/security/synapse-workspace-synapse-rbac) — Microsoft Learn
 - [Azure Synapse connectivity settings](https://learn.microsoft.com/en-us/azure/synapse-analytics/security/connectivity-settings) — Microsoft Learn
 - [[Exam Objectives]]

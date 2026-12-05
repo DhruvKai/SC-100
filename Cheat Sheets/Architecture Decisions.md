@@ -103,6 +103,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need to turn a named regulation into a scored, tracked compliance posture, or decide where to assign/group an assessment? | [[Purview Compliance Manager]] |
 | Need SQL-specific data protection — key-revocable at-rest encryption, tamper-evident history, or mandatory in-transit encryption? | [[SQL Data Protection (TDE, Ledger, TDS 8.0)]] |
 | Need content even Microsoft can't decrypt? | [[Double Key Encryption (DKE)]] |
+| Need our own key, or a second encryption layer, on an Azure resource? | CMK vs. infrastructure/double encryption — [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] |
 | Need to know exactly where/how to turn on a regulatory standard in Defender for Cloud, or how to actually get compliant? | [[Assigning Regulatory Compliance Standards]] |
 | Need to automate Defender for Cloud (enable plans, assign standards, pull Secure Score) across many subscriptions via code? | [[Defender for Cloud REST API]] |
 | Need to detect Kerberoasting, DCSync, golden ticket, or other on-prem AD attacks? | [[Microsoft Defender for Identity]] |
@@ -659,6 +660,33 @@ Needs co-authoring / search / eDiscovery / Copilot / Teams chat  → NOT DKE
 ```
 
 → [[Double Key Encryption (DKE)]], [[Microsoft 365 Customer Key]]
+
+### Azure encryption at rest: CMK, double or infrastructure?
+
+```
+We must own / rotate / revoke the key?
+  ↓
+Customer-managed key in Key Vault (purge protection, MI with Get/Wrap/Unwrap)
+
+We must have TWO encryption layers?
+  ↓
+Storage account         → infrastructure encryption (Microsoft key, ONLY at account creation)
+Managed disks           → double encryption at rest (CMK + platform key via disk encryption set)
+Synapse workspace       → double encryption using CMK (Security tab, ONLY at workspace creation)
+Cosmos DB               → add CMK (it IS the second layer)
+Azure Data Explorer     → double encryption (ONLY at cluster creation)
+
+Synapse with a SQL pool?
+  CMK + double encryption        → ONE workspace setting, at creation
+  Dedicated SQL pool encryption  → TDE, per pool
+  Data lake files                → storage account CMK / infrastructure encryption
+  Standalone pool (formerly SQL DW) → TDE protector on the logical SQL server
+
+Temp disk + caches too?       → encryption at host
+Microsoft must never decrypt? → NOT CMK: DKE (M365) / client-side / Always Encrypted
+```
+
+→ [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]], [[Azure Synapse Analytics]], [[Azure Storage Security]]
 
 ### Enterprise Access Model: is it the answer?
 

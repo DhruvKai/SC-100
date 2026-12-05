@@ -191,6 +191,7 @@ Key Vault, HSM-backed keys, soft delete and purge protection, and CMK for Azure 
 
 ## Related Services
 
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — Azure CMK and double encryption, the Azure-side equivalents
 - [[Key Vault]]
 - [[Double Key Encryption (DKE)]]
 - [[Data Classification and Protection]]

@@ -180,6 +180,7 @@ AZ-500 covers encryption at rest/in transit, Key Vault, Azure Disk Encryption an
 
 ## Related Services
 
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — encryption at rest options, the layer below encryption in use
 - [[Data Classification and Protection]]
 - [[SQL Data Protection (TDE, Ledger, TDS 8.0)]]
 - [[Key Vault]]

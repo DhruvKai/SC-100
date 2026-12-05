@@ -78,6 +78,7 @@ Fully managed message broker with **queues** (point-to-point) and **topics/subsc
 
 ## Related Services
 
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — Premium CMK and infrastructure encryption
 - [[Azure Event Hubs]] · [[Azure Event Grid]] · [[Azure Functions]] · [[Logic Apps]]
 - [[Securing IaaS and PaaS Services]] · [[Private Link]] · [[Architecture Decisions]]
 

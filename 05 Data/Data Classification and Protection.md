@@ -94,7 +94,7 @@ The always-on layer, independent of whether content was ever classified.
 
 - **Encryption at rest (default)** — Microsoft-managed keys (MMK): Microsoft owns and rotates the key, zero customer configuration, the default for nearly every Azure data service.
 - **Customer-managed keys (CMK)** — the customer owns the key in [[Key Vault]] (or Managed HSM), controlling rotation *and* revocation — deleting/disabling the key renders the data cryptographically inaccessible ("crypto-shredding"), which is what compliance regimes requiring customer key control actually need. The full HSM tier ladder — Premium's shared HSM pool vs. Managed HSM's dedicated pool vs. Azure Cloud HSM vs. Payment HSM — is detailed in [[Key Vault]], not repeated here.
-- **Infrastructure encryption (double encryption)** — a second encryption layer at the infrastructure level, using a different algorithm/key than the service-level layer above it — defense in depth against a single algorithm or key implementation being compromised.
+- **Infrastructure encryption (double encryption)** — a second encryption layer at the infrastructure level, using a different algorithm/key than the service-level layer above it — defense in depth against a single algorithm or key implementation being compromised. Which services offer CMK, double or infrastructure encryption, and when: [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]].
 - **Encryption in transit** — TLS enforced between client and service; architects set a minimum TLS version and disable legacy protocol fallback as an explicit control, not an assumption.
 - **Encryption in use** — **Always Encrypted** (SQL) keeps column-level data encrypted client-side; the key never reaches the server, so even a compromised database engine or DBA can't read protected columns. This is the "in use" state completing the at-rest/in-transit/in-use triad. Full SQL-specific depth — TDE (including BYOK/CMK), Ledger tamper-evidence, and TDS 8.0 strict in-transit encryption — lives in [[SQL Data Protection (TDE, Ledger, TDS 8.0)]].
 - **Double Key Encryption (DKE)** — for the ~5% "crown jewels" tier where Microsoft itself must be structurally unable to decrypt, a second, entirely customer-hosted key is required alongside the label's normal key. Full detail, including the real collaboration-feature trade-offs, in [[Double Key Encryption (DKE)]].
@@ -231,6 +231,7 @@ AZ-500 already covers configuring sensitivity labels, basic DLP policies, TDE, K
 
 ## Related Services
 
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — service-by-service map of CMK, double and infrastructure encryption.
 - [[Data Security Posture Management (DSPM)]]
 - [[Purview]] — Data Map/classification engine this note's mechanics run on top of.
 - [[Key Vault]]

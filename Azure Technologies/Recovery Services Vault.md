@@ -77,7 +77,7 @@ Pick the vault by **workload**. They aren't interchangeable.
 | **Soft delete** | Deleted backup data is kept for **14 more days** at no cost | **Enhanced soft delete**: configurable retention, can be made **always-on** (irreversible) |
 | **Immutable vault** | Blocks operations that would delete or shorten backups | States: Disabled → Enabled → **Enabled and locked**. **Locking is irreversible** (WORM). |
 | **MUA + [[Resource Guard]]** | Critical operations (disable soft delete, reduce retention, stop protection) need a **second person's** permission | Put the Resource Guard in a **different subscription/tenant**, owned by security |
-| **CMK encryption** | Backups encrypted with your key | Default is platform-managed keys. On a Recovery Services vault, set CMK **before** protecting items. |
+| **CMK encryption** | Backups encrypted with your key | Default is platform-managed keys. On a Recovery Services vault, set CMK **before** protecting items. Optional **infrastructure-level encryption** adds a second layer with platform-managed keys, **only if CMK is chosen first**. |
 | **RBAC** | **Backup Contributor** (create vault and policies) / **Backup Operator** (back up and restore, can't delete) / **Backup Reader** (monitor) | Least privilege for backup admins |
 | **Redundancy** | **GRS** by default. LRS / ZRS also available. | **Can't be changed after backups are configured.** Decide first. |
 
@@ -159,6 +159,7 @@ AZ-500 touched vault security lightly (soft delete, RBAC). Assumed known.
 
 ## Related Services
 
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — backup CMK compared with other services
 - [[Azure Site Recovery]]: DR replication configured in the vault
 - [[Ransomware Resiliency and BCDR]]: where vault design fits the strategy
 - [[Resource Guard]]: MUA for the vault

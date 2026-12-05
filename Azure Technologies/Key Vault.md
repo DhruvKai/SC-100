@@ -109,7 +109,7 @@ vaults = applications × environments × regions
 - "A compliance requirement mandates a dedicated, single-tenant HSM with full administrative control" → Managed HSM, not Premium tier (Premium is still a shared, multi-tenant HSM pool from the customer's perspective).
 - "Prevent even a compromised admin account from permanently destroying our keys" → purge protection, not soft-delete alone.
 - A scenario needing to scope access to *one specific secret* rather than the whole vault → Azure RBAC, not vault access policies (access policies can't express that scope).
-- The CMK-vs-MMK *architecture decision* (when to use a customer-managed key at all) is covered in [[Data Classification and Protection]] — this page is the vault mechanism, not that decision.
+- The CMK-vs-MMK *architecture decision* (when to use a customer-managed key at all) is covered in [[Data Classification and Protection]] — this page is the vault mechanism, not that decision. Which services accept a CMK, and where it's set: [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]].
 - "FIPS 140 Level 3, fully managed" → **Managed HSM** in older questions. Today Premium also meets Level 3, so look for **single-tenant** or **sole control of the keys** to justify Managed HSM.
 - "Lift and shift an app that needs PKCS#11, JCE or CNG" → **Azure Cloud HSM** (Dedicated HSM in older questions), not Managed HSM.
 - "PCI-DSS payment card PIN processing HSM" → Azure Payment HSM specifically, not a general Key Vault tier.
@@ -140,6 +140,7 @@ vaults = applications × environments × regions
 
 ## Related
 
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — every service that uses a Key Vault key for CMK
 - [[Data Classification and Protection]]
 - [[Identity and Access Management (IAM)]]
 - [[Private Link]]

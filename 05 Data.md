@@ -20,6 +20,7 @@ Data discovery, classification, posture and encryption (at rest, in transit, in 
 | [[Azure SQL Security]] | Every layer, and who the data is hidden from |
 | [[Azure Cosmos DB Security]] | Control plane vs. data plane RBAC |
 | [[Azure Storage Security]] | SAS, keys, immutability, malware scanning |
+| [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] | Where CMK, double and infrastructure encryption apply, and when |
 | [[Double Key Encryption (DKE)]] | Content even Microsoft can't decrypt |
 | [[Microsoft 365 Customer Key]] | Customer-managed root keys for M365 data at rest; onboarding order |
 | [[Confidential Computing Enclaves]] | Encryption in use: SGX enclaves vs. confidential VMs |

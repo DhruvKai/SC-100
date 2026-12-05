@@ -15,6 +15,19 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-12-05
+
+**Added**
+
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — Where you can add a customer-managed key, double encryption and infrastructure encryption across Azure, when each can be set (many only at creation), and "swap the key" vs. "CMK is the second layer" services.
+
+**Updated**
+
+- [[Azure Synapse Analytics]] — Plain-language "what Synapse is" section; map of every encryption place (workspace CMK double encryption, per-pool TDE, data lake storage CMK and infrastructure encryption, standalone SQL DW pool); walkthrough for "where does the CMK / double encryption go" questions.
+- [[Architecture Decisions]] — New decision tree: Azure encryption at rest, CMK vs. double vs. infrastructure, with the Synapse breakdown.
+- [[Azure Storage Security]] — Infrastructure encryption is creation-only and always uses a Microsoft key.
+- [[Recovery Services Vault]] — Optional infrastructure-level encryption (platform-managed keys), available only once CMK is chosen.
+
 ## 2026-12-04
 
 **Added**

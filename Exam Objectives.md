@@ -162,7 +162,7 @@ Official SC-100 skills-measured outline, kept verbatim from Microsoft Learn for 
 
 - [[Data Security Posture Management (DSPM)|Data discovery and classification]]
 - [[Data Security Posture Management (DSPM)|Prioritize threat mitigation for data]]
-- [[Data Classification and Protection|Encryption at rest/in transit, including Key Vault and infrastructure encryption]]
+- [[Data Classification and Protection|Encryption at rest/in transit, including Key Vault and infrastructure encryption]] — service-by-service map: [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]]
 - [[Confidential Computing Enclaves|Encryption in use — confidential computing (SGX enclaves, confidential VMs)]]
 - [[AI and Copilot Security Architecture|Data security for AI workloads]]
 - [[Data Security Posture Management (DSPM)|Data security for Azure SQL, Azure Synapse Analytics, Azure Cosmos DB]] — see also [[Azure SQL Security]], [[Azure Synapse Analytics]], [[Azure Cosmos DB Security]]

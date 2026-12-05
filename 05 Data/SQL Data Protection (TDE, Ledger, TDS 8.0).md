@@ -189,6 +189,7 @@ AZ-500 already covers enabling TDE with service-managed keys and basic Key Vault
 
 ## Related Services
 
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — TDE CMK compared with Storage, Synapse, Cosmos DB and disks
 - [[Data Classification and Protection]] — Always Encrypted, CMK/MMK general model, encryption-at-rest/in-transit/in-use triad this note extends with SQL-specific mechanics.
 - [[Double Key Encryption (DKE)]] — the Purview/M365 analog for highest-sensitivity content, contrasted here for SQL vs. document/email data.
 - [[Key Vault]] — TDE protector storage, HSM tiers, soft-delete/purge protection requirements.

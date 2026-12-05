@@ -154,6 +154,7 @@ AZ-500 covers diagnostic settings with an Event Hub destination, and streaming E
 
 ## Related Services
 
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — Premium/Dedicated CMK and infrastructure encryption
 - [[Azure Security Logging]]: diagnostic settings destinations
 - [[Defender for Cloud REST API]]: continuous export
 - [[Defender for Cloud Workflow Automation]]
