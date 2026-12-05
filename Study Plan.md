@@ -220,4 +220,5 @@ Earlier misses are already written up in their notes. Search the vault for `got 
 - [Exam Readiness Zone: SC-100 part 1](https://learn.microsoft.com/en-us/shows/exam-readiness-zone/preparing-for-sc-100-design-solutions-that-align-with-security-best-practices-and-priorities): four videos, one per domain
 - [Exam duration and experience](https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience)
 - [Exam retake policy](https://learn.microsoft.com/en-us/credentials/support/retake-policy)
+- [[Pluralsight SC-100 Course Lessons]]: Learn path numbering trap (path 03 = domain 4) and the topics the free path barely covers
 - [[Exam Objectives]]

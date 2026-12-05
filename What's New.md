@@ -19,6 +19,9 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 **Added**
 
+- [[Securing AI Services (Microsoft Foundry)]] — How to secure Foundry/Azure OpenAI one risk at a time, and how to answer "built-in encryption vs. CMK vs. BYOK" questions: default Microsoft-managed key, CMK requirements, revoke behaviour, worked examples.
+- [[Pluralsight SC-100 Course Lessons]] — Design rules from Tim Warner's four-course SC-100 path: per-domain lessons, "read with these limits" traps, practice-question patterns, Learn path numbering trap, thin topics, newer retirements, MCSB v2 DS names, pages that disagree.
+- [[YT Cheat Sheet]] — The SC-100 Security Architecture Cheat Sheet 2026 PDF, transcribed as is, with its boxes and tables.
 - [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — Where you can add a customer-managed key, double encryption and infrastructure encryption across Azure, when each can be set (many only at creation), and "swap the key" vs. "CMK is the second layer" services.
 
 **Updated**
@@ -27,6 +30,11 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 - [[Architecture Decisions]] — New decision tree: Azure encryption at rest, CMK vs. double vs. infrastructure, with the Synapse breakdown.
 - [[Azure Storage Security]] — Infrastructure encryption is creation-only and always uses a Microsoft key.
 - [[Recovery Services Vault]] — Optional infrastructure-level encryption (platform-managed keys), available only once CMK is chosen.
+- [[AI and Copilot Security Architecture]] — Managed virtual network now on the Foundry resource itself (creation-only, can't be disabled); links to the new AI services page.
+- [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — Azure Disk Encryption retires 15 Sept 2028; use encryption at host.
+- [[Architecture Decisions]] — New decision tree: securing an AI service, which control.
+- [[Corrected Facts]] — Managed network scope, ADE retirement, Restricted SharePoint Search retiring.
+- [[Study Plan]] — Link to the course lessons page (Learn path trap, thin topics).
 
 ## 2026-12-04
 

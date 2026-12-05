@@ -73,7 +73,7 @@ For DSPM's general, non-AI data-estate scope — and its comparison to Defender 
 Securing the AI service itself — Azure OpenAI, Azure AI Foundry, and the broader Azure AI services family — as a PaaS workload, following the same network/identity/encryption pattern used everywhere else in this vault, plus AI-specific content filtering that has no equivalent on a normal PaaS resource.
 
 - **Content Safety / Prompt Shields** — Azure AI Content Safety filters harmful content (hate, violence, sexual, self-harm) in both prompts and model output. **Prompt Shields** specifically detects and blocks **jailbreak attempts** (a user directly trying to override system instructions) and **indirect prompt injection** (malicious instructions hidden in third-party content the model processes — a document, email, or web page it's asked to summarize) — the concrete, in-line *preventive* control for the "prompt injection" threat category, distinct from Defender for Cloud's out-of-band *detective* layer (see Comparison). Full AI-specific threat taxonomy (prompt injection, excessive agency, etc.) is in [[Threat Modeling]].
-- **Network isolation** — disable public network access on Azure OpenAI/AI Foundry resources by default, then use **Private Link** (same pattern as [[Securing IaaS and PaaS Services]]); **hub-based (classic) projects** also support a **managed virtual network** with two isolation modes: *allow internet outbound* or *allow only approved outbound*. Approved outbound limits data exfiltration. This feature doesn't apply to the newer Foundry projects.
+- **Network isolation** — disable public network access on Azure OpenAI/AI Foundry resources by default, then use **Private Link** (same pattern as [[Securing IaaS and PaaS Services]]); the **Foundry resource** also supports a **managed virtual network** (covering Agent Service compute) with modes *allow internet outbound*, *allow only approved outbound* or *disabled*. Approved outbound limits data exfiltration. It's set when the resource is created and **can't be disabled later**. Full control-by-control guide: [[Securing AI Services (Microsoft Foundry)]].
 - **Customer-managed keys (CMK)** — encrypt fine-tuned models and stored training data with a customer-managed key in [[Key Vault]] instead of the Microsoft-managed default, the same CMK decision already covered in [[Data Classification and Protection]].
 - **RBAC for Foundry** — assign roles at the **Foundry resource** or **project** scope to separate *who can change the model* from *who can only use it*:
   - **Foundry Agent Consumer**: calls agent endpoints only
@@ -248,6 +248,8 @@ Not covered at all — Security Copilot, Copilot data risk tooling, Agent ID, De
 - [[Securing IaaS and PaaS Services]]
 - [[Data Classification and Protection]]
 - [[Shared Responsibility Model]]
+- [[Securing AI Services (Microsoft Foundry)]]
+- [[Pluralsight SC-100 Course Lessons]]
 
 ---
 

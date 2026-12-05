@@ -90,7 +90,7 @@ Pattern A (Storage, disks, SQL)           Pattern B (Synapse workspace, Cosmos D
 | Feature | What it actually does |
 | --- | --- |
 | **Encryption at host** | Encrypts the VM's **temp disk and OS/data disk caches** on the host, so data is encrypted **end to end** into Storage. Temp and ephemeral OS disks use platform keys. Caches follow the disk's key. **Can't be combined with Azure Disk Encryption.** |
-| **Azure Disk Encryption (ADE)** | BitLocker/DM-Crypt **inside the guest OS**, keys in Key Vault |
+| **Azure Disk Encryption (ADE)** | BitLocker/DM-Crypt **inside the guest OS**, keys in Key Vault. **Retires 15 Sept 2028**: new VMs use **encryption at host** (or confidential VMs). No in-place conversion |
 | **Always Encrypted** (SQL, Cosmos DB) | **Client-side**, so the server and the DBA never see plaintext. That's encryption **in use**, not at rest. See [[Azure SQL Security]]. |
 | **[[Double Key Encryption (DKE)]]** | Microsoft 365 **sensitivity labels** with a second key held **only by you**, so Microsoft can't decrypt that content |
 | **[[Microsoft 365 Customer Key]]** | Your root keys for M365 data at rest. Learn says it "complements BitLocker disk encryption". |
@@ -178,6 +178,7 @@ You know: Key Vault, soft delete and purge protection, TDE with CMK, storage CMK
 - [[Azure Event Hubs]] · [[Azure Service Bus]]: Premium-only CMK
 - [[Azure Security Logging]]: Log Analytics dedicated cluster CMK
 - [[Microsoft 365 Customer Key]] · [[Double Key Encryption (DKE)]]: the Microsoft 365 equivalents
+- [[Securing AI Services (Microsoft Foundry)]]: Foundry/Azure OpenAI keys (Microsoft-managed by default, CMK = BYOK, no double encryption)
 - [[Data Classification and Protection]]: the CMK vs. MMK decision
 - [[Confidential Computing Enclaves]]: encryption in use
 - [[Managed Identities]]: how services reach the key

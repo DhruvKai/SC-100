@@ -15,6 +15,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need cloud posture? | [[Microsoft Defender for Cloud]] |
 | Need ransomware/BCDR resiliency strategy? | [[Ransomware Resiliency and BCDR]] |
 | Need to secure AI/Copilot adoption, or use AI to defend? | [[AI and Copilot Security Architecture]] |
+| Need to secure a Foundry / Azure OpenAI resource (keys, network, encryption, prompts)? | [[Securing AI Services (Microsoft Foundry)]] |
 | Need faster SOC triage/investigation via natural-language AI, or a scoped autonomous SOC agent? | [[Microsoft Security Copilot]] |
 | Need to know where sensitive data is and who can reach it? | [[Data Security Posture Management (DSPM)]] |
 | Need to design the SOC itself (workspace topology, detection coverage)? | [[Security Operations]] |
@@ -687,6 +688,27 @@ Microsoft must never decrypt? → NOT CMK: DKE (M365) / client-side / Always Enc
 ```
 
 → [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]], [[Azure Synapse Analytics]], [[Azure Storage Security]]
+
+### Securing an AI service (Foundry / Azure OpenAI): which control?
+
+```
+Just "encrypt data at rest", least effort      → Nothing to add: Microsoft-managed key is on by default
+We must own / rotate / revoke the key          → CMK in Key Vault (= BYOK in the AI docs)
+Key made in OUR on-prem HSM                    → BYOK import into Key Vault / Managed HSM, then CMK
+Single-tenant HSM mandate                      → CMK in Managed HSM
+Double / infrastructure encryption offered?    → Distractor for AI services
+No API keys / leaked key                       → Disable local auth + managed identity (+ Azure Policy)
+Who may build vs. deploy vs. only call         → Foundry RBAC, narrowest scope
+Identity reads/writes too much data            → Data-plane RBAC on the store (Reader on one container)
+No public endpoint                             → Public access off + private endpoint
+Agents must not send data anywhere             → Managed VNet: allow only approved outbound (creation-only)
+Block jailbreak / hidden instructions          → Guardrails + Prompt Shields (blocks inline)
+Alert the SOC / inventory AI                   → Defender for Cloud AI threat protection + AI-SPM
+Only approved / no preview models              → Azure Policy: approved models / eligibility requirements
+AI shows data users shouldn't see              → Fix source permissions, then AI Search document-level access
+```
+
+→ [[Securing AI Services (Microsoft Foundry)]], [[AI and Copilot Security Architecture]]
 
 ### Enterprise Access Model: is it the answer?
 

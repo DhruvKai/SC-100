@@ -79,6 +79,7 @@ Each fix was checked against Microsoft Learn. The linked note has the detail and
 | [[Resource Guard]] | Contributor also works for the backup admin | **Backup MUA Operator** through [[PIM]]. Standing access is **Reader** only |
 | [[Recovery Services Vault]] | For region-to-region Site Recovery, the vault goes in the target region | **Any region except the source** |
 | [[Azure Monitor Alerts and Action Groups]], [[Azure Automation]] | Runbooks are the only action type that supports Private Link | **Event Hubs** is |
+| [[AI and Copilot Security Architecture]] | Managed virtual network is only for hub-based projects, not newer Foundry projects | It's set on the **Foundry resource** at creation (covers Agent Service) and **can't be disabled** later. See [[Securing AI Services (Microsoft Foundry)]] |
 
 ---
 
@@ -101,6 +102,8 @@ The old answer was right at the time. Learn both, and use the new one for a new 
 | E5 Security, E5 Compliance | **Microsoft Defender Suite, Microsoft Purview Suite** | [[Microsoft 365 Licensing]] |
 | Microsoft 365 E3 has only Exchange Online Protection for email | E3 now includes **Defender for Office 365 Plan 1** | [[Microsoft 365 Licensing]] |
 | Azure AI Foundry | **Microsoft Foundry** | [[AI and Copilot Security Architecture]] |
+| Azure Disk Encryption for new VMs | Retires **15 Sept 2028**. Use **encryption at host** (or confidential VMs). No in-place conversion | [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] |
+| Restricted SharePoint Search | Retiring, no new enablement since 31 July 2026. Use **Restricted Content Discovery** + **SharePoint Advanced Management** | [[Pluralsight SC-100 Course Lessons]] |
 | DART and CRSP as two teams | One team: **Microsoft Incident Response** | [[Microsoft Incident Response (DART)]] |
 | Sentinel Livestream | Removed. Use **KQL jobs, analytics rules or playbooks** | [[Sentinel Workbooks, Playbooks and Notebooks]] |
 | Azure NPM for AKS network policy | Retiring. Microsoft recommends **Azure CNI powered by Cilium** | [[Container and Kubernetes Security]] |
