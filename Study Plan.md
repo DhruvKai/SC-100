@@ -147,6 +147,7 @@ Name the service, then the closest wrong answer and why it fails.
 - [ ] [[Assigning Regulatory Compliance Standards]]
 - [ ] [[Microsoft Cybersecurity Reference Architectures (MCRA)]], [[Microsoft Cloud Security Benchmark (MCSB)]], [[Zero Trust]]
 - [ ] [[Security Posture Assessments]], [[Secure Score Cheat Sheet]], [[CSPM and CWPP]]
+- [ ] [[REST API Cheat Sheet]]: answer its ten Test Yourself questions closed-book
 - [ ] [[External Attack Surface Management (EASM)]], [[Azure Arc]]
 - [ ] [[Securing Server and Client Endpoints]], [[OT and ICS Security]]
 - [ ] **Full timed mock 1** at the weekend: 100 minutes, one sitting

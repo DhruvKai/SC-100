@@ -44,7 +44,7 @@ How an **enterprise application** (the per-tenant service principal side of an a
 - **Password-based SSO** — Entra ID stores a shared username/password and replays it into the app's native web login form via a browser extension/agent. The **fallback of last resort** — no federation happens at all, the credential is stored and shared rather than eliminated. Only use when the app genuinely has no SAML/OIDC support.
 - **Linked SSO** — the app already has SSO configured through a *different* IdP; Entra ID just links to it from the My Apps portal for discovery/launch — it doesn't broker authentication itself.
 - **Disabled** — no SSO; the app prompts for its own credentials every time.
-- **Header-based SSO** (via Microsoft Entra application proxy, for published on-prem apps) — Application Proxy injects HTTP headers carrying user identity into apps that authenticate off trusted headers rather than a protocol handshake — the on-prem-publishing-specific case, mentioned as a Zero Trust Applications-pillar mechanism in [[Zero Trust]].
+- **Header-based SSO** (via [[Microsoft Entra Application Proxy]], for published on-prem apps) — Application Proxy injects HTTP headers carrying user identity into apps that authenticate off trusted headers rather than a protocol handshake — the on-prem-publishing-specific case, mentioned as a Zero Trust Applications-pillar mechanism in [[Zero Trust]].
 
 **Architecture decision** — federated SSO (SAML or OIDC/OAuth) is always the preferred answer: no shared credential, works with Conditional Access. Password-based SSO is a fallback for legacy apps only, not a default choice.
 

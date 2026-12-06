@@ -83,6 +83,7 @@ AZ-500 already covers enabling DDoS Network Protection on a VNet at the resource
 
 ## Related
 
+- [[Attack Simulation Training]] — DDoS testing only through approved simulation partners
 - [[Network Security Architecture]]
 - [[Azure Web Application Firewall]]
 - [[Front Door and Application Gateway]]

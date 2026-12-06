@@ -37,7 +37,7 @@ CWPP is active, runtime protection of the workload itself (VMs, containers, data
 - Baseline visibility (vulnerabilities, secrets, malware, software inventory) across a large fleet with minimal deployment friction — **agentless scanning** (in Defender CSPM and in Defender for Servers Plan 2).
 - Real-time behavioral detection and response on a server — **Defender for Servers**. **Both plans** include Defender for Endpoint's EDR.
 - Protecting managed data services (SQL, [[Azure Cosmos DB Security|Cosmos DB]], Storage) from anomalous access/exfiltration patterns — [[Azure SQL Security|Defender for SQL]]/Databases/Storage. **[[Azure Storage Security|Defender for Storage]]** specifically scans blobs for malware on upload and flags anomalous access patterns (unusual location, Tor exit node, unexpected data-extraction volume); **Defender for Databases** flags anomalous query patterns (potential SQL injection, brute-force login, unusual data-exfiltration-shaped queries) — both are detection layers on top of, not a replacement for, the encryption/access-control design in [[Data Classification and Protection]].
-- Assessing custom API exposure against the OWASP API Top 10 — Defender for APIs.
+- Detecting OWASP API Top 10 attacks against APIs published in API Management: [[Defender for APIs]]. API **posture** (unauthenticated, exposed, dormant APIs, including Function Apps and Logic Apps) comes from Defender CSPM.
 
 ---
 
@@ -143,6 +143,7 @@ AZ-500 already covers enabling individual Defender for Cloud plans and reading t
 
 ## Related Services
 
+- [[Defender for APIs]]
 - [[Security Posture Assessments]]
 - [[CSPM and CWPP]]
 - [[Microsoft Defender for Cloud]]

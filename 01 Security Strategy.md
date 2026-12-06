@@ -39,6 +39,7 @@ Frameworks, SOC design, resiliency and Microsoft's security programs. Covers exa
 | [[Threat Intelligence Platform (TIP) Connector]] | Legacy Graph tiIndicators push (app ID + tenant ID + secret); Upload API |
 | [[Threat Intelligence Management in Sentinel]] | Intel explorer, ingestion rules, relationships, ThreatIntelIndicators, export |
 | [[Defender for Cloud Threat Intelligence Reports]] | Activity Group vs. Campaign vs. Threat Summary reports |
+| [[REST APIs and Security Data Flows]] | Which API or connector moves security data in, out and between services; the Defender + API name trap |
 | [[Microsoft Security Copilot]] | Generative-AI SOC assistant and agents, SCU capacity |
 | [[Microsoft Incident Response (DART)]] | Microsoft's external IR team and its ransomware approach |
 | [[AI and Copilot Security Architecture]] | Securing AI workloads and using AI to defend |

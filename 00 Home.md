@@ -20,6 +20,7 @@ type: index
 - [[Architecture Decisions]]
 - [[services|Services]]
 - [[Frameworks Cheat Sheet]]
+- [[REST API Cheat Sheet]] — which API, connector or export path; Defender for Cloud REST API vs. Defender for APIs
 - [[Exam Objectives]] — skills outline mapped to notes
 - [[Study Plan]] — six-week revision plan with drills, go/no-go checks and error log
 - [[Azure Services Index]] — service pages by category

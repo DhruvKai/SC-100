@@ -19,7 +19,7 @@ Cloud-native SIEM + SOAR. Ingests logs into a Log Analytics/Data Lake workspace,
 
 ## Core Capabilities
 
-- **Data connectors** — ingest logs from Azure, M365, on-prem, other clouds, third-party
+- **Data connectors** — ingest logs from Azure, M365, on-prem, other clouds, third-party. No connector? Your app pushes through the **Logs Ingestion API**, or Sentinel pulls a vendor API with the **Codeless Connector Framework**: see [[REST APIs and Security Data Flows]]
 - **Analytics rules** — scheduled, near-real-time (NRT), Microsoft Security, Anomaly, Fusion and other ML-based detections → generate incidents; which type for which need is in [[Sentinel Analytics Rule Types]]
 - **Incidents** — grouped alerts with investigation graph
 - **Hunting** — proactive KQL queries + **notebooks** (Jupyter on Azure ML, MSTICPy, data lake PySpark) over raw log data

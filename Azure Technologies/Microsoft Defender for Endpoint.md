@@ -113,6 +113,7 @@ You know onboarding and Defender for Servers. SC-100 asks where it sits in the d
 
 ## Related Services
 
+- [[Insider Risk Management]] — Defender for Endpoint alerts trigger the security policy violation templates
 - [[Microsoft Defender XDR]]
 - [[Microsoft Defender]]
 - [[Intune]]

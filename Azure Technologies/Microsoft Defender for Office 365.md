@@ -28,7 +28,7 @@ Microsoft's protection for email and collaboration, on top of the basic filterin
 | --- | --- | --- |
 | **Built-in** (was Exchange Online Protection) | Anti-malware, anti-spam, spoofing protection, quarantine, zero-hour auto purge (ZAP) | Every cloud mailbox |
 | **Plan 1** | **Safe Links**, **Safe Attachments**, impersonation protection, real-time detections | Microsoft 365 **E3**, Business Premium |
-| **Plan 2** | **Threat Explorer**, **automated investigation and response**, **attack simulation training**, campaigns, advanced hunting | Microsoft 365 **E5** |
+| **Plan 2** | **Threat Explorer**, **automated investigation and response**, **[[Attack Simulation Training\|attack simulation training]]**, campaigns, advanced hunting | Microsoft 365 **E5** |
 
 ## Email Authentication
 
@@ -102,6 +102,7 @@ AZ-500 doesn't cover it. Treat this as new.
 
 ## Related Services
 
+- [[Attack Simulation Training]] — Plan 2 phishing simulations, training, advanced delivery for third-party tools
 - [[Securing Microsoft 365]]
 - [[Microsoft Defender XDR]]
 - [[Microsoft Defender]]

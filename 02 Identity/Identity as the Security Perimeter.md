@@ -171,6 +171,7 @@ AZ-500 covers the network-perimeter tools this shift moves away from (Azure Fire
 
 ## Related Services
 
+- [[Microsoft Entra Application Proxy]] — replaces AD FS Web Application Proxy for publishing on-prem web apps
 - [[Global Secure Access]]
 - [[External Identities (B2B and B2C)]]
 - [[VPN Gateway]]

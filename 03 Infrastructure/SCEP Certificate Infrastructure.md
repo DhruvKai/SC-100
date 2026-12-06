@@ -133,7 +133,7 @@ AZ-500 covered certificate concepts in Key Vault and Intune device compliance ba
 - SCEP in an **email encryption** question → distractor.
 - Required with a Microsoft CA: **Enterprise CA + NDES + Certificate Connector**. Connector lives **on NDES**, **never on the CA**.
 - Deploy the **trusted root certificate profile first**.
-- Internet devices → reverse proxy (**Entra application proxy**) with **Passthrough** pre-auth.
+- Internet devices → reverse proxy (**[[Microsoft Entra Application Proxy|Entra application proxy]]**) with **Passthrough** pre-auth.
 - Third-party CA → **no connector** required.
 
 ---
@@ -154,6 +154,7 @@ AZ-500 covered certificate concepts in Key Vault and Intune device compliance ba
 
 ## Related Services
 
+- [[Microsoft Entra Application Proxy]] — publishes NDES to internet devices (Passthrough pre-auth)
 - [[Intune]]
 - [[Securing Server and Client Endpoints]]
 - [[Microsoft Purview Message Encryption]] — where SCEP shows up as a distractor

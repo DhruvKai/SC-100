@@ -57,6 +57,9 @@ The exam sorts monitoring data **by the tier it comes from**. Practice questions
 "REST API to send log data"                       → Custom sources (Logs Ingestion API)
 ```
 
+- The older **HTTP Data Collector API** (workspace shared key, no transformations) lost support on **14 Sept 2026**. A new design uses the **Logs Ingestion API** with a DCR and an Entra token.
+- Every other security API that moves log data (Codeless Connector Framework, Streaming API, Management Activity API): [[REST APIs and Security Data Flows]].
+
 ### Exam Scenario (got wrong)
 
 > Hybrid estate (Azure + on-prem), no existing monitoring. Use Azure Monitor and categorize data by source.
@@ -111,6 +114,7 @@ The resource-level configuration object that actually routes platform logs/metri
 
 ## Related
 
+- [[REST APIs and Security Data Flows]]
 - [[Microsoft Sentinel]]
 - [[Microsoft Defender for Cloud]]
 - [[Security Operations]]

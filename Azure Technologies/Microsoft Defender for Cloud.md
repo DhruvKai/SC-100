@@ -197,6 +197,9 @@ AZ-500 covered enabling plans, reading Secure Score, remediating recommendations
 
 ## Related Services
 
+- [[Defender for APIs]] — the plan for APIs in API Management (not the Defender for Cloud REST API)
+- [[Defender for Cloud REST API]] — managing Defender for Cloud from code
+- [[REST APIs and Security Data Flows]]
 - [[Security Posture Assessments]]
 - [[Cloud Workload Protection (CWPP)]]
 - [[CSPM and CWPP]]

@@ -233,6 +233,7 @@ Simple, infrequent telemetry, no cloud-to-device push needed?
 
 ## Related Services
 
+- [[Azure Sphere]] — seven properties of highly secured devices; retiring 2031
 - [[Securing Server and Client Endpoints]]
 - [[OT and ICS Security]]
 - [[Trusted Platform Module (TPM)]]

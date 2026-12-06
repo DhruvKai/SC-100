@@ -73,6 +73,8 @@ Device runtime that moves workloads (containerized **modules**) to the edge and 
 
 ## Related Services
 
+- [[Azure Sphere]] — secure MCU platform vs. edge runtime
+- [[Azure Stack]] — Azure Stack Edge is a server appliance; IoT Edge is a device runtime
 - [[IoT Device Authentication and Transport Security]] · [[OT and ICS Security]] · [[Trusted Platform Module (TPM)]]
 - [[Securing Server and Client Endpoints]] · [[Zero Trust]]
 

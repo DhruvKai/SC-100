@@ -10,6 +10,13 @@ aliases:
 ---
 # Defender for Cloud REST API
 
+> [!IMPORTANT]
+> - **This is the API you call to manage Defender for Cloud from code**: export data, enable plans, read Secure Score.
+> - **R-L-T-M → REST API**: **R**esource group scope, **L**ogic Apps target, another **T**enant, **M**ultiple export configs. The portal and Azure Policy can't do these.
+> - **Not the same as [[Defender for APIs]]**, which is a plan that protects APIs you publish in API Management.
+
+Big picture of every API in SC-100: [[REST APIs and Security Data Flows]] · quick revision: [[REST API Cheat Sheet]].
+
 ## Purpose
 
 What the `Microsoft.Security` REST API (the programmatic surface under [[Microsoft Defender for Cloud]]) is actually for — which operation groups exist, and the architecture use cases each one enables beyond what the portal gives you.
@@ -166,6 +173,7 @@ flowchart TD
 | Defender for Cloud REST API vs. Sentinel's Defender for Cloud connector | The connector is a purpose-built, low-effort ingestion path *into Sentinel specifically*. The raw REST API is general-purpose — needed when the destination isn't Sentinel, or when writing (assigning plans/standards) rather than just reading alerts. |
 | `Pricings` API vs. portal plan toggle | Same underlying action (enable a Defender plan), but the API is idempotent and scriptable across many subscriptions — the portal toggle doesn't scale past a handful of subscriptions managed by hand. |
 | `Standard Assignments`/`Regulatory Compliance *` API vs. Manage compliance policies (portal) | Same underlying Azure Policy initiative assignment described in [[Assigning Regulatory Compliance Standards]] — the API version is how that workflow gets embedded in a landing zone pipeline instead of performed manually per subscription. |
+| Defender for Cloud REST API vs. [[Defender for APIs]] | This API **manages Defender for Cloud** (export, plans, scores). Defender for APIs is a **Defender for Cloud plan** that detects attacks on APIs you publish in [[API Management and Security\|API Management]]. |
 | Defender for Cloud REST API vs. Microsoft Graph Security API | Defender for Cloud's API is scoped to Azure/multicloud *resource* posture, alerts, and compliance. Microsoft Graph's security surface (and Defender XDR's own APIs) covers identity/endpoint/email alerts and incidents — a different product family, relevant to [[Microsoft Defender XDR]] instead. |
 
 ---
@@ -201,6 +209,7 @@ AZ-500 doesn't test the Defender for Cloud REST API directly — API-driven auto
 
 - **Defender for Cloud REST API vs. Sentinel connector** — general-purpose read/write API vs. purpose-built Sentinel ingestion path.
 - **Defender for Cloud REST API vs. Microsoft Graph Security API** — Azure/multicloud resource posture vs. identity/endpoint/email security data.
+- **Defender for Cloud REST API vs. [[Defender for APIs]]**: the management API of Defender for Cloud vs. a protection plan for APIs published in API Management. Similar names, unrelated answers. "Export / resource group / Logic Apps / tenant" → this API. "OWASP API Top 10 / API attacks" → Defender for APIs.
 - **`Pricings` API vs. `Standard Assignments` API** — enabling a Defender *plan* (what protects the resource) vs. assigning a *regulatory standard* (what you're measured against) — easy to conflate, different operations.
 
 ---
@@ -234,6 +243,9 @@ AZ-500 doesn't test the Defender for Cloud REST API directly — API-driven auto
 - [[Playbooks and Automation Rules]] — `Automations` resource, Logic Apps integration.
 - [[Defender for Cloud Workflow Automation]] — the portal feature the `Automations` resource backs (alert/recommendation/compliance → Logic App).
 - [[Azure Event Hubs]] — continuous export streaming target for third-party SIEMs.
+- [[Defender for APIs]] — the similarly named plan that protects your APIs; not this API.
+- [[REST APIs and Security Data Flows]] — every API in SC-100 and where it moves data.
+- [[Azure Resource Graph]] — query Secure Score and recommendations across subscriptions without calling this API per subscription.
 
 ---
 

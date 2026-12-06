@@ -85,7 +85,7 @@ Light overlap. You may have seen it as an identity option.
 | **Entra Domain Services vs. Entra ID** | Old protocols and domain join vs. modern sign-in. It isn't a bigger version of Entra ID. |
 | **Entra Domain Services vs. AD DS on VMs** | Less work, less control vs. full control, full responsibility. |
 | **Entra Domain Services vs. Entra Connect** | **Hosts** a domain vs. **copies** identities. |
-| **Entra Domain Services vs. application proxy** | Gives an app in Azure a domain vs. publishes an on-premises web app ([[Global Secure Access]]). |
+| **Entra Domain Services vs. application proxy** | Gives an app in Azure a domain vs. publishes an on-premises web app ([[Microsoft Entra Application Proxy]], [[Global Secure Access]]). |
 
 ---
 

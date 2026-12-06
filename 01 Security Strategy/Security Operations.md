@@ -199,6 +199,7 @@ AZ-500 covers enabling Sentinel on a single workspace/subscription, creating ind
 
 ## Related Services
 
+- [[REST APIs and Security Data Flows]] — which API or connector moves data into and out of the SOC
 - [[Microsoft Sentinel]]
 - [[Microsoft Defender XDR]]
 - [[Microsoft Defender]]

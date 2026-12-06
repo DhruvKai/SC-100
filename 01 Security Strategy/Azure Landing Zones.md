@@ -168,7 +168,7 @@ Why **Corp vs. Online vs. Local** specifically?
 
 - **Corp** = workloads that need to connect to the corporate network through the hub (an internal HR tool, for example). These get tighter network policies.
 - **Online** = workloads that may need direct internet access in or out, or that don't need a virtual network (the marketing website). These get policies suited to internet-facing resources, such as a Web Application Firewall requirement.
-- **Local** = workloads running on **Azure Local** clusters (Azure services on your own hardware), and the clusters themselves. They need different policies from cloud-only workloads.
+- **Local** = workloads running on **[[Azure Stack|Azure Local]]** clusters (Azure services on your own hardware), and the clusters themselves. They need different policies from cloud-only workloads.
 
 > **Local doesn't mean data residency.** For residency or sovereignty rules, Microsoft recommends a management group structure based on location, with policies that restrict regions.
 
@@ -398,6 +398,7 @@ AZ-500 covers the individual controls that live inside these subscriptions — A
 
 ## Related Services
 
+- [[Azure Stack]]
 - [[Cloud Adoption Framework (CAF)]]
 - [[Cloud Adoption Security Review (CASR)]]
 - [[Azure Firewall]]

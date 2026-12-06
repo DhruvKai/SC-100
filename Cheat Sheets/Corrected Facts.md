@@ -75,6 +75,7 @@ Each fix was checked against Microsoft Learn. The linked note has the detail and
 
 | Note | It said | Correct |
 | --- | --- | --- |
+| [[SaaS Application Discovery and Control]] | Apps with a built-in connector get deep, connector-based **session** control | An **app connector** uses the app's API **out of band**: activity, files at rest, governance actions. Real-time session control is **Conditional Access App Control** (reverse proxy) for every app |
 | [[API Management and Security]] | Basic v2 has virtual network integration | Basic v2 has **no private networking**. Private backends start at **Standard v2**. Full isolation needs **Premium or Premium v2** |
 | [[Resource Guard]] | Contributor also works for the backup admin | **Backup MUA Operator** through [[PIM]]. Standing access is **Reader** only |
 | [[Recovery Services Vault]] | For region-to-region Site Recovery, the vault goes in the target region | **Any region except the source** |
@@ -108,6 +109,10 @@ The old answer was right at the time. Learn both, and use the new one for a new 
 | Sentinel Livestream | Removed. Use **KQL jobs, analytics rules or playbooks** | [[Sentinel Workbooks, Playbooks and Notebooks]] |
 | Azure NPM for AKS network policy | Retiring. Microsoft recommends **Azure CNI powered by Cilium** | [[Container and Kubernetes Security]] |
 | Azure Spring Apps | Ends 31 March 2028. Use **Azure Container Apps or AKS** | [[Azure App Service]] |
+| HTTP Data Collector API (shared key) for custom logs | Support ended **14 Sept 2026**. Use the **Logs Ingestion API** with a DCR | [[Azure Security Logging]], [[REST APIs and Security Data Flows]] |
+| Azure Sphere for new secure IoT devices | Retiring **31 July 2031**; MT3620 chip end of life **31 July 2026**. New designs: PSA / SESIP Level 3+ certified silicon | [[Azure Sphere]] |
+| Graph security API `/security/alerts` | Retired **15 Oct 2026**. Use **`alerts_v2`** and **`incidents`** | [[REST APIs and Security Data Flows]] |
+| Defender for Cloud Apps file policies | Retiring **6 Jan 2027**. Use **Purview DLP** and auto-labeling | [[SaaS Application Discovery and Control]] |
 
 ---
 

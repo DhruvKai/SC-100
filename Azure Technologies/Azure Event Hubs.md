@@ -157,6 +157,7 @@ AZ-500 covers diagnostic settings with an Event Hub destination, and streaming E
 - [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — Premium/Dedicated CMK and infrastructure encryption
 - [[Azure Security Logging]]: diagnostic settings destinations
 - [[Defender for Cloud REST API]]: continuous export
+- [[REST APIs and Security Data Flows]]: every path out to a third-party SIEM (Event Hubs, Streaming API, Management Activity API)
 - [[Defender for Cloud Workflow Automation]]
 - [[Microsoft Defender for Cloud]]
 - [[Microsoft Defender XDR]]

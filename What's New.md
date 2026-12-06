@@ -15,6 +15,43 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-12-06
+
+**Added**
+
+- [[REST APIs and Security Data Flows]] — Every REST API SC-100 uses to move security data: the six-way "Defender + API" name trap, a data-flow map, Defender for Cloud REST API (R-L-T-M), data in (Logs Ingestion API, CCF, Upload API), data out (Streaming API, Event Hubs, Management Activity API), Graph, Resource Graph, app connectors, protecting your own APIs, memory hooks.
+- [[REST API Cheat Sheet]] — One-page "if the question says… answer…" tables, continuous export portal vs. Policy vs. REST API grid, decision tree, five traps, ten self-test questions.
+- [[Defender for APIs]] — Defender for Cloud plan that detects OWASP API Top 10 attacks on APIs in API Management; onboarding, limits (REST only, no self-hosted gateway or workspaces), vs. Defender CSPM API posture, WAF and the Defender for Cloud REST API.
+- [[Microsoft Entra Application Proxy]] — Formerly Azure AD Application Proxy: publish on-prem web apps without a VPN; outbound connector, Entra pre-authentication vs. Passthrough, KCD/header SSO, vs. Private Access, VPN, App Gateway + WAF and AD FS WAP.
+- [[Azure Stack]] — The family explained: Azure Local (formerly Azure Stack HCI), Azure Stack Hub (own Azure, fully disconnected, AD FS) and Azure Stack Edge; security model (secure by default, PEP/JEA), vs. Azure Arc and Azure Policy allowed locations.
+- [[Attack Simulation Training]] — Defender for Office 365 Plan 2 phishing simulations step by step: techniques (incl. OAuth Consent Grant), payloads, training, automations, metrics (report rate); advanced delivery for third-party simulators and SecOps mailboxes; which test fits (pen test rules, DDoS partners, attack paths, tabletop).
+- [[Azure Sphere]] — Secure IoT MCU platform and the seven properties of highly secured devices; retiring 31 July 2031 (chip end of life July 2026); vs. Defender for IoT, IoT Edge, TPM.
+
+**Updated**
+
+- [[SaaS Application Discovery and Control]] — Corrected: app connectors use the app's API out of band (files at rest, governance); real-time session control is Conditional Access App Control. New section, fixed decision chart, file policies retiring 6 Jan 2027.
+- [[Defender for Cloud REST API]] — Summary box with the R-L-T-M hook; Defender for APIs name-trap comparison.
+- [[API Management and Security]] — APIM vs. Defender for APIs (enforce vs. detect).
+- [[Cloud Workload Protection (CWPP)]] — Defender for APIs scope vs. Defender CSPM API posture.
+- [[Azure Security Logging]] — HTTP Data Collector API support ended 14 Sept 2026; use the Logs Ingestion API.
+- [[Microsoft Sentinel]] — Logs Ingestion API vs. Codeless Connector Framework when no connector exists.
+- [[Architecture Decisions]] — New decision tree: which API or data path; app connector line in the Defender for Cloud Apps tree.
+- [[Corrected Facts]] — App connector correction; Data Collector API, legacy Graph alerts API and file policy retirements.
+- [[Study Plan]] — REST API Cheat Sheet drill in week 5.
+- [[Identity Protection]] — New Leaked Credentials Detection section: how it works, PHS (not PTA) as the prerequisite and PHS alongside PTA/AD FS, prerequisites table (licence, MFA/SSPR registration, password writeback, on-premises password change setting), set-up steps, vs. Entra Password Protection and Defender for Identity.
+- [[Entra Connect and Cloud Sync]] — Turn on PHS alongside PTA or AD FS for leaked credential detection.
+- [[Architecture Decisions]] — Leaked credentials for synced users, added to the Entra ID Protection vs. Defender for Identity tree.
+- [[Architecture Decisions]] — New trees: remote access to an on-prem app (App Proxy vs. Private Access vs. WAF), and hybrid (Arc vs. Azure Local vs. Azure Stack Hub vs. Stack Edge); two top-table rows.
+- [[Global Secure Access]], [[Evaluating Network Security and SSE Solutions]], [[Zero Trust]], [[SCEP Certificate Infrastructure]], [[Entra ID]], [[Microsoft Entra Domain Services]], [[Identity as the Security Perimeter]] — Application Proxy mentions now link to the new note.
+- [[Azure Arc]], [[Azure Landing Zones]], [[Azure IoT Edge]] — Azure Local / Azure Stack mentions now link to the new note.
+- [[Insider Risk Management]] — Step-by-step setup: prerequisites, role groups (Analysts vs. Investigators vs. Approvers), signals (HR connector, device onboarding, Defender for Endpoint, DLP), settings, templates with triggering events, alert → triage → case → action; "Trigger, Track, Triage, Treat" hook; more exam tips and comparisons.
+- [[Architecture Decisions]] — New Insider Risk Management set-up tree.
+- [[Purview Audit]], [[Microsoft Defender for Endpoint]] — Links to Insider Risk Management.
+- [[Architecture Decisions]] — New "Which kind of attack test?" tree.
+- [[Corrected Facts]] — Azure Sphere retirement.
+- [[Microsoft Defender for Office 365]], [[Securing Microsoft 365]], [[DDoS Protection]], [[Threat Modeling]] — Links to Attack Simulation Training.
+- [[IoT Device Authentication and Transport Security]], [[OT and ICS Security]], [[Azure IoT Edge]], [[Trusted Platform Module (TPM)]] — Links to Azure Sphere.
+
 ## 2026-12-05
 
 **Added**

@@ -6,6 +6,8 @@ domain:
   - ops-identity-compliance
 aliases:
   - Entra ID Protection
+  - Leaked credentials
+  - Leaked credentials detection
 ---
 # Identity Protection
 
@@ -66,6 +68,67 @@ flowchart TD
 
 ---
 
+## Leaked Credentials Detection
+
+> [!TIP]
+> - **Leaked credentials needs password hash sync (PHS), not pass-through authentication (PTA).** Microsoft can only match a leaked password against yours if Entra ID holds a hash of it. PTA and federation check the password on-premises, so Entra ID has nothing to compare.
+> - **Using PTA or AD FS? Keep it, and turn on PHS alongside it.** Users still sign in through PTA or federation. The hashes are there for leaked-credential checks, and as a backup sign-in method.
+> - **No hash, no match.**
+> - **Find it = PHS. Fix it automatically = P2 user risk policy. Stop weak passwords being set at all = Entra Password Protection.**
+
+### How it works
+
+1. Microsoft collects leaked **username and password pairs** from the dark web, paste sites, security researchers, law enforcement and its own security teams.
+2. It compares them with the **password hashes in Entra ID**. Cloud-only users are always covered. Synced users are covered **only if PHS is on**.
+3. A match raises a **Leaked credentials** detection, which is **user risk**. It's an **offline** detection: it shows up after the fact, not during a sign-in.
+4. A **user risk policy** (Conditional Access) makes the user do a secure password change at the next sign-in. Otherwise an admin resets the password or confirms the user as compromised.
+
+- **Not retroactive**: only pairs Microsoft finds **after** PHS is turned on are checked. Older leaks aren't matched.
+- Plaintext passwords aren't stored, and the found credential data is deleted shortly after processing.
+
+### Which sign-in method gives leaked-credential detection?
+
+| Identity / sign-in method | Detected? | What to do |
+| --- | --- | --- |
+| Cloud-only user | ✅ | Nothing extra |
+| Hybrid user, **PHS** | ✅ | Nothing extra |
+| Hybrid user, **PTA only** | ❌ | **Also enable PHS** (sign-in stays on PTA) |
+| Hybrid user, **federation (AD FS) only** | ❌ | **Also enable PHS** (sign-in stays federated) |
+
+### Prerequisites
+
+| Need | Prerequisite |
+| --- | --- |
+| **Detection** for synced users | **PHS** enabled in [[Entra Connect and Cloud Sync\|Entra Connect Sync or Cloud Sync]] (both support it) |
+| **Detection** for cloud-only users | Nothing: Entra ID already holds the hash |
+| **See** the detection | The detection itself is **non-premium** (Free or P1), but the reports show limited detail. **P2** shows full detail and history |
+| **Fix it automatically** | **Entra ID P2** + a **user risk** Conditional Access policy (require password change) |
+| **User can self-remediate** | Users **registered for MFA and SSPR** beforehand: a secure password change asks for MFA first |
+| **Hybrid user resets in the cloud** | **SSPR password writeback** (P1), so the new password reaches AD DS. With PHS on, the cloud reset clears the risk for the on-premises password too |
+| **User changes the password on-premises** (Ctrl+Alt+Del) | Identity Protection setting **"Allow on-premises password change to reset user risk"**, which needs **PHS** |
+
+### How to set it up
+
+1. **Turn on PHS.** Entra Connect Sync: **Optional features → Password hash synchronization**. If sign-in uses PTA or federation, keep that sign-in method and only tick PHS. Cloud Sync: enable password hash sync in the configuration.
+2. **Nothing to enable in Identity Protection.** The detection runs on its own once the hashes are in Entra ID.
+3. **Get users registered** for MFA and SSPR (combined registration). For hybrid users, enable **password writeback**.
+4. **(P2) Create a Conditional Access policy**: all users (exclude break-glass accounts) → condition **user risk = High** → grant **require MFA + require password change** → sign-in frequency **every time**.
+5. **Optional, for on-premises AD**: [[Microsoft Defender for Identity]] has a **password protection** page that shows leaked credentials, exposed passwords and weak password policies across AD DS, Entra ID and Okta. It needs a Defender for Identity licence **and** an Entra ID Protection licence.
+
+### Don't confuse it with
+
+| Feature | What it does | When it acts | Needs |
+| --- | --- | --- | --- |
+| **Leaked credentials** (this detection) | Finds a password that **has already leaked** online | **After** the leak (offline user risk) | **PHS** for synced users; **P2** to remediate automatically |
+| **Entra Password Protection** | Blocks **weak or banned** passwords (global list + custom list of up to 1,000 terms) | **When the password is set or changed** | P1 for synced users; **DC agent + proxy** on-premises. See [[Securing Active Directory Domain Services (AD DS)]] |
+| **[[Microsoft Defender for Identity]]** | Detects **attacks** on AD DS (pass-the-hash, Kerberoasting, DCSync) | During the attack | Sensors on domain controllers |
+
+> [!TIP]
+> - **Password Protection = the bouncer**: it stops a weak password getting in.
+> - **Leaked credentials = the "wanted" poster**: it spots a password that's already out in the world.
+
+---
+
 ## When to Use
 
 - Designing risk-based Conditional Access — requiring MFA or blocking access based on sign-in risk, requiring password reset based on user risk.
@@ -98,6 +161,7 @@ flowchart TD
 | --- | --- |
 | User risk vs. sign-in risk | User risk asks "has this identity likely been compromised" (persists across sessions until remediated). Sign-in risk asks "does this specific attempt look illegitimate" (evaluated per sign-in). A leaked-password detection is user risk; an impossible-travel detection is sign-in risk. |
 | Identity Protection vs. Conditional Access | Full breakdown already in [[Conditional Access]] — Identity Protection detects and scores risk; Conditional Access is the policy engine that consumes the score to grant, challenge, or block. Not repeated here. |
+| Leaked credentials vs. Entra Password Protection | Leaked credentials **finds** a password already exposed online and raises user risk; needs **PHS** for synced users. Password Protection **blocks** weak or banned passwords when they're set; needs the DC agent and proxy on-premises. |
 | Real-time vs. offline risk detection | Real-time detections (anonymous IP, unfamiliar sign-in properties, atypical travel) can be acted on within the sign-in flow. Offline detections (leaked credentials, impossible travel) are computed afterwards and can't prevent the original sign-in, only later ones. |
 | **Atypical travel vs. impossible travel** | Atypical: Entra's own detection, **real-time**, P2. Impossible: from **[[Microsoft Defender\|Defender for Cloud Apps]]**, **offline**, needs that license as well (or Microsoft 365 E5). |
 | **Entra ID Protection vs. [[Microsoft Defender for Identity]]** | **Cloud** sign-in and user risk, scored by Entra ID and used by Conditional Access, vs. attacks on **on-premises AD DS**, seen by sensors on domain controllers and sent to the SOC. Hybrid organizations need both. Full side-by-side in [[Microsoft Defender for Identity]]. |
@@ -124,6 +188,9 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 - "A single sign-in from an unfamiliar location or anonymous IP" → sign-in risk policy (challenge with MFA or block that attempt).
 - "A user's credentials were found in a public breach dump" → user risk policy, remediated via self-service password reset.
 - A scenario needing Identity Protection/risk-based Conditional Access but only licensing Entra ID P1 is under-licensed — P2 is required.
+- "Hybrid users sign in with **pass-through authentication**. Detect leaked credentials" → **also enable password hash sync**. Sign-in stays on PTA. The same applies to AD FS federation.
+- "Leaked credentials detection is enabled but old breaches aren't flagged" → expected. Only leaks found **after** PHS was enabled are matched.
+- "Stop users choosing weak or company-name passwords" → **Entra Password Protection**, not leaked credentials detection.
 - Identity Protection alone ("we detect risk") without a paired Conditional Access policy is an incomplete architecture — the exam expects the enforcement half named too.
 
 ---
@@ -133,6 +200,8 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 - **User risk vs. sign-in risk** — identity-level/persistent vs. attempt-level/per-session; full breakdown above.
 - **Identity Protection vs. Conditional Access** — detection/scoring vs. policy enforcement; see [[Conditional Access]] for the full comparison.
 - **Real-time vs. offline detections** — some block the current attempt, others only inform future ones.
+- **Leaked credentials vs. Entra Password Protection**: finds a password that has already leaked (needs PHS) vs. blocks a weak password when it's set (DC agent + proxy on-premises). Table in the Leaked Credentials Detection section.
+- **PHS vs. PTA for leaked credentials**: only PHS puts a hash in Entra ID to compare. With PTA or federation, add PHS alongside.
 - **Entra ID Protection vs. Defender for Identity** — cloud logins vs. on-premises domain controllers. Kerberos, NTLM or "lateral movement" in the question → Defender for Identity.
 
 ---
@@ -143,6 +212,9 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 - User risk vs. sign-in risk
 - Risk levels: Low, Medium, High
 - Leaked credentials, atypical travel, anonymous IP, malware-linked IP, password spray
+- Password hash synchronization (PHS) required for leaked credentials; PTA / federation + PHS alongside
+- "Allow on-premises password change to reset user risk", password writeback, secure password change
+- Entra Password Protection (banned password list) vs. leaked credentials detection
 - Risk-based Conditional Access policy
 - Self-service password reset (SSPR)
 - Entra ID P1 vs. P2 licensing
@@ -156,6 +228,8 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 ## Related Services
 
 - [[Conditional Access]]
+- [[Entra Connect and Cloud Sync]] — where PHS is turned on (needed for leaked credentials)
+- [[Securing Active Directory Domain Services (AD DS)]] — Entra Password Protection on domain controllers
 - [[Entra ID]]
 - [[Zero Trust]]
 - [[PIM]]
@@ -174,3 +248,8 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 - [Risk detections reference](https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks) — Microsoft Learn
 - [[Exam Objectives]]
 - [Risk detection types and levels](https://learn.microsoft.com/en-us/entra/id-protection/concept-risk-detection-types) — Microsoft Learn
+- [Microsoft Entra ID Protection FAQ](https://learn.microsoft.com/en-us/entra/id-protection/id-protection-faq) — Microsoft Learn (leaked credentials, PHS, not retroactive)
+- [Authentication for Microsoft Entra hybrid identity solutions](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/choose-ad-authn) — Microsoft Learn (PHS needed for the leaked credentials report whatever the sign-in method)
+- [What is password hash synchronization?](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-phs) — Microsoft Learn
+- [Password protection in Microsoft Defender](https://learn.microsoft.com/en-us/defender-for-identity/password-protection) — Microsoft Learn
+- [Microsoft Entra Password Protection](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises) — Microsoft Learn

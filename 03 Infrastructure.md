@@ -21,7 +21,7 @@ Posture management, workload protection, endpoints, network and IaaS/PaaS securi
 | [[CSPM and CWPP]] | CNAPP: posture + workload + data + permissions, attack paths |
 | [[External Attack Surface Management (EASM)]] | Discovering unknown internet-facing assets |
 | [[Microsoft Security Exposure Management]] | Attack paths, choke points, critical assets, initiatives |
-| [[Defender for Cloud REST API]] | Programmatic posture/compliance automation |
+| [[Defender for Cloud REST API]] | Programmatic posture/compliance automation; R-L-T-M continuous export |
 | [[Defender for Cloud Workflow Automation]] | Alert/recommendation/compliance → Logic App; vs. Functions, Event Hubs, webhooks |
 
 ## Endpoints

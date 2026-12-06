@@ -148,6 +148,7 @@ Azure API Management ships as two parallel tier families — **classic** (Consum
 | --- | --- |
 | API Management vs. [[Azure Web Application Firewall\|Azure WAF]] | APIM governs API-specific concerns — authN/authZ, throttling, quotas, versioning, request/response transformation — at the API contract layer. WAF protects against HTTP-layer exploits (SQL injection, XSS, OWASP Top 10) at the payload layer. Complementary and commonly layered: WAF (via Front Door/App Gateway) in front of APIM, not instead of it. |
 | Subscription key vs. OAuth2/JWT validation | A subscription key identifies *which registered consumer* is calling, for quota tracking and analytics — it is not proof of identity and is trivially shared/leaked. OAuth2/JWT validation (`validate-jwt` policy against Entra ID) is actual authentication/authorization. A scenario needing real access control needs the latter; the former alone is a common exam trap. |
+| APIM vs. [[Defender for APIs]] | APIM **enforces** policy inline (token checks, rate limits, quotas). Defender for APIs **watches** APIM traffic and raises alerts on OWASP API Top 10 attacks, exfiltration and anomalies. It doesn't block. Layer them: WAF → APIM → backend, with Defender for APIs watching. |
 | APIM vs. [[Front Door and Application Gateway]] | Front Door/App Gateway are global/regional L7 reverse proxies and load balancers, with WAF attached — they route and protect traffic generically. APIM is an API lifecycle and policy gateway — versioning, products, developer portal, per-operation policy. Often layered together: Front Door/App Gateway (edge, WAF) → APIM (API policy) → backend. |
 | APIM [[Managed Identities\|managed identity]] vs. stored backend credential | APIM can call backend services (or Azure resources like Key Vault) using its own system- or user-assigned managed identity — no stored secret in the policy config. A backend requiring a static API key/connection string from APIM reintroduces exactly the standing-credential risk [[Identity and Access Management (IAM)]] argues against. |
 
@@ -175,6 +176,7 @@ AZ-500 does not cover Azure API Management as a named service or architecture de
 - "Publish an internal API with no public exposure" → APIM **Internal mode** (Premium) or an **inbound private endpoint** with public access disabled, not External mode locked down afterwards.
 - "One API gateway in several regions" or "run the gateway on-premises" → **classic Premium**, not a v2 tier.
 - A scenario relying on a subscription key alone for access control is under-secured — the correct answer adds OAuth2/JWT validation.
+- "Detect OWASP API Top 10 attacks against APIs in APIM" → [[Defender for APIs]]. APIM **enforces** rules; Defender for APIs **detects** abuse that gets past them. "Unauthenticated or exposed APIs" → Defender CSPM API security posture.
 - "APIM needs to call a backend or Key Vault without a stored secret" → APIM's managed identity.
 
 ---
@@ -205,6 +207,8 @@ AZ-500 does not cover Azure API Management as a named service or architecture de
 
 ## Related Services
 
+- [[Defender for APIs]] — runtime threat detection for APIs published in APIM
+- [[REST APIs and Security Data Flows]] — the layered design for protecting your own APIs
 - [[Azure Web Application Firewall]]
 - [[Front Door and Application Gateway]]
 - [[Identity and Access Management (IAM)]]

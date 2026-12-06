@@ -144,6 +144,7 @@ AZ-500 covers configuring individual Defender for Office 365 policies (Safe Link
 
 ## Related Services
 
+- [[Attack Simulation Training]]
 - [[SaaS Application Discovery and Control]]
 - [[Security Scoring Dashboards]]
 - [[Intune]]

@@ -20,6 +20,9 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need to know where sensitive data is and who can reach it? | [[Data Security Posture Management (DSPM)]] |
 | Need to design the SOC itself (workspace topology, detection coverage)? | [[Security Operations]] |
 | Need to source/operationalize threat intelligence (IOCs, actors, TTPs)? | [[Threat Intelligence]] |
+| Need to move security data in or out with an API, or protect APIs you publish? | [[REST APIs and Security Data Flows]] · [[REST API Cheat Sheet]] |
+| Need remote access to an on-prem **web** app without a VPN? | [[Microsoft Entra Application Proxy]] (non-web → [[Global Secure Access]]) |
+| Need Azure services **on your own premises** (sovereign, disconnected, edge)? | [[Azure Stack]] (Azure Local / Hub / Edge) · manage existing servers → [[Azure Arc]] |
 | Need to model an attacker's lifecycle (comms narrative vs. SOC coverage mapping) or map a real incident to one? | [[Attack Chain Models]] |
 | Need which framework applies at all (Zero Trust/CAF/WAF/MCSB/MCRA/SAF/SFI/CASR)? | [[Frameworks Cheat Sheet]] |
 | Need the WAF Security pillar's 12-point checklist or its antipatterns/tradeoffs? | [[Azure Well-Architected Framework (WAF)]] |
@@ -380,6 +383,37 @@ Continuous export…
 
 → [[Assigning Regulatory Compliance Standards]], [[Defender for Cloud REST API]]
 
+### Which API or data path?
+
+```
+Defender for Cloud export / config
+  R-L-T-M (RG scope, Logic Apps, other Tenant, Multiple configs) → Defender for Cloud REST API
+  Many subscriptions                                            → Azure Policy
+  One subscription                                              → Portal
+
+Data INTO Sentinel
+  Microsoft source                     → Built-in connector
+  My app pushes                        → Logs Ingestion API + DCR (not the Data Collector API)
+  Vendor REST API, no connector        → Codeless Connector Framework
+  TI: TAXII server / TIP pushes        → TAXII connector / Upload API
+
+Data OUT to a third-party SIEM
+  Azure, Entra, Defender for Cloud     → Event Hubs (diagnostic settings / continuous export)
+  Defender XDR events                  → Streaming API → Event Hubs
+  Microsoft 365 audit                  → Office 365 Management Activity API
+
+Identity / Microsoft 365 as code       → Microsoft Graph
+Query posture across subscriptions     → Azure Resource Graph
+
+Protect APIs you publish
+  Block payload attacks                → WAF
+  Who may call, how often              → API Management
+  Unauthenticated / exposed APIs       → Defender CSPM API posture
+  OWASP API Top 10 attacks             → Defender for APIs
+```
+
+→ [[REST APIs and Security Data Flows]], [[REST API Cheat Sheet]], [[Defender for APIs]]
+
 ### Identity: OAuth roles, MCSB IM controls, admin MFA
 
 ```
@@ -451,6 +485,7 @@ Uploaded firewall/proxy logs → app risk report (shadow IT) → Cloud Discovery
 Block download/copy in-session on unmanaged devices        → Conditional Access App Control
 Impossible travel / infrequent country / mass download     → Anomaly detection policy
 Risky OAuth app permissions                                → App Governance
+Files at rest / activities in Box, Salesforce (via its API) → App connector (out of band, not real time)
 "Data encryption policy"                                   → Customer Key, NOT Defender for Cloud Apps
 ```
 
@@ -601,7 +636,7 @@ Block personal / foreign-tenant M365 accounts      → Universal Tenant Restrict
 East-west Azure traffic / VM egress                → Azure Firewall / NSG, not GSA
 ```
 
-→ [[Global Secure Access]]
+→ [[Global Secure Access]], [[Microsoft Entra Application Proxy]]
 
 ### P2S VPN protocol by OS
 
@@ -731,6 +766,13 @@ Risky CLOUD sign-in or leaked password (Entra ID)
   → Entra ID Protection (risk score, needs P2)
        Act on the risk: MFA, password change, block → Conditional Access
 Hybrid: both, joined in Defender XDR
+
+Leaked credentials for SYNCED users?
+  Sign-in uses PHS                 → already detected
+  Sign-in uses PTA or AD FS        → ALSO enable PHS (sign-in method stays the same)
+  Auto-fix                         → P2 user risk CA policy: require password change
+  Hybrid reset reaches AD          → SSPR password writeback
+Block weak / banned passwords      → Entra Password Protection (DC agent + proxy), not leaked credentials
 ```
 
 → [[Microsoft Defender for Identity]], [[Identity Protection]]
@@ -783,3 +825,62 @@ Restore in the paired region                                 → GRS vault + Cro
 ```
 
 → [[Recovery Services Vault]], [[Azure Site Recovery]], [[Resource Guard]]
+
+### Remote access to an on-premises app
+
+```
+Internal WEB app, browser, no client, no VPN          → Entra Application Proxy (Entra pre-auth + CA)
+  old Windows-auth app needs SSO                      → App Proxy + Kerberos constrained delegation
+  block downloads on unmanaged devices                → App Proxy + Conditional Access App Control
+SMB / RDP / SSH / any TCP-UDP                         → Entra Private Access (GSA client)
+Public, anonymous web app                             → Front Door / App Gateway + WAF (not App Proxy)
+Whole network for IT admins                           → Private Access or VPN Gateway
+```
+
+→ [[Microsoft Entra Application Proxy]], [[Global Secure Access]], [[Front Door and Application Gateway]]
+
+### Hybrid: Arc or the Azure Stack family?
+
+```
+Govern / protect EXISTING servers, any hardware, any cloud   → Azure Arc (+ Defender for Servers)
+Data residency, an Azure region is fine                      → Public Azure + Policy allowed locations
+Run VMs / AKS on my own validated servers, run from Azure    → Azure Local (formerly Azure Stack HCI)
+Own Azure instance on-site, FULLY disconnected / air-gapped  → Azure Stack Hub (identity: AD FS)
+Edge AI inference / pre-process data before upload          → Azure Stack Edge
+Small device or sensor runtime                               → Azure IoT Edge
+```
+
+→ [[Azure Stack]], [[Azure Arc]], [[Azure Landing Zones]]
+
+### Insider Risk Management: what to set up
+
+```
+Departing employees taking data          → Data theft by departing users + HR connector (trigger = resignation date)
+Leaks of sensitive files                 → Data leaks template + high-severity DLP policy (trigger = DLP alert)
+USB copy / print / personal cloud upload → Onboard devices to Purview (device indicators)
+Users disabling security tools           → Security policy violations + Defender for Endpoint
+Executives / admins watched more closely → Priority user groups
+Reviewer must not see file content       → Analysts role group (Investigators see content)
+Hide names during review                 → Pseudonymization (on by default)
+Tighten DLP / CA for risky users         → Adaptive Protection
+Hand case to legal                       → Escalate to eDiscovery (Premium)
+```
+
+→ [[Insider Risk Management]], [[Purview Data Loss Prevention]], [[eDiscovery]]
+
+### Which kind of attack test?
+
+```
+Do users fall for phishing / consent prompts?      → Attack simulation training (Defender for Office 365 Plan 2)
+Third-party phishing tool's mail is quarantined    → Advanced delivery policy (third-party phishing simulations)
+Analysts need malicious mail unfiltered            → Advanced delivery policy (SecOps mailbox)
+Test Azure DDoS Protection                         → Approved simulation partners only, own protected public IPs
+Pen test Azure resources                           → Allowed, no pre-approval; follow Rules of Engagement; no DoS
+How could an attacker reach crown jewels?          → Attack path analysis / Security Exposure Management
+Unknown internet-facing assets                     → Defender EASM
+Design flaws before building                       → Threat modeling
+Rehearse the incident response plan                → Tabletop exercise
+Resilience to outages                              → Azure Chaos Studio
+```
+
+→ [[Attack Simulation Training]], [[DDoS Protection]], [[Microsoft Security Exposure Management]], [[Threat Modeling]]

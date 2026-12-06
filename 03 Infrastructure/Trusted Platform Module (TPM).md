@@ -149,6 +149,7 @@ AZ-500 covers BitLocker and Windows Hello for Business at a configuration level 
 
 ## Related Services
 
+- [[Azure Sphere]] — Pluton hardware root of trust in an IoT chip
 - [[Securing Server and Client Endpoints]]
 - [[Zero Trust]]
 - [[Conditional Access]]

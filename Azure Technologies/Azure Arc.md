@@ -22,7 +22,7 @@ Projects non-Azure resources (on-prem servers, multicloud VMs, Kubernetes cluste
 - **Arc-enabled Kubernetes** — onboards any CNCF-conformant cluster (on-prem, other cloud, edge) for centralized **GitOps configuration**, Azure Policy, and Defender for Containers — without moving the cluster's control plane into Azure.
 - **Arc-enabled SQL Server** — extends [[Azure SQL Security|Defender for SQL]], automated patching/backup, and best-practice assessment to SQL Server running anywhere, not just Azure SQL/managed instances.
 - **Arc-enabled data services** — SQL Managed Instance and PostgreSQL Hyperscale run *on* Arc-enabled infrastructure (on-prem/Azure Local), giving cloud-consistent PaaS data services in a customer's own datacenter.
-- **Azure Local (formerly Azure Stack HCI)** — Arc is the control plane for Azure Local clusters; VMs on it are managed the same way as Arc-enabled servers.
+- **[[Azure Stack|Azure Local]] (formerly Azure Stack HCI)** — Arc is the control plane for Azure Local clusters; VMs on it are managed the same way as Arc-enabled servers.
 - **Arc-enabled VMware vSphere/SCVMM** — projects VM inventory from those platforms into Azure for unified VM lifecycle operations (start/stop/resize) alongside native Azure VMs.
 
 ## Security Architecture
@@ -107,6 +107,7 @@ Pattern: Arc answers are **govern / secure / monitor / deploy-config in place**,
 
 ## Related
 
+- [[Azure Stack]] — Azure Local, Azure Stack Hub, Azure Stack Edge: Azure on your own premises
 - [[Security Posture Assessments]]
 - [[Cloud Workload Protection (CWPP)]]
 - [[Securing IaaS and PaaS Services]]

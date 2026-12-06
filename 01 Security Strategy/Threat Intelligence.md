@@ -184,6 +184,7 @@ AZ-500 doesn't cover structured threat intelligence at all — no STIX/TAXII, no
 
 ## Related Services
 
+- [[REST APIs and Security Data Flows]] — Upload API and TAXII next to the other ingestion APIs
 - [[Microsoft Sentinel]]
 - [[Microsoft Defender]]
 - [[Microsoft Defender XDR]]

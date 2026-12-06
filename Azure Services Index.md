@@ -58,11 +58,17 @@ type: index
 
 [[Global Secure Access]]
 
+[[Microsoft Entra Application Proxy]]
+
 # Threat Protection
 
 [[Microsoft Defender for Endpoint]]
 
+[[Defender for APIs]]
+
 [[Microsoft Defender for Office 365]]
+
+[[Attack Simulation Training]]
 
 [[Microsoft Security Exposure Management]]
 
@@ -118,6 +124,10 @@ type: index
 
 [[Azure Arc]]
 
+[[Azure Stack]]
+
 [[IoT Device Authentication and Transport Security|Azure IoT Hub]]
 
 [[Azure IoT Edge]]
+
+[[Azure Sphere]]

@@ -48,7 +48,20 @@ Finding unsanctioned SaaS usage (Shadow IT) and applying real-time, in-session c
 ## Conditional Access App Control
 
 - A **reverse-proxy** mechanism: Conditional Access routes a sanctioned app's session through Defender for Cloud Apps, enabling real-time session policies without modifying the app itself.
-- Two integration depths: apps with a **built-in connector** (deep, API-based visibility and control — e.g., full app-specific actions) vs. **any app** via reverse-proxy URL rewriting (broader coverage, shallower control) for apps with no native connector.
+- App Control is the **real-time** part: access and session policies act while the user works. It needs a Conditional Access policy with **Session → Use Conditional Access App Control**.
+- It is **not** the same as an **app connector**. See the next section.
+
+## App Connectors (API) vs. App Control (Proxy)
+
+- An **app connector** uses the **SaaS provider's API**. Defender for Cloud Apps reads activity logs and **files at rest**, runs **governance actions** (suspend user, quarantine file), and feeds SaaS posture (SSPM) and OAuth app governance. It works **out of band**, so it can't stop an action as it happens.
+- **Conditional Access App Control** puts the session through a **reverse proxy**. It can block a download or a copy **in real time**, but it can't see data already stored in the app.
+- Use **both** for a sanctioned app: the connector for visibility and governance, App Control for live session control.
+- Defender for Cloud Apps **file policies** (API scans of files at rest) are being retired on **6 Jan 2027**. Microsoft points to [[Purview Data Loss Prevention]] and auto-labeling instead.
+- Where every other security API fits: [[REST APIs and Security Data Flows]].
+
+> [!TIP]
+> - **App connector = CCTV recording**: you review it later and act on it.
+> - **App Control = a guard at the door**: it stops the action as it happens.
 
 ## Access and Session Policies
 
@@ -94,7 +107,7 @@ Finding unsanctioned SaaS usage (Shadow IT) and applying real-time, in-session c
 ## When NOT to Use
 
 - Treating Cloud Discovery as complete OAuth risk coverage — it sees network traffic, not consent grants; a fully sanctioned, network-approved app can still carry a risky OAuth permission scope that only App Governance would catch.
-- Assuming every sanctioned app automatically gets deep, connector-based session control — apps without a built-in connector only get the shallower reverse-proxy "any app" mode.
+- Expecting an **app connector** to block actions in real time. Connectors read through the app's API after the fact. Real-time control needs **Conditional Access App Control**.
 - Leaving default self-service user consent open org-wide "for convenience" — the standard recommendation is restricting consent for unverified publishers/high-risk scopes and routing to admin review.
 - Using session policies as a substitute for access policies — session policies act only once a session has already started; a scenario needing to prevent the session entirely still needs an access policy.
 
@@ -132,11 +145,9 @@ flowchart TD
     Q1["No visibility into SaaS apps in use?"] -->|Yes| A1["Cloud Discovery<br/>(traffic logs / Defender for Endpoint)"]
     Q1 -->|No| Q2["Assessing risk of OAuth permissions<br/>already granted to M365 data?"]
     Q2 -->|Yes| A2["OAuth App Governance"]
-    Q2 -->|No| Q3["Need real-time control within<br/>an already-sanctioned app's session?"]
-    Q3 -->|Yes| Q4["App has a built-in connector?"]
-    Q4 -->|Yes| A3["Deep, connector-based session control"]
-    Q4 -->|No| A4["Conditional Access App Control:<br/>reverse-proxy 'any app' mode"]
-    Q3 -->|No| Q5["Need to block the session<br/>before it starts?"]
+    Q2 -->|No| Q3["Need visibility into files and activity<br/>already in a sanctioned app?"]
+    Q3 -->|Yes| A3["App connector (API):<br/>files at rest, governance actions, SSPM"]
+    Q3 -->|No, need real-time control| Q5["Conditional Access App Control<br/>(reverse proxy): block the session<br/>before it starts?"]
     Q5 -->|Yes| A5["Access policy"]
     Q5 -->|No| A6["Session policy (in-session actions)"]
 ```
@@ -149,7 +160,7 @@ flowchart TD
 | --- | --- |
 | Cloud Discovery vs. OAuth App Governance | Cloud Discovery finds *unknown* SaaS usage from network traffic signal. OAuth App Governance assesses risk from *already-consented* third-party app permissions to Microsoft 365 data. Different risk surface and data source — one doesn't substitute for the other. |
 | Access policy vs. session policy | Access policies gate whether a session is allowed to *start*. Session policies control specific actions *during* an already-started session (block/allow download, DLP, monitor). A scenario needing to prevent access outright needs an access policy; one needing to allow access but restrict in-session actions needs a session policy. |
-| Connector-based integration vs. Conditional Access App Control (reverse proxy) | A built-in app connector gives deep, API-based visibility and app-specific control actions. Reverse-proxy "any app" mode gives broader coverage (works on apps with no native connector) but shallower, more generic session control. |
+| App connector (API) vs. Conditional Access App Control (reverse proxy) | The connector calls the SaaS provider's **API**: activity logs, files **at rest**, governance actions (suspend user, quarantine file), SSPM. It works after the fact. App Control **proxies the live session**: block download, copy or upload **in real time**. It can't see stored data. Use both for sanctioned apps. |
 | Defender for Cloud Apps vs. [[Purview]] | Defender for Cloud Apps discovers **apps** (shadow IT) and detects **threat behaviour** (anomaly detection). Purview discovers and protects **data** (classification, labels, DLP) and has no threat analytics. "Discovery + threat behaviour analysis" → Defender for Cloud Apps. MDA reuses Purview labels/DLP inside SaaS apps. |
 | Anomaly detection vs. Purview [[Insider Risk Management]] | Anomaly detection: compromised or malicious **sessions** (impossible travel, ransomware activity). Insider Risk: **trusted employees** misusing data (departing user, HR signals). |
 | Conditional Access App Control vs. Global Secure Access | Full comparison already in [[Identity as the Security Perimeter]] — App Control governs the SaaS session *after* sign-in (in-session policies); Global Secure Access governs the network *path* to a resource pre-connection. Complementary layers, not repeated here. |
@@ -167,7 +178,7 @@ AZ-500 does not cover Defender for Cloud Apps, Cloud Discovery, OAuth App Govern
 - Design the discovery-to-sanctioning workflow (Cloud Discovery → risk score → sanction/unsanction) as an explicit, repeatable architecture, not a one-time scan.
 - Recognize OAuth App Governance as a distinct control from network-based discovery — a scenario about third-party app *permissions* to M365 data is a different answer than one about *unknown app usage*.
 - Choose access vs. session policy deliberately based on whether the requirement is to block a session outright or control actions within an allowed one.
-- Know the connector vs. reverse-proxy integration trade-off (depth of control vs. breadth of app coverage) as a stated architecture decision, not an implementation detail.
+- Know the split between the **app connector** (API, out of band: visibility, files at rest, governance) and **App Control** (reverse proxy: real-time session control). Designs for sanctioned apps usually need both.
 
 ---
 
@@ -177,7 +188,7 @@ AZ-500 does not cover Defender for Cloud Apps, Cloud Discovery, OAuth App Govern
 - "A third-party app was granted broad Microsoft 365 permissions via user consent — assess its risk" → OAuth App Governance, not Cloud Discovery.
 - "Block file download from a sanctioned app on an unmanaged device, but allow the session to start" → a session policy via Conditional Access App Control, not an access policy.
 - "Prevent the session from starting at all under certain conditions" → an access policy, not a session policy.
-- An app with no built-in connector needing real-time control → Conditional Access App Control's reverse-proxy "any app" mode is still the answer, with the caveat that control is shallower than a connected app.
+- "Review files already stored in Box and quarantine risky ones" → **app connector**. "Block download in real time" → **App Control**. An app connector never blocks in real time.
 
 ---
 
@@ -185,7 +196,7 @@ AZ-500 does not cover Defender for Cloud Apps, Cloud Discovery, OAuth App Govern
 
 - **Cloud Discovery vs. OAuth App Governance** — network-traffic-based shadow IT discovery vs. consent-based permission risk; full comparison above.
 - **Access policy vs. session policy** — pre-session gate vs. in-session action control.
-- **Connector-based vs. reverse-proxy app integration** — deep API control vs. broad but shallow session control.
+- **App connector vs. App Control**: API, out of band (data at rest, governance) vs. reverse proxy (real-time session control).
 - **Defender for Cloud Apps vs. [[Purview]]**: apps + threats vs. data. "Threat behaviour" never points to Purview.
 - **Conditional Access App Control vs. Global Secure Access** — see [[Identity as the Security Perimeter]] for the full breakdown; don't re-derive it here.
 
@@ -199,7 +210,7 @@ AZ-500 does not cover Defender for Cloud Apps, Cloud Discovery, OAuth App Govern
 - OAuth App Governance, app consent, admin consent review
 - Conditional Access App Control, reverse proxy
 - Access policy vs. session policy
-- Connector-based integration vs. "any app" reverse-proxy mode
+- App connector (API) vs. Conditional Access App Control (reverse proxy), SSPM, governance actions
 
 ---
 
@@ -214,6 +225,8 @@ AZ-500 does not cover Defender for Cloud Apps, Cloud Discovery, OAuth App Govern
 - [[Securing Microsoft 365]]
 - [[Defender for Endpoint Web Protection]]
 - [[Evaluating Network Security and SSE Solutions]] — where the CASB sits next to SWG and ZTNA
+- [[REST APIs and Security Data Flows]] — app connectors among all the other security APIs
+- [[Purview Data Loss Prevention]] — replacement for file policies
 
 ---
 
@@ -223,4 +236,6 @@ AZ-500 does not cover Defender for Cloud Apps, Cloud Discovery, OAuth App Govern
 - [Cloud Discovery overview](https://learn.microsoft.com/en-us/defender-cloud-apps/set-up-cloud-discovery) — Microsoft Learn
 - [App Governance in Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/app-governance-manage-app-governance) — Microsoft Learn
 - [Deploy Conditional Access App Control](https://learn.microsoft.com/en-us/defender-cloud-apps/proxy-deployment-aad) — Microsoft Learn
+- [Control cloud apps with policies](https://learn.microsoft.com/en-us/defender-cloud-apps/control-cloud-apps-with-policies) — Microsoft Learn
+- [Global Secure Access and Defender for Cloud Apps coexistence](https://learn.microsoft.com/en-us/entra/global-secure-access/reference-microsoft-defender-cloud-apps-coexistence) — Microsoft Learn
 - [[Exam Objectives]]

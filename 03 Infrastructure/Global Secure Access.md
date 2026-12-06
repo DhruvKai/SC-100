@@ -67,7 +67,7 @@ User device
 **Replaces:** traditional VPN / flat network access.
 
 - Reaches **any private resource, port and protocol**: TCP and UDP apps (SMB 445, RDP 3389, SSH 22, internal web apps), on-prem or in any cloud.
-- A **Microsoft Entra private network connector** sits near the apps and **brokers** the connection. It uses **outbound connections only** (443, plus 80 for certificate revocation lists), so no inbound firewall ports are opened. It's the connector family that [[Entra ID|Application Proxy]] uses, and Private Access builds on App Proxy.
+- A **Microsoft Entra private network connector** sits near the apps and **brokers** the connection. It uses **outbound connections only** (443, plus 80 for certificate revocation lists), so no inbound firewall ports are opened. It's the connector family that [[Microsoft Entra Application Proxy|Application Proxy]] uses, and Private Access builds on App Proxy.
 - Two granularity levels:
 
 | Mode | What it is | Use |
@@ -225,6 +225,7 @@ You know VPN Gateway, Azure Firewall, NSGs, Private Link, Bastion, App Proxy and
 
 ## Related Services
 
+- [[Microsoft Entra Application Proxy]]
 - [[Identity as the Security Perimeter]]
 - [[Conditional Access]]
 - [[Zero Trust]]

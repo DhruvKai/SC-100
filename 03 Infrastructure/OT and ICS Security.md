@@ -147,6 +147,7 @@ AZ-500 doesn't cover OT/ICS, the Purdue Model, or Defender for IoT at all — it
 
 ## Related Services
 
+- [[Azure Sphere]] — builds secure devices (vs. Defender for IoT monitoring); guardian module for legacy machines
 - [[Azure IoT Edge]]: nested edge gateways for Purdue-layered networks
 - [[Securing Server and Client Endpoints]]
 - [[Security Operations]]

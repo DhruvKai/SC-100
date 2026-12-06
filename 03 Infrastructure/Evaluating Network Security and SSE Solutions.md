@@ -46,7 +46,7 @@ Feature detail lives in [[Global Secure Access]]. Azure perimeter detail lives i
 | From | To | Answer |
 | --- | --- | --- |
 | **Person** | Internal app, any protocol | **[[Global Secure Access\|Private Access]]** |
-| **Person** | Internal **web** app, browser only, no client | **Application proxy** |
+| **Person** | Internal **web** app, browser only, no client | **[[Microsoft Entra Application Proxy\|Application proxy]]** |
 | **Person** | Websites and SaaS | **[[Global Secure Access\|Internet Access]]** |
 | **Person** | Microsoft 365, only through our gate | **Internet Access for Microsoft services** |
 | **Person** | What they do **inside** a SaaS app | **[[SaaS Application Discovery and Control\|Defender for Cloud Apps]]** |
@@ -402,7 +402,7 @@ You can already configure NSGs, Azure Firewall, WAF, Private Link, VPN Gateway a
 | **SWG vs. CASB** | Which **sites** you may open vs. what you may **do** inside a cloud app |
 | **Internet Access vs. Azure Firewall** | People browsing vs. Azure workloads |
 | **Private Access vs. Private Link** | **People** to private apps vs. **networks** to PaaS services |
-| **Private Access vs. application proxy** | Any protocol, with a client vs. web apps, without one |
+| **Private Access vs. [[Microsoft Entra Application Proxy\|application proxy]]** | Any protocol, with a client vs. web apps, without one |
 | **Private Access vs. VPN** | One app, checked by policy vs. a network, open once connected |
 | **Compliant network vs. named location** | Came through **your** gate vs. comes from a listed IP address |
 | **Tenant restrictions vs. outbound access settings** | **Foreign** accounts on our devices vs. **our** accounts in foreign tenants |
@@ -444,6 +444,7 @@ Cover the right side.
 
 ## Related Services
 
+- [[Microsoft Entra Application Proxy]]
 - [[Global Secure Access]]
 - [[Network Security Architecture]]
 - [[Identity as the Security Perimeter]]

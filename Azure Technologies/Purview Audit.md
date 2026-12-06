@@ -107,6 +107,8 @@ AZ-500 covers Azure Monitor and Entra logs. The Microsoft 365 log is new.
 
 ## Related Services
 
+- [[Insider Risk Management]] — reads user activity from the audit log
+- [[REST APIs and Security Data Flows]] — Management Activity API next to the other paths to a SIEM
 - [[Azure Security Logging]]
 - [[Purview]]
 - [[eDiscovery]]

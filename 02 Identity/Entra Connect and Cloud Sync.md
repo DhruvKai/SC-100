@@ -122,7 +122,7 @@ Azure AD Connect **V1** was retired on 31 Aug 2022.
 - **"On-premises" + "employees"** in the question → sync. **"Partner" / "customer"** → External ID.
 - Cloud Sync is the default recommendation. Pick **Connect Sync** only when the question names a feature Cloud Sync lacks.
 - **Protect the Entra Connect server as Tier 0 / Control plane.** [[Microsoft Defender for Identity]] sensors go on **both active and staging** Connect servers.
-- PHS also enables **leaked credential detection** in [[Identity Protection]] and works as a backup if on-prem authentication fails.
+- PHS also enables **leaked credential detection** in [[Identity Protection]] and works as a backup if on-prem authentication fails. **Using PTA or AD FS? Turn on PHS alongside it**: sign-in doesn't change, and leaked credentials start being detected (only for leaks found from then on).
 - Cross-tenant sync and Entra Connect are different tools. Both "sync", but one is Entra→Entra, the other AD→Entra.
 
 ## AZ-500 overlap
