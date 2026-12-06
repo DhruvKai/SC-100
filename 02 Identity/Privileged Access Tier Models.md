@@ -379,6 +379,7 @@ AZ-500 assumes familiarity with Azure RBAC scope hierarchy, Entra ID roles, and 
 
 ## Related Services
 
+- [[Privileged Account Hardening]] — applying the model to one admin account: PAW, activation gates, monitoring
 - [[Securing Privileged Access]] — PIM, [[Microsoft Entra ID Governance|entitlement management]], CIEM, PAWs built on top of this model.
 - [[Securing Active Directory Domain Services (AD DS)]] — the on-prem Control-plane/Tier-0 estate this model contains.
 - [[AdminSDHolder and SDProp]] — the AD mechanism that structurally protects Control-plane accounts.

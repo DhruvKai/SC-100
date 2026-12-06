@@ -74,6 +74,7 @@ How an **enterprise application** (the per-tenant service principal side of an a
 
 ## Related
 
+- [[Conditional Access Design and Deployment]]
 - [[Conditional Access]]
 - [[PIM]]
 - [[Administrative Units]] — delegated admin scope (P1 per AU admin)

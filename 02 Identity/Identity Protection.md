@@ -227,6 +227,8 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 
 ## Related Services
 
+- [[Continuous Access Evaluation]]
+- [[Conditional Access Policy Components]]
 - [[Conditional Access]]
 - [[Entra Connect and Cloud Sync]] — where PHS is turned on (needed for leaked credentials)
 - [[Securing Active Directory Domain Services (AD DS)]] — Entra Password Protection on domain controllers

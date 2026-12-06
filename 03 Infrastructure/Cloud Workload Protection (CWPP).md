@@ -151,6 +151,8 @@ AZ-500 already covers enabling individual Defender for Cloud plans and reading t
 - [[Microsoft Defender XDR]]
 - [[Security Operations]]
 - [[Defender for Cloud Workflow Automation]] — automating response to the alerts CWPP plans raise
+- [[Defender for Cloud Alerts]] — what the plans raise: severity, incidents, suppression, notifications, routing
+- [[Defender Cheat Sheet]] — one line per Defender plan and what each detects
 - [[Securing IaaS and PaaS Services]]
 - [[Container and Kubernetes Security]]
 

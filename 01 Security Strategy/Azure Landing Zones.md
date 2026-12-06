@@ -85,6 +85,30 @@ Tenant (your whole organization's identity boundary — this is Entra ID)
                           └── Resource (an actual thing — a VM, a database, a storage account)
 ```
 
+New to VNets, subnets, peering and routing? Read [[Azure Networking Crash Course]] first. Hub-and-spoke below assumes it.
+
+**The same tree as a diagram** (one management group, two subscriptions):
+
+```mermaid
+flowchart TD
+    MG["🗂️ Management group"]
+    MG --> S1["🔑 Subscription 1"]
+    MG --> S2["🔑 Subscription 2"]
+    S1 --> RG1["📦 Resource group A"]
+    S1 --> RG2["📦 Resource group B"]
+    S2 --> RG3["📦 Resource group C"]
+    RG1 --> R1["🖥️ Virtual machine"]
+    RG1 --> R2["↔️ Virtual network"]
+    RG1 --> R3["🗄️ Storage account"]
+    RG2 --> R4["🛢️ SQL database"]
+    RG3 --> R5["⚡ Function app"]
+```
+
+> [!TIP]
+> **Memory hook: "Many Sensible Rules Rain down."** **M**anagement group → **S**ubscription → **R**esource group → **R**esource.
+> - A policy or RBAC role assigned at any box applies to **everything below it**.
+> - A resource sits in exactly **one** resource group. A resource group sits in exactly **one** subscription. A subscription sits in exactly **one** management group.
+
 **Concrete example:**
 - Contoso has one **tenant**: `contoso.onmicrosoft.com`. This is their whole company's identity — every user, every group, every login happens here.
 - Inside that tenant, they create a **management group** called "Contoso" as the top folder.
@@ -398,6 +422,7 @@ AZ-500 covers the individual controls that live inside these subscriptions — A
 
 ## Related Services
 
+- [[Azure Networking Crash Course]]
 - [[Azure Stack]]
 - [[Cloud Adoption Framework (CAF)]]
 - [[Cloud Adoption Security Review (CASR)]]

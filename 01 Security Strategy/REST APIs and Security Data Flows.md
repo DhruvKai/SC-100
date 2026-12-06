@@ -185,7 +185,7 @@ More on Azure Monitor source categories: [[Azure Security Logging]].
 
 ## 4. Microsoft Graph: Identity and Microsoft 365 as Code
 
-Microsoft Graph is the single REST API for [[Entra ID]], Microsoft 365, [[Intune]] and the Defender XDR security data.
+[[Microsoft Graph]] is the single REST API for [[Entra ID]], Microsoft 365, [[Intune]] and the Defender XDR security data.
 
 | Need | Graph answer |
 | --- | --- |

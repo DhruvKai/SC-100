@@ -184,6 +184,7 @@ AZ-500 covers encryption at rest/in transit, Key Vault, Azure Disk Encryption an
 - [[Data Classification and Protection]]
 - [[SQL Data Protection (TDE, Ledger, TDS 8.0)]]
 - [[Key Vault]]
+- [[Key Vault Secrets, Keys and Certificates]] — secure key release (release policy, Crypto Service Release User)
 - [[Zero Trust]]
 - [[Trusted Platform Module (TPM)]]
 - [[Secure Future Initiative (SFI)]]

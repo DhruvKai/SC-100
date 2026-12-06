@@ -225,6 +225,8 @@ You know VPN Gateway, Azure Firewall, NSGs, Private Link, Bastion, App Proxy and
 
 ## Related Services
 
+- [[Continuous Access Evaluation]]
+- [[Conditional Access Policy Components]]
 - [[Microsoft Entra Application Proxy]]
 - [[Identity as the Security Perimeter]]
 - [[Conditional Access]]

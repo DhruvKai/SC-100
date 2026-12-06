@@ -156,6 +156,10 @@ AZ-500 already covers configuring PIM activation, individual access reviews, and
 
 ## Related Services
 
+- [[Privileged Account Hardening]] — the hands-on checklist for one admin account, layer by layer
+- [[Authentication Context]]
+- [[Conditional Access Design and Deployment]]
+- [[Conditional Access Policy Components]]
 - [[PIM]] — activation mechanism detail (eligible/active, PIM for Groups) lives in its own note.
 - [[Entra ID]] — PIM requires P2 licensing.
 - [[Identity and Access Management (IAM)]]

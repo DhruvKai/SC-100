@@ -12,7 +12,7 @@ domain:
 > - **Endpoint** = devices. **Office 365** = email. **Identity** = on-premises AD. **Cloud Apps** = SaaS. **Cloud** = Azure, AWS and GCP resources. **IoT** = factories and smart devices.
 > - **Defender XDR** joins their alerts into one story.
 
-Umbrella brand for Microsoft's threat protection products. [[Microsoft Defender XDR]] is the unifying portal that correlates signals across the workload-specific products below into single incidents.
+Umbrella brand for Microsoft's threat protection products. Full one-line-per-product exam table (including every Defender for Cloud plan): [[Defender Cheat Sheet]]. [[Microsoft Defender XDR]] is the unifying portal that correlates signals across the workload-specific products below into single incidents.
 ![Defender product map overview](../Images/Pasted%20image%2020260804162451.png)
 
 ![Defender XDR signal correlation](../Images/Pasted%20image%2020260804162621.png)
@@ -51,6 +51,8 @@ Umbrella brand for Microsoft's threat protection products. [[Microsoft Defender 
 ## Related
 
 - [[Microsoft Sentinel]]
+- [[Defender Cheat Sheet]]
+- [[Defender for Cloud Alerts]]
 - [[Microsoft Defender for Cloud]]
 - [[Microsoft Defender XDR]]
 - [[Microsoft Defender for Identity]]

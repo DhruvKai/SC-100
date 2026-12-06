@@ -19,6 +19,30 @@ Conditional Access is [[Entra ID]]'s policy engine that grants, blocks, or limit
 
 ---
 
+## Conditional Access Map (Start Here)
+
+This note is the hub. Each part has its own note:
+
+| Question | Note |
+| --- | --- |
+| What goes **in** a policy (conditions, grant, session, evaluation, licences)? | [[Conditional Access Policy Components]] |
+| How to **design and roll out** the whole set (personas, security defaults, break-glass, report-only, What If, Zero Trust validation)? | [[Conditional Access Design and Deployment]] |
+| How is access cut **mid-session**? | [[Continuous Access Evaluation]] |
+| Stronger auth for **part of an app** or an **admin action**? | [[Authentication Context]] (incl. Protected Actions) |
+| **Which MFA methods** count? | [[Authentication Methods and Strengths]] |
+| Where does the **risk** signal come from? | [[Identity Protection]] |
+
+```mermaid
+flowchart LR
+    SIG["Signals<br/>Identity Protection, Intune,<br/>Defender for Endpoint, GSA, Purview IRM"] --> CA["Conditional Access<br/>(after first factor)"]
+    CA -->|grant / block| DOOR["Sign-in"]
+    CA -->|session| SESS["Session controls<br/>(App Control, token protection, sign-in frequency)"]
+    SESS --> CAE["CAE: revoke mid-session"]
+    CTX["Authentication context:<br/>step-up inside apps / Protected Actions"] --> CA
+```
+
+---
+
 ## Why Architects Choose It
 
 - Primary enforcement point for [[Zero Trust]]'s "verify explicitly" principle — every sign-in is evaluated against current signals, not a one-time network check.
@@ -134,8 +158,8 @@ AZ-500 already covers building individual policies: assignments (users, cloud ap
 - Design Conditional Access as part of an org-wide [[Zero Trust]] strategy, not as a single isolated policy — includes validating existing policies for Zero Trust alignment (an explicit exam objective).
 - Extend Conditional Access to **workload identities** (service principals, managed identities) — not just interactive users.
 - Extend further to **agent identities** (Microsoft Entra Agent ID) for autonomous AI agents — see [[AI and Copilot Security Architecture]] for how this fits the broader AI security picture.
-- Use **Continuous Access Evaluation (CAE)** to react to risk/revocation mid-session instead of waiting for token expiry.
-- Use **Protected Actions** to require step-up authentication before high-impact directory changes, including changes to CA itself.
+- Use **[[Continuous Access Evaluation]] (CAE)** to react to risk/revocation mid-session instead of waiting for token expiry.
+- Use **Protected Actions** ([[Authentication Context]]) to require step-up authentication before high-impact directory changes, including changes to CA itself.
 - Combine Conditional Access with Microsoft Entra Internet/Private Access (Global Secure Access) to add network-level compliance as a signal — full architecture in [[Identity as the Security Perimeter]], product cheat sheet in [[Global Secure Access]].
 - Apply CA to external users: B2B guests and B2B direct connect users, using cross-tenant **trust settings** for MFA/device claims — [[External Identities (B2B and B2C)]].
 
@@ -183,9 +207,11 @@ AZ-500 already covers building individual policies: assignments (users, cloud ap
 
 ## Related Services
 
+- [[Conditional Access Policy Components]]
+- [[Conditional Access Design and Deployment]]
+- [[Continuous Access Evaluation]]
+- [[Authentication Context]]
 - [[Entra ID]] — Conditional Access requires P1; risk-based policies require P2.
-
-- [[Entra ID]]
 - [[Identity Protection]]
 - [[PIM]]
 - [[Zero Trust]]

@@ -102,8 +102,10 @@ You've configured these in AZ-500. SC-100 asks which type fits, and what happens
 ## Related Services
 
 - [[Identity and Access Management (IAM)]]
+- [[Microsoft Graph]] — granting Graph app roles to a managed identity for automation
 - [[Workload Identity Federation]]
 - [[Key Vault]]
+- [[Key Vault Secrets, Keys and Certificates]] — which data-plane role the identity needs (Secrets User, Crypto Service Encryption User)
 - [[Entra ID]]
 - [[Azure App Service]]
 - [[Azure Functions]]

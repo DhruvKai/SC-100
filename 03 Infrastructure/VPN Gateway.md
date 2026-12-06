@@ -259,6 +259,7 @@ AZ-500 covers deploying and configuring VPN Gateway (S2S/P2S setup, gateway SKUs
 
 ## Related Services
 
+- [[Azure Networking Crash Course]]
 - [[Network Security Architecture]]
 - [[Identity as the Security Perimeter]]
 - [[Global Secure Access]] — Entra Private Access, the Zero Trust VPN replacement

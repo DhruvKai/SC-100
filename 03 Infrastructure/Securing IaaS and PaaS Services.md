@@ -172,6 +172,8 @@ AZ-500 already covers configuring NSGs, Azure Firewall, Azure Bastion, JIT VM ac
 
 ## Related Services
 
+- [[Service Endpoint vs Private Endpoint vs Private Link]]
+- [[Azure Networking Crash Course]]
 - [[Security Posture Assessments]]
 - [[Cloud Workload Protection (CWPP)]]
 - [[Identity and Access Management (IAM)]]

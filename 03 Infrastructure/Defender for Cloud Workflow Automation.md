@@ -187,6 +187,8 @@ AZ-500 covers creating a workflow automation, choosing a trigger and building th
 - [[Defender for Cloud Recommendations]]
 - [[Assigning Regulatory Compliance Standards]]
 - [[Cloud Workload Protection (CWPP)]]: where the alerts come from
+- [[Defender for Cloud Alerts]]: alert anatomy, suppression rules and notifications
+- [[Microsoft Graph]]: what the Logic App calls to disable a user or revoke sessions
 - [[Playbooks and Automation Rules]]
 - [[Sentinel Workbooks, Playbooks and Notebooks]]
 - [[Microsoft Sentinel]]

@@ -110,6 +110,7 @@ You've configured SAS, keys, firewalls and encryption. SC-100 asks for the combi
 
 ## Related Services
 
+- [[Service Endpoint vs Private Endpoint vs Private Link]]
 - [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — CMK vs. infrastructure encryption across services
 - [[Managed Identities]]
 - [[Private Link]]

@@ -8,7 +8,17 @@ type: index
 
 [[Conditional Access]]
 
+[[Conditional Access Policy Components]]
+
+[[Conditional Access Design and Deployment]]
+
+[[Continuous Access Evaluation]]
+
+[[Authentication Context]]
+
 [[PIM]]
+
+[[Privileged Account Hardening]]
 
 [[Identity Protection]]
 
@@ -28,9 +38,13 @@ type: index
 
 # Network
 
+[[Azure Networking Crash Course|Azure Virtual Network (VNet basics)]]
+
 [[Azure Firewall]]
 
 [[Private Link]]
+
+[[Service Endpoint vs Private Endpoint vs Private Link|Service Endpoints]]
 
 [[Network Security Group|NSG]]
 
@@ -72,11 +86,17 @@ type: index
 
 [[Microsoft Security Exposure Management]]
 
+[[Defender for Cloud Alerts]]
+
+[[Defender Cheat Sheet]]
+
 # Data
 
 [[Purview]]
 
 [[Key Vault]]
+
+[[Key Vault Secrets, Keys and Certificates]]
 
 [[Azure Synapse Analytics]]
 
@@ -105,6 +125,8 @@ type: index
 [[Azure Functions]]
 
 # Automation and Integration
+
+[[Microsoft Graph]]
 
 [[Logic Apps]]
 

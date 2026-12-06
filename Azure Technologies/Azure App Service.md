@@ -144,6 +144,7 @@ Container orchestration                                  → AKS
 - [[Shared Responsibility Model]]
 - [[Microsoft Defender for Cloud]]
 - [[Key Vault]]
+- [[Key Vault Secrets, Keys and Certificates]] — Key Vault references and TLS certificates for App Service
 - [[Container and Kubernetes Security]]
 
 ---

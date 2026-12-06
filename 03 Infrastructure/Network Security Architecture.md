@@ -145,6 +145,8 @@ AZ-500 already covers configuring NSGs, Azure Firewall rules, DDoS Protection pl
 
 ## Related Services
 
+- [[Service Endpoint vs Private Endpoint vs Private Link]]
+- [[Azure Networking Crash Course]]
 - [[Azure Landing Zones]]
 - [[Securing IaaS and PaaS Services]]
 - [[Identity as the Security Perimeter]]

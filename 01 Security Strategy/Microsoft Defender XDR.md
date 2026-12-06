@@ -169,6 +169,8 @@ AZ-500 covers configuring individual Defender products in isolation — onboardi
 - [[Security Operations]]
 - [[Microsoft Sentinel]]
 - [[Microsoft Defender]]
+- [[Defender Cheat Sheet]] — every Defender product and plan on one page
+- [[Defender for Cloud Alerts]] — Defender for Cloud alerts and incidents in the Defender portal
 - [[Microsoft Security Copilot]]
 - [[Threat Intelligence]]
 - [[Identity and Access Management (IAM)]]

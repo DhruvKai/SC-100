@@ -106,6 +106,9 @@ You know MFA and Conditional Access. SC-100 asks which method fits which user an
 
 ## Related Services
 
+- [[Privileged Account Hardening]] — phishing-resistant strength for admins and at PIM activation
+- [[Authentication Context]]
+- [[Conditional Access Policy Components]]
 - [[Conditional Access]]
 - [[Identity Protection]]
 - [[Securing Privileged Access]]

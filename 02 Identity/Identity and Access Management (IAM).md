@@ -224,6 +224,7 @@ AZ-500 already covers configuring Azure RBAC role assignments, creating [[Manage
 
 ## Related Services
 
+- [[Conditional Access Design and Deployment]]
 - [[Conditional Access]]
 - [[Administrative Units]] — scoped Entra role assignments and restricted management AUs
 - [[Identity as the Security Perimeter]]

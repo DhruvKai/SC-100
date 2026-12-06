@@ -20,6 +20,7 @@ type: index
 - [[Architecture Decisions]]
 - [[services|Services]]
 - [[Frameworks Cheat Sheet]]
+- [[Defender Cheat Sheet]] — every Defender product and Defender for Cloud plan: what it protects, main job, exam trigger
 - [[REST API Cheat Sheet]] — which API, connector or export path; Defender for Cloud REST API vs. Defender for APIs
 - [[Exam Objectives]] — skills outline mapped to notes
 - [[Study Plan]] — six-week revision plan with drills, go/no-go checks and error log

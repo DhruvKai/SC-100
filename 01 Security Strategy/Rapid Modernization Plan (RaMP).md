@@ -171,6 +171,7 @@ You know how to configure PIM, MFA and Conditional Access. SC-100 asks for the *
 ## Related Services
 
 - [[Securing Privileged Access]]
+- [[Privileged Account Hardening]] — Microsoft's staged admin-hardening plan (24–48 h → 6 months+)
 - [[Privileged Access Tier Models]]
 - [[PIM]]
 - [[Microsoft Defender for Identity]]

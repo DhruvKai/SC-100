@@ -31,7 +31,7 @@ Fully managed publish/subscribe **event routing** service for discrete, reactive
 
 ## Security Use Cases
 
-- [[Key Vault]] **SecretNearExpiry** event → Function rotates the secret.
+- [[Key Vault]] **SecretNearExpiry** event → Function rotates the secret (full event list in [[Key Vault Secrets, Keys and Certificates]]).
 - [[Azure Storage Security|Defender for Storage]] **malware scanning result** → Function/Logic App quarantines or deletes the blob ([[Cloud Workload Protection (CWPP)]]).
 - Resource-group / subscription change events → react to configuration drift.
 

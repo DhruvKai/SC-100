@@ -169,6 +169,7 @@ You know: Key Vault, soft delete and purge protection, TDE with CMK, storage CMK
 ## Related Services
 
 - [[Key Vault]]: where every CMK lives (Managed HSM for single-tenant FIPS 140-3 Level 3)
+- [[Key Vault Secrets, Keys and Certificates]]: wrap/unwrap, rotation policy, versionless key URI, Crypto Service Encryption User
 - [[Azure Synapse Analytics]]: workspace double encryption, dedicated pool TDE, data lake encryption
 - [[Azure Storage Security]]: infrastructure encryption, encryption scopes
 - [[SQL Data Protection (TDE, Ledger, TDS 8.0)]]: TDE protector, BYOK vs. CMK

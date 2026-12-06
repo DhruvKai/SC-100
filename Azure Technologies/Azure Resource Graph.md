@@ -48,6 +48,7 @@ A KQL query engine for exploring Azure resources, and Defender for Cloud posture
 | ARG vs. Log Analytics | Current resource **state/config** vs. **log and event** data |
 | ARG vs. [[Defender for Cloud Recommendations\|recommendation details]] | Raw query results at scale vs. contextual finding (MITRE, remediation, risk) |
 | ARG vs. [[Azure Policy]] | Query what exists vs. evaluate/enforce what's allowed |
+| ARG vs. [[Microsoft Graph]] | Query **Azure resources** (KQL, read-only) vs. read and change **Entra ID, Microsoft 365, Intune, Defender XDR** data. Similar name, different estate. |
 
 ---
 
@@ -84,6 +85,8 @@ Using Resource Graph Explorer and "Open query" from recommendations is AZ-500 le
 ## Related Services
 
 - [[Defender for Cloud Recommendations]]
+- [[Microsoft Graph]] — similar name, different estate (Entra ID / Microsoft 365)
+- [[Defender for Cloud Alerts]]
 - [[Microsoft Defender for Cloud]]
 - [[Security Posture Assessments]]
 - [[Azure Policy]]

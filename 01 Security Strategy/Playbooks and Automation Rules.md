@@ -184,6 +184,7 @@ AZ-500 introduces Sentinel playbooks as Logic Apps at a "connect a playbook to a
 ## Related Services
 
 - [[Microsoft Sentinel]]
+- [[Microsoft Graph]] — the API playbooks call to disable users and revoke sessions
 - [[Logic Apps]]
 - [[Sentinel Workbooks, Playbooks and Notebooks]]
 - [[Defender for Cloud Workflow Automation]]

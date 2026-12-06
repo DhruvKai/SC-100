@@ -81,7 +81,7 @@ Configured per role by a **Privileged Role Administrator** (Entra admin center �
 | --- | --- |
 | **Activation maximum duration** | Slider, **1–24 hours** — how long an activated assignment stays active before it must be reactivated. |
 | **Require MFA on activation** | User must satisfy Entra multifactor authentication before activating. May be skipped if already satisfied via strong credentials or MFA earlier in the session. |
-| **Require Microsoft Entra Conditional Access authentication context on activation** | Ties activation to a Conditional Access policy — e.g., require a specific Authentication Strength, an Intune-compliant device, or Terms of Use acceptance. Layer this with **Authentication Strengths** when you need re-authentication with a *different* method than the one used to sign in to the machine (e.g., signed in with Windows Hello, but activation forces passwordless Authenticator). A 10-minute reauthentication grace window applies across Entra roles, Azure resource roles, and PIM for Groups once satisfied once. |
+| **Require Microsoft Entra Conditional Access authentication context on activation** | Ties activation to a Conditional Access policy — e.g., require a specific Authentication Strength, an Intune-compliant device, or Terms of Use acceptance. Layer this with **Authentication Strengths** when you need re-authentication with a *different* method than the one used to sign in to the machine (e.g., signed in with Windows Hello, but activation forces passwordless Authenticator). A 10-minute reauthentication grace window applies across Entra roles, Azure resource roles, and PIM for Groups once satisfied once. Full activation-gate design, including the two-policy pattern: [[Privileged Account Hardening]]. |
 | **Require justification on activation** | Free-text business reason required to activate. |
 | **Require ticket information on activation** | A support ticket number field — informational only, **not validated against any ticketing system**. |
 | **Require approval to activate** | Gates activation behind a designated approver. Approvers need **no role themselves**. Select **at least one, recommended at least two**. **If none are configured, active Privileged Role Administrators/Global Administrators become the default approvers.** |
@@ -276,6 +276,8 @@ AZ-500 already covers enabling PIM, assigning eligible roles, and basic activati
 
 ## Related Services
 
+- [[Privileged Account Hardening]] — every layer around PIM: account, sign-in, activation gates, device, monitoring, break-glass
+- [[Authentication Context]]
 - [[Securing Privileged Access]]
 - [[Entra ID]]
 - [[Conditional Access]]

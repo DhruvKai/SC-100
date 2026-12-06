@@ -256,6 +256,8 @@ AZ-500 already covers the enforcement mechanisms: [[Conditional Access]], MFA, [
 
 ## Related Services
 
+- [[Continuous Access Evaluation]]
+- [[Conditional Access Design and Deployment]]
 - [[Conditional Access]]
 - [[PIM]]
 - [[Identity as the Security Perimeter]]

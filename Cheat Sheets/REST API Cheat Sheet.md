@@ -230,6 +230,7 @@ Moving security data or settings with code?
 ## Related
 
 - [[REST APIs and Security Data Flows]]
+- [[Microsoft Graph]]
 - [[Defender for Cloud REST API]]
 - [[Defender for APIs]]
 - [[API Management and Security]]

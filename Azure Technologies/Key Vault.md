@@ -22,7 +22,7 @@ Stores and manages secrets, keys, and certificates centrally, backed by HSM-grad
 
 ## Core Capabilities
 
-- **Three object types**, each with a distinct purpose: **Secrets** (connection strings, API keys, passwords — opaque blobs the app retrieves), **Keys** (cryptographic keys used for encrypt/decrypt/sign/verify operations, the key material itself never leaves the vault), **Certificates** (TLS/client certs, with Key Vault handling renewal and tying the private key to a managed key object).
+- **Three object types**, each with a distinct purpose: **Secrets** (connection strings, API keys, passwords — opaque blobs the app retrieves), **Keys** (cryptographic keys used for encrypt/decrypt/sign/verify operations, the key material itself never leaves the vault), **Certificates** (TLS/client certs, with Key Vault handling renewal and tying the private key to a managed key object). Every component in detail — key types and operations, rotation policy, BYOK, certificate policy and issuers, the full data-plane role list, backup limits, Event Grid events — is in [[Key Vault Secrets, Keys and Certificates]].
 - **Service tiers** — **Standard** (software-protected keys), **Premium** (HSM-protected keys, FIPS 140-3 Level 3), and **Managed HSM** (a separate resource type: a dedicated, single-tenant pool of FIPS 140-3 Level 3 HSMs giving full administrative control over the HSM itself) — an escalating compliance/isolation ladder, not just a pricing tier. Full HSM background and the two additional non-Key-Vault HSM services (Cloud HSM, Payment HSM) are below.
 - **Soft-delete** — deleted objects (and now entire vaults) are retained for a configurable period (7–90 days) before permanent purge; this is mandatory on all vaults, not an opt-in setting anymore.
 - **Purge protection** — during the soft-delete retention window, blocks *permanent* deletion even by an Owner/Global Admin — the specific control that stops a compromised or malicious admin from destroying key material outright (see [[Ransomware Resiliency and BCDR]]).
@@ -140,6 +140,9 @@ vaults = applications × environments × regions
 
 ## Related
 
+- [[Key Vault Secrets, Keys and Certificates]] — what's inside the vault and what each component does
+- [[Defender Cheat Sheet]] — Defender for Key Vault alongside the other plans
+- [[Service Endpoint vs Private Endpoint vs Private Link]]
 - [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — every service that uses a Key Vault key for CMK
 - [[Data Classification and Protection]]
 - [[Identity and Access Management (IAM)]]

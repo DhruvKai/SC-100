@@ -100,6 +100,7 @@ New since most AZ-500 material. You know service firewalls and private endpoints
 
 ## Related Services
 
+- [[Service Endpoint vs Private Endpoint vs Private Link]]
 - [[Private Link]]
 - [[Azure Storage Security]]
 - [[Key Vault]]

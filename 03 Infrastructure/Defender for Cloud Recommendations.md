@@ -65,7 +65,7 @@ The actionable output of [[Microsoft Defender for Cloud]] posture assessment. Ea
 
 - Querying posture **at scale / cross-subscription** → [[Azure Resource Graph]].
 - Defining *what* is evaluated → security standards / initiatives ([[Azure Policy]], [[Assigning Regulatory Compliance Standards]]).
-- Active threat detection → Defender for Cloud **security alerts** / [[Microsoft Sentinel]].
+- Active threat detection → [[Defender for Cloud Alerts|Defender for Cloud security alerts]] / [[Microsoft Sentinel]].
 
 ---
 
@@ -110,7 +110,7 @@ flowchart LR
 | Recommendation vs. security initiative/standard | The initiative is the **rule set** (grouped [[Azure Policy]] definitions). The recommendation is the **finding** generated when a resource fails a rule. |
 | Recommendation vs. Quick fix | Quick fix is one **action inside** a recommendation that auto-remediates. It isn't analysis. |
 | Recommendation vs. [[Azure Resource Graph]] | Portal finding with context, MITRE mapping and remediation vs. a KQL engine for querying findings (including their ATT&CK mapping) across subscriptions. |
-| Recommendation vs. security alert | Posture weakness (preventive, CSPM) vs. detected threat activity (CWPP/detection). Alerts also map to MITRE, but they record something that already happened. |
+| Recommendation vs. [[Defender for Cloud Alerts\|security alert]] | Posture weakness (preventive, CSPM) vs. detected threat activity (CWPP/detection). Alerts also map to MITRE, but they record something that already happened. |
 | Severity vs. risk level | Static classification vs. context-aware prioritization (needs **Defender CSPM**). **Risk prioritization doesn't affect Secure Score.** |
 | Exempt vs. disable rule | Exemption is the supported, auditable waiver. Disable rules are being deprecated. |
 

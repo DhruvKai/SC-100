@@ -182,6 +182,7 @@ AZ-500 already covers deploying Azure Firewall, configuring NAT/network/applicat
 
 ## Related
 
+- [[Azure Networking Crash Course]]
 - [[Network Security Architecture]]
 - [[Securing IaaS and PaaS Services]]
 - [[Network Security Group]]

@@ -147,6 +147,7 @@ AZ-500 covers assigning built-in Entra roles and understanding RBAC basics at a 
 
 ## Related Services
 
+- [[Privileged Account Hardening]] — fewer than 5 Global Admins, fewer than 10 privileged assignments, eligible not active
 - [[Secure Score Mechanics]]
 - [[Administrative Units]] — scope a built-in role to a subset of users/groups/devices
 - [[Conditional Access]] — targets built-in roles only

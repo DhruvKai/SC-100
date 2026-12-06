@@ -57,7 +57,7 @@ flowchart LR
 - "A partner tenant needs to reach a service we host, without a VPN, and we must approve each connection" → Private Link Service with manual connection approval, not a public endpoint with IP allow-listing.
 - "Private endpoint is provisioned but the client still reaches the public endpoint" → check the Private DNS zone/registration first — the classic exam trap.
 - "Resolve a private-linked resource's name from an on-prem network" → conditional forwarding to Azure Private DNS (or Azure DNS Private Resolver), not a public DNS record edit.
-- Decision-level "Private Link vs. Service Endpoint" (when to recommend each) is covered in [[Securing IaaS and PaaS Services]] — don't re-derive it here, this page is the underlying mechanism.
+- Decision-level "Private Link vs. Service Endpoint" (when to recommend each, scenario → answer table, traps) is in [[Service Endpoint vs Private Endpoint vs Private Link]]. This page is the underlying mechanism.
 
 ## Comparison
 
@@ -67,6 +67,8 @@ flowchart LR
 
 ## Related
 
+- [[Service Endpoint vs Private Endpoint vs Private Link]]
+- [[Azure Networking Crash Course]]
 - [[Securing IaaS and PaaS Services]]
 - [[Network Security Architecture]]
 - [[Azure Arc]]

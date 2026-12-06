@@ -105,6 +105,7 @@ Most features are AZ-500. The skill is choosing the right one from the requireme
 
 ## Related Services
 
+- [[Service Endpoint vs Private Endpoint vs Private Link]]
 - [[SQL Data Protection (TDE, Ledger, TDS 8.0)]]
 - [[Data Classification and Protection]]
 - [[Managed Identities]]

@@ -171,6 +171,7 @@ AZ-500 doesn't cover Intune Suite, co-management workload sliding, Windows Autop
 
 ## Related
 
+- [[Conditional Access Policy Components]]
 - [[Securing Server and Client Endpoints]]
 - [[Microsoft Configuration Manager]] — agent-based alternative (distractor in the BitLocker VDI scenario)
 - [[Trusted Platform Module (TPM)]] — BitLocker's hardware key protector

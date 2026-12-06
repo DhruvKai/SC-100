@@ -128,6 +128,7 @@ AZ-500 already covers creating NSG rules, subnet/NIC association, service tags, 
 
 ## Related
 
+- [[Azure Networking Crash Course]]
 - [[Securing IaaS and PaaS Services]]
 - [[Network Security Architecture]]
 - [[Azure Firewall]]

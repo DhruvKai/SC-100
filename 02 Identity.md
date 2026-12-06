@@ -27,6 +27,7 @@ Identity, access and privileged access. Covers the identity and privileged-acces
 | Note | One line |
 | --- | --- |
 | [[Securing Privileged Access]] | Enterprise access model, PIM, [[Microsoft Entra ID Governance\|entitlement management]], access reviews, CIEM |
+| [[Privileged Account Hardening]] | Layer-by-layer admin account checklist: cloud-only account, phishing-resistant MFA, eligible roles, activation gates (auth context, approval, duration), PAW, alerts, reviews, break-glass |
 | [[Microsoft Entra ID Governance]] | Request, recertify, leave: entitlement management, access reviews, lifecycle workflows |
 | [[Privileged Access Tier Models]] | AD tier model vs. enterprise access model planes |
 | [[Microsoft Entra Built-in Roles]] | Least-privilege role selection for look-alike roles |

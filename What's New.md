@@ -19,6 +19,11 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 **Added**
 
+- [[Privileged Account Hardening]] — How to secure an admin account, layer by layer: dedicated cloud-only account, phishing-resistant MFA, eligible roles and Microsoft's numbers (<5 GAs, <10 privileged assignments), every PIM activation gate and why authentication context beats plain MFA (two-policy pattern, reauth every time), PAW, PIM security alerts, access reviews, emergency access rules, staged rollout.
+- [[Key Vault Secrets, Keys and Certificates]] — What's inside a vault and what each part does: the vault resource, secrets, keys (types, operations, envelope encryption, rotation policy, BYOK, secure key release), certificates (key + secret + policy, issuers, auto-renew, exportable), control vs. data plane, all data-plane roles, backup limits, Event Grid events, which object for which scenario.
+- [[Microsoft Graph]] — Single API for Entra ID, Microsoft 365, Intune and Defender XDR, explained for automation: common jobs (joiner/leaver, playbook disable and revoke, CA as code, incidents), securing Graph access (delegated vs. application, managed identity, consent, activity logs), vs. Azure Resource Graph and ARM.
+- [[Defender for Cloud Alerts]] — Where alerts come from, severity, Take action tab, security incidents, suppression rules, email notification throttling, sample alerts, 90-day retention, routing to the Defender portal, Sentinel (tenant-based connector) and Event Hubs; alert vs. recommendation vs. incident.
+- [[Defender Cheat Sheet]] — Every Defender product and Defender for Cloud plan in one table each: what it protects, main job, exam trigger words; look-alike traps, question → answer table, licensing in one line.
 - [[REST APIs and Security Data Flows]] — Every REST API SC-100 uses to move security data: the six-way "Defender + API" name trap, a data-flow map, Defender for Cloud REST API (R-L-T-M), data in (Logs Ingestion API, CCF, Upload API), data out (Streaming API, Event Hubs, Management Activity API), Graph, Resource Graph, app connectors, protecting your own APIs, memory hooks.
 - [[REST API Cheat Sheet]] — One-page "if the question says… answer…" tables, continuous export portal vs. Policy vs. REST API grid, decision tree, five traps, ten self-test questions.
 - [[Defender for APIs]] — Defender for Cloud plan that detects OWASP API Top 10 attacks on APIs in API Management; onboarding, limits (REST only, no self-hosted gateway or workspaces), vs. Defender CSPM API posture, WAF and the Defender for Cloud REST API.
@@ -26,9 +31,20 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 - [[Azure Stack]] — The family explained: Azure Local (formerly Azure Stack HCI), Azure Stack Hub (own Azure, fully disconnected, AD FS) and Azure Stack Edge; security model (secure by default, PEP/JEA), vs. Azure Arc and Azure Policy allowed locations.
 - [[Attack Simulation Training]] — Defender for Office 365 Plan 2 phishing simulations step by step: techniques (incl. OAuth Consent Grant), payloads, training, automations, metrics (report rate); advanced delivery for third-party simulators and SecOps mailboxes; which test fits (pen test rules, DDoS partners, attack paths, tabletop).
 - [[Azure Sphere]] — Secure IoT MCU platform and the seven properties of highly secured devices; retiring 31 July 2031 (chip end of life July 2026); vs. Defender for IoT, IoT Edge, TPM.
+- [[Azure Networking Crash Course]] — VNet and subnet basics with an office-building memory hook: CIDR and the 5 reserved IPs, special subnets, flat-by-default traffic, system routes vs. UDRs (longest prefix, then UDR-BGP-System), peering and hub-and-spoke diagrams, VPN vs. ExpressRoute, inbound/outbound internet (private subnets by default since 31 March 2026), service vs. private endpoints, DNS, flow logs, one packet's journey.
+- [[Service Endpoint vs Private Endpoint vs Private Link]] — When each is the exam answer: shop-analogy hook, side-by-side table, decision flowchart, 16-row scenario → answer table (on-prem, disable public access, exfiltration, partners in other tenants, DNS failures, AMPLS, Front Door, managed private endpoints), service endpoint policies, network policies for private endpoints, and look-alike traps (App Service VNet integration, trusted services, 0.0.0.0/0 UDR).
+- [[Conditional Access Policy Components]] — "Who, What, Where, Then, While" hook; every assignment, condition (incl. filter for devices, device code flow), grant and session control (incl. token protection), evaluation flowchart, licensing table, wording → component table; approved client app retired June 2026.
+- [[Conditional Access Design and Deployment]] — Zero Trust persona design vs. targeted, 12-policy baseline, security defaults vs. per-user MFA vs. CA vs. Microsoft-managed policies vs. mandatory Azure MFA (phases 1–2), break-glass rules, report-only → What If → pilot rollout, Zero Trust validation checklist.
+- [[Continuous Access Evaluation]] — Critical events, claims challenge sequence, 28-hour tokens, strict location enforcement, Universal CAE; vs. sign-in frequency, token protection, revoke sessions.
+- [[Authentication Context]] — Step-up inside apps (SharePoint via sensitivity labels, PIM activation, Defender for Cloud Apps) and Protected Actions; vs. authentication strength.
 
 **Updated**
 
+- [[PIM]] — Links to the new admin-hardening note from the role settings and Related sections.
+- [[Key Vault]] — Links to the new components note.
+- [[Architecture Decisions]] — New trees: which Defender product, Defender for Cloud alert handling, automating Entra ID / Microsoft 365 with Graph, Key Vault secret vs. key vs. certificate, securing a privileged account.
+- [[Microsoft Defender]] — Links to the new Defender Cheat Sheet.
+- [[Azure Resource Graph]] — Comparison row: Resource Graph vs. Microsoft Graph.
 - [[SaaS Application Discovery and Control]] — Corrected: app connectors use the app's API out of band (files at rest, governance); real-time session control is Conditional Access App Control. New section, fixed decision chart, file policies retiring 6 Jan 2027.
 - [[Defender for Cloud REST API]] — Summary box with the R-L-T-M hook; Defender for APIs name-trap comparison.
 - [[API Management and Security]] — APIM vs. Defender for APIs (enforce vs. detect).
@@ -44,6 +60,8 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 - [[Architecture Decisions]] — New trees: remote access to an on-prem app (App Proxy vs. Private Access vs. WAF), and hybrid (Arc vs. Azure Local vs. Azure Stack Hub vs. Stack Edge); two top-table rows.
 - [[Global Secure Access]], [[Evaluating Network Security and SSE Solutions]], [[Zero Trust]], [[SCEP Certificate Infrastructure]], [[Entra ID]], [[Microsoft Entra Domain Services]], [[Identity as the Security Perimeter]] — Application Proxy mentions now link to the new note.
 - [[Azure Arc]], [[Azure Landing Zones]], [[Azure IoT Edge]] — Azure Local / Azure Stack mentions now link to the new note.
+- [[Azure Landing Zones]] — Flowchart of the management group → subscription → resource group → resource hierarchy, with a memory hook and the one-parent rule.
+- [[Conditional Access]] — Now a hub: "start here" map table and signal → policy → session → CAE diagram linking the four new Conditional Access notes.
 - [[Insider Risk Management]] — Step-by-step setup: prerequisites, role groups (Analysts vs. Investigators vs. Approvers), signals (HR connector, device onboarding, Defender for Endpoint, DLP), settings, templates with triggering events, alert → triage → case → action; "Trigger, Track, Triage, Treat" hook; more exam tips and comparisons.
 - [[Architecture Decisions]] — New Insider Risk Management set-up tree.
 - [[Purview Audit]], [[Microsoft Defender for Endpoint]] — Links to Insider Risk Management.

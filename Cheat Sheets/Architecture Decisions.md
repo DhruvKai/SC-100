@@ -75,7 +75,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need to fulfill an individual's data access/erasure request? | [[eDiscovery]] (older questions: [[Priva]] Subject Rights Requests, retired 9 May 2026) |
 | Need autonomous attack containment, verdict-based remediation, or cross-workload Defender admin delegation? | [[Microsoft Defender XDR]] |
 | Need to **stop** hard-coded secrets being pushed to a repo? | **GitHub push protection** (secret scanning) — [[DevOps Security]] |
-| Need to store/protect secrets, keys, or certificates (including HSM-backed)? | [[Key Vault]] |
+| Need to store/protect secrets, keys, or certificates (including HSM-backed)? | [[Key Vault]] — which object and role: [[Key Vault Secrets, Keys and Certificates]] |
 | Need to detect suspicious access to a vault? | **Defender for Key Vault** — [[Key Vault]] |
 | Need to discover shadow SaaS usage or control an app's session in real time? | [[SaaS Application Discovery and Control]] |
 | Need to know which Entra ID license a control requires, or activate a role JIT? | [[Entra ID]] / [[PIM]] |
@@ -115,6 +115,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need Windows client update management, or to know when Configuration Manager/Azure Update Manager is still required? | [[Intune]] (client updates) / [[Azure Update Manager]] (server OS) / [[Microsoft Configuration Manager]] (legacy estate) |
 | Need to map an AKS/DevOps task to the correct DevSecOps lifecycle stage (Plan/Develop/Build/Deploy/Operate)? | [[DevOps Security]] |
 | Need to know whether an active or eligible PIM assignment requires activation, or which settings apply at activation vs. assignment creation? | [[PIM]] |
+| Need the full checklist to secure an admin account (what to require before activation, device, monitoring, break-glass)? | [[Privileged Account Hardening]] |
 | Need to search, hold, or export content for litigation/investigation, or know that classic eDiscovery Standard/Premium is retired? | [[eDiscovery]] |
 | Need to pick the least-privilege Entra role for a Secure Score / Purview / Exchange-alias task without over- or under-scoping? | [[Microsoft Entra Built-in Roles]] |
 | Need to know which roles have read/write vs. read-only access to Microsoft Secure Score? | [[Secure Score Mechanics]] |
@@ -412,7 +413,7 @@ Protect APIs you publish
   OWASP API Top 10 attacks             → Defender for APIs
 ```
 
-→ [[REST APIs and Security Data Flows]], [[REST API Cheat Sheet]], [[Defender for APIs]]
+→ [[REST APIs and Security Data Flows]], [[REST API Cheat Sheet]], [[Defender for APIs]], [[Microsoft Graph]]
 
 ### Identity: OAuth roles, MCSB IM controls, admin MFA
 
@@ -884,3 +885,162 @@ Resilience to outages                              → Azure Chaos Studio
 ```
 
 → [[Attack Simulation Training]], [[DDoS Protection]], [[Microsoft Security Exposure Management]], [[Threat Modeling]]
+
+### Azure networking basics: which piece?
+
+```
+Isolate a workload's network                     → VNet (one region), split into subnets
+Block traffic between tiers in one VNet          → NSG (+ ASG) on the subnets
+Send traffic somewhere else (e.g. via firewall)  → Route table (UDR), 0.0.0.0/0 → firewall IP
+Connect two VNets                                → VNet peering (NOT transitive)
+Spoke A ↔ Spoke B                                → UDR via hub Azure Firewall (or AVNM / Virtual WAN)
+Spokes share the hub's VPN/ER gateway            → Gateway transit + use remote gateways
+Office ↔ Azure over internet                     → VPN Gateway site-to-site
+Office ↔ Azure private circuit                   → ExpressRoute (+ MACsec / IPsec if encryption needed)
+Outbound internet, simple                        → NAT Gateway
+Outbound internet, inspected                     → Azure Firewall
+PaaS without public exposure                     → Private endpoint + private DNS zone
+On-prem resolves private endpoint names          → Azure DNS Private Resolver
+```
+
+→ [[Azure Networking Crash Course]], [[Network Security Group]], [[Private Link]], [[Azure Virtual Network Manager]]
+
+### Service endpoint, private endpoint or Private Link service?
+
+```
+YOU offer a service to other VNets / tenants (overlapping IPs, approve each)  → Private Link service (+ their private endpoints)
+Reach PaaS from on-prem (VPN / ExpressRoute) or peered VNets                 → Private endpoint + private DNS zone
+"Disable public network access" / "private IP" / no public endpoint         → Private endpoint
+Only one subnet, lowest cost, public endpoint acceptable, no DNS change     → Service endpoint (+ VNet rule on resource)
+Subnet may reach ONLY approved storage accounts                             → Service endpoint policy
+Private endpoint exists but app still gets the public IP                    → DNS (zone, VNet link, DNS Private Resolver)
+Web app must call a private backend (outbound)                              → App Service VNet integration
+Users must reach the web app privately (inbound)                            → Private endpoint on the app
+```
+
+→ [[Service Endpoint vs Private Endpoint vs Private Link]], [[Private Link]], [[Securing IaaS and PaaS Services]]
+
+### Conditional Access: which feature?
+
+```
+No P1, want baseline MFA with zero config              → Security defaults
+Need conditions / exceptions                           → Conditional Access (turn security defaults off)
+Admins must use phishing-resistant MFA                 → Grant: authentication strength, target built-in roles
+Block MFA bypass via old protocols                     → Condition: client apps (EAS + other) → Block legacy auth
+Device code phishing                                   → Condition: authentication flows → block device code flow
+Only managed, healthy PCs                              → Grant: require compliant device
+BYOD phones, data only in protected apps               → Grant: require app protection policy
+Unmanaged device: read but no download                 → Session: app enforced restrictions / CA App Control
+Stolen session token replayed elsewhere                → Session: token protection
+Disabled user still has access for an hour             → Continuous access evaluation
+Mid-session IP change must block                       → CAE strict location enforcement
+Stronger auth only for one SharePoint site / PIM role  → Authentication context
+Require MFA to edit CA policies                        → Protected Actions
+Service principal only from our IPs                    → CA for workload identities (Workload ID Premium)
+Test impact before enforcing                           → Report-only (+ insights workbook)
+Why was this user blocked?                             → What If tool / sign-in logs
+New apps keep escaping policies                        → Zero Trust design: All resources + personas
+```
+
+→ [[Conditional Access]], [[Conditional Access Policy Components]], [[Conditional Access Design and Deployment]], [[Continuous Access Evaluation]], [[Authentication Context]]
+
+### Which Defender product?
+
+```
+What is being attacked?
+  Laptops, phones, servers (agent)            → Defender for Endpoint (servers: via Defender for Servers)
+  Email, Teams, SharePoint links/files        → Defender for Office 365
+  On-prem AD / domain controllers             → Defender for Identity
+  Cloud sign-in / user risk                   → Entra ID Protection (not Defender)
+  SaaS apps, shadow IT, OAuth apps            → Defender for Cloud Apps
+  OT / ICS / factory network                  → Defender for IoT
+  Unknown internet-facing assets              → Defender EASM
+
+Azure / AWS / GCP resource?                   → Defender for Cloud plan:
+  Weak settings, attack paths                 → Defender CSPM (free: Foundational CSPM)
+  VMs (JIT, FIM)                              → Defender for Servers P2
+  Containers / images                         → Defender for Containers
+  SQL, PostgreSQL, MySQL, Cosmos DB           → Defender for Databases
+  Blob malware on upload                      → Defender for Storage
+  Key Vault odd access                        → Defender for Key Vault
+  Suspicious ARM operations                   → Defender for Resource Manager
+  Web app / dangling DNS                      → Defender for App Service
+  APIs in API Management                      → Defender for APIs
+  AI jailbreak / prompt injection             → Defender for AI Services
+
+Tie it all into one incident                  → Defender XDR (+ Sentinel for non-Microsoft sources)
+```
+
+→ [[Defender Cheat Sheet]], [[Microsoft Defender]], [[Cloud Workload Protection (CWPP)]]
+
+### Defender for Cloud alert handling
+
+```
+Alert is expected noise (approved scanner)    → Suppression rule (management group: Azure Policy)
+One alert is a false positive                 → Dismiss it
+Recommendation doesn't apply to a resource    → Exemption (not suppression)
+Evaluate + remediate, minimal development     → Workflow automation → Logic App
+Security team must get Medium+ emails         → Email notifications (roles / addresses, minimum severity)
+Show in the SOC queue                         → Defender portal (built in, two-way status sync)
+Into Sentinel                                 → Tenant-based Defender for Cloud connector (drop the legacy one)
+Into Splunk / QRadar                          → Continuous export → Event Hubs
+Test the pipeline                             → Sample alerts
+```
+
+→ [[Defender for Cloud Alerts]], [[Defender for Cloud Workflow Automation]], [[Defender for Cloud REST API]]
+
+### Automating Entra ID / Microsoft 365
+
+```
+Playbook must disable user / revoke sessions  → Logic App → Microsoft Graph
+Unattended script, no user                    → Application permissions + admin consent
+Runs in Azure, no secret                      → Managed identity (assign Graph app role via PowerShell/API)
+Runs in GitHub / other cloud                  → Workload identity federation
+Old AzureAD / MSOnline scripts                → Microsoft Graph PowerShell SDK
+Which app read mailboxes via the API?         → Microsoft Graph activity logs
+Query Azure resources, not users              → Azure Resource Graph
+```
+
+→ [[Microsoft Graph]], [[Managed Identities]], [[Workload Identity Federation]], [[Azure Resource Graph]]
+
+### Key Vault: secret, key or certificate?
+
+```
+App must read a password / connection string      → Secret (+ managed identity, Key Vault Secrets User)
+Azure service needs a customer-managed key        → Key (wrap/unwrap; service identity = Crypto Service Encryption User)
+Sign or encrypt, private key must never leave     → Key (no export) — HSM type if compliance needs hardware
+TLS cert that renews itself                       → Certificate from DigiCert / GlobalSign + AutoRenew
+Cert from our internal CA                         → Certificate: CSR → CA signs → merge (no auto-renew)
+App needs the PFX file                            → Certificate with an exportable key, read via its secret
+Rotate a key automatically                        → Key rotation policy + versionless key URI
+Rotate a secret automatically                     → Event Grid SecretNearExpiry → Function / Logic App
+Keys generated in our own HSM                     → BYOK import (Premium / Managed HSM)
+Release key only to a confidential VM             → Key with release policy (secure key release)
+Auditors list items but can't read values         → Key Vault Reader
+Contributor could read secrets                    → Switch from access policies to Azure RBAC
+Non-secret settings / feature flags               → Azure App Configuration (not Key Vault)
+```
+
+→ [[Key Vault Secrets, Keys and Certificates]], [[Key Vault]], [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]]
+
+### Securing a privileged account: which control?
+
+```
+Admin uses the same account for email               → Separate, cloud-only admin account
+Admin account synced from on-prem AD                → Cloud-native account for Entra roles
+Standing Global Admin                               → PIM eligible (only break-glass stays permanent active)
+Too many Global Admins                              → Fewer than 5; least-privileged roles instead
+Phishing-resistant MFA for admins at sign-in        → CA on directory roles + authentication strength
+Phishing-resistant MFA at ACTIVATION                → PIM: require authentication context → CA policy with strength
+Fresh reauth every activation                       → Auth context CA policy: sign-in frequency "Every time"
+Activate only from a managed / admin device         → Auth context CA policy: require compliant device (PAW)
+Two-person rule for Global Admin                    → PIM: require approval (2+ approvers)
+Audit trail / change record                         → PIM: justification + ticket number
+Short privilege window                              → PIM: max activation 1–2 h for Tier 0
+Many roles to activate at once                      → PIM for Groups
+Roles granted outside PIM / stale admins            → PIM security alerts
+Admins keep access they no longer need              → Access reviews + time-bound eligibility
+MFA outage / lockout                                → 2+ emergency accounts: passkey/CBA, excluded, alert on use
+```
+
+→ [[Privileged Account Hardening]], [[PIM]], [[Authentication Context]], [[Conditional Access Design and Deployment]]

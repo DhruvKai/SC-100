@@ -52,7 +52,7 @@ What the `Microsoft.Security` REST API (the programmatic surface under [[Microso
 - As a substitute for [[Microsoft Sentinel]]'s native Defender for Cloud data connector for routine SIEM ingestion — the connector already streams alerts/recommendations without custom API polling code; reach for the raw REST API when the target isn't Sentinel, or the data shape needed isn't what the connector provides.
 - For one-off, single-subscription changes an admin can make faster in the portal — the API's value is **scale and repeatability**, not replacing every portal click.
 - As a way to bypass RBAC — every call is still authorized against the caller's Azure RBAC permissions on the target scope; the API doesn't grant access, it exposes the same permission model programmatically.
-- To manage identity/directory-side controls (Conditional Access, PIM) — those are Microsoft Graph/Entra ID APIs, a different control plane entirely (see [[Identity and Access Management (IAM)]]).
+- To manage identity/directory-side controls (Conditional Access, PIM) — those are [[Microsoft Graph]]/Entra ID APIs, a different control plane entirely (see [[Identity and Access Management (IAM)]]).
 
 ---
 

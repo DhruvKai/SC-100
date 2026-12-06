@@ -109,6 +109,7 @@ You know NSGs. This is the layer above them.
 
 ## Related Services
 
+- [[Azure Networking Crash Course]]
 - [[Network Security Group]]
 - [[Azure Firewall]]
 - [[Azure Policy]]
