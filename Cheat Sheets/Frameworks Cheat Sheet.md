@@ -23,7 +23,7 @@ Microsoft's overlapping strategy/architecture frameworks — one-line definition
 | [[Azure Well-Architected Framework (WAF)\|WAF]] | **Improving one workload** | How do we build this well? | "a workload", "five pillars", "trade-off" |
 | [[Microsoft Cybersecurity Reference Architectures (MCRA)\|MCRA]] | **Designing the target architecture** | What should it look like? | "diagram", "template", "target state", "compare capabilities" |
 | [[Microsoft Cloud Security Benchmark (MCSB)\|MCSB]] | **Choosing and tracking controls** | Which controls, and are they on? | "controls", "benchmark", "mapped to NIST / PCI DSS", "compliance dashboard" |
-| [[Security Adoption Framework (SAF)\|SAF]] | **Modernizing all of security** | Who does what, across every role? | "end-to-end", "roles", "disciplines", "CISO Workshop" |
+| [[Security Adoption Framework (SAF)\|SAF]] | **Modernizing all of security** | Who does what, across every role? | "end-to-end", "roles", "disciplines", "[[CISO Workshop]]" |
 | [[Cloud Adoption Security Review (CASR)\|CASR]] | **Checking a landing zone** | What do we improve next? | "already at baseline", "self-assess the landing zone" |
 | [[Secure Future Initiative (SFI)\|SFI]] | **Microsoft's own security** | Why did Microsoft change this? | "by design, by default, operations" |
 | [[Privileged Access Tier Models\|Enterprise Access Model]] | **Separating admin access** | Who may control what? | "planes", "Tier 0", "lower can't control higher" |

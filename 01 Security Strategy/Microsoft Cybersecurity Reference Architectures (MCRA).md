@@ -21,6 +21,17 @@ MCRA is Microsoft's downloadable reference-architecture deck mapping Microsoft (
 
 ---
 
+## In plain words
+
+- MCRA is **one big PowerPoint deck** (aka.ms/MCRA, about 113 slides in the June 2026 release) that Microsoft updates every year or so.
+- Think of it as a **map of a city's security**: every "building" (capability) an organization needs, which Microsoft product fills it, and the roads (integrations) between them.
+- You compare the map with what you own. **The empty plots are your gaps.** Many customers find they already own capabilities, often in M365 E5, that they never switched on.
+- Every slide has **speaker notes** explaining it, and in presentation mode each capability shows a tooltip and a docs link.
+- It's for **security architects and technical leads**. The leadership version of the same story is the [[CISO Workshop]]; both live inside [[Security Adoption Framework (SAF)|SAF]].
+- Deck-only details (PETE, the 10 Laws, Open Group mappings, AI shared responsibility, OT and data security architectures) are in the **[[MCRA Deck Cheat Sheet]]**.
+
+---
+
 ## Memory Hooks
 
 | If the question says… | Think |
@@ -41,7 +52,7 @@ MCRA is Microsoft's downloadable reference-architecture deck mapping Microsoft (
 - Gives a capability-level target-state architecture instead of starting a security architecture from a blank slide.
 - Maps concrete products — and how they integrate — directly onto Zero Trust principles and industry standards (e.g., The Open Group's Zero Trust Reference Model), closing the gap between abstract principle and product choice.
 - Doubles as a gap-analysis tool: compare what an organization already owns/licenses against the reference diagrams to surface unused capability.
-- Actively maintained and revised as products change (the most recent major revision added [[Microsoft Security Exposure Management|Security Exposure Management]], [[Microsoft Security Copilot|Security Copilot]], [[Windows LAPS]], passkeys, and Entra Verified ID, and de-emphasized Secure Score) — a living reference, not a static framework.
+- Actively maintained and revised as products change. The **June 2026** release added [[Microsoft Agent 365]] across the diagrams, a new **Data Security** reference architecture, Microsoft Foundry, an updated AI Shared Responsibility Model, and the "two broken assumptions" framing of Zero Trust. The April 2025 revision added [[Microsoft Security Exposure Management|Security Exposure Management]], [[Microsoft Security Copilot|Security Copilot]], [[Windows LAPS]], passkeys, and Entra Verified ID, and de-emphasized Secure Score) — a living reference, not a static framework.
 
 ---
 
@@ -120,7 +131,8 @@ Not covered in AZ-500 — AZ-500 teaches individual product configuration; MCRA 
 
 - "Recommend a capability/target-state architecture using Microsoft's reference architecture" points to MCRA, not CAF or MCSB.
 - Don't confuse MCRA (capability mapping) with MCSB (scored benchmark) just because both appear together in the same exam objective line.
-- MCRA workshops are Microsoft-led, the same delivery pattern as a CISO workshop or a Microsoft-led [[Cloud Adoption Security Review (CASR)]].
+- MCRA workshops are Microsoft-led, the same delivery pattern as a [[CISO Workshop]] or a Microsoft-led [[Cloud Adoption Security Review (CASR)]].
+- MCRA is a subset of **Security Architecture Design Session (ADS) Module 1** (Zero Trust Architecture). Audience: architects. Leaders → [[CISO Workshop]]. "What do we own?" → SCAP. "How are we doing?" → ESA.
 
 ---
 
@@ -153,6 +165,10 @@ Not covered in AZ-500 — AZ-500 teaches individual product configuration; MCRA 
 - [[Microsoft Sentinel]]
 - [[Microsoft Security Copilot]]
 - [[Security Adoption Framework (SAF)]]
+- [[CISO Workshop]]
+- [[MCRA Deck Cheat Sheet]]
+- [[Microsoft Agent 365]]
+- [[GitHub Advanced Security]]
 
 ---
 

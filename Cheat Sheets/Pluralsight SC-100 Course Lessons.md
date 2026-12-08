@@ -104,7 +104,7 @@ The course also calls these thin: **server security (3.2.1)**, **secure developm
 
 - **Finding AI workloads is easy. Proving someone approved them isn't.** An inventory (Resource Graph, Defender CSPM's AI bill of materials) lists what exists, not whether it passed review.
 - A production gate for an AI workload needs a **written data boundary** and a **named risk owner**. Accountability is the Responsible AI principle that puts a name against a risk.
-- Since **1 July 2026**, **AI agent discovery and posture need a Microsoft Agent 365 license**. Defender CSPM still finds Foundry accounts and projects.
+- Since **1 July 2026**, **AI agent discovery and posture need a [[Microsoft Agent 365]] license**. Defender CSPM still finds Foundry accounts and projects.
 - AI shared responsibility has three layers: **AI platform, AI application, AI usage**.
 - DevSecOps: a **credential scan that fails blocks the merge** even when build and tests pass. In MCSB DevOps Security, **"gating"** is used for static analysis.
 

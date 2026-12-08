@@ -46,7 +46,7 @@ An identity and security framework that extends [[Entra ID]] to **AI agents**. I
 ## Licensing
 
 - Agent ID (creating and managing agent identities and blueprints) is **available to all Entra customers**.
-- **Extending Entra security features to agents** (CA, ID Protection, governance) requires **Microsoft Agent 365**. **Conditional Access for agents** needs Microsoft 365 E7, or Agent 365 plus at least Entra ID P1 or Microsoft 365 E3. **ID Protection for agents** is moving to the same license (Learn says "starting soon"). Agent 365 is included in **Microsoft 365 E7** and is an add-on for E5/A5/Business Premium (or the Defender Suite + Purview Suite). See [[Microsoft 365 Licensing]].
+- **Extending Entra security features to agents** (CA, ID Protection, governance) requires **[[Microsoft Agent 365]]**. **Conditional Access for agents** needs Microsoft 365 E7, or Agent 365 plus at least Entra ID P1 or Microsoft 365 E3. **ID Protection for agents** is moving to the same license (Learn says "starting soon"). Agent 365 is included in **Microsoft 365 E7** and is an add-on for E5/A5/Business Premium (or the Defender Suite + Purview Suite). See [[Microsoft 365 Licensing]].
 
 ---
 
@@ -83,7 +83,7 @@ flowchart LR
 | --- | --- |
 | Agent ID vs. service principal / managed identity | Those authenticate an app or resource. Agent ID is built for autonomous agents (blueprints, parent–child, agent-specific CA/risk/governance). |
 | Agent ID vs. [[Workload Identity Federation]] | WIF is a *mechanism* for secretless auth, which third-party agents can use to get an Agent ID identity. Agent ID is the identity construct. |
-| Agent ID vs. Microsoft Agent 365 | Identity platform (all Entra customers) vs. the licensed layer that applies Entra security features and M365 operation to agents. |
+| Agent ID vs. [[Microsoft Agent 365]] | Identity platform (all Entra customers) vs. the licensed layer that applies Entra security features and M365 operation to agents. |
 
 ---
 

@@ -58,6 +58,10 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need to give partners, other tenants or customers access to your apps? | [[External Identities (B2B and B2C)]] |
 | Need to control which programs/scripts can run on Windows? | [[App Control for Business and AppLocker]] |
 | Need a model for privileged access / to replace the AD tier model? | Enterprise Access Model — [[Privileged Access Tier Models]] |
+| Need to inventory, govern and secure all AI agents (Copilot Studio, Foundry, third-party, shadow)? | [[Microsoft Agent 365]] (identity only → [[Microsoft Entra Agent ID]]) |
+| Need to block secrets in code, scan our code, or find vulnerable packages? | Push protection / code scanning / Dependabot — [[GitHub Advanced Security]] |
+| Need security **strategy and program** guidance for leaders vs. a technical **architecture** for architects? | [[CISO Workshop]] vs. [[Microsoft Cybersecurity Reference Architectures (MCRA)\|MCRA]] (deck details: [[MCRA Deck Cheat Sheet]]) |
+| Explain an attack to the board vs. assess detection coverage? | **PETE** vs. **MITRE ATT&CK** — [[MCRA Deck Cheat Sheet]] |
 | Need on-prem AD users in Entra ID (hybrid identity)? | [[Entra Connect and Cloud Sync]] |
 | Need to manage Android devices? | [[Android Enterprise]] (via [[Intune]]) |
 | Need to back up Azure VMs / on-prem servers, or make backups ransomware-proof? | [[Recovery Services Vault]] |

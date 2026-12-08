@@ -30,7 +30,7 @@ SAF (Microsoft Learn also called it the "Microsoft security adoption model") is 
 | "End-to-end security modernization" across strategy, governance, architecture and operations | **SAF** |
 | "Connect business, technology and security roles" | **SAF** |
 | "Business scenarios, security disciplines, technologies, technical solutions" | **SAF** |
-| "CISO Workshop", "MCRA" as parts of something bigger | **SAF** is the something bigger |
+| "[[CISO Workshop]]", "MCRA" as parts of something bigger | **SAF** is the something bigger |
 | "Hybrid, multicloud, multiplatform" plus "modernization strategy" | **SAF**, not CAF |
 
 **Not this one:** a quick-win list (RaMP), Azure landing zones (CAF), or the diagrams themselves (MCRA).
@@ -39,9 +39,9 @@ SAF (Microsoft Learn also called it the "Microsoft security adoption model") is 
 
 ## Why Architects Choose It
 
-- Consolidates guidance that used to live in separate decks/pages (MCRA, Security Development Lifecycle, Zero Trust and CISO workshops, the Immutable Laws of Security, privileged access/workstation guidance, IR playbooks) into one navigable model instead of five.
+- Consolidates guidance that used to live in separate decks/pages (MCRA, Security Development Lifecycle, Zero Trust and [[CISO Workshop|CISO workshops]] (program strategy for CISO/CIO leaders), the Immutable Laws of Security, privileged access/workstation guidance, IR playbooks) into one navigable model instead of five.
 - Built on four connected components: **business scenarios** (business leaders and risk owners), **security disciplines** (security teams), **technologies** and **technical solutions** (technology and product teams). Each group gets guidance for its own role. There's no fixed starting point.
-- Delivered hands-on via **SAF workshops** through Microsoft Unified — same delivery pattern as CISO workshops and a Microsoft-led [[Cloud Adoption Security Review (CASR)|CASR]].
+- Delivered hands-on via **SAF workshops** through Microsoft Unified — same delivery pattern as [[CISO Workshop|CISO workshops]] and a Microsoft-led [[Cloud Adoption Security Review (CASR)|CASR]].
 - Explicitly aligns with [[Zero Trust]] principles, [[Secure Future Initiative (SFI)|SFI]] patterns, and external open standards — a cross-framework anchor rather than a Microsoft-only silo.
 
 ---
@@ -119,7 +119,7 @@ Not covered in AZ-500 at all — this is program-structure/roadmap knowledge, no
 ## What's New for SC-100
 
 - Know SAF's four components (business scenarios, security disciplines, technologies, technical solutions) and which role group uses each. Older material lists three, with "technology pillars" last.
-- Recognize that MCRA, SDL, Zero Trust/CISO workshops, the Immutable Laws of Security, privileged access guidance, and IR playbooks are *ingredients* SAF integrates, not competing frameworks — don't treat MCRA as interchangeable with SAF.
+- Recognize that MCRA, SDL, Zero Trust/[[CISO Workshop|CISO workshops]], the Immutable Laws of Security, privileged access guidance, and IR playbooks are *ingredients* SAF integrates, not competing frameworks — don't treat MCRA as interchangeable with SAF.
 - SAF workshops are a named, Microsoft Unified-delivered engagement, parallel to CISO workshops and Microsoft-led CASR — recognize the delivery pattern.
 
 ---
@@ -146,7 +146,7 @@ Not covered in AZ-500 at all — this is program-structure/roadmap knowledge, no
 - SAF workshops, Microsoft Unified
 - End-to-end security modernization
 - Role-aware, repeatable guidance
-- Integrates MCRA, SDL, Zero Trust/CISO workshops, Immutable Laws of Security, privileged access guidance, IR playbooks
+- Integrates MCRA, SDL, Zero Trust/[[CISO Workshop|CISO workshops]], Immutable Laws of Security, privileged access guidance, IR playbooks
 
 ---
 

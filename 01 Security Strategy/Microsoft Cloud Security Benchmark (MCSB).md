@@ -40,7 +40,7 @@ MCSB is Microsoft's prescriptive, cross-cloud security control framework — syn
 ## Why Architects Choose It
 
 - Pre-maps controls to CIS, NIST, and PCI-DSS, so meeting MCSB gives a head start on multiple regulatory frameworks instead of mapping each one separately.
-- Synthesizes guidance from CAF, the Well-Architected Framework, Microsoft's [[Secure Future Initiative (SFI)|Secure Future Initiative]], and the CISO Workshop into one control set — a single reference instead of five.
+- Synthesizes guidance from CAF, the Well-Architected Framework, Microsoft's [[Secure Future Initiative (SFI)|Secure Future Initiative]], and the [[CISO Workshop]] into one control set — a single reference instead of five.
 - Cloud-agnostic in scope (Azure + multicloud), so the same control set monitors Azure, AWS, and other providers through one pane of glass.
 - A structured hierarchy (Domain → Control → Subcontrol) gives both an executive-level summary and implementation-level detail from the same framework.
 
@@ -152,7 +152,7 @@ AZ-500 already covers implementing the individual technical controls MCSB refere
 ## What's New for SC-100
 
 - Know MCSB by name as the framework [[Security Posture Assessments|Secure Score]] scores against by default — this note covers what MCSB *is*; scoring mechanics live in [[Security Posture Assessments]].
-- Recognize MCSB's synthesis role: it isn't original content, it's CAF + WAF + Secure Future Initiative + CISO Workshop + industry standards combined into one control set.
+- Recognize MCSB's synthesis role: it isn't original content, it's CAF + WAF + Secure Future Initiative + [[CISO Workshop]] + industry standards combined into one control set.
 - MCSB v2 (preview) adds a dedicated AI Security domain — directly relevant to the exam's "AI solutions aligned to Microsoft Cloud Security Benchmark" objective; see [[AI and Copilot Security Architecture]] for the tooling that operationalizes this domain.
 - Use the Plan → Monitor → Establish lifecycle (map to standards → Regulatory Compliance dashboard → [[Azure Policy]]) as the architecture answer for "how do you operationalize MCSB." Older material may say "Azure Policy/Blueprints" — [[Azure Blueprints|Blueprints is deprecated]]; Policy alone is the current enforcement mechanism.
 

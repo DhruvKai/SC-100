@@ -15,6 +15,23 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-12-08
+
+**Added**
+
+- [[MCRA Deck Cheat Sheet]] — Everything from the June 2026 MCRA deck and its speaker notes that the vault didn't have: plain-language MCRA and CISO Workshop explainers, SAF workshops (SCAP, ESA, ADS 1–6), two broken assumptions, four Zero Trust principles (business enablement, assume compromise), left/right of bang, 10 Laws, Immutable Laws, Zero Trust Commandments, antipatterns, attacker prices, PETE, prevalent/proven/potential, ransomware order, incident vs. compromise vs. breach, Open Group capabilities and ABB→product mappings, role duties, five GenAI traits, AI shared responsibility (June 2026), early AI initiatives, VPN retirement, network segmentation journey, MTTR, Data Security and OT reference architectures, CNAPP, patch plan, DevSecOps MVP.
+- [[CISO Workshop]] — What it is in plain words, audience (CISO/CIO), Parts A/B/C, delivery options (self-service, CISO Briefing, two-day workshop), vs. MCRA, SAF, SCAP, CAF.
+- [[Microsoft Agent 365]] — Control plane for AI agents: four pillars, Agent Registry, which product delivers each capability (Entra, Purview, Defender, admin center), licensing (per user, E7, standalone), where it appears in MCRA, vs. Agent ID and Security Copilot.
+- [[GitHub Advanced Security]] — Every feature by product (Secret Protection, Code Security, free tier), GHAzDO packaging and billing, lifecycle placement, Defender for Cloud integration, verb-based exam tips.
+
+**Updated**
+
+- [[Microsoft Cybersecurity Reference Architectures (MCRA)]] — Plain-language explanation, June 2026 changes, ADS/SCAP/ESA placement, links to the new notes.
+- [[Security Adoption Framework (SAF)]], [[Microsoft Cloud Security Benchmark (MCSB)]], [[Frameworks Cheat Sheet]] — CISO Workshop mentions now link to the new note.
+- [[AI and Copilot Security Architecture]] — Agent 365 described and licensing wording aligned to the service description (E7 or standalone; E5 recommended prerequisite).
+- [[Microsoft Entra Agent ID]], [[DevOps Security]], [[Pluralsight SC-100 Course Lessons]] — Linked to the Agent 365 and GHAS notes.
+- [[services]], [[Architecture Decisions]] — New rows for the four notes.
+
 ## 2026-12-06
 
 **Added**

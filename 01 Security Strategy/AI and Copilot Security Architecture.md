@@ -54,7 +54,7 @@ How generative AI and Copilot reshape SC-100 architecture in two directions: AI 
 > [!TIP]
 > Run the **data risk assessment before** you turn Copilot on. It finds the files that too many people can open.
 
-- Within [[Data Security Posture Management (DSPM)|Purview DSPM]], AI risk lives in a dedicated **AI observability** page — an inventory of AI apps and agents (including Microsoft Agent 365) active in the last 30 days, with high-risk counts and sensitive-interaction breakdowns.
+- Within [[Data Security Posture Management (DSPM)|Purview DSPM]], AI risk lives in a dedicated **AI observability** page — an inventory of AI apps and agents (including [[Microsoft Agent 365]]) active in the last 30 days, with high-risk counts and sensitive-interaction breakdowns.
 - **Data Risk Assessments** (under Discover) are the standard pre-Copilot-rollout check — they scan for oversharing (e.g., an over-permissioned SharePoint site) that Copilot would otherwise surface to any user who can already reach it.
 - **Activity explorer → AI activities** tracks individual genAI prompts/responses for sensitive-information matches and DLP rule hits, feeding investigation and compliance workflows.
 - "DSPM for AI" as a standalone product is now the **classic**, deprecated predecessor — current guidance folds AI risk into the unified Purview DSPM experience above.
@@ -183,7 +183,7 @@ Not covered at all — Security Copilot, Copilot data risk tooling, Agent ID, De
 
 - **[[Microsoft Security Copilot|Security Copilot]]**: Microsoft 365 **E5/E7** includes 400 SCUs a month per 1,000 licenses, up to 10,000. Everyone else provisions SCUs.
 - **[[Microsoft Entra Agent ID]]**: available to all Entra customers. Extending Entra security features to agents needs **Microsoft Agent 365**.
-- **Microsoft Agent 365**: generally available for commercial customers, per user. Included in Microsoft 365 E7, add-on for E5.
+- **[[Microsoft Agent 365]]**: the control plane for AI agents (registry, lifecycle, plus Entra, Purview and Defender controls for agents). Generally available for commercial customers, per user. Included in Microsoft 365 E7, otherwise a standalone subscription on eligible M365 plans (Microsoft recommends E5 as the prerequisite).
 
 ---
 

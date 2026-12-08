@@ -31,7 +31,7 @@ Centralizing pipeline and repository security findings — secrets, vulnerable c
 - Defender for DevOps is the concrete product that operationalizes [[Shift left (WAF)|shift left]]/DevSecOps — it connects GitHub and Azure DevOps organizations into [[Microsoft Defender for Cloud]] so pipeline/repo findings surface next to cloud resource findings in the same Secure Score and recommendations, instead of living in a separate DevOps-only tool.
 - **Pull request annotations** are the literal enforcement mechanism that makes shift left concrete rather than aspirational — a finding (secret, vulnerable dependency, misconfigured template) is flagged inline in the PR, before merge, not discovered post-deployment.
 - One connector covers four distinct attack surfaces a pipeline can leak through — secrets, first-party code, third-party dependencies, and infrastructure-as-code templates — each needing a different scanning technique.
-- **GitHub Advanced Security for Azure Devops (GHAzDO)** extends the same CodeQL-based scanning engine GitHub-native repos already have to Azure DevOps repos — the licensing vehicle that closes the parity gap between the two platforms.
+- **GitHub Advanced Security for Azure Devops (GHAzDO)** (full feature list: [[GitHub Advanced Security]]) extends the same CodeQL-based scanning engine GitHub-native repos already have to Azure DevOps repos — the licensing vehicle that closes the parity gap between the two platforms.
 
 ---
 
@@ -211,7 +211,7 @@ AZ-500 does not cover pipeline or repository security at all — secret scanning
 - **Push protection vs. Key Vault** — stopping a secret entering code vs. storing it properly. Key Vault gives developers a better place to put it, but doesn't stop them hard-coding it.
 - **SAST vs. SCA** — own code vs. third-party dependencies; full comparison above.
 - **Defender for DevOps vs. CSPM/CWPP** — pre-deployment pipeline scanning vs. post-deployment resource assessment/protection.
-- **GitHub Advanced Security vs. GHAzDO** — same engine, different host platform.
+- **[[GitHub Advanced Security]] vs. GHAzDO** — same engine, different host platform.
 - **Defender for DevOps vs. threat modeling** — verifying what exists vs. reasoning about what doesn't exist yet.
 - **The five DevSecOps lifecycle stages (Plan/Develop/Build/Deploy/Operate)** — a task-to-stage matching exercise; see the table above. The most common mistakes: putting WAF in Operate instead of Plan, and putting cluster updates in Deploy instead of Operate.
 
