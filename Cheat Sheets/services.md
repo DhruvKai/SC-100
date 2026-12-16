@@ -155,6 +155,8 @@ One-line description per service. Update whenever a new service note is created.
 | [[Attack Simulation Training]] | Defender for Office 365 Plan 2 phishing simulations (credential harvest, OAuth consent, QR) with auto-assigned training; advanced delivery for third-party simulators; vs. pen test, DDoS partners, attack path analysis. |
 | [[Microsoft Security Exposure Management]] | One map of assets across endpoint, identity and cloud: attack paths, choke points, critical assets, initiatives. |
 | [[Microsoft Entra ID Governance]] | Entitlement management (request), access reviews (recertify), lifecycle workflows (join, move, leave). |
+| [[Entitlement Management]] | Access packages in catalogs; policies (who can request, up to 3 approval stages, expiry); connected organizations and external user lifecycle (block, then delete after 30 days); separation of duties; delegation roles; P2 vs. ID Governance features. |
+| [[Lifecycle Workflows]] | Joiner-mover-leaver automation: triggers (time-based attribute, attribute change, group change, inactivity, on demand), 16 templates, key tasks (TAP, revoke tokens), HR inbound provisioning; needs Entra ID Governance. |
 | [[Authentication Methods and Strengths]] | Which sign-in methods are phishing-resistant, and how Conditional Access requires them; Temporary Access Pass for onboarding. |
 | [[Managed Identities]] | Credential-free identity for Azure resources: system-assigned (one resource) vs. user-assigned (shared). |
 | [[Windows LAPS]] | Unique, rotated local administrator password per device, backed up to Entra ID or AD DS, not both. |

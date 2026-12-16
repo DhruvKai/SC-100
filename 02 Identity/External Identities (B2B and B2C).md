@@ -46,7 +46,7 @@ Choose how people **outside your workforce** (partners, other tenants of your co
 
 ## B2B Collaboration (you already know this, so only exam-relevant points)
 
-- Guest = a **real user object** in your tenant. That means you can put it in groups, assign apps, run **access reviews**, and include it in **[[Microsoft Entra ID Governance|entitlement management]]** (connected organizations).
+- Guest = a **real user object** in your tenant. That means you can put it in groups, assign apps, run **access reviews**, and include it in **[[Entitlement Management|entitlement management]]** (connected organizations).
 - Your **Conditional Access** applies. Use **inbound trust settings** to accept MFA and device claims from the partner's tenant, so guests don't register MFA twice.
 - Controlled in two places:
   - **External collaboration settings**: who can invite, guest user access level, **allow/deny domain lists**.
@@ -158,7 +158,7 @@ Who needs access?
 | "Separate customer identities from employees" | External ID external tenant (separate IdP) |
 | "Partner has **Okta / AD FS**" | B2B collaboration + **SAML/WS-Fed federation** |
 | "External user has **no** Entra/Microsoft/Google account" | B2B collaboration + **email one-time passcode** |
-| "Guests should request access packages and **expire** automatically" | Entitlement management (connected organizations) |
+| "Guests should request access packages and **expire** automatically" | [[Entitlement Management]] (connected organizations) |
 | "Collaborate with an **Azure Government** tenant" | B2B **collaboration** + Microsoft cloud settings (direct connect not supported cross-cloud) |
 
 ---

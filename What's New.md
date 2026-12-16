@@ -24,6 +24,8 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 - [[Case Study 2 - Meridian Health Partners]] / [[Case Study 2 - Answer Key]] — Healthcare provider. 13 questions on CAF methodologies, landing zones and subscription vending, Allowed locations scope, Azure Firewall Premium and Bastion, private endpoint and managed identity, Entra Private Access and its licensing, HIPAA compliance tools, DLP, WAF vs. CASR, Front Door WAF.
 - [[Case Study 3 - Varenne Capital]] / [[Case Study 3 - Answer Key]] — Investment firm. 12 questions on Defender CSPM across AWS and Google Cloud, Defender for Containers and Servers, GHAS push protection, DevOps connectors, workload identity federation, API Management and Defender for APIs, Prompt Shields, Copilot oversharing, Insider Risk Management, RaMP, shadow AI, tenant restrictions v2.
 - [[Azure Backup]] — The backup service in its own note: what protects what, tiers, operational vs. vaulted backup, Standard vs. Enhanced VM policy, restore options, ransomware-proof checklist, management at scale, comparisons.
+- [[Entitlement Management]] — Own note: catalogs, resources, policies (who can request, up to three approval stages, expiry), connected organizations and the external user lifecycle (blocked, deleted after 30 days), separation of duties, delegation roles, P2 vs. ID Governance features, comparisons with PIM, dynamic groups and access reviews.
+- [[Lifecycle Workflows]] — Identity lifecycle management end to end: HR and API-driven inbound provisioning, workflow triggers, all 16 templates, key joiner/mover/leaver tasks, reference designs (TAP before day one, revoke tokens on the last day), ID Governance licensing trap for E5 tenants.
 
 **Updated**
 
@@ -31,7 +33,9 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 - [[Recovery Services Vault]] — "Azure Backup" alias moved to the new note; links added.
 - [[Resource Guard]], [[Ransomware Resiliency and BCDR]], [[MARS Agent]], [[Microsoft Azure Backup Server (MABS)]], [[Azure Site Recovery]] — Linked to [[Azure Backup]].
 - [[Study Plan]] — Timed case studies added to weeks 2, 3 and 6.
-- [[services]], [[Architecture Decisions]], [[00 Home]] — Rows and links for the new notes.
+- [[Microsoft Entra ID Governance]] — Entitlement management and lifecycle workflow aliases moved to the new notes; links added.
+- [[Entra ID]], [[PIM]], [[Securing Privileged Access]], [[External Identities (B2B and B2C)]], [[Identity and Access Management (IAM)]], [[02 Identity]], [[Microsoft 365 Licensing]] — Links now point to the new notes.
+- [[services]], [[Architecture Decisions]], [[00 Home]] — Rows and links for the new notes, including entitlement management and lifecycle decisions.
 
 ## 2026-12-08
 

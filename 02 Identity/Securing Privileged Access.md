@@ -9,7 +9,7 @@ domain:
 
 > [!IMPORTANT]
 > - **No one should be an admin all day.** Give admin rights only when needed, for a short time, from a clean device.
-> - **PIM** = activate a role you're eligible for. **[[Microsoft Entra ID Governance|Entitlement management]]** = request a package of access. **Access reviews** = check who still needs it.
+> - **PIM** = activate a role you're eligible for. **[[Entitlement Management|Entitlement management]]** = request a package of access. **Access reviews** = check who still needs it.
 > - **PIM controls *when* a role is active. CIEM finds roles that are *too big*.**
 
 ## Purpose

@@ -147,8 +147,8 @@ Legend: ✅ included · ❌ not included · ⚠️ partial or conditional. **"Ch
 | [[Microsoft Entra Application Proxy\|Application Proxy]] for on-prem web apps | P1 | ✅ | ✅ | — |
 | [[Identity Protection]] **risk policies**, **risk-based CA** (sign-in risk, user risk) | Entra ID **P2** | ❌ (limited reports only) | ✅ | Entra ID **P2** for the users the policy targets |
 | [[PIM]]: just-in-time Entra roles, Azure roles, PIM for Groups | P2 | ❌ | ✅ | P2 for eligible users, approvers and reviewers |
-| Access reviews (standard), entitlement management (access packages) | P2 | ❌ | ✅ | P2 (or Entra ID Governance) |
-| **Lifecycle Workflows** (joiner/mover/leaver), ML-assisted reviews, reviews of inactive users | [[Microsoft Entra ID Governance\|Entra ID Governance]] | ❌ | ❌ | Entra ID Governance add-on (or Entra Suite, or E7) |
+| Access reviews (standard), [[Entitlement Management\|entitlement management]] (access packages) | P2 | ❌ | ✅ | P2 (or Entra ID Governance) |
+| **[[Lifecycle Workflows]]** (joiner/mover/leaver), ML-assisted reviews, reviews of inactive users | [[Microsoft Entra ID Governance\|Entra ID Governance]] | ❌ | ❌ | Entra ID Governance add-on (or Entra Suite, or E7) |
 | CA for **workload identities**, risky workload identities | Workload Identities Premium | ❌ | ❌ | Workload Identities Premium |
 | Entra **Private Access** (ZTNA, VPN replacement), Entra **Internet Access** (SWG) | [[Global Secure Access]] standalone or Entra Suite | ❌ | ❌ | Private Access / Internet Access standalone, or Entra Suite |
 | Guest users on P1/P2 features | [[External Identities (B2B and B2C)\|External ID]] **MAU billing** | ⚠️ | ⚠️ | Link a subscription. **The first 50,000 MAU each month are free**. Don't buy seat licences for guests |

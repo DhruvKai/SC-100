@@ -6,10 +6,7 @@ domain:
   - ops-identity-compliance
 aliases:
   - Entra ID Governance
-  - Entitlement management
   - Access reviews
-  - Lifecycle workflows
-  - Access packages
 ---
 
 # Microsoft Entra ID Governance
@@ -29,10 +26,10 @@ The Entra features that automate who gets access, for how long, and who checks i
 
 | Need | Feature |
 | --- | --- |
-| Users or partners **request** a bundle of access, with approval and expiry | **Entitlement management** (access packages) |
+| Users or partners **request** a bundle of access, with approval and expiry | **[[Entitlement Management]]** (access packages) |
 | Partners are invited when approved and **removed when access ends** | **Entitlement management** with connected organizations |
 | Managers or owners **confirm regularly** that access is still needed | **Access reviews** |
-| A **new starter** is ready on day one, a **leaver** is disabled automatically | **Lifecycle workflows** |
+| A **new starter** is ready on day one, a **leaver** is disabled automatically | **[[Lifecycle Workflows]]** |
 | Accounts created from the **HR system** | **HR-driven provisioning** (Workday, SuccessFactors) |
 | **Admin rights** only when needed | **[[PIM]]** |
 
@@ -113,6 +110,8 @@ AZ-500 covers PIM and the basics of access reviews. Entitlement management and l
 
 ## Related Services
 
+- [[Entitlement Management]]: catalogs, policies, connected organizations, external user lifecycle
+- [[Lifecycle Workflows]]: joiner-mover-leaver triggers, templates and tasks
 - [[PIM]]
 - [[Entra ID]]
 - [[Securing Privileged Access]]

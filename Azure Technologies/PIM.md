@@ -19,7 +19,7 @@ aliases:
 
 ## Purpose
 
-Time-based and approval-based just-in-time (JIT) role activation for Entra ID roles, Azure RBAC roles, and group membership — requires **Microsoft Entra ID P2** or **Entra ID Governance** (see [[Entra ID]]). PIM's *architectural role* against entitlement management and CIEM is covered in [[Securing Privileged Access]]; this page is the mechanism itself, in full depth.
+Time-based and approval-based just-in-time (JIT) role activation for Entra ID roles, Azure RBAC roles, and group membership — requires **Microsoft Entra ID P2** or **Entra ID Governance** (see [[Entra ID]]). PIM's *architectural role* against [[Entitlement Management|entitlement management]] and CIEM is covered in [[Securing Privileged Access]]; this page is the mechanism itself, in full depth.
 
 ---
 

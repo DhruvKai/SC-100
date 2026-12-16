@@ -43,6 +43,10 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need the same firewall policy in many hubs? | [[Azure Firewall Manager]] |
 | Need one boundary around many PaaS services, including outbound? | [[Network Security Perimeter]] |
 | Need users to **request** access that expires, or managers to **recertify** it? | Entitlement management / access reviews — [[Microsoft Entra ID Governance]] |
+| Need partners onboarded on approval and removed when the project ends? | Access package + connected organization — [[Entitlement Management]] |
+| Need users holding one access to be unable to request a conflicting one? | Separation of duties (incompatible packages) — [[Entitlement Management]] |
+| Need joiner/mover/leaver tasks (TAP before day one, disable and revoke on the last day)? | [[Lifecycle Workflows]] — needs **Entra ID Governance**, not P2/E5 |
+| Need accounts created from Workday, SuccessFactors or another HR system? | HR-driven / API-driven inbound provisioning — [[Lifecycle Workflows]] |
 | Need phishing-resistant sign-in for admins? | Authentication strength — [[Authentication Methods and Strengths]] |
 | Need an Azure resource to call another without a secret? | [[Managed Identities]] |
 | Need a different local admin password on every PC? | [[Windows LAPS]] |
