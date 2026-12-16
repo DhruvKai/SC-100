@@ -216,6 +216,7 @@ AZ-500 does not cover Defender for Cloud Apps, Cloud Discovery, OAuth App Govern
 
 ## Related Services
 
+- [[Lab 06 - Shadow IT]] — practice questions from the official SC-100 GitHub lab
 - [[Authentication Context]]
 - [[Conditional Access Policy Components]]
 - [[Identity as the Security Perimeter]]

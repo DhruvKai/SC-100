@@ -25,6 +25,7 @@ type: index
 - [[Exam Objectives]] — skills outline mapped to notes
 - [[Study Plan]] — six-week revision plan with drills, go/no-go checks and error log
 - [[Case Studies]] — exam-style case studies with questions, separate answer keys and a reading method
+- [[GitHub Labs]] — the 12 official SC-100 GitHub labs rewritten as exam questions with solutions
 - [[Azure Services Index]] — service pages by category
 - Diagrams — exported diagram assets (folder currently empty)
 - Images — pasted screenshots referenced by notes

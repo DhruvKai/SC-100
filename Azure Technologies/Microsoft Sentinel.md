@@ -53,3 +53,10 @@ Sentinel and [[Microsoft Defender XDR]] are no longer two products an architect 
 - MITRE ATT&CK coverage mapping is done via Sentinel's analytics rule gallery — know this maps to the exam's "evaluate threat detection coverage" objective.
 - SOAR = Sentinel (detection + orchestration); XDR = Defender suite (endpoint-level detection + native response) — a scenario asking to "automate a multi-system response" points to Sentinel playbooks.
 - Automation rules and playbooks are **not** interchangeable: rules do triage/routing for free, playbooks do cross-system work and are billed as Logic Apps. Full breakdown in [[Playbooks and Automation Rules]].
+
+## Related
+
+- [[Lab 05 - Security Operations Center]] — practice questions: Sentinel roles, resource-context RBAC, workbooks
+- [[Lab 09 - Managing External Attack Surface]] — EASM data into the Sentinel workspace
+- [[Playbooks and Automation Rules]]
+- [[Microsoft Defender XDR]]

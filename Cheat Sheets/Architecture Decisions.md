@@ -100,6 +100,13 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need an AWS VPC / EKS cluster to talk privately to an Azure VNet? | **S2S VPN**: Azure VPN Gateway + local network gateway, AWS virtual private gateway + customer gateway — [[Azure to AWS Site-to-Site VPN]] |
 | Same, but high, predictable bandwidth? | [[Azure ExpressRoute]] + AWS Direct Connect |
 | Just need Defender for Cloud to protect EKS/EC2? | AWS connector — **no VPN needed** — [[Microsoft Defender for Cloud]] |
+| Users consent to any third-party app? | User consent = **verified publishers + low-impact permissions** + **admin consent workflow** — [[Lab 02 - Configure Entra ID]] |
+| No SMS/voice MFA for **one app**? / for the **whole tenant**? | **Custom authentication strength** in CA / **Authentication methods policy** — [[Authentication Methods and Strengths]] |
+| Acquired company's Entra tenant: create and remove its users here automatically? | **Cross-tenant synchronization** (source pushes; target allows inbound sync) — [[Lab 04 - Cross-tenant Synchronization]] |
+| A team may see only its own logs in the shared Sentinel workspace? | **Resource-context RBAC** or **table-level RBAC** — [[Lab 05 - Security Operations Center]] |
+| Keep documents N years **after an event** (project end, contract end)? | **Event-based** retention label — [[Lab 07 - Data Classification Framework]] |
+| Must **retain** N years, then remove? | Label: **Retain items… then delete** (not "Enforce actions after a specific period", which only deletes) — [[Lab 08 - Retention Policies]] |
+| Let a non-admin manage Secure Score actions for one area only? | **Defender XDR Unified RBAC custom role** scoped to that data source — [[Lab 11 - Security Posture Management]] |
 | Need Windows Server/AD DS admin tasks delegated without full Domain Admin rights? | [[Securing Privileged Access]] (JEA) |
 | Need to detect and score sign-in/user risk for Conditional Access to consume? | [[Identity Protection]] |
 | Need browser/native-client RDP-SSH with no public IP on the VM? | [[Azure Bastion]] |

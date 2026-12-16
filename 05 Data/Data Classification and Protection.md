@@ -231,6 +231,7 @@ AZ-500 already covers configuring sensitivity labels, basic DLP policies, TDE, K
 
 ## Related Services
 
+- [[Lab 07 - Data Classification Framework]] — practice questions from the official SC-100 GitHub lab
 - [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — service-by-service map of CMK, double and infrastructure encryption.
 - [[Data Security Posture Management (DSPM)]]
 - [[Purview]] — Data Map/classification engine this note's mechanics run on top of.

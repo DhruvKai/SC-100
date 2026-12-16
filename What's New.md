@@ -19,6 +19,19 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 **Added**
 
+- [[GitHub Labs]] — Index for the 12 official SC-100 GitHub labs, rewritten as exam questions. Explains the four tabs on the msfthub SC-100 page and that the GitHub items are labs, not case studies. Links the four Microsoft Learn interactive case studies.
+- [[Lab 01 - Compliance Assessment]] — Compliance Manager vs. Defender for Cloud regulatory compliance vs. Azure Policy, per-assessment Assessor access, compliance score.
+- [[Lab 02 - Configure Entra ID]] — User consent for verified publishers + low-impact permissions, admin consent workflow, custom authentication strength vs. authentication methods policy.
+- [[Lab 03 - Conditional Access]] — Trusted named location, block-outside-trusted policy, report-only and pilot rollout, CAE strict location, authentication strength rules.
+- [[Lab 04 - Cross-tenant Synchronization]] — Cross-tenant sync vs. B2B invite, source vs. target settings, external collaboration domain allow list, P1 licensing.
+- [[Lab 05 - Security Operations Center]] — Sentinel Reader/Responder/Contributor, resource-group scope, resource-context and table-level RBAC, Playbook Operator, workbooks.
+- [[Lab 06 - Shadow IT]] — MDE + Defender for Cloud Apps discovery, blocking requirements (Enforce app access, network protection), app discovery policies, Monitored tag.
+- [[Lab 07 - Data Classification Framework]] — Custom SIT vs. EDM vs. trainable classifier vs. fingerprinting, event-based retention, auto-apply licensing.
+- [[Lab 08 - Retention Policies]] — Retention policy vs. label, principles of retention, retain-then-delete vs. deletion-only labels, records, Security & Compliance PowerShell.
+- [[Lab 09 - Managing External Attack Surface]] — Defender EASM discovery, asset states, data connection to Log Analytics for Sentinel.
+- [[Lab 10 - Secure Infrastructure]] — Arc + Defender for Servers for on-prem, AMA + DCR, adding NIST SP 800-53, Plan 1 vs. Plan 2.
+- [[Lab 11 - Security Posture Management]] — Defender XDR Unified RBAC custom roles, workload activation, Secure Score action statuses.
+- [[Lab 12 - Endpoint Security]] — Intune security baselines, macOS antivirus and FileVault, compliance vs. configuration, security settings management.
 - [[Azure to AWS Site-to-Site VPN]] — Multicloud S2S: Azure ↔ AWS component map, Azure→AWS→Azure build order, active-active BGP with 4 tunnels, where EKS/AKS nodes fit (routes, not gateways), VPN vs. ExpressRoute + Direct Connect vs. Defender for Cloud connector.
 - [[ACR Tasks]] — Azure Container Registry Tasks: quick, source, base image and timer triggers, multi-step YAML, continuous patching (Copa), agent pools and the network bypass change, comparisons with GitHub Actions/Pipelines, Defender for Containers, webhooks and `az acr import`.
 - [[Case Studies]] — New folder of exam-style case studies. The index covers the real exam format, a questions-first reading method, words that rule out options, and a score log.
@@ -32,6 +45,10 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 **Updated**
 
 - [[DevOps Security]], [[Container and Kubernetes Security]], [[Managed Identities]] — Container Registry Tasks mentions now link to [[ACR Tasks]].
+- [[Case Studies]] — Links the four Microsoft Learn interactive case studies and [[GitHub Labs]].
+- [[00 Home]], [[Study Plan]] — Links to [[GitHub Labs]].
+- [[Architecture Decisions]] — Decision rows from the labs: app consent, authentication strength vs. methods policy, cross-tenant sync, Sentinel log-scoped RBAC, event-based and retain-then-delete retention, Unified RBAC delegation.
+- [[Purview Compliance Manager]], [[Authentication Methods and Strengths]], [[Conditional Access]], [[External Identities (B2B and B2C)]], [[Microsoft Sentinel]], [[SaaS Application Discovery and Control]], [[Data Classification and Protection]], [[Compliance and Privacy]], [[External Attack Surface Management (EASM)]], [[Azure Arc]], [[Secure Score Mechanics]], [[Intune]] — Each links to its practice lab.
 - [[VPN Gateway]], [[Azure ExpressRoute]], [[Azure Arc]], [[Azure Virtual WAN]] — AWS connectivity callout, local vs. customer gateway comparison, links to [[Azure to AWS Site-to-Site VPN]].
 - [[Microsoft 365 Licensing]] — Full capability matrix by area (identity, endpoints, email, SaaS, information protection, lifecycle, eDiscovery and audit, SecOps and AI) with the cheapest fix on E3. P1 vs. P2 tables for Entra ID, Defender for Endpoint, Defender for Office 365, Intune, AIP and Defender for Servers. A bundle table that includes E7. Five exam-trap sections (E5 already has it, E5 isn't enough, E3 already has it, narrowest E3 purchase, wording and old names). July 2026 packaging changes. Verification flag.
 - [[Recovery Services Vault]] — "Azure Backup" alias moved to the new note; links added.

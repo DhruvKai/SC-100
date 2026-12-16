@@ -106,6 +106,7 @@ You know MFA and Conditional Access. SC-100 asks which method fits which user an
 
 ## Related Services
 
+- [[Lab 02 - Configure Entra ID]] — practice questions from the official SC-100 GitHub lab
 - [[Privileged Account Hardening]] — phishing-resistant strength for admins and at PIM activation
 - [[Authentication Context]]
 - [[Conditional Access Policy Components]]

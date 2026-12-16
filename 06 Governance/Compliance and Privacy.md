@@ -136,6 +136,7 @@ AZ-500 doesn't cover Purview compliance solutions or Priva at all — it's scope
 
 ## Related Services
 
+- [[Lab 08 - Retention Policies]] — practice questions from the official SC-100 GitHub lab
 - [[Purview]] — Purview's own product orientation map lives there; this note covers the Risk & Compliance area in depth.
 - [[Purview Compliance Manager]] — control/assessment/group/regulatory-template object model behind the Compliance Manager score referenced here.
 - [[eDiscovery]] — case/hold/review-set model behind the eDiscovery mentions here.

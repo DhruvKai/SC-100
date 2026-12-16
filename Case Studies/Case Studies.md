@@ -29,6 +29,17 @@ Practise the SC-100 case study format, a long scenario followed by several quest
 | 2 | [[Case Study 2 - Meridian Health Partners]] | CAF, landing zones, Azure Policy, hub network, SSE / VPN replacement, PaaS private access, HIPAA compliance, WAF vs. CASR | 13 | 21 | [[Case Study 2 - Answer Key]] |
 | 3 | [[Case Study 3 - Varenne Capital]] | Multicloud CSPM/CWPP, DevSecOps, APIs, AI security, Copilot oversharing, insider risk, RaMP, tenant restrictions | 12 | 17 | [[Case Study 3 - Answer Key]] |
 
+### Microsoft Learn interactive case studies
+
+Official practice in the same format. Do them after the vault cases:
+
+- [Modernizing identity and data security](https://learn.microsoft.com/training/modules/case-study-identity-data-security/)
+- [Modernizing user access control and threat resilience](https://learn.microsoft.com/training/modules/case-study-access-control-threat-resilience/)
+- [Securing endpoints and infrastructure](https://learn.microsoft.com/training/modules/case-study-endpoints-infrastructure/)
+- [Securing apps and data](https://learn.microsoft.com/training/modules/case-study-apps-data/)
+
+The official **GitHub labs** are hands-on exercises, not case studies. [[GitHub Labs]] rewrites them as exam questions.
+
 Cases 1 and 2 target the weakest areas in the [[Study Plan]]: ransomware resiliency, CAF/WAF alignment, and network security with SSE.
 
 ---
@@ -106,6 +117,7 @@ Keep new cases in the same format so the practice stays realistic:
 ## Related
 
 - [[Study Plan]] (scenario practice from week 2; see *Answering Scenario Questions*)
+- [[GitHub Labs]] (the 12 official labs as exam-style questions)
 - [[Microsoft 365 Licensing]] (exam traps used in all three cases)
 - [[Architecture Decisions]] · [[Corrected Facts]] · [[Exam Objectives]]
 - [[Frameworks Cheat Sheet]] · [[Defender Cheat Sheet]]

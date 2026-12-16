@@ -167,6 +167,7 @@ AZ-500 doesn't cover EASM, outside-in discovery, or subdomain takeover at all â€
 
 ## Related Services
 
+- [[Lab 09 - Managing External Attack Surface]] â€” practice questions from the official SC-100 GitHub lab
 - [[CSPM and CWPP]]
 - [[Security Posture Assessments]]
 - [[Securing IaaS and PaaS Services]]

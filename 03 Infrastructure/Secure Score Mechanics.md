@@ -266,6 +266,7 @@ AZ-500 covers reading Secure Score, acting on recommendations, and exempting a r
 
 ## Related Services
 
+- [[Lab 11 - Security Posture Management]] — practice questions from the official SC-100 GitHub lab
 - [[Security Posture Assessments]]
 - [[Security Scoring Dashboards]]
 - [[Defender for Cloud Recommendations]] — the individual findings the score is built from (Quick fix, exemptions, governance, MITRE mapping).

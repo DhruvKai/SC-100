@@ -207,6 +207,7 @@ AZ-500 already covers building individual policies: assignments (users, cloud ap
 
 ## Related Services
 
+- [[Lab 03 - Conditional Access]] — practice questions from the official SC-100 GitHub lab
 - [[Conditional Access Policy Components]]
 - [[Conditional Access Design and Deployment]]
 - [[Continuous Access Evaluation]]

@@ -233,6 +233,7 @@ You know guest invitations, external collaboration settings, guest access restri
 
 ## Related Services
 
+- [[Lab 04 - Cross-tenant Synchronization]] — practice questions from the official SC-100 GitHub lab
 - [[Conditional Access Design and Deployment]]
 - [[Entra ID]]
 - [[Conditional Access]]

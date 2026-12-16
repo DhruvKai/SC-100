@@ -214,6 +214,7 @@ AZ-500 doesn't cover Purview or Compliance Manager at all — it's scoped to Azu
 
 ## Related Services
 
+- [[Lab 01 - Compliance Assessment]] — practice questions from the official SC-100 GitHub lab
 - [[Purview]] — this is the Risk & Compliance solution area's scoring engine.
 - [[Compliance and Privacy]] — where Compliance Manager sits against Priva and other compliance solutions.
 - [[Security Posture Assessments]] — the technical-configuration counterpart (Defender for Cloud).
