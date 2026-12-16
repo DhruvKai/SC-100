@@ -203,6 +203,7 @@ AZ-500 covers Recovery Services vaults, backup RBAC roles (Backup Contributor/Op
 
 ## Related Services
 
+- [[Azure Backup]]: the service whose critical operations MUA protects
 - [[Ransomware Resiliency and BCDR]]
 - [[PIM]]
 - [[Securing Privileged Access]]

@@ -177,6 +177,7 @@ AZ-500 covers installing the MARS agent, creating a Recovery Services vault, bac
 
 ## Related Services
 
+- [[Azure Backup]]: the service MARS sends on-premises data to
 - [[Ransomware Resiliency and BCDR]]
 - [[Resource Guard]] — Multi-User Authorization, the vault-operation successor to the security PIN.
 - [[Key Vault]] — recommended store for the backup passphrase.

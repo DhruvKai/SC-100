@@ -69,7 +69,8 @@ Six weeks, 7 December 2026 to 17 January 2027, then the exam. Built on about 8 h
 ## Week 2 (14–20 Dec): Ransomware and Privileged Access
 
 - [ ] [[Ransomware Resiliency and BCDR]]
-- [ ] [[Recovery Services Vault]] and [[Resource Guard]]
+- [ ] [[Azure Backup]], [[Recovery Services Vault]] and [[Resource Guard]]
+- [ ] **Timed case:** [[Case Study 1 - Halcyon Freight]] (25 minutes), then its answer key
 - [ ] [[Azure Site Recovery]] and [[Azure Storage Redundancy]]
 - [ ] [[Security Updates and Patch Management]]
 - [ ] [[Securing Privileged Access]] and [[Privileged Access Tier Models]]
@@ -98,6 +99,7 @@ Six weeks, 7 December 2026 to 17 January 2027, then the exam. Built on about 8 h
 - [ ] [[Private Link]], [[Azure Bastion]], [[VPN Gateway]]
 - [ ] [[Front Door and Application Gateway]]
 - [ ] [[External Identities (B2B and B2C)]]: cross-tenant access settings vs. tenant restrictions
+- [ ] **Timed case:** [[Case Study 2 - Meridian Health Partners]] (25 minutes), then its answer key
 - [ ] Optional lab: enable the Microsoft traffic profile in a test tenant and require a compliant network in [[Conditional Access]]. Write it up in [[00 Lab Journals Home|Lab Journals]].
 
 **Drills**
@@ -167,6 +169,7 @@ Name the service, then the closest wrong answer and why it fails.
 
 - [ ] Monday to Tuesday: the two weakest skill areas from mock 1
 - [ ] Wednesday: [[Threat Modeling]], [[API Management and Security]], [[Securing Microsoft 365]]
+- [ ] Wednesday evening: **timed case** [[Case Study 3 - Varenne Capital]] (25 minutes)
 - [ ] Thursday: [[Data Classification and Protection]], [[Data Security Posture Management (DSPM)]], [[SQL Data Protection (TDE, Ledger, TDS 8.0)]]
 - [ ] Friday: **Full timed mock 2**, using questions you haven't seen
 - [ ] Saturday: redo the whole error log closed-book
@@ -188,6 +191,8 @@ If any fail, move the exam back two weeks and repeat only the failing areas. A r
 ---
 
 ## Answering Scenario Questions
+
+For long case studies, use the questions-first method in [[Case Studies]].
 
 1. Read the last line first: what is being asked for?
 2. Underline the constraints: *minimize cost*, *least privilege*, *without an agent*, *existing license*, *hybrid*.

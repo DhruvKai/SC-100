@@ -64,7 +64,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Explain an attack to the board vs. assess detection coverage? | **PETE** vs. **MITRE ATT&CK** — [[MCRA Deck Cheat Sheet]] |
 | Need on-prem AD users in Entra ID (hybrid identity)? | [[Entra Connect and Cloud Sync]] |
 | Need to manage Android devices? | [[Android Enterprise]] (via [[Intune]]) |
-| Need to back up Azure VMs / on-prem servers, or make backups ransomware-proof? | [[Recovery Services Vault]] |
+| Need to back up Azure VMs / on-prem servers, or make backups ransomware-proof? | [[Azure Backup]] into a [[Recovery Services Vault]] |
 | Need to scope what an identity/workload can actually do (RBAC, [[Managed Identities\|managed identity]], tenancy)? | [[Identity and Access Management (IAM)]] |
 | Need to reduce standing privilege (JIT, bundled access, over-provisioned permissions)? | [[Securing Privileged Access]] |
 | Need runtime protection for a running VM/container/database, not just config scoring? | [[Cloud Workload Protection (CWPP)]] |
@@ -199,7 +199,12 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Which threat modeling step uses STRIDE? | **Identify threats** (after creating the DFD) — [[Threat Modeling]] |
 | Manage Android: BYOD / company phone with personal use / work-only / kiosk? | **Work profile / COPE / fully managed / dedicated** (device administrator = legacy) — [[Android Enterprise]] |
 | Backups must survive an attacker with admin rights? | **Immutable vault (locked) + always-on soft delete + MUA (Resource Guard)** — [[Recovery Services Vault]] |
-| Restore data from last week vs. fail over a region? | **Azure Backup** vs. **Site Recovery** (both use a Recovery Services vault) — [[Recovery Services Vault]] |
+| Restore data from last week vs. fail over a region? | **Azure Backup** vs. **Site Recovery** (both use a Recovery Services vault) — [[Azure Backup]] |
+| Back up a Trusted Launch VM, or several times a day? | **Enhanced backup policy** — [[Azure Backup]] |
+| Blob backups must survive deletion of the storage account? | **Vaulted** blob backup (Backup vault), not operational — [[Azure Backup]] |
+| Back up Azure SQL Database (PaaS)? | Built-in automated backups, **not** a vault — [[Azure Backup]] |
+| Tenant has E5 — does it need to buy anything for this control? | Check the exam traps — [[Microsoft 365 Licensing]] |
+| Practise reading long scenarios under time pressure? | [[Case Studies]] |
 
 ---
 

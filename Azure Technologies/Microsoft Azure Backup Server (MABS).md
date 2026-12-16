@@ -101,6 +101,7 @@ Not covered in AZ-500 beyond Recovery Services vault security features.
 
 ## Related Services
 
+- [[Azure Backup]]: the service MABS sends data to through MARS
 - [[MARS Agent]]
 - [[Ransomware Resiliency and BCDR]]
 - [[Resource Guard]]

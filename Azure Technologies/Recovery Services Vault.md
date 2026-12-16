@@ -9,7 +9,6 @@ aliases:
   - RSV
   - Backup vault
   - Azure Backup vault
-  - Azure Backup
   - Immutable vault
 ---
 # Recovery Services Vault
@@ -21,7 +20,7 @@ aliases:
 
 ## Purpose
 
-The Azure storage and management resource for Azure Backup (and Site Recovery). Its security settings (soft delete, immutability, MUA, CMK) decide whether backups survive a ransomware attacker.
+The Azure storage and management resource for [[Azure Backup]] (and Site Recovery). Its security settings (soft delete, immutability, MUA, CMK) decide whether backups survive a ransomware attacker.
 
 ---
 
@@ -159,6 +158,7 @@ AZ-500 touched vault security lightly (soft delete, RBAC). Assumed known.
 
 ## Related Services
 
+- [[Azure Backup]]: the service that uses this vault; workloads, policies, tiers and restore options
 - [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] — backup CMK compared with other services
 - [[Azure Site Recovery]]: DR replication configured in the vault
 - [[Ransomware Resiliency and BCDR]]: where vault design fits the strategy

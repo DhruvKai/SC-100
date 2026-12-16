@@ -24,6 +24,7 @@ type: index
 - [[REST API Cheat Sheet]] — which API, connector or export path; Defender for Cloud REST API vs. Defender for APIs
 - [[Exam Objectives]] — skills outline mapped to notes
 - [[Study Plan]] — six-week revision plan with drills, go/no-go checks and error log
+- [[Case Studies]] — exam-style case studies with questions, separate answer keys and a reading method
 - [[Azure Services Index]] — service pages by category
 - Diagrams — exported diagram assets (folder currently empty)
 - Images — pasted screenshots referenced by notes

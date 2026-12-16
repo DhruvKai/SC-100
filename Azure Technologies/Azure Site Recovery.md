@@ -93,6 +93,7 @@ Business continuity / disaster recovery (BCDR) service that replicates workloads
 
 ## Related Services
 
+- [[Azure Backup]]: point-in-time data recovery, the counterpart to Site Recovery failover
 - [[Ransomware Resiliency and BCDR]] · [[Azure Traffic Manager]] · [[Azure Storage Redundancy]]
 - [[Resource Guard]] · [[Azure Automation]] · [[Azure Well-Architected Framework (WAF)]] · [[Architecture Decisions]]
 - [[Recovery Services Vault]] — where replication is configured; vault security settings.

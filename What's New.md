@@ -15,6 +15,24 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-12-16
+
+**Added**
+
+- [[Case Studies]] — New folder of exam-style case studies. The index covers the real exam format, a questions-first reading method, words that rule out options, and a score log.
+- [[Case Study 1 - Halcyon Freight]] / [[Case Study 1 - Answer Key]] — Logistics firm. 11 questions on ransomware-proof backup (immutable vault, MUA, Cross Region Restore), Tier 0 hardening, Defender for Identity, PIM licensing, emergency access, Sentinel ingestion via AMA, Defender XDR correlation, B2B cross-tenant trust.
+- [[Case Study 2 - Meridian Health Partners]] / [[Case Study 2 - Answer Key]] — Healthcare provider. 13 questions on CAF methodologies, landing zones and subscription vending, Allowed locations scope, Azure Firewall Premium and Bastion, private endpoint and managed identity, Entra Private Access and its licensing, HIPAA compliance tools, DLP, WAF vs. CASR, Front Door WAF.
+- [[Case Study 3 - Varenne Capital]] / [[Case Study 3 - Answer Key]] — Investment firm. 12 questions on Defender CSPM across AWS and Google Cloud, Defender for Containers and Servers, GHAS push protection, DevOps connectors, workload identity federation, API Management and Defender for APIs, Prompt Shields, Copilot oversharing, Insider Risk Management, RaMP, shadow AI, tenant restrictions v2.
+- [[Azure Backup]] — The backup service in its own note: what protects what, tiers, operational vs. vaulted backup, Standard vs. Enhanced VM policy, restore options, ransomware-proof checklist, management at scale, comparisons.
+
+**Updated**
+
+- [[Microsoft 365 Licensing]] — Full capability matrix by area (identity, endpoints, email, SaaS, information protection, lifecycle, eDiscovery and audit, SecOps and AI) with the cheapest fix on E3. P1 vs. P2 tables for Entra ID, Defender for Endpoint, Defender for Office 365, Intune, AIP and Defender for Servers. A bundle table that includes E7. Five exam-trap sections (E5 already has it, E5 isn't enough, E3 already has it, narrowest E3 purchase, wording and old names). July 2026 packaging changes. Verification flag.
+- [[Recovery Services Vault]] — "Azure Backup" alias moved to the new note; links added.
+- [[Resource Guard]], [[Ransomware Resiliency and BCDR]], [[MARS Agent]], [[Microsoft Azure Backup Server (MABS)]], [[Azure Site Recovery]] — Linked to [[Azure Backup]].
+- [[Study Plan]] — Timed case studies added to weeks 2, 3 and 6.
+- [[services]], [[Architecture Decisions]], [[00 Home]] — Rows and links for the new notes.
+
 ## 2026-12-08
 
 **Added**

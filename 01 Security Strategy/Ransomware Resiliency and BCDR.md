@@ -158,6 +158,8 @@ AZ-500 already covers configuring Azure Backup, Recovery Services vaults, soft d
 
 ## Related Services
 
+- [[Azure Backup]]: workloads, tiers and the ransomware-proof backup checklist
+- [[Case Study 1 - Halcyon Freight]]: exam-style practice on backup and privileged access
 - [[Azure Site Recovery]]: replication and failover (DR), which complements immutable backup
 - [[Zero Trust]]
 - [[PIM]]

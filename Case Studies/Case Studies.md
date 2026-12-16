@@ -1,0 +1,111 @@
+---
+tags:
+  - sc100
+  - case-study
+type: index
+aliases:
+  - Case Study Index
+  - Practice Case Studies
+---
+
+# Case Studies
+
+> [!IMPORTANT]
+> - **Original, exam-style practice cases.** None of them is a real exam question. Never add real exam content here: the candidate agreement forbids it.
+> - **Each case has two pages.** The case and its questions are on one page, and the answer key is on a separate page.
+> - **Read the questions before the case.** Reading time is the main thing that goes wrong in case studies.
+
+## Purpose
+
+Practise the SC-100 case study format, a long scenario followed by several questions, under time pressure. Each answer key shows which sentence in the case decided each answer.
+
+---
+
+## The Cases
+
+| # | Case | Main topics | Questions | Points | Answer key |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [[Case Study 1 - Halcyon Freight]] | Ransomware-proof backup, privileged access, AD DS, Sentinel ingestion, B2B, licensing | 11 | 17 | [[Case Study 1 - Answer Key]] |
+| 2 | [[Case Study 2 - Meridian Health Partners]] | CAF, landing zones, Azure Policy, hub network, SSE / VPN replacement, PaaS private access, HIPAA compliance, WAF vs. CASR | 13 | 21 | [[Case Study 2 - Answer Key]] |
+| 3 | [[Case Study 3 - Varenne Capital]] | Multicloud CSPM/CWPP, DevSecOps, APIs, AI security, Copilot oversharing, insider risk, RaMP, tenant restrictions | 12 | 17 | [[Case Study 3 - Answer Key]] |
+
+Cases 1 and 2 target the weakest areas in the [[Study Plan]]: ransomware resiliency, CAF/WAF alignment, and network security with SSE.
+
+---
+
+## What the Real Case Study Section Looks Like
+
+- A case study is a **separate section** of the exam. Once you finish a section, **you can't go back** to it.
+- The scenario sits in **tabs** (Overview, Existing Environment, Requirements and so on). The tabs stay available on every question in the case.
+- Question types: single answer, **"select two"** (each worth one point), **hot area** (pick an option per row) and **drag and drop**. Each box usually scores separately, so partial credit exists.
+- Cases contain **deliberate noise**: facts that no question uses. Expect over half of the text to decide nothing.
+- Requirements often **restate** the problem statements. The requirement wording is what the answer has to satisfy.
+
+The cases here copy this layout. The **Tabs** line at the top of each case jumps between sections, like the exam's tabs.
+
+---
+
+## Reading Method: Questions First
+
+Reading the whole case first is the slowest approach, because you read everything twice. Use this order instead:
+
+1. **Skim the Overview** (30 seconds): industry, size, regulation, licences.
+2. **Read every question stem**, not the options. Note the noun each one is about: *vault*, *Global Administrator*, *Patient Portal*, *pipeline*.
+3. **Read Requirements fully.** That's where the answers are decided. Underline constraint words: *minimize cost*, *existing licences*, *without*, *must not*, *including Owners*, *before*.
+4. **Answer each question.** Go into Existing Environment only to find the noun that question names. Look for the fact that rules out an option (for example, *LRS*, *proprietary TCP*, *foundational CSPM only*).
+5. **Tiebreaker:** if two options both work, the **business requirement** (cost, licence, effort) decides.
+
+**Watch for these words:**
+
+| Word in the case | What it usually rules out |
+| --- | --- |
+| *including Owners* / *any user* | Anything based on RBAC, locks or PIM |
+| *permanently* | PIM and eligible assignments |
+| *before* (blocked before, identify before) | Detection after the fact |
+| *prevent* / *never* | Detection-only products |
+| *existing licences* / *minimize cost* | Upgrades and new SKUs |
+| *minimize administrative effort* | Custom code, per-subscription assignments, manual agents |
+| *single view* / *single solution* | Combining several tools |
+| *without stored secret* / *no passwords* | Key Vault-only answers |
+
+---
+
+## How to Do a Case
+
+1. Set a **25-minute** timer. Paper only, no notes.
+2. Use the method above. Write your answers and a **confidence mark** (sure / guess) for each.
+3. Open the answer key. Score each box as its own point.
+4. For every miss **and every lucky guess**, copy the "Decided by" sentence into the [[Study Plan#Error Log|error log]] as the deciding word.
+5. Read the **Signal vs. Noise** table. Count how many noise lines you spent time on.
+6. Wait **at least a week** before redoing a case. A repeated case tests memory, not skill.
+
+---
+
+## Score Log
+
+| Date | Case | Score | Time | Misses (Q#) | Lucky guesses (Q#) |
+| --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |
+
+Practice pass mark: **70%** per case. Aim for 80% on a first attempt before the exam.
+
+---
+
+## Writing New Cases
+
+Keep new cases in the same format so the practice stays realistic:
+
+- One case page and one answer key page, named `Case Study N - <Company>` and `Case Study N - Answer Key`
+- Fictional company. Sections: Overview → Existing Environment → Problem Statements → Requirements → Questions
+- **No wiki links on the case page** (the exam gives no hints). Put all links in the answer key.
+- Each answer key has: quick answers table, "Decided by" quote, why each distractor is wrong, a reading lesson, revise links, and a Signal vs. Noise table
+- Include at least one **licensing** question and at least one fact in Existing Environment that rules out a plausible option
+
+---
+
+## Related
+
+- [[Study Plan]] (scenario practice from week 2; see *Answering Scenario Questions*)
+- [[Microsoft 365 Licensing]] (exam traps used in all three cases)
+- [[Architecture Decisions]] · [[Corrected Facts]] · [[Exam Objectives]]
+- [[Frameworks Cheat Sheet]] · [[Defender Cheat Sheet]]
