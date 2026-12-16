@@ -19,6 +19,8 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 **Added**
 
+- [[Azure to AWS Site-to-Site VPN]] — Multicloud S2S: Azure ↔ AWS component map, Azure→AWS→Azure build order, active-active BGP with 4 tunnels, where EKS/AKS nodes fit (routes, not gateways), VPN vs. ExpressRoute + Direct Connect vs. Defender for Cloud connector.
+- [[ACR Tasks]] — Azure Container Registry Tasks: quick, source, base image and timer triggers, multi-step YAML, continuous patching (Copa), agent pools and the network bypass change, comparisons with GitHub Actions/Pipelines, Defender for Containers, webhooks and `az acr import`.
 - [[Case Studies]] — New folder of exam-style case studies. The index covers the real exam format, a questions-first reading method, words that rule out options, and a score log.
 - [[Case Study 1 - Halcyon Freight]] / [[Case Study 1 - Answer Key]] — Logistics firm. 11 questions on ransomware-proof backup (immutable vault, MUA, Cross Region Restore), Tier 0 hardening, Defender for Identity, PIM licensing, emergency access, Sentinel ingestion via AMA, Defender XDR correlation, B2B cross-tenant trust.
 - [[Case Study 2 - Meridian Health Partners]] / [[Case Study 2 - Answer Key]] — Healthcare provider. 13 questions on CAF methodologies, landing zones and subscription vending, Allowed locations scope, Azure Firewall Premium and Bastion, private endpoint and managed identity, Entra Private Access and its licensing, HIPAA compliance tools, DLP, WAF vs. CASR, Front Door WAF.
@@ -29,6 +31,8 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 **Updated**
 
+- [[DevOps Security]], [[Container and Kubernetes Security]], [[Managed Identities]] — Container Registry Tasks mentions now link to [[ACR Tasks]].
+- [[VPN Gateway]], [[Azure ExpressRoute]], [[Azure Arc]], [[Azure Virtual WAN]] — AWS connectivity callout, local vs. customer gateway comparison, links to [[Azure to AWS Site-to-Site VPN]].
 - [[Microsoft 365 Licensing]] — Full capability matrix by area (identity, endpoints, email, SaaS, information protection, lifecycle, eDiscovery and audit, SecOps and AI) with the cheapest fix on E3. P1 vs. P2 tables for Entra ID, Defender for Endpoint, Defender for Office 365, Intune, AIP and Defender for Servers. A bundle table that includes E7. Five exam-trap sections (E5 already has it, E5 isn't enough, E3 already has it, narrowest E3 purchase, wording and old names). July 2026 packaging changes. Verification flag.
 - [[Recovery Services Vault]] — "Azure Backup" alias moved to the new note; links added.
 - [[Resource Guard]], [[Ransomware Resiliency and BCDR]], [[MARS Agent]], [[Microsoft Azure Backup Server (MABS)]], [[Azure Site Recovery]] — Linked to [[Azure Backup]].

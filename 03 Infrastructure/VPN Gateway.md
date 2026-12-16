@@ -23,6 +23,7 @@ aliases:
 > - **Site-to-site = a whole office. Point-to-site = one device.**
 > - **[[Azure ExpressRoute|ExpressRoute]]** is a private line, not an internet tunnel. It isn't encrypted by default.
 > - "Replace the VPN" or "access per app" → **Entra Private Access**, not a new gateway.
+> - **Connecting to AWS** is a site-to-site VPN: an Azure VPN Gateway + local network gateway in Azure, and a virtual private gateway + customer gateway in AWS. See [[Azure to AWS Site-to-Site VPN]].
 
 ## Purpose
 
@@ -210,6 +211,7 @@ flowchart TD
 | **Site-to-Site vs. Point-to-Site** | S2S connects an entire on-prem network (via an on-prem VPN device) to the Azure VNet — many users, one tunnel. P2S connects one client device directly to the VNet — no on-prem VPN device required, used for individual remote/mobile users. |
 | **VPN Gateway vs. ExpressRoute** | VPN Gateway tunnels over the public internet (encrypted, variable latency/throughput). ExpressRoute is a private circuit via a connectivity provider (predictable latency/throughput, not internet-routed) — the choice when SLA-grade bandwidth matters more than setup speed. |
 | **OpenVPN vs. SSTP vs. IKEv2** | OpenVPN: broadest OS support (includes Android). SSTP: Windows-only, TLS-based, firewall-friendly. IKEv2: strong resume/reconnect behavior, covers Windows/macOS/Linux/iOS but not Android. |
+| **Local network gateway vs. AWS customer gateway** | Both are configuration records for the **remote** side. The Azure local network gateway describes AWS. The AWS customer gateway describes Azure. See [[Azure to AWS Site-to-Site VPN]]. |
 | **VPN Gateway P2S vs. Entra Private Access** | P2S is flat network-layer access to the VNet once connected — classic VPN trust model. Private Access is per-app, per-protocol, Conditional-Access-evaluated on every request — the Zero Trust replacement (see [[Identity as the Security Perimeter]]). |
 
 ---
@@ -271,6 +273,7 @@ AZ-500 covers deploying and configuring VPN Gateway (S2S/P2S setup, gateway SKUs
 - [[Shared Responsibility Model]]
 - [[Evaluating Network Security and SSE Solutions]]
 - [[Azure Virtual WAN]]
+- [[Azure to AWS Site-to-Site VPN]] — multicloud S2S: component map and build order
 
 ---
 

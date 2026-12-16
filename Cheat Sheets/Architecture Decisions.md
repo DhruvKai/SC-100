@@ -94,6 +94,12 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need to prove a device's boot chain wasn't tampered with, or back BitLocker/Windows Hello/Credential Guard with hardware? | [[Trusted Platform Module (TPM)]] |
 | Need to publish/secure an API (throttling, token validation, versioning) in front of a backend? | [[API Management and Security]] |
 | Need to secure a container image, an AKS cluster, or pod-to-Azure authentication? | [[Container and Kubernetes Security]] |
+| Need images rebuilt **automatically when the base image is patched**? | **ACR Tasks base image update trigger** — [[ACR Tasks]] |
+| Need to build container images **without local Docker**, or on a **schedule**? | ACR Tasks quick task (`az acr build`) / timer trigger — [[ACR Tasks]] |
+| Need image builds to stay inside the VNet for a private-endpoint registry? | ACR Tasks **dedicated agent pool** (Premium) — [[ACR Tasks]] |
+| Need an AWS VPC / EKS cluster to talk privately to an Azure VNet? | **S2S VPN**: Azure VPN Gateway + local network gateway, AWS virtual private gateway + customer gateway — [[Azure to AWS Site-to-Site VPN]] |
+| Same, but high, predictable bandwidth? | [[Azure ExpressRoute]] + AWS Direct Connect |
+| Just need Defender for Cloud to protect EKS/EC2? | AWS connector — **no VPN needed** — [[Microsoft Defender for Cloud]] |
 | Need Windows Server/AD DS admin tasks delegated without full Domain Admin rights? | [[Securing Privileged Access]] (JEA) |
 | Need to detect and score sign-in/user risk for Conditional Access to consume? | [[Identity Protection]] |
 | Need browser/native-client RDP-SSH with no public IP on the VM? | [[Azure Bastion]] |

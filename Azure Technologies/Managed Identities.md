@@ -103,6 +103,7 @@ You've configured these in AZ-500. SC-100 asks which type fits, and what happens
 
 - [[Identity and Access Management (IAM)]]
 - [[Microsoft Graph]] — granting Graph app roles to a managed identity for automation
+- [[ACR Tasks]] — task identity to pull from other registries and read Key Vault secrets
 - [[Workload Identity Federation]]
 - [[Key Vault]]
 - [[Key Vault Secrets, Keys and Certificates]] — which data-plane role the identity needs (Secrets User, Crypto Service Encryption User)

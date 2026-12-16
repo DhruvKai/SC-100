@@ -114,7 +114,7 @@ flowchart LR
 | --- | --- | --- |
 | **Plan** | Threat modeling (STRIDE), security policy design, **applying [[Azure Well-Architected Framework (WAF)]]** — least automation of any stage, but highest leverage on everything downstream. | Apply Azure Well-Architected Framework (WAF) |
 | **Develop** | Shift-left, pre-commit: secure coding standards (OWASP), IDE security plugins, branch protection/precommit hooks, push protection for secrets, **securing/choosing trusted base container images**. | Secure container images |
-| **Build** | CI pipeline automated scanning: SAST (CodeQL), SCA/dependency scanning, secret scanning, IaC scanning, SBOM generation, image signing, **auto-rebuilding images when their base image updates** (Container Registry Tasks). | Build new images on base image updates |
+| **Build** | CI pipeline automated scanning: SAST (CodeQL), SCA/dependency scanning, secret scanning, IaC scanning, SBOM generation, image signing, **auto-rebuilding images when their base image updates** ([[ACR Tasks\|Container Registry Tasks]]). | Build new images on base image updates |
 | **Deploy** | CD pipeline controls: branch/environment protection, approval gates, DAST/penetration testing, **securing deployment credentials** (OIDC instead of long-lived secrets, GitOps pull-based credential model), deploying only from trusted registries. | Keep deployment credentials secure |
 | **Operate** | Runtime: Defender for Cloud drift/config scanning, Azure Monitor + Sentinel, audit logging, Azure Policy enforcement on the running cluster, **keeping Kubernetes clusters/nodes patched and upgraded**. | Update Kubernetes clusters |
 
@@ -200,7 +200,7 @@ AZ-500 does not cover pipeline or repository security at all — secret scanning
 - Azure DevOps repos needing CodeQL-based scanning parity with GitHub → GHAzDO license, not a manual/custom pipeline task.
 - "Apply Azure Well-Architected Framework" → **Plan** phase, not Operate — it's a design-time input, even though its Operational Excellence pillar covers monitoring.
 - "Secure/choose trusted container base images" → **Develop** phase (pre-commit, before CI even runs) — don't confuse with the Build-phase task of scanning an already-built image.
-- "Automatically rebuild application images when their base image updates" → **Build** phase (Container Registry Tasks), a CI-pipeline automation, not a runtime/Operate concern.
+- "Automatically rebuild application images when their base image updates" → **Build** phase ([[ACR Tasks|Container Registry Tasks]]), a CI-pipeline automation, not a runtime/Operate concern.
 - "Keep deployment credentials secure (e.g., OIDC instead of long-lived secrets)" → **Deploy** phase — it's about the CD pipeline's access to the target environment, not code scanning.
 - "Update/patch Kubernetes clusters" → **Operate** phase — lifecycle maintenance of a running resource, tested as the most commonly mismatched stage (people guess Deploy).
 
@@ -250,6 +250,7 @@ AZ-500 does not cover pipeline or repository security at all — secret scanning
 - [[Managed Identities]]
 - [[Cloud Adoption Framework (CAF)]]
 - [[Container and Kubernetes Security]]
+- [[ACR Tasks]] — base image update trigger rebuilds images automatically (Build stage)
 - [[External Attack Surface Management (EASM)]]
 - [[Azure Well-Architected Framework (WAF)]]
 - [[Threat Modeling]]

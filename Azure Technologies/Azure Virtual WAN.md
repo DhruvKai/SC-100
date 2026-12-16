@@ -115,6 +115,7 @@ You know VPN Gateway, peering and Azure Firewall. Virtual WAN packages them.
 ## Related Services
 
 - [[Azure Firewall]]
+- [[Azure to AWS Site-to-Site VPN]]
 - [[Azure Firewall Manager]]
 - [[VPN Gateway]]
 - [[Azure ExpressRoute]]

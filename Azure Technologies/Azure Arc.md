@@ -107,6 +107,7 @@ Pattern: Arc answers are **govern / secure / monitor / deploy-config in place**,
 
 ## Related
 
+- [[Azure to AWS Site-to-Site VPN]] — network tunnel to AWS; Arc onboarding doesn't need one
 - [[Azure Stack]] — Azure Local, Azure Stack Hub, Azure Stack Edge: Azure on your own premises
 - [[Security Posture Assessments]]
 - [[Cloud Workload Protection (CWPP)]]

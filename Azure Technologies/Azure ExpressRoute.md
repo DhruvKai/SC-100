@@ -105,6 +105,7 @@ You know VPN Gateway and hybrid connectivity. The encryption options are what SC
 ## Related Services
 
 - [[VPN Gateway]]
+- [[Azure to AWS Site-to-Site VPN]] — VPN vs. ExpressRoute + AWS Direct Connect for multicloud
 - [[Azure Virtual WAN]]
 - [[Private Link]]
 - [[Network Security Architecture]]
