@@ -940,7 +940,7 @@ Reach PaaS from on-prem (VPN / ExpressRoute) or peered VNets                 →
 "Disable public network access" / "private IP" / no public endpoint         → Private endpoint
 Only one subnet, lowest cost, public endpoint acceptable, no DNS change     → Service endpoint (+ VNet rule on resource)
 Subnet may reach ONLY approved storage accounts                             → Service endpoint policy
-Private endpoint exists but app still gets the public IP                    → DNS (zone, VNet link, DNS Private Resolver)
+Private endpoint exists but app still gets the public IP                    → Private name resolution (privatelink zone, VNet link, DNS Private Resolver)
 Web app must call a private backend (outbound)                              → App Service VNet integration
 Users must reach the web app privately (inbound)                            → Private endpoint on the app
 ```

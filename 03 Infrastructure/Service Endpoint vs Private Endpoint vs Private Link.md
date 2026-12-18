@@ -136,7 +136,7 @@ flowchart TD
 | "Workloads in **peered** spoke VNets must reach a shared Key Vault privately" | **Private endpoint** (in hub or spoke) + DNS zone linked to all VNets |
 | "Offer **our** service to **customers in other tenants** privately; **overlapping IP** ranges; **approve** each connection" | **Private Link service** |
 | "Partner already has a Private Link service; **we** must connect" | **Private endpoint** (manual approval by the partner) |
-| "Private endpoint created but app **still resolves the public IP**" | Fix **DNS**: private DNS zone, VNet link, or on-prem forwarding (**DNS Private Resolver**) |
+| "Private endpoint created but app **still resolves the public IP**" | **Private name resolution**: private DNS zone, VNet link, or on-prem forwarding (**DNS Private Resolver**). Walkthrough in [[Private Link#Private Name Resolution (Plain Words)\|Private Link]] |
 | "On-prem clients can't resolve `privatelink` names" | **Azure DNS Private Resolver** + conditional forwarders |
 | "Inspect/filter traffic to private endpoints with **Azure Firewall** or NSGs" | Enable **network policies for private endpoints** on the subnet (+ UDR) |
 | "Front Door must reach an origin **with no public access**" | **Front Door Premium + Private Link origin** |
@@ -229,7 +229,7 @@ AZ-500 covered **configuring** both: enabling a service endpoint, adding VNet ru
 - Service endpoint, `Microsoft.Storage`, virtual network rule, Azure backbone, service endpoint policy
 - Private endpoint, private IP, disable public network access, sub-resource (blob, file, vault, sqlServer)
 - Private Link, Private Link service, Standard Load Balancer, connection approval, cross-tenant
-- `privatelink` private DNS zone, conditional forwarding, Azure DNS Private Resolver
+- `privatelink` private DNS zone, conditional forwarding, Azure DNS Private Resolver, private name resolution
 - Data exfiltration, on-premises over ExpressRoute, overlapping IP addresses
 - Managed private endpoint, AMPLS, Front Door Private Link origin, network policies for private endpoints
 

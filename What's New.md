@@ -33,6 +33,8 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 - [[Case Study 2 - Answer Key]] — Questions 4, 11 and 12 now point to the new policy scope page, the DLP override section and the framework drills.
 - [[Azure Policy]] · [[Azure Landing Zones]] · [[06 Governance]] · [[Architecture Decisions]] — Link to [[Azure Policy Scope]].
 - [[Study Plan]] — Cases 4–7 scheduled in weeks 4–6.
+- [[Private Link]] — New *Private Name Resolution (Plain Words)* section: why a private endpoint still resolves the public IP, the `privatelink` alias chain, the five-step fix checklist (zone, A record, VNet link, forward to 168.63.129.16, on-prem forwarder to DNS Private Resolver) and eight exam traps.
+- [[Service Endpoint vs Private Endpoint vs Private Link]] · [[Architecture Decisions]] — "Still resolves the public IP" now answers *private name resolution* and links to the walkthrough.
 
 ## 2026-12-16
 

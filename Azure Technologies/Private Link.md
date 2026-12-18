@@ -10,7 +10,7 @@ domain:
 > [!IMPORTANT]
 > - **Private Link gives a cloud service a private address inside your network**, so traffic never uses the public endpoint.
 > - **Private endpoint** = you're the **customer** of a service. **Private Link service** = you're **offering** one.
-> - It exists but doesn't work? **Check DNS first**: the name probably still points to the public address.
+> - It exists but doesn't work? **Check DNS first**: the name probably still points to the public address. The fix is **private name resolution** (see below).
 
 Gives a PaaS resource (or a customer's own service) a private IP inside a consumer's VNet, removing it from the public endpoint path entirely. The *when to use it vs. Service Endpoint* decision already lives in [[Securing IaaS and PaaS Services]] — this page is the mechanism itself.
 
@@ -43,6 +43,57 @@ flowchart LR
 
     OnPrem["On-prem DNS"] -.->|conditional forwarding| DNS
 ```
+
+## Private Name Resolution (Plain Words)
+
+> [!TIP]
+> **Private name resolution** = making the service's **normal name** (`mystorage.blob.core.windows.net`) return the **private endpoint IP** (`10.x`) instead of the public IP.
+> **Private endpoint = the private door. Private name resolution = the signpost to that door.** Without the signpost, everyone still walks to the front door (public IP).
+
+**The exam stem:** "A private endpoint was created, but the app still resolves the public IP. What is needed?" → **private name resolution** (private DNS zone, linked to the VNet). Not a new endpoint, not an NSG, not a firewall rule.
+
+**Why the private endpoint alone isn't enough:**
+
+| Step | What happens |
+| --- | --- |
+| 1. You create the private endpoint | Azure adds an alias: `mystorage.blob.core.windows.net` → `mystorage.privatelink.blob.core.windows.net` |
+| 2. A client asks DNS for `mystorage.blob...` | DNS follows the alias to `mystorage.privatelink.blob...` |
+| 3a. **No private zone** for `privatelink.blob...` | Public DNS answers → **public IP**. The endpoint exists but nobody uses it |
+| 3b. **Private DNS zone** `privatelink.blob.core.windows.net` **linked to the VNet** | It answers with the A record → **10.x private IP**. Traffic uses the endpoint |
+
+The app keeps using the **same name**. No connection string change. Only the DNS answer changes, depending on **where you ask from**.
+
+**What makes it work (check in this order):**
+
+1. **Private DNS zone** with the `privatelink.` name (e.g. `privatelink.blob.core.windows.net`, `privatelink.vaultcore.azure.net`).
+2. **A record** for the resource. Easiest: the private endpoint's **DNS zone group** creates it automatically.
+3. **Virtual network link** from the zone to **every VNet** that resolves the name (in a hub-spoke: link to the hub or each spoke, as the design needs).
+4. **Custom DNS servers** (e.g. domain controllers) must **forward to Azure DNS (168.63.129.16)**, or they never see the private zone.
+5. **On-prem clients**: a conditional forwarder for the **public** zone (`blob.core.windows.net`, not `privatelink.blob...`) pointing to the **Azure DNS Private Resolver inbound endpoint**.
+
+**Exam traps:**
+
+| Trap | Why it's wrong |
+| --- | --- |
+| "Create another private endpoint" | The endpoint works. The name still points to the public IP |
+| "Add an NSG / firewall rule" | Network rules don't change which IP the name returns |
+| "Change the app to use the private IP" | Breaks TLS (certificate is for the name) and isn't the designed fix |
+| "Edit the hosts file" | Works on one machine, not an architecture answer |
+| "Create a zone called `blob.core.windows.net`" | Takes over the whole public zone: every other storage account's name breaks. Use the `privatelink.` zone |
+| "Public DNS record pointing to 10.x" | Private IPs don't belong in public DNS, and on-prem must use forwarding |
+| Peered VNet can't resolve, so "fix peering" | Peering carries traffic, not DNS. **Link the zone** to that VNet |
+| On-prem forwarder for `privatelink.blob...` | Forward the **public** zone name. Azure follows the alias itself |
+
+**Who does what:**
+
+| Piece | Job |
+| --- | --- |
+| Private endpoint | The private IP (the door) |
+| Private DNS zone | Holds the name → private IP record (the signpost) |
+| Virtual network link | Lets a VNet read the zone |
+| Azure DNS (168.63.129.16) | Answers from linked private zones inside Azure |
+| Azure DNS Private Resolver | Lets **on-prem** (and other DNS servers) ask Azure DNS, with no DNS VMs |
+| Azure Policy (landing zones) | Creates the A records centrally (DeployIfNotExists) so teams can't forget |
 
 ## Key Facts
 
@@ -80,9 +131,14 @@ flowchart LR
 - [[Network Security Perimeter]] — controls the public side of PaaS services
 - [[Azure Storage Security]]
 - [[Azure SQL Security]]
+- [[Azure Policy]] — DeployIfNotExists creates private endpoint DNS records centrally
+- [[Azure Firewall]] — DNS proxy option when the firewall is the VNet's DNS server
 
 ## References
 
 - [What is Azure Private Link?](https://learn.microsoft.com/en-us/azure/private-link/private-link-overview) — Microsoft Learn
 - [Azure Private Endpoint DNS configuration](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns) — Microsoft Learn
+- [Azure Private Endpoint DNS integration scenarios](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns-integration) — Microsoft Learn
+- [DNS security and private name resolution](https://learn.microsoft.com/en-us/azure/networking/design-guide/dns-security) — Microsoft Learn
+- [Azure DNS Private Resolver overview](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview) — Microsoft Learn
 - [Create a Private Link service](https://learn.microsoft.com/en-us/azure/private-link/create-private-link-service-portal) — Microsoft Learn
