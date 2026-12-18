@@ -131,6 +131,7 @@ Name the service, then the closest wrong answer and why it fails.
 - [ ] [[Identity and Access Management (IAM)]], [[Identity Protection]], [[Microsoft Entra Agent ID]]
 - [ ] [[Securing Active Directory Domain Services (AD DS)]], [[Microsoft Defender for Identity]]
 - [ ] [[PIM]]: PIM vs. entitlement management vs. access reviews
+- [ ] **Timed cases:** [[Case Study 5 - Lindqvist Retail Group]] (SecOps) and, on another day, [[Case Study 6 - Pellucid Insurance]] (identity), 25 minutes each, then the answer keys
 
 **Drills**
 
@@ -145,13 +146,14 @@ Name the service, then the closest wrong answer and why it fails.
 
 ## Week 5 (4–10 Jan): Compliance, Benchmarks, Posture, Endpoints
 
-- [ ] [[Compliance and Privacy]], [[Purview Compliance Manager]], [[Azure Policy]]
+- [ ] [[Compliance and Privacy]], [[Purview Compliance Manager]], [[Azure Policy]], [[Azure Policy Scope]]
 - [ ] [[Assigning Regulatory Compliance Standards]]
 - [ ] [[Microsoft Cybersecurity Reference Architectures (MCRA)]], [[Microsoft Cloud Security Benchmark (MCSB)]], [[Zero Trust]]
 - [ ] [[Security Posture Assessments]], [[Secure Score Cheat Sheet]], [[CSPM and CWPP]]
 - [ ] [[REST API Cheat Sheet]]: answer its ten Test Yourself questions closed-book
 - [ ] [[External Attack Surface Management (EASM)]], [[Azure Arc]]
 - [ ] [[Securing Server and Client Endpoints]], [[OT and ICS Security]]
+- [ ] **Timed case:** [[Case Study 4 - Kestrel Precision Components]] (25 minutes), then its answer key
 - [ ] **Full timed mock 1** at the weekend: 100 minutes, one sitting
 
 **Drills**
@@ -171,6 +173,7 @@ Name the service, then the closest wrong answer and why it fails.
 - [ ] Wednesday: [[Threat Modeling]], [[API Management and Security]], [[Securing Microsoft 365]]
 - [ ] Wednesday evening: **timed case** [[Case Study 3 - Varenne Capital]] (25 minutes)
 - [ ] Thursday: [[Data Classification and Protection]], [[Data Security Posture Management (DSPM)]], [[SQL Data Protection (TDE, Ledger, TDS 8.0)]]
+- [ ] Thursday evening: **timed case** [[Case Study 7 - Orrery Biotherapeutics]] (25 minutes)
 - [ ] Friday: **Full timed mock 2**, using questions you haven't seen
 - [ ] Saturday: redo the whole error log closed-book
 - [ ] Sunday: [[Architecture Decisions]] and [[Frameworks Cheat Sheet]] only, then stop

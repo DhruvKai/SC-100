@@ -15,6 +15,25 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-12-18
+
+**Added**
+
+- [[Case Study 4 - Kestrel Precision Components]] / [[Case Study 4 - Answer Key]] — Manufacturer. 11 questions on Microsoft's three ransomware phases, Defender for IoT OT sensors, Purdue segmentation, Windows LAPS backup directory, controlled folder access and tamper protection, co-management vs. tenant attach, Update Manager with Arc, Servers Plan 2, Exposure Management vs. Defender CSPM attack paths, Microsoft Incident Response, E5 licensing limits.
+- [[Case Study 5 - Lindqvist Retail Group]] / [[Case Study 5 - Answer Key]] — Retailer with a separate subsidiary tenant. 11 questions on Sentinel workspace design (region + tenant), MSSP access with Lighthouse eligible authorizations, Defender portal onboarding (Fusion off, playbooks on incidents only), NRT and TI map rules, TAXII vs. Upload API, data lake tier for firewall logs, playbook triggers and managed identity, Responder + Playbook Operator, E5 and Servers Plan 2 data benefits.
+- [[Case Study 6 - Pellucid Insurance]] / [[Case Study 6 - Answer Key]] — Insurer after a merger. 10 questions on cross-tenant sync settings and MFA trust, AD FS to PHS with staged rollout, PIM with authentication context and phishing-resistant strength, dynamic and restricted management administrative units, Lifecycle Workflows, entitlement management for partners, External ID vs. B2C, Workload ID Premium, access reviews of Azure roles.
+- [[Case Study 7 - Orrery Biotherapeutics]] / [[Case Study 7 - Answer Key]] — Biotech. 10 questions on DKE vs. Customer Key vs. BYOK, DKE trade-offs, endpoint DLP, Preservation Lock vs. regulatory records, Always Encrypted with secure enclaves, ledger tables, Managed HSM vs. Key Vault Premium vs. Cloud HSM, Defender for Storage malware scanning, Purview Data Map vs. Defender CSPM vs. scanner, confidential computing.
+- [[Azure Policy Scope]] — Plain-language guide to choosing where to assign a policy: the management group tree, three-question method, wording-to-scope shortcut table, seven worked stems, ten exam traps, exclusion vs. exemption.
+
+**Updated**
+
+- [[Case Studies]] — Index lists cases 4–7. New answer keys explain every option with "why it looks right" and "why it's wrong" columns.
+- [[Frameworks Cheat Sheet]] — New *Exam Traps: Which Framework?* section: scope ladder, 16 stem drills with the tempting wrong answer, and six trap patterns.
+- [[Purview Data Loss Prevention]] — New *Block with Override* section: the five-step user flow (attempt → policy tip → justification → override → proceed), override options, choosing the action from requirement wording, and traps.
+- [[Case Study 2 - Answer Key]] — Questions 4, 11 and 12 now point to the new policy scope page, the DLP override section and the framework drills.
+- [[Azure Policy]] · [[Azure Landing Zones]] · [[06 Governance]] · [[Architecture Decisions]] — Link to [[Azure Policy Scope]].
+- [[Study Plan]] — Cases 4–7 scheduled in weeks 4–6.
+
 ## 2026-12-16
 
 **Added**

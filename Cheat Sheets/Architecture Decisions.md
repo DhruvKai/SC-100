@@ -91,6 +91,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need NSG rule mechanics (service tags, ASGs) or Azure Firewall rule mechanics (NAT/network/application)? | [[Network Security Group]] / [[Azure Firewall]] |
 | Need a global or regional L7 reverse proxy, or the right DDoS Protection plan? | [[Front Door and Application Gateway]] / [[DDoS Protection]] |
 | Need to enforce/deny configuration or understand what drives Secure Score? | [[Azure Policy]] |
+| Where to assign a policy? (all + future subscriptions → intermediate root; on-prem connected → Corp; internet-facing → Online; one workload → its subscription) | [[Azure Policy Scope]] |
 | Need to prove a device's boot chain wasn't tampered with, or back BitLocker/Windows Hello/Credential Guard with hardware? | [[Trusted Platform Module (TPM)]] |
 | Need to publish/secure an API (throttling, token validation, versioning) in front of a backend? | [[API Management and Security]] |
 | Need to secure a container image, an AKS cluster, or pod-to-Azure authentication? | [[Container and Kubernetes Security]] |
@@ -221,7 +222,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Blob backups must survive deletion of the storage account? | **Vaulted** blob backup (Backup vault), not operational — [[Azure Backup]] |
 | Back up Azure SQL Database (PaaS)? | Built-in automated backups, **not** a vault — [[Azure Backup]] |
 | Tenant has E5 — does it need to buy anything for this control? | Check the exam traps — [[Microsoft 365 Licensing]] |
-| Practise reading long scenarios under time pressure? | [[Case Studies]] |
+| Practise reading long scenarios under time pressure? | [[Case Studies]] (7 cases; keys explain every wrong option) |
 
 ---
 

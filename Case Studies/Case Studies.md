@@ -28,6 +28,10 @@ Practise the SC-100 case study format, a long scenario followed by several quest
 | 1 | [[Case Study 1 - Halcyon Freight]] | Ransomware-proof backup, privileged access, AD DS, Sentinel ingestion, B2B, licensing | 11 | 17 | [[Case Study 1 - Answer Key]] |
 | 2 | [[Case Study 2 - Meridian Health Partners]] | CAF, landing zones, Azure Policy, hub network, SSE / VPN replacement, PaaS private access, HIPAA compliance, WAF vs. CASR | 13 | 21 | [[Case Study 2 - Answer Key]] |
 | 3 | [[Case Study 3 - Varenne Capital]] | Multicloud CSPM/CWPP, DevSecOps, APIs, AI security, Copilot oversharing, insider risk, RaMP, tenant restrictions | 12 | 17 | [[Case Study 3 - Answer Key]] |
+| 4 | [[Case Study 4 - Kestrel Precision Components]] | Ransomware phases, OT (Defender for IoT, Purdue), Windows LAPS, endpoint hardening, co-management, Update Manager + Arc, Servers Plan 2, Exposure Management, incident response | 11 | 20 | [[Case Study 4 - Answer Key]] |
+| 5 | [[Case Study 5 - Lindqvist Retail Group]] | Sentinel workspace design, MSSP via Lighthouse, unified SecOps in the Defender portal, NRT and TI rules, TAXII, data lake tier, playbooks, Sentinel roles, data benefits | 11 | 20 | [[Case Study 5 - Answer Key]] |
+| 6 | [[Case Study 6 - Pellucid Insurance]] | Merger: cross-tenant sync, AD FS to PHS, PIM with authentication context, administrative units, Lifecycle Workflows, entitlement management, External ID, workload identities, ID Governance licensing | 10 | 17 | [[Case Study 6 - Answer Key]] |
+| 7 | [[Case Study 7 - Orrery Biotherapeutics]] | DKE vs. Customer Key, endpoint DLP, Preservation Lock, Always Encrypted with enclaves, ledger, Managed HSM, Defender for Storage malware scanning, Purview vs. Defender CSPM discovery, confidential computing | 10 | 18 | [[Case Study 7 - Answer Key]] |
 
 ### Microsoft Learn interactive case studies
 
@@ -40,7 +44,9 @@ Official practice in the same format. Do them after the vault cases:
 
 The official **GitHub labs** are hands-on exercises, not case studies. [[GitHub Labs]] rewrites them as exam questions.
 
-Cases 1 and 2 target the weakest areas in the [[Study Plan]]: ransomware resiliency, CAF/WAF alignment, and network security with SSE.
+Cases 1 and 2 target the weakest areas in the [[Study Plan]]: ransomware resiliency, CAF/WAF alignment, and network security with SSE. Cases 4–7 add the other weak domain (security operations, identity and compliance) plus data protection.
+
+**Answer keys for cases 4–7** explain every option: why the right answer is right, and for each wrong option, **why it looks right** and **why it still fails**. Read the "looks right" column even for questions you got right; it shows the trap you avoided.
 
 ---
 
@@ -118,6 +124,8 @@ Keep new cases in the same format so the practice stays realistic:
 
 - [[Study Plan]] (scenario practice from week 2; see *Answering Scenario Questions*)
 - [[GitHub Labs]] (the 12 official labs as exam-style questions)
-- [[Microsoft 365 Licensing]] (exam traps used in all three cases)
+- [[Microsoft 365 Licensing]] (licensing traps used in every case)
+- [[Azure Policy Scope]] (where to assign a policy; Case 2, Question 4)
+- [[Purview Data Loss Prevention]] (block with override; Case 2, Question 11)
 - [[Architecture Decisions]] · [[Corrected Facts]] · [[Exam Objectives]]
 - [[Frameworks Cheat Sheet]] · [[Defender Cheat Sheet]]

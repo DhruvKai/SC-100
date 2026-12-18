@@ -433,6 +433,7 @@ AZ-500 covers the individual controls that live inside these subscriptions — A
 - [[Network Security Architecture]]
 - [[Azure Blueprints]]
 - [[Azure Policy]]
+- [[Azure Policy Scope]] — which management group to assign a policy at
 - [[Key Vault]] — one vault per application, region and environment
 - [[Azure Bastion]] — one shared Bastion in the hub
 - [[Recovery Services Vault]] — scoped to a subscription

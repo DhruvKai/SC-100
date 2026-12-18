@@ -107,7 +107,7 @@ Back to the case: [[Case Study 2 - Meridian Health Partners]] · Method and scor
 
 **Note:** also exempt global services, or use the built-in "Allowed locations" with `global` added, so global resources aren't blocked.
 
-**Revise:** [[Azure Policy]] · [[Azure Landing Zones]]
+**Revise:** [[Azure Policy Scope]] (simple decision method and traps) · [[Azure Policy]] · [[Azure Landing Zones]]
 
 ---
 
@@ -238,7 +238,7 @@ Back to the case: [[Case Study 2 - Meridian Health Partners]] · Method and scor
 
 **Licensing:** Exchange DLP is in E3 and E5, so nothing to buy.
 
-**Revise:** [[Purview Data Loss Prevention]] · [[Insider Risk Management]] · [[Sensitivity Labels]] · [[Mail Flow Rules]]
+**Revise:** [[Purview Data Loss Prevention]] (see *Block with Override: What the User Sees*) · [[Insider Risk Management]] · [[Sensitivity Labels]] · [[Mail Flow Rules]]
 
 ---
 
@@ -257,7 +257,7 @@ Back to the case: [[Case Study 2 - Meridian Health Partners]] · Method and scor
 
 **Reading lesson:** Name the **scope** first: organization → CAF; landing zone → CASR; one workload → WAF. Your weakest score area was CAF/WAF alignment, so drill this one.
 
-**Revise:** [[Azure Well-Architected Framework (WAF)]] · [[Cloud Adoption Security Review (CASR)]] · [[Cloud Adoption Framework (CAF)]] · [[Frameworks Cheat Sheet]]
+**Revise:** [[Frameworks Cheat Sheet]] (16 drills in *Exam Traps: Which Framework?*) · [[Azure Well-Architected Framework (WAF)]] · [[Cloud Adoption Security Review (CASR)]] · [[Cloud Adoption Framework (CAF)]]
 
 ---
 
@@ -310,5 +310,5 @@ Back to the case: [[Case Study 2 - Meridian Health Partners]] · Method and scor
 
 ## Related
 
-- [[Case Studies]] · [[Case Study 1 - Halcyon Freight]] · [[Case Study 3 - Varenne Capital]]
+- [[Case Studies]] · [[Case Study 1 - Halcyon Freight]] · [[Case Study 3 - Varenne Capital]] · [[Case Study 4 - Kestrel Precision Components]] · [[Case Study 7 - Orrery Biotherapeutics]]
 - [[Study Plan]] · [[Architecture Decisions]] · [[Microsoft 365 Licensing]]

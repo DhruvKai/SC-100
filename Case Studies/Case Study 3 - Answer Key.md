@@ -279,5 +279,5 @@ Back to the case: [[Case Study 3 - Varenne Capital]] · Method and score log: [[
 
 ## Related
 
-- [[Case Studies]] · [[Case Study 1 - Halcyon Freight]] · [[Case Study 2 - Meridian Health Partners]]
+- [[Case Studies]] · [[Case Study 1 - Halcyon Freight]] · [[Case Study 2 - Meridian Health Partners]] · [[Case Study 7 - Orrery Biotherapeutics]] (data protection)
 - [[Study Plan]] · [[Architecture Decisions]] · [[Microsoft 365 Licensing]]

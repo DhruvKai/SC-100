@@ -11,6 +11,7 @@ Regulatory compliance, privacy and governance tooling. Covers the compliance par
 | Note | One line |
 | --- | --- |
 | [[Compliance and Privacy]] | Translating regulations into controls; Purview compliance vs. Priva privacy |
+| [[Azure Policy Scope]] | Where to assign a policy: intermediate root, Corp/Online, exclusions vs. exemptions, exam traps |
 
 ## Service Pages
 

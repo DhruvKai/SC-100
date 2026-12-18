@@ -283,5 +283,5 @@ Use this to train reading speed. About **60%** of the case decided nothing.
 
 ## Related
 
-- [[Case Studies]] · [[Case Study 2 - Meridian Health Partners]] · [[Case Study 3 - Varenne Capital]]
+- [[Case Studies]] · [[Case Study 2 - Meridian Health Partners]] · [[Case Study 3 - Varenne Capital]] · [[Case Study 4 - Kestrel Precision Components]] (ransomware phases, OT) · [[Case Study 5 - Lindqvist Retail Group]] (Sentinel) · [[Case Study 6 - Pellucid Insurance]] (identity)
 - [[Study Plan]] · [[Corrected Facts]] · [[Architecture Decisions]]

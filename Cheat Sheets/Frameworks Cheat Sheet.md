@@ -38,6 +38,58 @@ Microsoft's overlapping strategy/architecture frameworks — one-line definition
 
 > The exam outline names MCRA, MCSB, CAF, WAF, landing zones and the **Zero Trust adoption framework**. It doesn't name RaMP, SAF, CASR or SFI, but practice questions use RaMP.
 
+---
+
+## Exam Traps: Which Framework? (Drills)
+
+> [!TIP]
+> - **Step 1: find the scope.** Whole security program → SAF, Zero Trust, RaMP. Moving to Azure → CAF. The landing zone → CASR. **One app or workload** → WAF. A list of controls → MCSB. A picture of the target → MCRA.
+> - **Step 2: find the verb.** *Review / assess* doesn't tell you the framework. **What** is being reviewed does.
+> - These follow the pattern of [[Case Study 2 - Answer Key|Case 2, Question 12]]: four frameworks, all with "security" or "review" in them, and only the **scope** separates them.
+
+**The scope ladder**
+
+```
+Whole organization's security program   → SAF · Zero Trust adoption framework · RaMP (quick wins)
+Adopting Azure across the organization  → CAF (Secure methodology for the security track)
+The landing zone (platform foundation)  → CASR
+One workload / one application          → WAF (Security pillar, Well-Architected Review)
+Controls to measure, mapped to standards → MCSB
+Target-state architecture picture       → MCRA
+```
+
+Cover the right-hand columns, read the stem, decide, then check.
+
+| # | Stem (shortened) | Tempting wrong answer | Why it's tempting | Correct | Deciding words |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The team wants an **independent review of the security of the Patient Portal design** before release. | CASR | It's a security **review** | **WAF** Security pillar and the Well-Architected Review | "the Patient Portal": **one workload** |
+| 2 | The **landing zone** has met the security baseline for a year. Leadership wants to know **what to improve next**. | WAF review | Also a review | **CASR** | "landing zone", "already at baseline" |
+| 3 | The company is **starting to adopt Azure** and wants security built into every phase, from strategy to operations. | WAF Security pillar | Both are about building securely in Azure | **CAF** (Secure methodology) | "adopt", "every phase": the **organization's** journey |
+| 4 | You need a set of **controls mapped to NIST and PCI DSS**, measured continuously in Defender for Cloud. | MCRA | Both are Microsoft security "references" | **MCSB** | "controls", "mapped to", "measured" |
+| 5 | The CISO needs **diagrams** of Microsoft security capabilities and how they **integrate with existing third-party tools**, to find gaps. | MCSB | Both cover every security area | **MCRA** | "diagrams", "integrate", "gaps": a **picture**, not a checklist |
+| 6 | The team wants the **first, fastest steps** to protect admin accounts. | SAF | SAF covers privileged access too | **RaMP** (privileged access) | "first", "fastest", "quick wins" |
+| 7 | The board wants a **phased, business-led** plan to roll out Zero Trust, organized by **business scenarios**. | RaMP | RaMP is Zero Trust too | **Zero Trust adoption framework** | "phased", "business scenarios" |
+| 8 | Security must be modernized **end to end**, with guidance for **each role** (CISO, architects, engineers) through workshops. | CAF | CAF also has workshops and roles | **SAF** | "end to end", "each role": not only Azure |
+| 9 | For one application, the architect must **weigh a security control against its cost and performance impact**. | CAF | CAF talks about cost and security | **WAF** | "trade-off" + "one application" |
+| 10 | The cloud team must define **policies for tagging, cost limits and allowed regions** for all subscriptions. | CAF **Secure** | "Policy" sounds like security | **CAF Govern** | Tags, cost, regions = **governance**, not threat protection |
+| 11 | After migration, the team must **operate and monitor** the workloads day to day. | CAF Govern | Ongoing activity | **CAF Manage** | "operate", "monitor" |
+| 12 | Senior leaders need a **briefing on security strategy, programs and priorities**. | SAF | The CISO Workshop is part of SAF | **CISO Workshop** | "leaders", "briefing", "strategy and priorities" |
+| 13 | A question asks why Microsoft **turned on MFA by default** and removed legacy protocols across its own services. | MCSB | MCSB is Microsoft's security baseline | **SFI** | "Microsoft's own", "by default" |
+| 14 | Each **resource's configuration** must be scored, with a number that rises as recommendations are fixed. | CASR | CASR gives a score too | **MCSB** (shown as Secure Score) | "each resource", "recommendations": continuous, not a one-time review |
+| 15 | The team asks **"how should we do data, compliance and governance quickly?"** as part of Zero Trust. | Purview | Purview is the data governance product | **RaMP** (Zero Trust RaMP initiative) | "quickly", "as part of Zero Trust": a **plan**, not a product |
+| 16 | A company with **no Azure yet** asks how to design the **management group hierarchy and subscriptions**. | CASR | CASR checks landing zones | **CAF Ready** (landing zones) | "no Azure yet", "design": CASR only checks what exists |
+
+**Patterns behind the traps**
+
+| Pattern | Example | How to escape |
+| --- | --- | --- |
+| **Same verb, different scope** | "Review" fits WAF, CASR and CAF | Name the **noun** being reviewed: workload, landing zone, or organization |
+| **Same domain, different form** | MCSB and MCRA both cover all of security | **List of controls** → MCSB. **Diagrams** → MCRA |
+| **Same goal, different speed** | RaMP and the Zero Trust adoption framework both roll out Zero Trust | **Quick wins** → RaMP. **Phased, business-led** → adoption framework |
+| **"Policy" = security** | Region and tag rules look like security | Cost, tags and regions → **Govern**. Threats and access → **Secure** |
+| **Product vs. framework** | Purview vs. RaMP, Defender for Cloud vs. MCSB | If the stem asks for a **plan or guidance**, pick the framework. If it asks for a **tool**, pick the product |
+| **Exists vs. to build** | CASR vs. CAF Ready | CASR **checks** an existing landing zone. Ready **builds** one |
+
 ## Quick Reference Table
 
 | Acronym | Full Name | One-liner | Recognize by (keywords) |

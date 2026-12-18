@@ -11,7 +11,7 @@ domain:
 > [!IMPORTANT]
 > - **Azure Policy sets the rules for resources. RBAC sets the rules for people.**
 > - **Deny** blocks it. **Audit** only reports it. **Modify** changes it. **DeployIfNotExists** adds what's missing.
-> - **Initiative** = many policies in one bundle. Assign it at a management group to cover everything below.
+> - **Initiative** = many policies in one bundle. Assign it at a management group to cover everything below. Which management group? See [[Azure Policy Scope]].
 > - **Old resources don't fix themselves.** They need a **remediation task**.
 
 Resource-configuration enforcement and compliance engine — the mechanism underneath Defender for Cloud's Secure Score, not a separate, parallel scoring system. **Azure Policy drives Secure Score**: every recommendation and score in [[Security Posture Assessments]] is built from an Azure Policy initiative evaluating actual resource compliance, not a bespoke check Defender for Cloud invents on its own.
@@ -100,6 +100,7 @@ AZ-500 already covers creating and assigning individual policy definitions and i
 - [[Security Posture Assessments]]
 - [[Microsoft Cloud Security Benchmark (MCSB)]]
 - [[Microsoft Defender for Cloud]]
+- [[Azure Policy Scope]] — where to assign a policy, exclusions vs. exemptions, scope traps
 - [[Azure Landing Zones]]
 - [[Cloud Adoption Framework (CAF)]]
 - [[Securing IaaS and PaaS Services]]
