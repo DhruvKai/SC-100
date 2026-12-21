@@ -15,6 +15,14 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-12-21
+
+**Updated**
+
+- [[Threat Intelligence]] — Rewritten in plain language: one attack story from start to finish, a table of 21 acronyms, a "which way in?" table and an "if the question says" table. New section explains what an ISAC is, how to connect one to Sentinel, and how it differs from a TIP, CERT and MISA.
+- [[STIX and TAXII Connectors]], [[Threat Intelligence Platform (TIP) Connector]], [[Threat Intelligence Management in Sentinel]], [[Defender for Cloud Threat Intelligence Reports]] — Added a summary box and an "In plain words" section, plus short hooks under the harder parts of the first three. The full consortium scenario now lives only in the STIX and TAXII note.
+- [[Case Study 5 - Answer Key]] — Question 6 says what an ISAC is.
+
 ## 2026-12-18
 
 **Added**

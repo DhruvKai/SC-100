@@ -13,9 +13,28 @@ aliases:
 
 # Threat Intelligence Management in Sentinel
 
+> [!IMPORTANT]
+> - **Create it, clean it, use it, share it.**
+> - **Ingestion rules = the doorman. They check intelligence before it's stored, and only from data connectors.**
+> - **Tag = sticky note. Relationship = official link between objects.**
+
 ## Purpose
 
 How CTI is **created, curated, queried, visualized and exported** once it's in [[Microsoft Sentinel]]: Intel explorer, STIX objects, ingestion rules, relationships, tags, the `ThreatIntelIndicators` table, workbooks and TAXII export.
+
+---
+
+## In plain words
+
+Threat intelligence has arrived in Sentinel. This note is about what you do with it next.
+
+| Step | What you do | Where |
+| --- | --- | --- |
+| **1. Create** | Add your own findings by hand | Intel explorer |
+| **2. Clean** | Drop old or weak indicators, keep good ones longer | Ingestion rules |
+| **3. Connect** | Link an indicator to the attacker who uses it | Relationship builder |
+| **4. Use** | Compare it with your logs | Analytics rules, hunting, workbooks |
+| **5. Share** | Send it to a partner or [[Threat Intelligence#ISAC explained\|ISAC]] | TAXII 2.1 export |
 
 ---
 
@@ -102,6 +121,10 @@ How CTI is **created, curated, queried, visualized and exported** once it's in [
 
 **Use cases from Learn**: drop low-confidence intel not updated for 6 months · extend `Valid until` +30 days for high-confidence IOCs from a trusted source · tag old threat actor names.
 
+> [!TIP]
+> - **Ingestion rules skip the Upload API and anything you made by hand.**
+> - **Lowest number runs first. Delete ends the line for that object.**
+
 ### Relationship builder
 
 - **Add new → TI relationship**. **Max 20 relationships** in the builder at once. Build more over multiple iterations.
@@ -127,6 +150,9 @@ How CTI is **created, curated, queried, visualized and exported** once it's in [
 
 - Intel explorer: keyword search, filter by type, **Targeted industries**, **Source**, attributes. No KQL needed. Changes can take a few minutes to appear.
 - **GeoLocation + WhoIs** enrichment on IP and domain indicators (**preview**).
+
+> [!TIP]
+> - **You made it → edit everything. You imported it → edit only tags, expiration date, confidence and revoked.**
 
 ---
 

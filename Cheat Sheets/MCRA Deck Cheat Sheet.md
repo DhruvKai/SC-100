@@ -577,7 +577,7 @@ Also watch shared **identity systems** and **authorized elevation paths** (for e
 - Defender for Cloud pulls in **AWS Security Hub** and **GCP Security Command Center** findings for Secure Score and regulatory compliance. Defender for SQL also covers on-prem and other clouds.
 - MDCA gives **security configuration assessments** for Azure, AWS and GCP.
 - Sentinel ingests **AWS CloudTrail**, and GCP logs via Logstash.
-- **Industry partners:** NIST, CIS, The Open Group, **Microsoft Intelligent Security Association (MISA)**, CERTs/ISACs, law enforcement (botnet takedowns).
+- **Industry partners:** NIST, CIS, The Open Group, **Microsoft Intelligent Security Association (MISA)**, CERTs/[[Threat Intelligence#ISAC explained|ISACs]], law enforcement (botnet takedowns).
 
 ### Patch management technical plan (ADS Module 1 example)
 

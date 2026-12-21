@@ -7,209 +7,275 @@ domain:
 aliases:
   - CTI
   - MDTI
+  - ISAC
 ---
 # Threat Intelligence
 
 > [!IMPORTANT]
-> - **Knowing who attacks, how, and what traces they leave.**
-> - **TAXII connector pulls a feed in. Upload API lets a platform push to you. Defender Threat Intelligence = Microsoft's own feed.**
+> - **Threat intelligence = what others already know about attackers, used to spot them in your own logs.**
 > - **STIX = the language. TAXII = the delivery van.**
+> - **ISAC = a neighborhood watch for one industry.**
+> - **You fetch it → TAXII connector. Someone sends it to you → Upload API. It's Microsoft's → Defender Threat Intelligence connector.**
 
 ## Purpose
 
-Architecting how an organization sources, structures, and operationalizes cyber threat intelligence (CTI) — tactical (indicators) and strategic (actors, TTPs) — so it feeds detection, hunting, and response instead of sitting unused in a feed.
+Decide where threat intelligence comes from, how it gets into [[Microsoft Sentinel]], and how it's used to catch attackers.
 
 ---
 
-## Why Architects Choose It
+## Start here: one simple story
 
-- CTI turns "unusual activity" into "known-bad, attributed activity" — the difference between a low-confidence anomaly and a high-fidelity, actionable alert.
-- STIX gives a shared taxonomy (indicator, threat actor, attack pattern, identity, relationship) across tools and vendors, so intelligence gathered once is reusable across analytics rules, hunting, and reporting instead of siloed per source.
-- As of August 2026, Microsoft Defender Threat Intelligence (MDTI) converged directly into [[Microsoft Defender XDR]] and [[Microsoft Sentinel]] — architects no longer license a separate MDTI product; TI capability now ships bundled with the platforms already being designed in [[Security Operations]].
-- Traffic Light Protocol (TLP) sensitivity levels make TI sharing a governance decision, not an afterthought — critical when consuming community or commercial feeds that carry redistribution restrictions.
+1. Attackers hit another retailer using the domain `bad-invoice.example`.
+2. That retailer tells its industry group, the **ISAC**.
+3. The ISAC adds the domain to its feed. The feed is written in **STIX** and served over **TAXII**.
+4. Your Sentinel fetches the feed with the **TAXII connector**.
+5. A Sentinel **analytics rule** compares the feed with your DNS logs.
+6. One of your PCs looked up that domain, so Sentinel creates an **incident**.
 
----
-
-## When to Use
-
-- Enriching Sentinel analytics rules and hunting queries with indicators from Microsoft, community, or commercial sources — TAXII connector (industry feeds) or Defender Threat Intelligence connector (Microsoft's own).
-- Integrating a third-party threat intelligence platform (TIP) or custom feed — the Threat Intelligence **upload API** (STIX-based REST API).
-- Wanting Microsoft's own curated, high-fidelity indicators automatically matched against your logs with minimal setup — the **matching analytics** rule. It's **free**: no premium license needed.
-- Tracking an active campaign or actor's relevance to your specific environment (exposure, related incidents) — **Threat Analytics** in Defender XDR, not raw TI objects.
-
----
-
-## When NOT to Use
-
-- Standing up the legacy Threat Intelligence Platform (TIP) data connector for a new integration — deprecated, with **June 2026** as Microsoft's stop date; use the upload API instead (the TIP connector still appears in exam questions, so know its setup values below).
-- Treating every ingested indicator as equally trustworthy — apply ingestion rules (confidence/age filtering) or low-value indicators flood analysts with noise.
-- Expecting a standalone MDTI portal or license — it retired August 1, 2026; TI is now bundled into Defender XDR/Sentinel licensing, not a separate purchase. Exception: the premium **connector** page still says to buy the *MDTI API Access* SKU.
-
----
-
-## Architecture
+You caught the attack because someone else was hit first. That's the whole point of threat intelligence.
 
 ```mermaid
-flowchart TD
-    DTI["Defender Threat Intelligence connector<br/>(standard: public/OSINT, premium: MS IOCs)"] --> Store
-    TAXII["Threat Intelligence – TAXII connector<br/>(industry STIX/TAXII 2.x feeds)"] --> Store
-    Upload["Upload API<br/>(custom TIP / STIX REST)"] --> Store
-
-    subgraph Store["Sentinel TI store (STIX objects)"]
-        direction LR
-        Ind["Indicator"]
-        Actor["Threat actor"]
-        Pattern["Attack pattern<br/>(→ MITRE ATT&CK)"]
-    end
-
-    Store --> Analytics["Analytics rules /<br/>matching analytics"] --> Incidents["Incidents"]
-    Store --> Hunt["Hunting queries + workbooks"]
-
-    TA["Threat Analytics<br/>(Defender XDR analyst reports)"] -.->|complements, not TI objects| Incidents
+flowchart LR
+    A["1. Sources<br/>ISAC, Microsoft,<br/>your own platform"] --> B["2. Way in<br/>a connector<br/>or the Upload API"]
+    B --> C["3. Stored in Sentinel<br/>as STIX objects"]
+    C --> D["4. Rule compares it<br/>with your logs"]
+    D --> E["5. Match =<br/>incident"]
 ```
 
 ---
 
-## Architecture Decisions
+## Acronyms
 
-```mermaid
-flowchart TD
-    Q1["Want Microsoft's own curated intelligence?"] -->|Yes| A1["Defender Threat Intelligence connector<br/>(matching analytics rule is free)"]
-    Q1 -->|No| Q2["Source already speaks STIX/TAXII 2.x?"]
-    Q2 -->|Yes| A2["Threat Intelligence – TAXII connector"]
-    Q2 -->|No| Q3["Integrating a custom app or TIP?"]
-    Q3 -->|Yes| A3["Upload API<br/>(not the legacy TIP connector)"]
-    Q3 -->|No| Q4["Need campaign/actor context<br/>for your org, not raw indicators?"]
-    Q4 -->|Yes| A4["Threat Analytics (Defender XDR)"]
-```
+The first nine matter most for the exam.
 
----
-
-## Comparison
-
-| Compare | Difference |
-| --- | --- |
-| Threat Intelligence (TI objects) vs. Threat Analytics | TI objects are raw/structured STIX data (indicators, actors, TTPs) that power analytics rules and hunting; Threat Analytics is curated Microsoft analyst reporting on active campaigns/actors, with your org's specific exposure and related incidents attached. Complementary, not interchangeable. |
-| Defender TI connector: standard vs. premium | Standard (free): public indicators + open-source intelligence. Premium: adds Microsoft's own indicators and Microsoft-enriched OSINT. The **matching analytics rule is free** and separate from both: it gives a sample of the premium intelligence, and stores only indicators that matched your logs. |
-| TAXII connector vs. upload API | TAXII: built-in client polling a TAXII 2.x server on a schedule for STIX bundles — for feeds that already speak the standard. Upload API: STIX-based REST API for custom apps/TIPs that don't run a TAXII server — no data connector required. |
-| Upload API vs. legacy TIP data connector | The TIP connector only supports indicators via the older Graph Security `tiIndicators` API and is being deprecated; the upload API is the current path, STIX-based, and supports the full range of STIX objects, not just indicators. |
-
----
-
-## Connector Configuration Requirements
-
-What each ingestion path needs to be complete — the "Does this solution meet the goal?" series tests missing values.
-
-Deep dives: [[STIX and TAXII Connectors]] (import + TAXII 2.1 export) · [[Threat Intelligence Platform (TIP) Connector]] (legacy Graph push + Upload API) · [[Threat Intelligence Management in Sentinel]] (Intel explorer, ingestion rules, relationships, `ThreatIntelIndicators`, export).
-
-| Connector | Direction | Required values | Where configured |
-| --- | --- | --- | --- |
-| **Threat Intelligence – TAXII** | **Pull** — Sentinel's TAXII client polls a TAXII 2.0/2.1 server | **API root URL** + **Collection ID** (+ friendly name; username/password only if the server needs them; polling frequency) | Sentinel data connector page in the target workspace |
-| **Threat Intelligence – TAXII Export** | Push — Sentinel exports to a TAXII **2.1** server | API root URL + Collection ID + Basic auth or API key | Sentinel data connector page |
-| **Threat Intelligence Platforms (TIP)** — deprecated | **Push** — TIP sends indicators via **Microsoft Graph Security `tiIndicators` API** | **Application (client) ID** + **Directory (tenant) ID** + **Client secret**; Graph application permission `ThreatIndicators.ReadWrite.OwnedBy` + **admin consent**; TIP target product **"Azure Sentinel"**, action **"alert"** | App registration in [[Entra ID]] → values entered **in the TIP** → enable connector in Sentinel |
-| **Upload API** (TIP replacement) | Push — STIX objects over REST | Entra app registration (app ID, tenant ID, secret) + Sentinel role on the workspace | App registration + TIP/custom app |
-
-**Mnemonic:** TAXII = **API root + collection ID**. TIP/Graph = **all three Entra values: app ID + tenant (directory) ID + client secret**.
-
-### Exam Scenario — CTI consortium (solution evaluation series)
-
-**Goal:** consortium members automatically share CTI between their TIPs, using **industry-accepted formats and protocols**, supported by Sentinel.
-
-| Proposed solution | Meets goal? | Why |
+| Acronym | Stands for | Plain meaning |
 | --- | --- | --- |
-| Register app in Entra ID, grant API permissions, add TIP source with the **client secret** | ❌ No | Also needs **application ID** and **directory ID** |
-| Retrieve the TAXII server's **API root** and **Collection ID**, configure the data connector in the target workspace | ✅ Yes | STIX/TAXII = industry standard; TAXII shares CTI over HTTPS; Sentinel pulls from the TAXII server |
-| Define alert action on the TIP, target product Sentinel, provide **application ID + client secret** | ❌ No | **Directory ID** missing — Graph tiIndicators API push needs all three |
+| **CTI** (or TI) | Cyber Threat Intelligence | What's known about attackers and their methods |
+| **IOC** | Indicator of Compromise | A trace of an attack: a bad IP, domain, URL or file hash. Often just called an "indicator". |
+| **TTPs** | Tactics, Techniques and Procedures | How the attacker behaves |
+| **STIX** | Structured Threat Information Expression | The standard **format** for writing intelligence down |
+| **TAXII** | Trusted Automated Exchange of Intelligence Information | The standard **protocol** for delivering it over HTTPS |
+| **ISAC** | Information Sharing and Analysis Center | An industry group whose members share threat information |
+| **TIP** | Threat Intelligence Platform | A product that collects feeds, cleans them and passes them on |
+| **TLP** | Traffic Light Protocol | A label that says who you may share it with |
+| **MDTI** | Microsoft Defender Threat Intelligence | Microsoft's own intelligence, now inside Defender XDR and Sentinel |
+| **ATT&CK** | Adversarial Tactics, Techniques, and Common Knowledge | MITRE's public list of attacker behavior. See [[Attack Chain Models]]. |
+| **APT** | Advanced Persistent Threat | A skilled attacker group that stays hidden for a long time |
+| **IOA** | Indicator of Attack | Behavior that shows an attack is happening **now**. An IOC is evidence left behind. |
+| **C2** (or C&C) | Command and Control | The server an attacker uses to control infected machines |
+| **OSINT** | Open-Source Intelligence | Intelligence from public sources |
+| **MISP** | Malware Information Sharing Platform | A free, open-source TIP |
+| **MSTIC** | Microsoft Threat Intelligence Center | Microsoft's team that tracks attacker groups |
+| **CERT** | Computer Emergency Response Team | A team that responds to incidents, often for a whole country |
+| **MISA** | Microsoft Intelligent Security Association | Security vendors that work with Microsoft |
+| **SIEM** | Security Information and Event Management | Collects logs and finds attacks in them: [[Microsoft Sentinel]] |
+| **XDR** | Extended Detection and Response | Detects attacks on devices, email, identities and apps: [[Microsoft Defender XDR]] |
+| **SOC** | Security Operations Center | The team that handles the alerts. See [[Security Operations]]. |
 
-Pattern: an incomplete credential set (missing any of app ID / tenant ID / secret) = **No**. "Industry-accepted formats and protocols" = **STIX/TAXII**.
+> [!TIP]
+> - **STIX vs. TAXII: the X in STIX is for eXpression (how it's written). TAXII is like a taxi (how it travels).**
+> - **ISAC = people. TIP = product. TAXII = protocol.**
+
+**What STIX can describe:** indicator, threat actor (who), attack pattern (how, mapped to MITRE ATT&CK), identity (the victim), and the relationships between them.
 
 ---
 
-## AZ-500 Review
+## ISAC explained
 
-AZ-500 doesn't cover structured threat intelligence at all — no STIX/TAXII, no TI connectors, no TLP. Its closest touchpoint is reading Defender for Cloud/Sentinel alerts, which assumes intelligence already baked into Microsoft's detections rather than architecting how an org sources and curates its own. Treat this as entirely new for SC-100.
+**ISAC = Information Sharing and Analysis Center.** Companies in the same industry warn each other about attacks through it.
+
+- It's an **organization you join**. It isn't a Microsoft product, a tool or a protocol.
+- Usually **non-profit** and set up by the companies in that industry.
+- It collects threat information, analyzes it and sends it out to members.
+- The idea dates from a 1998 US directive (PDD-63) asking each critical infrastructure sector to share threat information.
+
+**Why it's useful:** attackers often reuse the same tricks across one industry. What hit another retailer yesterday may hit you today.
+
+| Industry | ISAC |
+| --- | --- |
+| Banking and finance | **FS-ISAC** |
+| Healthcare | **Health-ISAC** (H-ISAC) |
+| Retail and hospitality | **RH-ISAC** |
+| Electricity | **E-ISAC** |
+| US state and local government | **MS-ISAC** |
+| IT companies | **IT-ISAC** |
+
+### How you connect an ISAC to Sentinel
+
+1. **Join** the ISAC. Members get the credentials for its feed.
+2. Get the **API root URL** and **Collection ID** of its TAXII server.
+3. Enter them in the **Threat Intelligence – TAXII** connector.
+4. Turn on the **TI map** rule templates, which compare the indicators with your logs.
+
+- FS-ISAC also needs Sentinel's IP addresses on its allowlist. Most TAXII servers don't.
+- Check the **TLP** label before you pass anything on.
+
+> [!TIP]
+> - **When a question says "ISAC", read it as "an outside feed that isn't Microsoft's".**
+> - **ISAC + TAXII server → TAXII connector.**
+> - **ISAC indicators matched against logs → TI map rules. Matching analytics only uses Microsoft's indicators.**
+
+**ISAC vs. similar names**
+
+| Name | What it is |
+| --- | --- |
+| **ISAC** | A group of companies in one industry that **share** threat information |
+| **TIP** | A **product** you run to manage feeds, including an ISAC's feed |
+| **TAXII server** | The **server** the ISAC publishes from |
+| **CERT** | A team that **responds** to incidents, often for a whole country |
+| **MISA** | Microsoft Intelligent Security Association: **security vendors** that work with Microsoft |
+
+Practice: Questions 5 and 6 in [[Case Study 5 - Lindqvist Retail Group]].
 
 ---
 
-## What's New for SC-100
+## Which way in?
 
-- Know STIX as the shared object model (indicator, threat actor, attack pattern, identity, relationship) — attack pattern objects map to MITRE ATT&CK stages, tying TI directly to the coverage-mapping work in [[Security Operations]]. ATT&CK itself — and how it compares to the Cyber Kill Chain — is covered in [[Attack Chain Models]].
-- Know the current, post-convergence architecture: MDTI isn't a separate product or license anymore — design around the bundled capability in Defender XDR/Sentinel.
-- Choose the ingestion path deliberately (Defender TI connector, TAXII, or upload API) and know the legacy TIP connector is being retired.
-- Apply TLP and ingestion rules as the governance layer for TI at scale (mechanics in [[Threat Intelligence Management in Sentinel]]) — an explicit "how do you operationalize this" answer, not just "turn on a connector."
-- Distinguish Threat Intelligence from Threat Analytics as two different, complementary capabilities in the same Defender portal.
-- Threat Analytics/TI can feed [[Microsoft Defender XDR|Defender XDR's Attack Disruption]] with the high-confidence campaign context that triggers autonomous containment — TI enriches detection, Attack Disruption acts on it.
-- [[Microsoft Security Copilot|Security Copilot]] has an embedded TI query experience — see [[AI and Copilot Security Architecture]]; this note covers the underlying TI architecture it queries.
+Ask one question: **where does the intelligence come from?**
+
+| Where it comes from | Use | Direction | What you need |
+| --- | --- | --- | --- |
+| **Microsoft** | **Defender Threat Intelligence connector** | Built in | Turn it on |
+| **A TAXII server** (ISAC, partner, vendor) | **TAXII connector** | Sentinel **pulls** | **API root URL + Collection ID** (username and password only if asked) |
+| **Your own TIP or app**, no TAXII server | **Upload API** | It **pushes** to Sentinel | Entra app with **Microsoft Sentinel Contributor** |
+| An old TIP setup | TIP connector (**deprecated**, stop date June 2026) | It **pushes** through Microsoft Graph | **App ID + tenant ID + client secret** |
+
+> [!TIP]
+> - **TAXII = two values: API root + Collection ID.**
+> - **Old TIP connector = three values: app ID + tenant ID + secret. One missing → the answer is No.**
+> - **"Industry-accepted formats and protocols" → STIX/TAXII.**
+
+**Full details:** [[STIX and TAXII Connectors]] (including a worked exam scenario) · [[Threat Intelligence Platform (TIP) Connector]] · [[Threat Intelligence Management in Sentinel]]
 
 ---
 
-## Exam Tips
+## Which rule matches it?
 
-- "Ingest Microsoft's own curated indicators with minimal setup" → Defender Threat Intelligence connector, not TAXII. "High-fidelity incidents from Microsoft TI, no extra license" → matching analytics rule.
-- "Connect an existing threat intelligence platform via REST API" → upload API, not the legacy TIP connector (a deprecation distractor).
-- "Understand an active campaign's relevance to our environment" → Threat Analytics, not raw TI indicators.
-- "Industry-accepted formats and protocols" for CTI sharing → **STIX/TAXII**; TAXII connector needs **API root + Collection ID**.
-- TIP connector / Graph tiIndicators push needs **application ID + directory (tenant) ID + client secret** — an answer missing any one fails.
-- Need attacker/APT context **for a single Defender for Cloud alert** → [[Defender for Cloud Threat Intelligence Reports]] (Activity Group report), not Sentinel TI.
-- A scenario describing a standalone MDTI license or portal is testing outdated knowledge — current architecture folds MDTI into Defender XDR/Sentinel at no extra cost.
+| Whose indicators? | Rule | Good to know |
+| --- | --- | --- |
+| **Microsoft's** | **Matching analytics** | One built-in rule. **Free**, no premium license. |
+| **Yours** (ISAC, TIP, TAXII) | **TI map** templates | Scheduled rules. You turn on the ones you need. |
+
+More on rules: [[Sentinel Analytics Rule Types]]
+
+---
+
+## Why architects choose it
+
+- **Better alerts.** "Unusual traffic" becomes "traffic to a known bad server".
+- **One format for everything.** STIX works across tools and vendors, so you collect once and reuse it in rules, hunting and reports.
+- **Little extra to buy.** Microsoft's intelligence is now part of [[Microsoft Defender XDR]] and Sentinel.
+- **Safe sharing.** TLP labels make it clear what may leave the company.
+
+---
+
+## When to use
+
+- You want to catch **known** attackers, not only strange behavior.
+- You belong to an ISAC or partner group and want its feed in Sentinel.
+- You already run a TIP and want Sentinel to use its indicators.
+- You want to know whether a current attack campaign affects **you** → **Threat Analytics** in Defender XDR.
+
+---
+
+## When NOT to use
+
+- **Don't build anything new on the TIP connector.** Use the Upload API.
+- **Don't trust every indicator equally.** Filter old and low-confidence ones with **ingestion rules**, or analysts drown in noise.
+- **Don't plan for a separate MDTI portal or license.** The portal retired on August 1, 2026. One exception: the premium **connector** page still says to buy the *MDTI API Access* SKU.
 
 ---
 
 ## Common Exam Confusion
 
-- **Threat Intelligence vs. Threat Analytics** — raw/structured TI objects powering detection vs. curated analyst reporting on active campaigns; full comparison above.
-- **TAXII connector vs. upload API** — standards-based feed polling vs. custom/TIP REST integration.
-- **Defender TI connector standard vs. premium** — free public/OSINT vs. Microsoft indicators + enriched OSINT. Matching analytics needs neither.
-- **TAXII (pull) vs. TIP connector (push)** — Sentinel polls a TAXII server with API root + collection ID vs. the TIP pushes through Graph using an Entra app (app ID + tenant ID + secret).
-- **Sentinel TI vs. Defender for Cloud threat reports** — machine-consumable indicators vs. per-alert PDF context for a human; see [[Defender for Cloud Threat Intelligence Reports]].
+| Compare | Easy way to tell them apart |
+| --- | --- |
+| **Threat Intelligence vs. Threat Analytics** | **Data for rules** (bad IPs, domains) vs. **reports for people** (Microsoft's write-up of a campaign, and whether you're exposed) |
+| **TAXII connector vs. Upload API** | Sentinel **pulls** vs. your tool **pushes** |
+| **Upload API vs. TIP connector** | **New**, all STIX objects vs. **old**, indicators only |
+| **Defender TI connector: standard vs. premium** | **Free**: public and open-source indicators vs. **paid**: adds Microsoft's own indicators |
+| **Matching analytics vs. TI map rules** | **Microsoft's** indicators vs. **your imported** ones |
+| **Sentinel TI vs. Defender for Cloud reports** | Data that rules read vs. a **PDF** a person reads for one alert. See [[Defender for Cloud Threat Intelligence Reports]]. |
+
+---
+
+## Exam Tips
+
+| If the question says… | Think… |
+| --- | --- |
+| "Industry-accepted formats and protocols" | STIX/TAXII |
+| "ISAC", "consortium", "partner feed" on a TAXII server | TAXII connector |
+| "Connect our threat intelligence platform by REST API" | Upload API |
+| "Microsoft's own indicators, minimal setup" | Defender Threat Intelligence connector |
+| "High-fidelity incidents from Microsoft intelligence, no extra license" | Matching analytics rule |
+| "Does this active campaign affect us?" | Threat Analytics |
+| "Attacker details for one Defender for Cloud alert" | Activity Group report |
+| "Standalone MDTI license or portal" | Outdated, so a wrong answer |
+
+---
+
+## AZ-500 overlap
+
+AZ-500 doesn't cover this. You know Sentinel alerts and connectors in general, but STIX, TAXII, ISACs and TLP are new.
+
+---
+
+## What's new in SC-100
+
+- Choose the **way in** on purpose: Microsoft connector, TAXII or Upload API.
+- Plan the **rules for sharing and quality**: TLP labels and ingestion rules. See [[Threat Intelligence Management in Sentinel]].
+- Attack patterns map to **MITRE ATT&CK**, so intelligence links to detection coverage. See [[Attack Chain Models]] and [[Security Operations]].
+- Intelligence helps Defender XDR's **Attack Disruption** contain attacks automatically.
+- [[Microsoft Security Copilot]] can answer questions about threat intelligence. See [[AI and Copilot Security Architecture]].
 
 ---
 
 ## Keywords
 
-- Cyber threat intelligence (CTI): tactical (indicators) vs. strategic (TTPs, threat actors)
+- Cyber threat intelligence (CTI), indicator of compromise (IOC), TTPs
+- **ISAC**, Information Sharing and Analysis Center, FS-ISAC, H-ISAC, RH-ISAC, consortium
 - STIX objects: indicator, threat actor, attack pattern, identity, relationship
-- TAXII 2.x, Threat Intelligence – TAXII connector
-- Threat Intelligence upload API, legacy TIP data connector (deprecated)
-- Defender Threat Intelligence (MDTI) connector — standard vs. premium
-- Matching analytics (high-fidelity auto-generated incidents)
-- Traffic Light Protocol (TLP): White / Green / Amber / Red
-- Threat Analytics (Defender XDR active campaign reports)
-- Ingestion rules, indicator confidence and expiration
-- API root URL, Collection ID (TAXII); Application (client) ID, Directory (tenant) ID, client secret (TIP)
-- Microsoft Graph Security tiIndicators API, ThreatIndicators.ReadWrite.OwnedBy
-- Consortium / ISAC sharing, TIP-to-TIP CTI sharing
+- TAXII 2.x, API root URL, Collection ID
+- Upload API, TIP, TIP connector (deprecated), Microsoft Graph `tiIndicators`
+- Defender Threat Intelligence (MDTI) connector, standard and premium
+- Matching analytics, TI map rules
+- Threat Analytics, active campaign
+- Traffic Light Protocol (TLP): White, Green, Amber, Red
+- APT, OSINT, IOA, C2, MISP, MSTIC
+- Ingestion rules, confidence, expiration
 
 ---
 
 ## Related Services
 
+- [[STIX and TAXII Connectors]] — fetching a feed, and sending one back
+- [[Threat Intelligence Platform (TIP) Connector]] — the old push method and the Upload API
+- [[Threat Intelligence Management in Sentinel]] — cleaning, tagging and sharing it once it's in
+- [[Defender for Cloud Threat Intelligence Reports]] — PDF reports for one alert
+- [[Sentinel Analytics Rule Types]] — matching analytics and TI map rules
 - [[REST APIs and Security Data Flows]] — Upload API and TAXII next to the other ingestion APIs
 - [[Microsoft Sentinel]]
 - [[Microsoft Defender]]
 - [[Microsoft Defender XDR]]
 - [[Security Operations]]
+- [[Attack Chain Models]]
 - [[AI and Copilot Security Architecture]]
 - [[Microsoft Security Copilot]]
-- [[Zero Trust]]
-- [[Attack Chain Models]]
-- [[Defender for Cloud Threat Intelligence Reports]]
 - [[Entra ID]]
-- [[STIX and TAXII Connectors]]
-- [[Threat Intelligence Platform (TIP) Connector]]
-- [[Threat Intelligence Management in Sentinel]]
+- [[Zero Trust]]
 
 ---
 
 ## References
 
 - [Threat intelligence - Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/understand-threat-intelligence) — Microsoft Learn
-- [Connect to STIX/TAXII threat intelligence feeds](https://learn.microsoft.com/en-us/azure/sentinel/connect-threat-intelligence-taxii) — Microsoft Learn
-- [Connect your threat intelligence platform to Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/connect-threat-intelligence-tip) — Microsoft Learn (TIP connector; deprecation note, app ID/tenant ID/secret)
-- [Threat analytics in Microsoft Defender](https://learn.microsoft.com/en-us/defender-xdr/threat-analytics) — Microsoft Learn
-- https://aka.ms/threatactors
-- (https://aka.ms/mddr)
-- [[Exam Objectives]]
-- [Threat intelligence in the Defender portal](https://learn.microsoft.com/en-us/defender-xdr/defender-threat-intelligence) — Microsoft Learn
+- [Connect to STIX/TAXII threat intelligence feeds](https://learn.microsoft.com/en-us/azure/sentinel/connect-threat-intelligence-taxii) — Microsoft Learn (FS-ISAC allowlist; read 2026-12-21)
+- [Threat intelligence integration in Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/threat-intelligence-integration) — Microsoft Learn (FS-ISAC and H-ISAC feeds; read 2026-12-21)
+- [About ISACs](https://www.nationalisacs.org/about-isacs) and [member ISACs](https://www.nationalisacs.org/member-isacs-3) — National Council of ISACs (read 2026-12-21)
+- [Connect your threat intelligence platform to Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/connect-threat-intelligence-tip) — Microsoft Learn
 - [Use matching analytics to detect threats](https://learn.microsoft.com/en-us/azure/sentinel/use-matching-analytics-to-detect-threats) — Microsoft Learn
+- [Threat analytics in Microsoft Defender](https://learn.microsoft.com/en-us/defender-xdr/threat-analytics) — Microsoft Learn
+- [Threat intelligence in the Defender portal](https://learn.microsoft.com/en-us/defender-xdr/defender-threat-intelligence) — Microsoft Learn
 - [MDTI convergence notice MC1192257](https://mc.merill.net/message/MC1192257) — Message Center mirror
+- [Microsoft threat actor names](https://aka.ms/threatactors) · [Microsoft Digital Defense Report](https://aka.ms/mddr)
+- [[Exam Objectives]]

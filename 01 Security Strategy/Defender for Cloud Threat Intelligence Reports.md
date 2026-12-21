@@ -13,9 +13,21 @@ aliases:
 
 # Defender for Cloud Threat Intelligence Reports
 
+> [!IMPORTANT]
+> - **Activity Group report = who the attacker is. Campaign report = one attack. Threat Summary = both.**
+> - **It's a PDF for a person to read, opened from one alert. Rules can't use it.**
+
 ## Purpose
 
 PDF reports linked from a [[Microsoft Defender for Cloud]] security alert that explain the threat behind it — split into **Activity Group**, **Campaign** and **Threat Summary** reports by scope.
+
+---
+
+## In plain words
+
+- Defender for Cloud raises an alert. You want to know **who did this and how they work**.
+- The alert has a link to a PDF that explains it.
+- There are three kinds. Pick the **smallest one that answers the question**.
 
 ---
 

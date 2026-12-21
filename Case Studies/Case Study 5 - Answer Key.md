@@ -177,6 +177,8 @@ Back to the case: [[Case Study 5 - Lindqvist Retail Group]] · Method and score 
 
 **Decided by:** *"The ISAC publishes threat indicators from a TAXII 2.1 server"* and *"imported automatically"*.
 
+**What's an ISAC?** An industry group whose members share threat information. For the exam, read it as "an outside feed that isn't Microsoft's". See [[Threat Intelligence#ISAC explained|ISAC explained]].
+
 **Why A is correct**
 
 - The TAXII connector makes Sentinel **pull** indicators from a TAXII 2.x server on a schedule. No code, no extra platform.

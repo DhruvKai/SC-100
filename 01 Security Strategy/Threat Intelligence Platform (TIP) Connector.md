@@ -14,9 +14,23 @@ aliases:
 
 # Threat Intelligence Platform (TIP) Connector
 
+> [!IMPORTANT]
+> - **Old way: TIP connector. New way: Upload API. Both push to Sentinel.**
+> - **The old way needs three values: app ID + tenant ID + client secret.**
+> - **One value missing → the answer is No.**
+
 ## Purpose
 
 Legacy [[Microsoft Sentinel]] data connector that lets a TIP or custom app **push threat indicators** through the **Microsoft Graph Security tiIndicators API**. It's deprecated and replaced by the **Threat Intelligence Upload API**.
+
+---
+
+## In plain words
+
+- A **TIP** is a separate product. It collects many threat feeds, cleans them up and sends the result to your other tools.
+- Sentinel is one of those tools. The TIP **sends** indicators to it, so this is a **push**.
+- **TIP connector (old):** the TIP goes through Microsoft Graph. It can only send indicators.
+- **Upload API (new):** the TIP calls Sentinel directly. It can send every type of STIX object.
 
 ---
 
@@ -61,6 +75,9 @@ flowchart LR
 | 2 | **TIP / custom app** | Enter all **three values**. Target product = **`Azure Sentinel`** (entering "Microsoft Sentinel" **errors**). Action = **`alert`**. |
 | 3 | **Sentinel** | Content hub → **Threat Intelligence** solution → Data connectors → **Threat Intelligence Platforms – BEING DEPRECATED** → **Connect**. Indicators show in the Threat intelligence pane within minutes. |
 
+> [!TIP]
+> - **Three steps: register the app in Entra ID → type its three values into the TIP → turn on the connector in Sentinel.**
+
 ### Prerequisites / roles
 
 | Task | Role |
@@ -80,17 +97,16 @@ flowchart LR
 
 ---
 
-## Exam Scenario — CTI consortium (solution evaluation series)
+## Exam Scenario — CTI consortium
 
-**Goal:** share CTI between member TIPs automatically, **industry-accepted formats and protocols**, supported by Sentinel.
+**Goal:** share intelligence between member TIPs automatically, using **industry-accepted formats and protocols**.
 
-| Proposed solution | Meets goal? | Why |
-| --- | --- | --- |
-| Define an **alert action** on the TIP source, target product **Microsoft Sentinel**, provide **application ID + client secret** | ❌ **No** | **Directory (tenant) ID is missing.** Graph tiIndicators needs all three. Graph tiIndicators also isn't STIX/TAXII. |
-| Register an Entra app, grant API permissions, add the TIP source with the client secret | ❌ No | Missing app ID + directory ID |
-| Retrieve **API root + Collection ID**, configure the data connector in the target workspace | ✅ Yes | That's the [[STIX and TAXII Connectors\|TAXII connector]], which uses the open standard |
+**The trap:** "Define an **alert action** on the TIP, target product Sentinel, provide **application ID + client secret**." It looks right because it copies the real setup steps. It fails twice:
 
-**Why the "alert action" answer is tempting:** it matches the real TIP procedure (action = `alert`, target product = Sentinel). It fails on the **incomplete credential set**. Count the values: app ID ✅, client secret ✅, **tenant ID ❌**.
+- App ID ✅, client secret ✅, **tenant ID ❌**. One of the three values is missing.
+- Graph `tiIndicators` is Microsoft's own API, not an open standard.
+
+**The right answer** is the TAXII connector with **API root + Collection ID**. All the proposed solutions are compared in [[STIX and TAXII Connectors]].
 
 ---
 

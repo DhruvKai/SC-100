@@ -14,9 +14,23 @@ aliases:
 
 # STIX and TAXII Connectors
 
+> [!IMPORTANT]
+> - **STIX = the language. TAXII = the delivery van.**
+> - **Import needs two values: API root URL + Collection ID.**
+> - **Sentinel pulls. Import works with TAXII 2.0 and 2.1. Export works with 2.1 only.**
+
 ## Purpose
 
 [[Microsoft Sentinel]]'s built-in, standards-based way to **pull** CTI from TAXII 2.0/2.1 servers (**Threat Intelligence – TAXII**) and **push** CTI out to TAXII 2.1 servers (**Threat Intelligence – TAXII Export**).
+
+---
+
+## In plain words
+
+- Someone outside your company (an [[Threat Intelligence#ISAC explained|ISAC]], a partner, a vendor) publishes a list of known bad IPs, domains and files.
+- The list sits on a **TAXII server**. Sentinel visits on a schedule and picks up what's new.
+- **API root URL** = the address of the shop. **Collection ID** = the shelf you want from it.
+- **Export** is the same trip in reverse: Sentinel sends your intelligence to someone else's TAXII server.
 
 ---
 
@@ -71,6 +85,9 @@ flowchart LR
 | 6. Verify | Indicators appear in the **Threat intelligence** pane within minutes |
 
 - **IP allowlisting**: some TAXII servers (e.g. **FS-ISAC**) require Sentinel's TAXII client IPs on their allowlist. Most don't.
+
+> [!TIP]
+> - **No app registration, no client secret, no Graph permission. If an answer adds those, it's describing the old TIP connector.**
 
 ### Export: Threat Intelligence – TAXII Export connector
 
