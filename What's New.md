@@ -15,6 +15,16 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-12-25
+
+**Added**
+
+- [[Licenses and Tiers]] — Simple one-page licence and tier reference: Microsoft 365 bundles (E3, E5, add-ons, Office 365 E5, EMS E5, Business Premium, E7) with what each has and lacks; P1 vs. P2 for Entra ID, Defender for Endpoint and Defender for Office 365; a "not in E5" trap table; Azure tiers for Foundational vs. Defender CSPM, Defender for Servers, Azure Firewall Basic/Standard/Premium (checked on Learn), Front Door, Application Gateway, DDoS, Key Vault, Bastion, API Management, Container Registry and Sentinel log tiers.
+
+**Updated**
+
+- [[Microsoft 365 Licensing]], [[Security Posture Assessments]], [[Azure Firewall]], [[Microsoft Defender for Cloud]], [[Network Security Architecture]], [[Architecture Decisions]], [[00 Home]] — Link to the new page.
+
 ## 2026-12-21
 
 **Updated**

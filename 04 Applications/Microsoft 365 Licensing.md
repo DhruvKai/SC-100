@@ -565,6 +565,7 @@ AZ-500 largely assumes licenses already exist and focuses on configuring the con
 
 ## Related Services
 
+- [[Licenses and Tiers]] — one-page simple version: every bundle and P1/P2, what's not in E5, and Azure product tiers
 - [[Securing Microsoft 365]]
 - [[Entra ID]]
 - [[Microsoft Defender XDR]]

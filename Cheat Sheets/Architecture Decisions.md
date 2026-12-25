@@ -221,7 +221,8 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Back up a Trusted Launch VM, or several times a day? | **Enhanced backup policy** — [[Azure Backup]] |
 | Blob backups must survive deletion of the storage account? | **Vaulted** blob backup (Backup vault), not operational — [[Azure Backup]] |
 | Back up Azure SQL Database (PaaS)? | Built-in automated backups, **not** a vault — [[Azure Backup]] |
-| Tenant has E5 — does it need to buy anything for this control? | Check the exam traps — [[Microsoft 365 Licensing]] |
+| Tenant has E5 — does it need to buy anything for this control? | Check the exam traps — [[Microsoft 365 Licensing]]; quick version in [[Licenses and Tiers]] |
+| Which tier of a product has the feature (CSPM free vs. paid, Firewall Premium, Bastion Premium, Front Door Premium)? | [[Licenses and Tiers]] |
 | Practise reading long scenarios under time pressure? | [[Case Studies]] (7 cases; keys explain every wrong option) |
 
 ---

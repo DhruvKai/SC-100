@@ -188,6 +188,7 @@ AZ-500 already covers enabling [[Microsoft Defender for Cloud]] on a single subs
 
 ## Related Services
 
+- [[Licenses and Tiers]] — free vs. paid tiers across products, including this CSPM split
 - [[Microsoft Defender for Cloud]]
 - [[Microsoft Defender]]
 - [[Azure Security Logging]]

@@ -145,6 +145,7 @@ AZ-500 already covers configuring NSGs, Azure Firewall rules, DDoS Protection pl
 
 ## Related Services
 
+- [[Licenses and Tiers]] — Firewall, Front Door, WAF, DDoS and Bastion tiers side by side
 - [[Service Endpoint vs Private Endpoint vs Private Link]]
 - [[Azure Networking Crash Course]]
 - [[Azure Landing Zones]]

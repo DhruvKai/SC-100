@@ -22,6 +22,7 @@ type: index
 - [[Frameworks Cheat Sheet]]
 - [[Defender Cheat Sheet]] — every Defender product and Defender for Cloud plan: what it protects, main job, exam trigger
 - [[REST API Cheat Sheet]] — which API, connector or export path; Defender for Cloud REST API vs. Defender for APIs
+- [[Licenses and Tiers]] — E3/E5, P1/P2, what's not in E5, and Azure product tiers (CSPM, Firewall, Bastion…) in plain words
 - [[Exam Objectives]] — skills outline mapped to notes
 - [[Study Plan]] — six-week revision plan with drills, go/no-go checks and error log
 - [[Case Studies]] — exam-style case studies with questions, separate answer keys and a reading method

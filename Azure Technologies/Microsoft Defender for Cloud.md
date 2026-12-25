@@ -199,6 +199,7 @@ AZ-500 covered enabling plans, reading Secure Score, remediating recommendations
 
 - [[Defender for Cloud Alerts]] — severity, suppression rules, email notifications, routing to Defender XDR / Sentinel
 - [[Defender Cheat Sheet]] — every Defender product and plan on one page
+- [[Licenses and Tiers]] — Foundational vs. Defender CSPM, Servers P1 vs. P2, and what E5 doesn't cover
 - [[Defender for APIs]] — the plan for APIs in API Management (not the Defender for Cloud REST API)
 - [[Defender for Cloud REST API]] — managing Defender for Cloud from code
 - [[REST APIs and Security Data Flows]]
