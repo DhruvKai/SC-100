@@ -15,6 +15,18 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-12-27
+
+**Added**
+
+- [[Sentinel Workspaces]] — What a workspace does in plain words, limits (100 per log query, 20 per scheduled rule), region and move rules, cross-workspace queries, primary vs. secondary, and when one workspace isn't enough.
+- [[Services and Cost]] — Every entry from [[services|Services]] with a cost column (E3/E5, P1/P2, per resource, per GB, free), grouped by how you pay. Includes what each Defender for Cloud plan is billed on (per resource, not per workspace) and what a Sentinel workspace costs.
+
+**Updated**
+
+- [[services|Services]], [[Licenses and Tiers]], [[Microsoft Sentinel]], [[00 Home]] — Link to [[Services and Cost]]. The Sentinel note now says ingestion is billed per workspace.
+- [[Microsoft Sentinel]], [[Security Operations]], [[Architecture Decisions]], [[Azure Security Logging]], [[Network Watcher and Lighthouse]] — Link to [[Sentinel Workspaces]]; the decision sheet gets a "how many workspaces?" row.
+
 ## 2026-12-25
 
 **Added**

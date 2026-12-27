@@ -25,7 +25,7 @@ aliases:
 
 ## Purpose
 
-One page with every licence and product tier SC-100 asks about: what each one has and what it lacks. The full detail is in [[Microsoft 365 Licensing]].
+One page with every licence and product tier SC-100 asks about: what each one has and what it lacks. The full detail is in [[Microsoft 365 Licensing]]. What each service is billed on is in [[Services and Cost]].
 
 ---
 

@@ -33,6 +33,7 @@ Frameworks, SOC design, resiliency and Microsoft's security programs. Covers exa
 | [[Microsoft Defender XDR]] | Cross-signal incident correlation, AIR, attack disruption |
 | [[Playbooks and Automation Rules]] | Automation rules vs. playbooks vs. native XDR response |
 | [[Sentinel Workbooks, Playbooks and Notebooks]] | Show (workbook) vs. act (playbook) vs. analyze (notebook) in Sentinel |
+| [[Sentinel Workspaces]] | What a workspace does, limits, region rules, cross-workspace queries, one or several |
 | [[Sentinel Analytics Rule Types]] | Scheduled, NRT, Microsoft Security, Anomaly, Fusion: which rule type for which detection |
 | [[Threat Intelligence]] | Sourcing and operationalizing CTI (STIX/TAXII, TI in Sentinel) |
 | [[STIX and TAXII Connectors]] | TAXII import (API root + Collection ID) and TAXII 2.1 export |

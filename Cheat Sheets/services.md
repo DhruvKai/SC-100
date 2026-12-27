@@ -6,7 +6,7 @@ type: cheat-sheet
 
 # Services
 
-One-line description per service. Update whenever a new service note is created.
+One-line description per service. Update whenever a new service note is created. Same list with licence and billing: [[Services and Cost]].
 
 | Service                                                    | Description                                                                                                                                                                                                                                                     |
 | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -193,3 +193,4 @@ One-line description per service. Update whenever a new service note is created.
 | [[Microsoft Agent 365]] | Control plane for AI agents: Agent Registry, lifecycle, tools registry, plus Entra (identity, CA), Purview (DLP, labels, DSPM) and Defender (posture, detection) for agents; per user, in M365 E7. |
 | [[GitHub Advanced Security]] | GitHub's DevSecOps suite: Secret Protection (secret scanning, push protection) and Code Security (CodeQL code scanning, Copilot Autofix, dependency review) plus free Dependabot/SBOM; GHAzDO for Azure Repos. |
 | [[MCRA Deck Cheat Sheet]] | Everything in the June 2026 MCRA deck and speaker notes not covered elsewhere: PETE, 10 Laws, Open Group ABB mappings, AI shared responsibility, OT/data security architectures, patch plan. |
+| [[Sentinel Workspaces]] | Log database under Sentinel: one region and one tenant each, 100 workspaces per log query, 20 per scheduled rule, primary vs. secondary, single vs. multiple. |

@@ -201,6 +201,7 @@ AZ-500 covers enabling Sentinel on a single workspace/subscription, creating ind
 
 - [[REST APIs and Security Data Flows]] — which API or connector moves data into and out of the SOC
 - [[Microsoft Sentinel]]
+- [[Sentinel Workspaces]] — what a workspace is, limits, regions, primary vs. secondary, one or several
 - [[Microsoft Defender XDR]]
 - [[Microsoft Defender]]
 - [[Azure Security Logging]]

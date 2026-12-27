@@ -122,6 +122,7 @@ The resource-level configuration object that actually routes platform logs/metri
 - [[Azure Arc]]
 - [[Azure Policy]]
 - [[Network Watcher and Lighthouse]]
+- [[Sentinel Workspaces]] — where these logs land, and how many workspaces you need
 - [[Sentinel Analytics Rule Types]] — what Sentinel does with the logs once collected
 - [[Container and Kubernetes Security]] — Infrastructure-tier container data
 - [[Azure Event Hubs]] — diagnostic settings destination for streaming to a third-party SIEM

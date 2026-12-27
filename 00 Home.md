@@ -19,6 +19,7 @@ type: index
 - [[Corrected Facts]] — notes that were wrong or out of date, and the right answers
 - [[Architecture Decisions]]
 - [[services|Services]]
+- [[Services and Cost]] — every service with what you pay for: which licence, per resource, per GB, or free
 - [[Frameworks Cheat Sheet]]
 - [[Defender Cheat Sheet]] — every Defender product and Defender for Cloud plan: what it protects, main job, exam trigger
 - [[REST API Cheat Sheet]] — which API, connector or export path; Defender for Cloud REST API vs. Defender for APIs

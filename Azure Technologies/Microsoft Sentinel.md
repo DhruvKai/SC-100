@@ -31,8 +31,9 @@ Cloud-native SIEM + SOAR. Ingests logs into a Log Analytics/Data Lake workspace,
 
 ## Key Facts
 
+- How many workspaces, which region, cross-workspace queries: [[Sentinel Workspaces]]
 - Built on a Log Analytics workspace (or Microsoft Sentinel data lake tier for long-term/low-cost retention)
-- Ingestion priced per GB (or via Microsoft Defender/E5 entitlements)
+- Ingestion priced per GB, **per workspace** (or via Microsoft Defender/E5 entitlements). See [[Services and Cost]]
 - Retention and hunting can span both the "analytics" tier (hot, query-ready) and the data lake tier (cheaper, long-term)
 - Incidents can be created by Sentinel's own analytics rules, or ingested from [[Microsoft Defender XDR]]
 - **Portal**: Sentinel is now managed through the **Microsoft Defender portal** as part of the unified security operations platform, not the Azure portal. Many new customers since July 2025 are onboarded and redirected there automatically. Azure portal support ends **March 31, 2027** (moved from July 2026).
