@@ -146,6 +146,7 @@ Keyword map: **group / actor / APT / TTPs → Activity Group** · **specific att
 
 ## Related Services
 
+- [[Order Questions Cheat Sheet]] — the click order for opening a report, as a worked example
 - [[Microsoft Defender for Cloud]]
 - [[Threat Intelligence]]
 - [[Microsoft Defender XDR]]

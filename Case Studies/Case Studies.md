@@ -122,6 +122,7 @@ Keep new cases in the same format so the practice stays realistic:
 
 ## Related
 
+- [[Order Questions Cheat Sheet]] (method and drills for "in sequence" questions)
 - [[Study Plan]] (scenario practice from week 2; see *Answering Scenario Questions*)
 - [[GitHub Labs]] (the 12 official labs as exam-style questions)
 - [[Microsoft 365 Licensing]] (licensing traps used in every case)

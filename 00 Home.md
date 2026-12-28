@@ -21,6 +21,7 @@ type: index
 - [[services|Services]]
 - [[Services and Cost]] — every service with what you pay for: which licence, per resource, per GB, or free
 - [[Frameworks Cheat Sheet]]
+- [[Order Questions Cheat Sheet]] — how to answer "in sequence" questions: method, lists to memorize, common fakes, drills
 - [[Defender Cheat Sheet]] — every Defender product and Defender for Cloud plan: what it protects, main job, exam trigger
 - Cheat sheets inside notes: [[Purview]] · [[Microsoft Sentinel]] · [[Microsoft Defender]] · [[Global Secure Access|SSE and ZTNA]] · [[Microsoft Entra Application Proxy]]
 - [[REST API Cheat Sheet]] — which API, connector or export path; Defender for Cloud REST API vs. Defender for APIs

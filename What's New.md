@@ -19,6 +19,7 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 **Added**
 
+- [[Order Questions Cheat Sheet]] — How to answer "in sequence" (Build list) questions: a five-step method, how to spot fake options, a table that maps the wording to the right list, eleven lists to memorize (six are ransomware), orders that go against instinct, three worked examples and twelve drills with answers.
 - [[Sentinel Watchlists]] — What a watchlist is, with a worked example, the four uses (enrich, allowlist, focus, business data), three query patterns, templates, limits, how it behaves with several workspaces, and how it differs from threat intelligence, custom tables and automation rules.
 
 **Updated**

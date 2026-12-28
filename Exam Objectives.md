@@ -215,7 +215,7 @@ Official SC-100 skills outline, word for word from Microsoft Learn, mapped to th
 | --- | --- |
 | Licences and cost | [[Licenses and Tiers]] · [[Microsoft 365 Licensing]] · [[Services and Cost]] |
 | Choosing between services | [[Architecture Decisions]] · [[services\|Services]] · [[Azure Services Index]] |
-| Cheat sheets | [[Defender Cheat Sheet]] · [[Frameworks Cheat Sheet]] · [[Secure Score Cheat Sheet]] · [[REST API Cheat Sheet]] · [[MCRA Deck Cheat Sheet]] |
+| Cheat sheets | [[Defender Cheat Sheet]] · [[Frameworks Cheat Sheet]] · [[Order Questions Cheat Sheet]] · [[Secure Score Cheat Sheet]] · [[REST API Cheat Sheet]] · [[MCRA Deck Cheat Sheet]] |
 | Cheat sheets inside notes | [[Purview]] · [[Microsoft Sentinel]] · [[Microsoft Defender]] · [[Global Secure Access\|SSE and ZTNA]] · [[Microsoft Entra Application Proxy]] |
 | Fixes and course notes | [[Corrected Facts]] · [[Pluralsight SC-100 Course Lessons]] · [[YT Cheat Sheet]] |
 

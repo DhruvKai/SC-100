@@ -213,6 +213,7 @@ AZ-500 does not cover threat modeling, STRIDE, or DFDs at all — it's scoped to
 
 ## Related Services
 
+- [[Order Questions Cheat Sheet]] — threat modeling and SDL orders next to the other "in sequence" lists
 - [[Attack Simulation Training]] — which kind of test: people, systems, floods, attack paths
 - [[Shift left (WAF)]]
 - [[DevOps Security]]

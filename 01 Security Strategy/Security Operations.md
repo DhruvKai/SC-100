@@ -200,6 +200,7 @@ AZ-500 covers enabling Sentinel on a single workspace/subscription, creating ind
 
 ## Related Services
 
+- [[Order Questions Cheat Sheet]] — incident response lifecycle, containment and recovery orders
 - [[REST APIs and Security Data Flows]] — which API or connector moves data into and out of the SOC
 - [[Microsoft Sentinel]]
 - [[Sentinel Workspaces]] — what a workspace is, limits, regions, primary vs. secondary, one or several

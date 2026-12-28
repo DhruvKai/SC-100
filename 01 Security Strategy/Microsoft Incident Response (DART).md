@@ -154,6 +154,7 @@ AZ-500 stops at configuring detection and response tools. When to escalate outsi
 
 ## Related Services
 
+- [[Order Questions Cheat Sheet]] — "in sequence" questions: investigation, containment, recovery and systemic identity compromise
 - [[Security Operations]]
 - [[Ransomware Resiliency and BCDR]]
 - [[Playbooks and Automation Rules]]

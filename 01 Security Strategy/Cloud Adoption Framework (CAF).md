@@ -279,6 +279,7 @@ AZ-500 already covers the individual controls that populate Govern and Secure â€
 
 ## Related Services
 
+- [[Order Questions Cheat Sheet]] â€” CAF and Govern orders next to the other "in sequence" lists
 - [[Zero Trust]]
 - [[Azure Policy]]
 - [[Microsoft Defender for Cloud]]

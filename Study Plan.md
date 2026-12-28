@@ -123,6 +123,7 @@ Name the service, then the closest wrong answer and why it fails.
 
 ## Week 4 (28 Dec – 3 Jan): Security Operations and Identity
 
+- [ ] [[Order Questions Cheat Sheet]]: learn the first-priority lists, then the twelve drills closed-book
 - [ ] [[Security Operations]], [[Microsoft Defender XDR]], [[Microsoft Sentinel]]
 - [ ] [[Sentinel Analytics Rule Types]], [[Playbooks and Automation Rules]]
 - [ ] [[Azure Security Logging]], including Purview Audit
@@ -195,7 +196,7 @@ If any fail, move the exam back two weeks and repeat only the failing areas. A r
 
 ## Answering Scenario Questions
 
-For long case studies, use the questions-first method in [[Case Studies]].
+For long case studies, use the questions-first method in [[Case Studies]]. For "in sequence" questions, use the five steps in [[Order Questions Cheat Sheet]].
 
 1. Read the last line first: what is being asked for?
 2. Underline the constraints: *minimize cost*, *least privilege*, *without an agent*, *existing license*, *hybrid*.

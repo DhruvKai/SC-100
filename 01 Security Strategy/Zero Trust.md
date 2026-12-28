@@ -256,6 +256,7 @@ AZ-500 already covers the enforcement mechanisms: [[Conditional Access]], MFA, [
 
 ## Related Services
 
+- [[Order Questions Cheat Sheet]] — the five-step Zero Trust order for Microsoft 365, and other "in sequence" questions
 - [[Continuous Access Evaluation]]
 - [[Conditional Access Design and Deployment]]
 - [[Conditional Access]]
