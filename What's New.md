@@ -15,6 +15,27 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-12-28
+
+**Added**
+
+- [[Sentinel Watchlists]] — What a watchlist is, with a worked example, the four uses (enrich, allowlist, focus, business data), three query patterns, templates, limits, how it behaves with several workspaces, and how it differs from threat intelligence, custom tables and automation rules.
+
+**Updated**
+
+- [[Purview]] — New cheat sheet (is it Purview, which solution, prerequisites and numbers, swapped pairs) and a page list. Removed sections that repeated the same facts.
+- [[Microsoft Sentinel]] — New cheat sheet: pipeline, which piece, rule types, several workspaces, roles, log tiers, numbers.
+- [[Microsoft Defender]] — New cheat sheet: product by what's protected, Defender for Cloud plan picker, Plan 1 vs. Plan 2, what isn't Defender, swapped names. Replaces the old product map.
+- [[Global Secure Access]] — SSE cheat sheet moved to the top and extended: SSE, ZTNA, SWG, CASB and SASE in plain words, VPN vs. Private Access vs. Application Proxy vs. Bastion, and the steps to retire a VPN.
+- [[Microsoft Entra Application Proxy]] — New cheat sheet. [[VPN Gateway]] and [[Evaluating Network Security and SSE Solutions]] point to the comparison.
+- [[Identity Protection]] — New plain-language section on sign-in risk and user risk: bank card comparison, one attack story, how one feeds the other, detection table, policy setup, guests and apps. Dropped the outdated "malware-linked IP" detection and added the current **Require risk remediation** control.
+- [[Sentinel Workspaces]] — New section on four requirements and their tools: cross-workspace KQL (correlate), Azure Lighthouse (delegate), workspace manager (distribute), watchlist (enrich), including what replaces workspace manager in the Defender portal.
+- [[Exam Objectives]] — Now the full syllabus in Microsoft's exact wording (81 objectives, October 21, 2026 version), with every note in the vault linked to an objective.
+- [[Azure Services Index]] — `Azure Technologies` is now split into ten subfolders, and the index follows them. The Purview pages, including [[Sensitivity Labels]], [[Microsoft Purview Message Encryption]], [[Double Key Encryption (DKE)]] and [[Microsoft 365 Customer Key]] from `05 Data`, share one folder.
+- [[Licenses and Tiers]] — Moved to `Cheat Sheets`.
+- [[Corrected Facts]] — Rows for the risk detection, the ID Protection risk policies and workspace manager.
+- [[Architecture Decisions]], [[services|Services]], [[Services and Cost]] — Rows for watchlists, the multi-workspace tools and the two risk types.
+
 ## 2026-12-27
 
 **Added**

@@ -17,6 +17,9 @@ aliases:
   - Security Service Edge
   - SSE
   - ZTNA
+  - Zero Trust Network Access
+  - SSE Cheat Sheet
+  - VPN replacement
   - Secure Web Gateway
   - Universal Tenant Restrictions
   - Compliant Network
@@ -33,6 +36,108 @@ aliases:
 ## Purpose
 
 Move network access control from "you're on the network, so you're trusted" to "**who you are, what device you're on, and what you're risking**". Use [[Conditional Access]] as the policy engine for network traffic, not just sign-ins.
+
+---
+
+## Cheat Sheet: SSE in One Page
+
+> [!TIP]
+> **"SSE replaces the VPN" is only half the story.**
+> - **Private Access** replaces the **VPN that people use** to reach internal apps.
+> - **Internet Access** replaces the **web proxy**.
+> - **Nothing in SSE replaces a site-to-site VPN.** Joining two networks is still [[VPN Gateway]], [[Azure ExpressRoute|ExpressRoute]] or [[Azure Virtual WAN|Virtual WAN]].
+
+### The words
+
+| Word | Stands for | Plain meaning | Microsoft's product |
+| --- | --- | --- | --- |
+| **SSE** | Security Service Edge | A security gate in the cloud, between people and whatever they open | Global Secure Access + Defender for Cloud Apps |
+| **ZTNA** | Zero Trust Network Access | Reach **one private app** after a check, never the whole network | **Entra Private Access** |
+| **SWG** | Secure web gateway | A filter for **websites** | **Entra Internet Access** |
+| **CASB** | Cloud access security broker | Watches what people do **inside SaaS apps** | [[SaaS Application Discovery and Control\|Defender for Cloud Apps]] |
+| **SASE** | Secure Access Service Edge | SSE **plus** the network that joins the sites, such as SD-WAN | SSE plus a network product |
+| **App Proxy** | [[Microsoft Entra Application Proxy]] | Publishes an internal **web app** to a browser, with nothing to install | Included in Entra ID P1/P2 |
+
+### The parts
+
+| Part | Plain meaning |
+| --- | --- |
+| **Global Secure Access client** | App on the laptop or phone that sends traffic to the gate. Private Access always needs it |
+| **Private network connector** | Small agent inside your network. It calls **out**, so no inbound port is opened. App Proxy uses the same one |
+| **Quick Access** | One big list of addresses. The fast way off the VPN |
+| **Per-app access** | One entry per app, each with its own Conditional Access policy. The goal |
+| **Traffic forwarding profile** | Chooses which traffic goes through the gate: Microsoft, Private or Internet |
+| **Remote network** | IPsec tunnel from a branch office, so its devices need no client. **No Private Access** |
+| **Security profile** | Bundle of web filtering rules, linked to a Conditional Access policy |
+| **Compliant network** | "You came through **our** gate" |
+| **Universal tenant restrictions** | "On our devices, no signing in to **other** companies' tenants" |
+
+### Leaving the VPN: compare the options
+
+| | **P2S VPN** | **Private Access (ZTNA)** | **Application Proxy** | **[[Azure Bastion]]** |
+| --- | --- | --- | --- | --- |
+| Think | Key to the building | Guide to one room | Service window | Admin entrance |
+| User reaches | The network | Chosen apps | One web app | Azure VMs |
+| Protocols | Any | Any **TCP or UDP** | **HTTP/HTTPS** (and RD Gateway) | RDP, SSH |
+| On the device | VPN client | **Global Secure Access client** | **Browser only** | Browser, or native client on Standard and up |
+| Conditional Access | When connecting to the VPN, with Entra ID sign-in | **Per app** | **Per app** | At the Azure sign-in |
+| If the laptop is hacked | Attacker can explore the network | Only the allowed apps | Only that web app | Only those VMs |
+| Licence | Azure gateway cost | P1 **plus** Private Access or Entra Suite | **P1 or P2** | Azure Bastion cost |
+
+### How to retire a VPN, in order
+
+1. **Web apps first** → Application Proxy, if browser access is enough.
+2. **Everything else** → Private Access **Quick Access**, with the same ranges as the VPN.
+3. **Application discovery** shows which apps people really use.
+4. Create **per-app access** with its own policy, starting with the most sensitive apps.
+5. Shrink Quick Access, then **switch off the VPN** for users. Keep site-to-site tunnels.
+
+### Which one do I pick?
+
+```
+What's the user trying to reach?
+│
+├─ INTERNAL / PRIVATE app (on-prem file share, RDP, SSH, legacy web app, app in another cloud)
+│     Replace VPN quickly, broad IP/FQDN ranges          → Private Access — Quick Access
+│     Least privilege, CA policy per app (target state)  → Private Access — per-app access
+│     Only an internal WEB app, browser access, no client → Application Proxy (HTTP/S only)
+│     Admin RDP/SSH to AZURE VMs, no public IP           → Azure Bastion
+│
+├─ PUBLIC INTERNET / SaaS sites
+│     Block categories (gambling, social), allow/block FQDNs, per user/group → Internet Access (security profiles + CA)
+│     Inspect HTTPS / block malicious sites                                   → Internet Access (TLS inspection, threat intel)
+│     Discover / control SaaS apps & sessions after sign-in                   → Defender for Cloud Apps (CASB), not GSA
+│
+└─ MICROSOFT 365 (Exchange / SharePoint / Teams)
+      Only allow M365 access from secured network, no IP lists   → Compliant Network check
+      Block personal / other-tenant M365 accounts (exfiltration) → Universal Tenant Restrictions (TRv2)
+      Keep Identity Protection IP signals accurate behind SSE    → Source IP restoration
+      Only have Entra ID P1/P2, no Suite                         → Microsoft traffic profile (included)
+```
+
+### If the question says…
+
+| Scenario wording | Answer |
+| --- | --- |
+| "Replace VPN with **Zero Trust** access to on-prem apps" | **Private Access** |
+| "Quickest way off VPN, keep access to the same IP ranges" | Private Access **Quick Access** |
+| "Different CA policy for each internal app" | Private Access **per-app access** |
+| "Apply **MFA** to an on-prem app that only speaks **SMB / RDP / non-HTTP**" | **Private Access** (App Proxy is web-only) |
+| "Publish an internal **web** app to the internet, browser only" | **Application Proxy** |
+| "Block **gambling / social** sites for one department only" | **Internet Access**: web category filtering in a **security profile linked to CA** |
+| "Users must access M365 only via the corporate secure network" | **Compliant Network** CA condition |
+| "Prevent data exfiltration via **personal or foreign-tenant** M365 accounts" | **Universal Tenant Restrictions** (TRv2) |
+| "Need the cheapest option, already licensed for Entra ID P1" | **Internet Access for Microsoft services** |
+| "Branch office without installing a client" | **Remote network** (Microsoft/Internet profiles only, **not** Private Access) |
+| "Microsoft's SSE solution" | **Global Secure Access** |
+
+### Who needs which licence?
+
+| Piece | Licence |
+| --- | --- |
+| Application Proxy, Microsoft traffic profile | Entra ID **P1 or P2** |
+| Private Access, Internet Access | P1 or P2 **plus** the product or **Entra Suite**. **Not in E5** |
+| Defender for Cloud Apps | Microsoft 365 **E5** |
 
 ---
 
@@ -105,47 +210,6 @@ User device
 | **Source IP restoration** | Preserves the user's **original public IP** so **Identity Protection** risk detection and **CA location** policies still work behind the SSE | "Keep IP-based risk detections accurate" |
 
 **Universal CAE** (Continuous Access Evaluation) applies across **all three** profiles: access is cut in near-real time when a user is disabled or becomes risky.
-
----
-
-## Cheat Sheet: Which One?
-
-```
-What's the user trying to reach?
-│
-├─ INTERNAL / PRIVATE app (on-prem file share, RDP, SSH, legacy web app, app in another cloud)
-│     Replace VPN quickly, broad IP/FQDN ranges          → Private Access — Quick Access
-│     Least privilege, CA policy per app (target state)  → Private Access — per-app access
-│     Only an internal WEB app, browser access, no client → Application Proxy (HTTP/S only)
-│     Admin RDP/SSH to AZURE VMs, no public IP           → Azure Bastion
-│
-├─ PUBLIC INTERNET / SaaS sites
-│     Block categories (gambling, social), allow/block FQDNs, per user/group → Internet Access (security profiles + CA)
-│     Inspect HTTPS / block malicious sites                                   → Internet Access (TLS inspection, threat intel)
-│     Discover / control SaaS apps & sessions after sign-in                   → Defender for Cloud Apps (CASB), not GSA
-│
-└─ MICROSOFT 365 (Exchange / SharePoint / Teams)
-      Only allow M365 access from secured network, no IP lists   → Compliant Network check
-      Block personal / other-tenant M365 accounts (exfiltration) → Universal Tenant Restrictions (TRv2)
-      Keep Identity Protection IP signals accurate behind SSE    → Source IP restoration
-      Only have Entra ID P1/P2, no Suite                         → Microsoft traffic profile (included)
-```
-
-### Scenario → answer
-
-| Scenario wording | Answer |
-| --- | --- |
-| "Replace VPN with **Zero Trust** access to on-prem apps" | **Private Access** |
-| "Quickest way off VPN, keep access to the same IP ranges" | Private Access **Quick Access** |
-| "Different CA policy for each internal app" | Private Access **per-app access** |
-| "Apply **MFA** to an on-prem app that only speaks **SMB / RDP / non-HTTP**" | **Private Access** (App Proxy is web-only) |
-| "Publish an internal **web** app to the internet, browser only" | **Application Proxy** |
-| "Block **gambling / social** sites for one department only" | **Internet Access**: web category filtering in a **security profile linked to CA** |
-| "Users must access M365 only via the corporate secure network" | **Compliant Network** CA condition |
-| "Prevent data exfiltration via **personal or foreign-tenant** M365 accounts" | **Universal Tenant Restrictions** (TRv2) |
-| "Need the cheapest option, already licensed for Entra ID P1" | **Internet Access for Microsoft services** |
-| "Branch office without installing a client" | **Remote network** (Microsoft/Internet profiles only, **not** Private Access) |
-| "Microsoft's SSE solution" | **Global Secure Access** |
 
 ---
 
@@ -250,7 +314,7 @@ You know VPN Gateway, Azure Firewall, NSGs, Private Link, Bastion, App Proxy and
 
 ## References
 
-- [What is Global Secure Access?](https://learn.microsoft.com/en-us/entra/global-secure-access/overview-what-is-global-secure-access) — Microsoft Learn
+- [What is Global Secure Access?](https://learn.microsoft.com/en-us/entra/global-secure-access/overview-what-is-global-secure-access) — Microsoft Learn (checked 2026-12-28)
 - [Private Access concepts](https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access) — Microsoft Learn
 - [Internet Access concepts](https://learn.microsoft.com/en-us/entra/global-secure-access/concept-internet-access) — Microsoft Learn
 - [Traffic forwarding profiles](https://learn.microsoft.com/en-us/entra/global-secure-access/concept-traffic-forwarding) — Microsoft Learn
@@ -258,4 +322,4 @@ You know VPN Gateway, Azure Firewall, NSGs, Private Link, Bastion, App Proxy and
 - [Compliant network check](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-compliant-network) — Microsoft Learn
 - [Private network connectors](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-connectors) — Microsoft Learn
 - [Quick Access (common ports)](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-quick-access) — Microsoft Learn
-- [Application proxy overview](https://learn.microsoft.com/en-us/entra/identity/app-proxy/overview-what-is-app-proxy) — Microsoft Learn
+- [Application proxy overview](https://learn.microsoft.com/en-us/entra/identity/app-proxy/overview-what-is-app-proxy) — Microsoft Learn (checked 2026-12-28)

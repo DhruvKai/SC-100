@@ -44,7 +44,7 @@ Delegates administration of resources in a **customer's** Azure tenant to princi
 
 ### Exam Notes
 
-- "An MSP needs to manage many customers' Azure resources centrally, without guest accounts in each tenant" → Azure Lighthouse. That includes querying customers' [[Sentinel Workspaces]].
+- "An MSP needs to manage many customers' Azure resources centrally, without guest accounts in each tenant" → Azure Lighthouse. That includes querying customers' [[Sentinel Workspaces]], but not managing their [[Sentinel Watchlists]]. It gives **access**. Copying rules to those workspaces is **workspace manager's** job.
 - "Bring a non-Azure server/Kubernetes cluster/SQL Server under Azure management" → [[Azure Arc]], not Lighthouse — different problem (resources outside Azure vs. resources in someone else's Azure tenant).
 - The customer can always see and revoke what the managing tenant has done — a scenario implying loss of customer visibility/control is describing Lighthouse incorrectly.
 

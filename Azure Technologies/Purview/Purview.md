@@ -18,13 +18,100 @@ aliases:
 > - **Label = sticker. DLP = guard. Retention = timer. eDiscovery = evidence locker. Audit = CCTV.**
 > - The words **attack, malware or compromised account** rule Purview out.
 
-![Purview solution areas overview](../Images/Pasted%20image%2020260804155349.png)
+![Purview solution areas overview](../../Images/Pasted%20image%2020260804155349.png)
 
 ---
 
 ## Purpose
 
 Microsoft's unified **data governance, data security, and risk & compliance** platform for data in Microsoft 365, Azure, multicloud, on-premises and SaaS.
+
+---
+
+## Cheat Sheet
+
+### Step 1: Is it Purview at all?
+
+Look at the **noun** the question protects.
+
+| The noun | Go to |
+| --- | --- |
+| Document, email, file, chat message, record, personal data | **Purview** |
+| Attacker, malware, phishing, compromised account | [[Microsoft Defender XDR\|Defender]] |
+| Sign-in, user risk, MFA | [[Identity Protection]] / [[Conditional Access]] |
+| SaaS **app**, shadow IT | [[SaaS Application Discovery and Control\|Defender for Cloud Apps]] |
+| Azure **resource**, misconfiguration | [[Microsoft Defender for Cloud]] / [[Azure Policy]] |
+| Logs from everywhere | [[Microsoft Sentinel]] |
+
+### Step 2: Which Purview solution?
+
+| If the question says… | Answer | Remember it as |
+| --- | --- | --- |
+| "Classify", "encrypt the document", "protection travels with the file" | [[Sensitivity Labels]] | Sticker on the file |
+| "Stop users sharing / emailing / uploading" | [[Purview Data Loss Prevention\|DLP]] | Guard at the door |
+| "Copy to USB", "print", "clipboard" | [[Purview Data Loss Prevention\|Endpoint DLP]] | Guard on the laptop |
+| "Departing employee", "resignation", "HR signals" | [[Insider Risk Management]] | Good employee gone bad |
+| "Stricter DLP only for risky users" | [[Insider Risk Management\|Adaptive Protection]] | Risk score tightens the guard |
+| "Litigation", "legal hold", "custodian", "export evidence" | [[eDiscovery]] | Evidence locker |
+| "Who opened / shared / deleted the file?" | [[Purview Audit\|Audit]] | CCTV |
+| "Keep 7 years, then delete" | Data Lifecycle Management | Timer |
+| "Immutable record", "file plan", "disposition review" | Records Management | Locked filing cabinet |
+| "GDPR / ISO / HIPAA score", "improvement actions" | [[Purview Compliance Manager\|Compliance Manager]] | Scorecard |
+| "Harassment", "offensive language", "regulated chat" | Communication Compliance | HR reads flagged chats |
+| "Research and trading teams must not talk" | Information Barriers | Wall between people |
+| "Approve a Microsoft engineer's access" | Customer Lockbox | Microsoft knocks first |
+| "Scan data sources", "glossary", "lineage" | Data Map + Unified Catalog | Google Maps for data |
+| "Copilot oversharing", "where is our sensitive data exposed?" | [[Data Security Posture Management (DSPM)\|DSPM]] | Secure Score for data |
+| "Encrypted email to Gmail" | [[Microsoft Purview Message Encryption\|Message Encryption]] | Sealed envelope |
+| "Microsoft must never be able to decrypt" | [[Double Key Encryption (DKE)\|DKE]] | Two keys, you hold one |
+| "We manage the keys for Microsoft 365 data at rest" | [[Microsoft 365 Customer Key\|Customer Key]] | Your root key, features still work |
+
+### Step 3: Check the prerequisite or number
+
+| Solution | Know this |
+| --- | --- |
+| **Sensitivity label** | Must be **published** with a label policy. A label without encryption or DLP is only a tag |
+| **Endpoint DLP** | Device must be **onboarded** first (same onboarding as Defender for Endpoint) |
+| **Message Encryption** | **Azure RMS** must be active first |
+| **Data Map** | On-premises source → **self-hosted integration runtime**. Azure source → **managed identity** |
+| **Data Map permissions** | **Collections**, not Azure RBAC |
+| **Audit** | Standard **180 days**. Premium **1 year**, up to **10 years** with an add-on |
+| **Insider Risk** | User names are **pseudonymized** by default. A case can be escalated to **eDiscovery** |
+| **DKE** | Breaks Copilot, search and co-authoring, so use it for a small top-secret set only |
+| **Licence** | Manual labels and basic DLP = **E3**. Auto-labeling, Insider Risk, Endpoint DLP, premium eDiscovery and Audit = **E5** or **Purview Suite**. See [[Licenses and Tiers]] |
+
+### The pairs that get swapped
+
+| Pair | One-line split |
+| --- | --- |
+| Sensitivity label vs. retention label | **Protect** it vs. **keep or delete** it |
+| Label vs. DLP | **Says** it's secret vs. **acts** on it |
+| DLP vs. Insider Risk | One **action**, right now vs. one **person**, over time |
+| DLP vs. Information Barriers | Wall around **data** vs. wall between **people** |
+| DLP vs. Communication Compliance | **Sensitive data** in a message vs. **bad conduct** in a message |
+| eDiscovery vs. Audit | Finds **content** vs. finds **actions** |
+| eDiscovery hold vs. Records Management | **A court case** vs. **a planned schedule** |
+| Insider Risk vs. Defender for Cloud Apps | **Real employee** misusing data vs. **stolen account** |
+| Compliance Manager vs. Defender for Cloud compliance | **Process and people** controls vs. **Azure resource settings** |
+
+---
+
+## Pages in the Purview Folder
+
+| Page | Covers |
+| --- | --- |
+| [[Sensitivity Labels]] | Label scopes, protection, publishing |
+| [[Purview Data Loss Prevention]] | Policy parts, block with override, endpoint DLP |
+| [[Insider Risk Management]] | Risky behaviour by trusted people, Adaptive Protection |
+| [[eDiscovery]] | Case, hold, review set, export |
+| [[Purview Audit]] | Standard vs. Premium, retention |
+| [[Purview Compliance Manager]] | Templates, assessments, score |
+| [[Microsoft Purview Message Encryption]] | Encrypted email to anyone |
+| [[Double Key Encryption (DKE)]] | Content Microsoft can't decrypt |
+| [[Microsoft 365 Customer Key]] | Your root keys for Microsoft 365 at rest |
+| [[Priva]] | Privacy sibling: personal data handled badly |
+
+Related concept notes stay in `05 Data`: [[Data Classification and Protection]] and [[Data Security Posture Management (DSPM)]]. Retention practice: [[Lab 08 - Retention Policies]].
 
 ---
 
@@ -127,18 +214,10 @@ flowchart TD
 
 ## When to Use
 
-- Discover and classify **sensitive data** (PII, credit card numbers, health records) across M365, Azure, on-prem, or multicloud.
-- Prevent **data leakage / exfiltration** by sharing, email, USB, print or upload → DLP / Endpoint DLP.
-- Protection that **travels with the file**, even outside the organization → sensitivity labels with encryption.
-- **Departing or disgruntled employees** stealing data → Insider Risk Management.
-- **Litigation, legal hold, regulatory investigation** → eDiscovery.
-- **Retain for N years, then delete**, or immutable records → Data Lifecycle / Records Management.
-- **Prove compliance** with GDPR, ISO 27001, HIPAA and similar, with a score → Compliance Manager.
-- Who did what in M365, for forensics → Audit.
-- **Harassment or regulatory-violating messages** → Communication Compliance.
-- **Stop two departments talking** → Information Barriers.
-- **Catalog the data estate**, business glossary, lineage → Data Map / Unified Catalog.
-- **Copilot / AI oversharing** risk before rollout → DSPM (AI observability).
+- The requirement is about **data**: finding it, labelling it, stopping it leaking, keeping it, or proving how it's handled.
+- The data sits in Microsoft 365, on devices, on-premises, in Azure or in other clouds, and needs **one set of labels and rules**.
+- The risk is a **person with valid access**, not an attacker.
+- Match the exact requirement to a solution in the [Cheat Sheet](#cheat-sheet).
 
 ---
 
@@ -159,10 +238,6 @@ flowchart TD
 | An individual asks for a copy of, or deletion of, **their** personal data (DSAR) | [[eDiscovery]] (older questions: [[Priva]] Subject Rights Requests) | SRR retired 9 May 2026. Learn's request guide now uses eDiscovery search |
 | Who can **sign in** / MFA / device compliance at sign-in | [[Conditional Access]] | |
 | Manage keys for **Azure** resources (storage, SQL TDE) | [[Key Vault]] CMK | Purview labels/Customer Key cover M365 content |
-
-> **Golden rule:** look at the **noun** the question protects.
-> - **Document, email, file, record, PII, data** → Purview.
-> - **Attacker, malware, account, device, app, resource** → Defender / Entra / Sentinel.
 
 ---
 
@@ -197,19 +272,11 @@ flowchart TD
 
 ## Exam Tips
 
-- **Labels do nothing alone.** A label without a DLP or encryption policy is just metadata. "Label exists but data still leaks" → missing DLP.
-- **Sensitivity label ≠ retention label.** Sensitivity = protect. Retention = keep/delete.
+- "Label exists but data still leaks" → **DLP is missing**.
 - **Legal hold for litigation** → eDiscovery hold, **not** Records Management.
-- **Endpoint DLP** needs devices onboarded to **Defender for Endpoint**.
 - **Message Encryption first step** → make sure **Azure RMS is active**. SCEP is a distractor.
-- **"Microsoft must never decrypt"** → DKE. **"We manage M365 at-rest keys"** → [[Microsoft 365 Customer Key]].
-- **Data Map on-prem source** → **self-hosted integration runtime**. Azure sources use **managed identity**.
-- **Collections** are Purview's own RBAC; Azure RBAC on a storage account doesn't grant catalog access.
 - **Insider Risk case → formal legal case** → escalate to **eDiscovery (Premium)**.
-- **Stricter DLP only for risky users** → **Adaptive Protection**.
 - **Compliance Manager** scores process/attestation controls across M365 + multicloud. **Defender for Cloud Regulatory Compliance** scores Azure resource configuration.
-- **Advanced features** (auto-labeling, Insider Risk, Communication Compliance, Premium eDiscovery, Audit Premium, Endpoint DLP) generally need **Microsoft 365 E5** or the **Microsoft Purview Suite** (formerly E5 Compliance). See [[Microsoft 365 Licensing]].
-- Audit Standard keeps logs **180 days**. Audit Premium keeps them **1 year** by default, up to **10 years** with an add-on.
 - "Content search", "eDiscovery (Standard)" and "Advanced eDiscovery" are **retired names**. See [[eDiscovery]].
 
 ---
@@ -235,6 +302,8 @@ flowchart TD
 
 ## Common Exam Confusion
 
+The short pairs (label vs. DLP, eDiscovery vs. Audit and so on) are in the [Cheat Sheet](#cheat-sheet). These need more detail:
+
 | Compare | Difference |
 | --- | --- |
 | **Purview vs. Defender for Cloud Apps** | Purview = **data** (classify, label, DLP). Defender for Cloud Apps = **apps and threats** (shadow IT discovery, session control, anomaly detection). MDA *uses* Purview labels/DLP inside SaaS apps. |
@@ -246,13 +315,6 @@ flowchart TD
 | **Purview Compliance Manager vs. Defender for Cloud Regulatory Compliance** | Process/attestation controls, M365 + multicloud vs. technical resource configuration against MCSB/ISO. See [[Purview Compliance Manager]]. |
 | **Purview vs. Priva** | Organizational compliance vs. **personal data risk** (overexposure, transfers, minimization). See [[Priva]]. |
 | **Purview vs. Azure Policy** | Purview governs **data content**. [[Azure Policy]] governs **resource configuration**. |
-| **Sensitivity label vs. DLP** | Label = classification + protection on the item. DLP = enforcement engine acting on content. See [[Sensitivity Labels]]. |
-| **Sensitivity label vs. retention label** | Protect/classify vs. keep/delete for a period. |
-| **DLP vs. Insider Risk** | DLP: content rule, acts in the moment. Insider Risk: user behaviour over time, raises a case. |
-| **DLP vs. Information Barriers** | DLP stops **data** leaving. Information Barriers stop **people/groups** communicating. |
-| **Communication Compliance vs. DLP** | Comm. Compliance reviews message **conduct** (harassment, regulatory). DLP blocks **sensitive data** in messages. |
-| **eDiscovery vs. Records Management** | Reactive legal hold for a case vs. planned retention/disposal. See [[eDiscovery]]. |
-| **eDiscovery vs. Audit** | eDiscovery finds **content**. Audit finds **activities** (who opened, shared, deleted). |
 | **OME vs. sensitivity label encryption** | Both use Azure RMS. OME is email-only and rule-driven. Labels cover files, emails, meetings and sites. See [[Microsoft Purview Message Encryption]]. |
 | **DKE vs. Customer Key** | DKE: Microsoft can't decrypt, features break. Customer Key: you own M365 at-rest root keys, features work. See [[Double Key Encryption (DKE)]]. |
 | **Customer Lockbox vs. M365 Privileged Access Management vs. Entra PIM** | Approve **Microsoft support** access vs. JIT approval for **Exchange tasks** vs. JIT elevation of **directory/Azure roles**. |
@@ -277,45 +339,18 @@ flowchart TD
 
 ---
 
-## Short Notes to Remember
-
-- **Purview = DATA. Defender = THREATS. Entra = IDENTITY. Sentinel = SEE EVERYTHING.**
-- Purview asks: *What is it? Where is it? Who touched it? Can it leave? How long do we keep it? Are we compliant?*
-- **No "threat", no "attack", no "malware" in Purview.** If the stem says one of those, cross Purview out.
-- **Insider Risk = good employee gone bad.** Hacked account = Defender.
-- **Discover data → Purview. Discover apps → Defender for Cloud Apps.**
-- **Label = sticker. DLP = guard. Retention = timer. eDiscovery = evidence locker. Audit = CCTV. Compliance Manager = scorecard.**
-- **Information Barriers = wall between people. DLP = wall around data.**
-- **Lockbox = Microsoft knocks first.**
-
----
-
 ## Keywords
 
-**Think Purview when you see:**
-
-- sensitive information, PII, credit card / SSN / passport numbers, health records, classify, **label**, sensitivity label, auto-labeling, trainable classifier, EDM
-- **data loss prevention**, prevent data leakage / exfiltration, block sharing externally, block copy to USB, policy tip
-- encrypt documents / email so only intended recipients can read, Azure RMS, Do Not Forward
-- **departing employee**, resignation, disgruntled user, data theft by insiders, HR connector → Insider Risk
-- **retain** for N years, delete after, disposition, file plan, immutable record → DLM / Records
-- **litigation**, legal hold, custodian, review set, export evidence → eDiscovery
-- audit log, who accessed / shared / deleted a file in M365 → Audit
-- GDPR / ISO / HIPAA compliance score, improvement actions, assessment → Compliance Manager
-- offensive language, harassment, regulatory communications (FINRA) → Communication Compliance
-- ethical wall, prevent two departments from communicating → Information Barriers
-- data catalog, business glossary, lineage, data estate, scan data sources → Data Map / Unified Catalog
-- Copilot oversharing, AI data risk → DSPM
-- Microsoft engineer access approval → Customer Lockbox
-
-**Purview is WRONG when you see:**
-
-- threat, attack, malware, phishing, ransomware, exploit, compromised account
-- shadow IT, discover **apps**, app risk score, firewall/proxy logs → Defender for Cloud Apps
-- impossible travel, anomalous sign-in, risky user → Defender for Cloud Apps / Identity Protection
-- misconfiguration, Secure Score, workload protection → Defender for Cloud
-- SIEM, correlate, hunt, playbook → Sentinel
-- a person's own data request / erasure → eDiscovery (older questions: Priva)
+- Sensitive information type, trainable classifier, exact data match (EDM), auto-labeling, sensitivity label
+- Data loss prevention, policy tip, block external sharing, copy to USB
+- Azure RMS, Do Not Forward, encrypted email
+- Departing employee, HR connector, data theft, Adaptive Protection
+- Retain, delete, disposition, file plan, immutable record
+- Litigation, legal hold, custodian, review set
+- Compliance score, improvement action, assessment, regulatory template
+- Communication Compliance, Information Barriers, ethical wall, Customer Lockbox
+- Data Map, Unified Catalog, collection, lineage, business glossary, self-hosted integration runtime
+- Copilot oversharing, DSPM
 
 ---
 
@@ -332,7 +367,7 @@ flowchart TD
 - [[Identity Protection]] · [[Microsoft Defender for Identity]]
 - [[AI and Copilot Security Architecture]] · [[Microsoft Security Copilot]]
 - [[Azure Synapse Analytics]] · [[Key Vault]] · [[Zero Trust]]
-- [[Microsoft 365 Licensing]] · [[Securing Microsoft 365]]
+- [[Microsoft 365 Licensing]] · [[Licenses and Tiers]] · [[Securing Microsoft 365]]
 - [[Exam Objectives]] · [[Architecture Decisions]]
 
 ---

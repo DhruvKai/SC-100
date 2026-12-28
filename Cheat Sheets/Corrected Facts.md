@@ -10,7 +10,7 @@ aliases:
 # Corrected Facts
 
 > [!IMPORTANT]
-> - These notes were wrong or out of date and are now fixed. If you studied them before **4 December 2026**, relearn the right-hand column.
+> - These notes were wrong or out of date and are now fixed. If you studied them before **4 December 2026**, relearn the right-hand column. The Identity Protection and workspace manager rows were added on **28 December 2026**.
 > - **Section 1** was wrong. **Section 2** was right once, but Microsoft changed it. **Section 3** was never backed by Microsoft Learn.
 > - For section 2, learn the old name as well. Older practice questions still use it.
 
@@ -55,6 +55,7 @@ Each fix was checked against Microsoft Learn. The linked note has the detail and
 | Note | It said | Correct |
 | --- | --- | --- |
 | [[Identity Protection]] | Atypical travel is calculated offline | **Real-time**, so Conditional Access can stop the sign-in. **Impossible travel** is the offline one |
+| [[Identity Protection]] | "Malware-linked IP address" is a sign-in risk detection | It isn't in Learn's current list. Say **anonymous IP address** or **malicious IP address** |
 | [[Entra ID]] | Entitlement management and tenant-wide access reviews need the Governance add-on | Standard versions are in **P2**. Governance adds **Lifecycle Workflows** and advanced features |
 | [[Microsoft Defender for Identity]] | Every sensor should use a gMSA | **v2.x** sensor: gMSA. **v3.x** sensor: **LocalSystem**, with no account to create |
 
@@ -91,6 +92,9 @@ The old answer was right at the time. Learn both, and use the new one for a new 
 | Old answer | Now | Note |
 | --- | --- | --- |
 | Key Vault Premium: FIPS 140-2 Level 2 | New keys: **FIPS 140-3 Level 3**. Older key versions may still be on Level 2 hardware | [[Key Vault]] |
+| Sign-in and user risk policies set up inside ID Protection | Retirement date **1 October 2026**. Build them in **Conditional Access**, one policy per risk | [[Identity Protection]] |
+| User risk policy grants "Require password change" | Learn now recommends **Require risk remediation**, which also covers passwordless users. The old control still appears in questions | [[Identity Protection]] |
+| Sentinel workspace manager for pushing rules to many workspaces | Not in the **Defender portal**. Use **multitenant management** or **repositories** there. Still the answer when it's the listed option | [[Sentinel Workspaces]] |
 | Azure Dedicated HSM | **Azure Cloud HSM**. Dedicated HSM takes no new customers and ends 31 July 2028 | [[Key Vault]] |
 | Priva Subject Rights Requests | Retired 9 May 2026. Use **eDiscovery** for one person's access or erasure request | [[Priva]], [[eDiscovery]] |
 | Entra Permissions Management | Retired. **CIEM is in Defender CSPM** | [[Securing Privileged Access]] |

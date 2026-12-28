@@ -8,6 +8,8 @@ aliases:
   - Entra ID Protection
   - Leaked credentials
   - Leaked credentials detection
+  - Sign-in risk
+  - User risk
 ---
 # Identity Protection
 
@@ -33,15 +35,108 @@ The risk-detection engine behind Conditional Access's risk-based policies — Id
 
 ---
 
-## Risk Types
+## Sign-In Risk and User Risk in Plain Words
+
+Both scores come from **Microsoft Entra ID Protection**, the product this note covers (older name: Azure AD Identity Protection). It works out the score. [[Conditional Access]] reads the score and acts on it.
+
+> [!TIP]
+> **Think of a bank card.**
+> - **Sign-in risk** = "this **payment** looks odd." The bank asks for your PIN.
+> - **User risk** = "this **card** is stolen." The bank cancels it and sends a new one.
+> - PIN = MFA. New card = new password.
+
+| | **Sign-in risk** | **User risk** |
+| --- | --- | --- |
+| Question it asks | Is **this login** really the user? | Is **this account** in someone else's hands? |
+| Judges | One sign-in | The person's identity, across all sign-ins |
+| Typical clue | Anonymous IP, atypical travel, password spray | Leaked credentials |
+| Can exist without a login? | No | **Yes.** A leaked password raises it before anyone tries it |
+| Fix | **Pass MFA** | **Change the password** (after MFA) |
+| Why that fix | A thief who only has the password can't pass MFA | The password itself is known, so it must stop working |
+| Microsoft's recommended policy | **Medium or High** → require MFA | **High** → require risk remediation |
+| Licence for the policy | Entra ID **P2** | Entra ID **P2** |
+
+### One story, both risks
+
+1. Maya uses her work password on a shopping site. The site is breached, and Microsoft finds her password online. → **User risk: High.** Nobody has tried to sign in yet.
+2. An attacker tries the password through an anonymizing network. → **Sign-in risk** on that attempt.
+3. The sign-in risk policy asks for MFA. The attacker can't pass it, so the sign-in fails.
+4. Maya signs in from her usual laptop. **This login looks normal, but her user risk is still High.** She passes MFA and must set a new password.
+5. The leaked password no longer works, and her **user risk is cleared**.
+
+**The lesson:** steps 2 and 4 need different policies. Sign-in risk alone would stop this attacker but leave a stolen password in use.
+
+### How one affects the other
+
+- **Sign-in risk feeds user risk.** A risky sign-in that nobody deals with counts towards the user's risk level.
+- **MFA clears sign-in risk, not a leaked password.**
+- **All active detections count** towards the user's level, so one user can have several.
+- **Stolen tokens are the exception.** Detections such as anomalous token and attacker in the middle aren't cleared because MFA was done. The user needs a secure password change with MFA.
+
+### What Low, Medium and High mean
+
+The level is **how sure Microsoft is**, not how much damage could follow.
+
+| Level | Meaning |
+| --- | --- |
+| **High** | Microsoft is highly confident the account is compromised. **Leaked credentials** and **verified threat actor IP** are always High |
+| **Medium** | Something is clearly unusual, with less certainty |
+| **Low** | Slightly unusual. Ages out after six months. Medium and High stay until fixed or dismissed |
+
+### Which detection belongs where?
 
 > [!TIP]
 > **Atypical travel = real-time. Impossible travel = offline** (from Defender for Cloud Apps). Leaked credentials are offline too.
 
-- **User risk** — the likelihood a specific *identity* has been compromised: leaked credentials (username/password found in a public breach dump), Microsoft threat intelligence on the account, anomalous user activity, possible attempts to abuse a Primary Refresh Token, or an admin manually confirming a user as compromised.
-- **Sign-in risk** — the likelihood a specific *authentication attempt* isn't the legitimate user: anonymous IP address (Tor/anonymizer), atypical travel (two distant sign-ins, judged against the user's past behaviour), unfamiliar sign-in properties, a malware-linked IP address, or password spray.
-- **Real-time vs. offline detections** — real-time ones are scored during sign-in and can be stopped by Conditional Access: anonymous IP address, unfamiliar sign-in properties, **atypical travel**, verified threat actor IP. Offline ones surface later (up to 48 hours): **leaked credentials**, **impossible travel**, malicious IP address, attacker in the middle. Some are either (password spray, anomalous token). An architecture can't assume every risk is caught before access is granted.
-- **Risk levels** — Low, Medium, High (plus "no risk detected") — the level a detection produces is what a risk-based Conditional Access policy actually conditions on, not the raw detection type itself.
+| Detection | Risk | When it's found |
+| --- | --- | --- |
+| Anonymous IP address (Tor, anonymizing VPN) | Sign-in | Real-time |
+| Atypical travel | Sign-in | Real-time |
+| Unfamiliar sign-in properties | Sign-in | Real-time |
+| Verified threat actor IP | Sign-in | Real-time |
+| Password spray | Sign-in | Either |
+| Impossible travel, new country | Sign-in | Offline |
+| Malicious IP address | Sign-in | Offline |
+| Suspicious inbox rules or forwarding | Sign-in | Offline |
+| Anomalous token | **Either** risk type | Either |
+| **Leaked credentials** | **User** | Offline |
+| Attacker in the middle | **User** | Offline |
+| Possible attempt to access a Primary Refresh Token | **User** | Offline |
+| Anomalous user activity | **User** | Offline |
+| User reported suspicious activity (reported an MFA prompt they didn't start) | **User** | Offline |
+
+- **Real-time** = scored during the sign-in, so a policy can stop it.
+- **Offline** = found afterwards (up to 48 hours). It can't stop that sign-in, only the next one. Never assume every risk is caught before access is given.
+
+### Setting up the policies
+
+| Rule | Why |
+| --- | --- |
+| **Two separate policies**, one per risk | Conditions in one policy are combined with **and**, so it would only apply when **both** risks are present. Microsoft says not to combine them |
+| Build them in **Conditional Access** | The old risk policies inside ID Protection had a retirement date of **1 October 2026** |
+| Get users **registered for MFA** first | A user who can't do MFA can't fix their own risk |
+| Exclude **emergency access** accounts | A false alarm must not lock out the last admin |
+| User risk: prefer **Require risk remediation** | Newer control that also covers **passwordless** users: it ends their sessions and makes them sign in again. **Require password change** is the older control and the classic exam answer |
+
+### Guests and apps
+
+| Who | How risk works |
+| --- | --- |
+| **B2B guest** | **User risk** is judged in the guest's **home** tenant. **Sign-in risk** is judged in **your** tenant. You can't dismiss or fix a guest's user risk, and Require risk remediation doesn't support guests |
+| **App (service principal)** | Has its own **workload identity risk**. An app can't do MFA, so the policy **blocks** it. Needs **Workload Identities Premium** |
+
+### If the question says…
+
+| It says | Think |
+| --- | --- |
+| "Sign-in from an anonymous IP", "unusual location" | **Sign-in risk** → MFA |
+| "Password found on the dark web", "credentials leaked" | **User risk** → password change |
+| "Account likely compromised" | **User risk** |
+| "Challenge suspicious sign-ins, don't block everyone" | **Sign-in risk** policy, Medium and High |
+| "Let users fix it themselves, no help desk" | User risk policy + MFA and password reset registration |
+| "Risk-based policy", tenant has **P1** | Under-licensed. Needs **P2** |
+| "Pass-the-hash", "domain controller" | Neither. That's [[Microsoft Defender for Identity]] |
+| "Employee is stealing files" | Neither. That's [[Insider Risk Management]] |
 
 ---
 
@@ -56,13 +151,13 @@ flowchart TD
     UR --> CA["Conditional Access:<br/>risk-based policy"]
     SR --> CA
 
-    CA -->|User risk ≥ threshold| Remediate["Require secure password change<br/>(self-service password reset)"]
+    CA -->|User risk ≥ threshold| Remediate["Require risk remediation<br/>(secure password change)"]
     CA -->|Sign-in risk ≥ threshold| Challenge["Require MFA, or block"]
     CA -->|Below threshold| Allow["Allow access"]
 ```
 
-- **Sign-in risk policy** — e.g., Medium risk → require MFA; High risk → block the sign-in outright. Scoped to the *specific attempt*, not the account as a whole.
-- **User risk policy** — e.g., High risk → require a secure password change via self-service password reset (SSPR), which both remediates the risk and resolves it in the portal automatically once completed.
+- **Sign-in risk policy**: Medium or High → require MFA. Stricter organizations block High. It applies to that attempt, not the whole account.
+- **User risk policy**: High → secure password change. Completing it clears the risk automatically. A self-service password reset clears it too.
 - **Manual remediation** — an admin can confirm a user as compromised (escalating risk) or dismiss a detection as a false positive directly in the Identity Protection portal, independent of any automated policy.
 - Detection without a consuming Conditional Access policy does nothing — same "sensor with no enforcement point" trap as an unpaired CSPM finding elsewhere in this vault.
 
@@ -112,7 +207,7 @@ flowchart TD
 1. **Turn on PHS.** Entra Connect Sync: **Optional features → Password hash synchronization**. If sign-in uses PTA or federation, keep that sign-in method and only tick PHS. Cloud Sync: enable password hash sync in the configuration.
 2. **Nothing to enable in Identity Protection.** The detection runs on its own once the hashes are in Entra ID.
 3. **Get users registered** for MFA and SSPR (combined registration). For hybrid users, enable **password writeback**.
-4. **(P2) Create a Conditional Access policy**: all users (exclude break-glass accounts) → condition **user risk = High** → grant **require MFA + require password change** → sign-in frequency **every time**.
+4. **(P2) Create a Conditional Access policy**: all users (exclude break-glass accounts) → condition **user risk = High** → grant **Require risk remediation** (it adds MFA and sign-in frequency **every time** by itself). Older equivalent: **require MFA + require password change**.
 5. **Optional, for on-premises AD**: [[Microsoft Defender for Identity]] has a **password protection** page that shows leaked credentials, exposed passwords and weak password policies across AD DS, Entra ID and Okta. It needs a Defender for Identity licence **and** an Entra ID Protection licence.
 
 ### Don't confuse it with
@@ -148,7 +243,7 @@ flowchart TD
 
 ## License Requirements
 
-- **Risk policies** (sign-in risk, user risk — via Identity Protection or risk-based [[Conditional Access]]), automatic remediation, the MFA registration policy, risk notifications, and the risk-export **Graph APIs** all require **[[Entra ID]] P2**.
+- **Risk policies** (sign-in risk, user risk, built in [[Conditional Access]]), automatic remediation, the MFA registration policy, risk notifications, and the risk-export **Graph APIs** all require **[[Entra ID]] P2**.
 - **Free and P1 are the same** for Identity Protection purposes: a *limited* **Risky users** report (medium/high risk only, no details drawer or history) and a *limited* **Risky sign-ins** report (no risk detail or level). P1 additionally shows a *limited* **Risk detections** report; Free shows none.
 - So P1 lets you *see* some risk but not *act* on it automatically — the exam treats a P1 tenant needing risk-based policy as under-licensed. Full capability-by-tier table lives in [[Microsoft 365 Licensing]].
 - Several detections are sourced from Defender products — **Microsoft 365 E5** covers the Defender for Cloud Apps / Office 365 / Endpoint signals (impossible travel, suspicious inbox rules, PRT abuse).
@@ -159,7 +254,7 @@ flowchart TD
 
 | Compare | Difference |
 | --- | --- |
-| User risk vs. sign-in risk | User risk asks "has this identity likely been compromised" (persists across sessions until remediated). Sign-in risk asks "does this specific attempt look illegitimate" (evaluated per sign-in). A leaked-password detection is user risk; an impossible-travel detection is sign-in risk. |
+| User risk vs. sign-in risk | The **account** may be stolen vs. **this login** looks wrong. Full table in [Sign-In Risk and User Risk in Plain Words](#sign-in-risk-and-user-risk-in-plain-words). |
 | Identity Protection vs. Conditional Access | Full breakdown already in [[Conditional Access]] — Identity Protection detects and scores risk; Conditional Access is the policy engine that consumes the score to grant, challenge, or block. Not repeated here. |
 | Leaked credentials vs. Entra Password Protection | Leaked credentials **finds** a password already exposed online and raises user risk; needs **PHS** for synced users. Password Protection **blocks** weak or banned passwords when they're set; needs the DC agent and proxy on-premises. |
 | Real-time vs. offline risk detection | Real-time detections (anonymous IP, unfamiliar sign-in properties, atypical travel) can be acted on within the sign-in flow. Offline detections (leaked credentials, impossible travel) are computed afterwards and can't prevent the original sign-in, only later ones. |
@@ -185,8 +280,6 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 
 ## Exam Tips
 
-- "A single sign-in from an unfamiliar location or anonymous IP" → sign-in risk policy (challenge with MFA or block that attempt).
-- "A user's credentials were found in a public breach dump" → user risk policy, remediated via self-service password reset.
 - A scenario needing Identity Protection/risk-based Conditional Access but only licensing Entra ID P1 is under-licensed — P2 is required.
 - "Hybrid users sign in with **pass-through authentication**. Detect leaked credentials" → **also enable password hash sync**. Sign-in stays on PTA. The same applies to AD FS federation.
 - "Leaked credentials detection is enabled but old breaches aren't flagged" → expected. Only leaks found **after** PHS was enabled are matched.
@@ -197,7 +290,6 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 
 ## Common Exam Confusion
 
-- **User risk vs. sign-in risk** — identity-level/persistent vs. attempt-level/per-session; full breakdown above.
 - **Identity Protection vs. Conditional Access** — detection/scoring vs. policy enforcement; see [[Conditional Access]] for the full comparison.
 - **Real-time vs. offline detections** — some block the current attempt, others only inform future ones.
 - **Leaked credentials vs. Entra Password Protection**: finds a password that has already leaked (needs PHS) vs. blocks a weak password when it's set (DC agent + proxy on-premises). Table in the Leaked Credentials Detection section.
@@ -211,11 +303,12 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 - Microsoft Entra ID Protection
 - User risk vs. sign-in risk
 - Risk levels: Low, Medium, High
-- Leaked credentials, atypical travel, anonymous IP, malware-linked IP, password spray
+- Leaked credentials, atypical travel, anonymous IP, malicious IP, password spray
 - Password hash synchronization (PHS) required for leaked credentials; PTA / federation + PHS alongside
 - "Allow on-premises password change to reset user risk", password writeback, secure password change
 - Entra Password Protection (banned password list) vs. leaked credentials detection
-- Risk-based Conditional Access policy
+- Risk-based Conditional Access policy, Require risk remediation, secure password change
+- Workload identity risk, B2B guest risk (home tenant vs. resource tenant)
 - Self-service password reset (SSPR)
 - Entra ID P1 vs. P2 licensing
 - Risky users report, risky sign-ins report, risk detections report
@@ -240,6 +333,7 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 - [[Identity as the Security Perimeter]]
 - [[Microsoft 365 Licensing]]
 - [[Authentication Methods and Strengths]]
+- [[External Identities (B2B and B2C)]] — guests, whose user risk belongs to their home tenant
 - [[Insider Risk Management]] — the right person doing wrong things, not a stolen account
 
 ---
@@ -248,10 +342,15 @@ AZ-500 already covers enabling Identity Protection, configuring individual risk 
 
 - [What is Identity Protection?](https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection) — Microsoft Learn
 - [Risk detections reference](https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-risks) — Microsoft Learn
-- [[Exam Objectives]]
-- [Risk detection types and levels](https://learn.microsoft.com/en-us/entra/id-protection/concept-risk-detection-types) — Microsoft Learn
+- [Risk detection types and levels](https://learn.microsoft.com/en-us/entra/id-protection/concept-risk-detection-types) — Microsoft Learn (checked 2026-12-28)
+- [Risk-based access policies](https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-policies) — Microsoft Learn (checked 2026-12-28)
+- [Configure and enable risk policies](https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies) — Microsoft Learn (checked 2026-12-28)
+- [Remediate risks and unblock users](https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-remediate-unblock) — Microsoft Learn (checked 2026-12-28)
+- [ID Protection and B2B users](https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-b2b) — Microsoft Learn (checked 2026-12-28)
+- [Securing workload identities](https://learn.microsoft.com/en-us/entra/id-protection/concept-workload-identity-risk) — Microsoft Learn (checked 2026-12-28)
 - [Microsoft Entra ID Protection FAQ](https://learn.microsoft.com/en-us/entra/id-protection/id-protection-faq) — Microsoft Learn (leaked credentials, PHS, not retroactive)
 - [Authentication for Microsoft Entra hybrid identity solutions](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/choose-ad-authn) — Microsoft Learn (PHS needed for the leaked credentials report whatever the sign-in method)
 - [What is password hash synchronization?](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-phs) — Microsoft Learn
 - [Password protection in Microsoft Defender](https://learn.microsoft.com/en-us/defender-for-identity/password-protection) — Microsoft Learn
 - [Microsoft Entra Password Protection](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises) — Microsoft Learn
+- [[Exam Objectives]]

@@ -100,7 +100,7 @@ The three similarly named [[Microsoft Sentinel]] tools: **workbooks** *show* dat
 | **Hunting query** | Saved KQL run on demand to look for threats | Notebook (Python, ML, external data) |
 | **Livestream** (removed) | Used to run a hunting query continuously and notify on matches. **No longer available**: use KQL jobs, analytics rules or playbooks. | Analytics rule (creates incidents) |
 | **Bookmark** | Saved query result kept as evidence, can be promoted to an incident. Available in the Sentinel hunting page (**Hunts**), **not in Advanced hunting**. | Watchlist |
-| **Watchlist** | Imported reference data (CSV, e.g. VIP users, known IPs) joined in KQL | Threat intelligence indicators |
+| **[[Sentinel Watchlists\|Watchlist]]** | Imported reference data (CSV, e.g. VIP users, known IPs) joined in KQL | Threat intelligence indicators |
 | **Advanced hunting** (Defender portal) | Unified KQL hunting across XDR + Sentinel data | Notebooks (code-based) |
 
 ---

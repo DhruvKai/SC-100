@@ -4,152 +4,159 @@ tags:
 type: index
 ---
 
-# Identity
+# Azure Services Index
+
+Service pages grouped the same way as the subfolders of `Azure Technologies`. Notes that live in another folder are listed under **See also**. One line per service: [[services|Services]].
+
+| Group | What's in it |
+| --- | --- |
+| [Identity and Authentication](#identity-and-authentication) | Who you are and how you prove it |
+| [Networking](#networking) | Connecting, filtering and publishing |
+| [Defender and Sentinel](#defender-and-sentinel) | Detecting and responding to attacks |
+| [Purview](#purview) | Finding, labelling, protecting and keeping data |
+| [Data and Keys](#data-and-keys) | Storage, databases and encryption keys |
+| [Backup and Recovery](#backup-and-recovery) | Getting data and services back |
+| [Apps, Compute and IoT](#apps-compute-and-iot) | Running and building workloads |
+| [Device and Server Management](#device-and-server-management) | Managing and patching machines |
+| [Automation and Integration](#automation-and-integration) | Moving events and acting on them |
+| [Governance and Monitoring](#governance-and-monitoring) | Setting rules and watching what happens |
+
+## Identity and Authentication
+
+- [[Authentication Methods and Strengths]]
+- [[Entitlement Management]]
+- [[Entra ID]]
+- [[Lifecycle Workflows]]
+- [[Managed Identities]]
+- [[Microsoft Entra Domain Services]]
+- [[Microsoft Entra ID Governance]]
+- [[PIM]]
+- [[Windows LAPS]]
+
+**See also:** [[Conditional Access]] · [[Identity Protection]] · [[Microsoft Defender for Identity]] · [[Securing Active Directory Domain Services (AD DS)]]
+
+## Networking
+
+- [[Azure Bastion]]
+- [[Azure CDN]]
+- [[Azure ExpressRoute]]
+- [[Azure Firewall Manager]]
+- [[Azure Firewall]]
+- [[Azure Load Balancer]]
+- [[Azure Traffic Manager]]
+- [[Azure Virtual Network Manager]]
+- [[Azure Virtual WAN]]
+- [[Azure Web Application Firewall]]
+- [[DDoS Protection]]
+- [[Front Door and Application Gateway]]
+- [[Microsoft Entra Application Proxy]]
+- [[Network Security Group]]
+- [[Network Security Perimeter]]
+- [[Network Watcher and Lighthouse]]
+- [[Private Link]]
+- [[Virtual Network TAP]]
+
+**See also:** [[Global Secure Access]] · [[VPN Gateway]] · [[Azure Networking Crash Course]] · [[Service Endpoint vs Private Endpoint vs Private Link|Service Endpoints]]
+
+## Defender and Sentinel
+
+- [[Attack Simulation Training]]
+- [[Defender for APIs]]
+- [[Microsoft Defender for Cloud]]
+- [[Microsoft Defender for Endpoint]]
+- [[Microsoft Defender for Office 365]]
+- [[Microsoft Defender]]
+- [[Microsoft Security Exposure Management]]
+- [[Microsoft Sentinel]]
+
+**See also:** [[Microsoft Defender XDR]] · [[Microsoft Defender for Identity]] · [[SaaS Application Discovery and Control|Defender for Cloud Apps]] · [[External Attack Surface Management (EASM)|Defender EASM]] · [[Defender for Cloud Alerts]] · [[Sentinel Workspaces]] · [[Sentinel Watchlists]] · [[Microsoft Security Copilot]] · [[Defender Cheat Sheet]]
+
+## Purview
+
+- [[Double Key Encryption (DKE)]]
+- [[eDiscovery]]
+- [[Insider Risk Management]]
+- [[Microsoft 365 Customer Key]]
+- [[Microsoft Purview Message Encryption]]
+- [[Priva]]
+- [[Purview Audit]]
+- [[Purview Compliance Manager]]
+- [[Purview Data Loss Prevention]]
+- [[Purview]]
+- [[Sensitivity Labels]]
+
+**See also:** [[Data Classification and Protection]] · [[Data Security Posture Management (DSPM)]]
+
+## Data and Keys
+
+- [[Azure Cosmos DB Security]]
+- [[Azure SQL Security]]
+- [[Azure Storage Redundancy]]
+- [[Azure Storage Security]]
+- [[Azure Synapse Analytics]]
+- [[Key Vault Secrets, Keys and Certificates]]
+- [[Key Vault]]
+
+**See also:** [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)|Encryption at rest options]] · [[SQL Data Protection (TDE, Ledger, TDS 8.0)|SQL data protection]] · [[Confidential Computing Enclaves]]
+
+## Backup and Recovery
+
+- [[Azure Backup]]
+- [[Azure Site Recovery]]
+- [[MARS Agent]]
+- [[Microsoft Azure Backup Server (MABS)]]
+- [[Recovery Services Vault]]
+- [[Resource Guard]]
 
-[[Conditional Access]]
+**See also:** [[Ransomware Resiliency and BCDR]]
 
-[[Conditional Access Policy Components]]
+## Apps, Compute and IoT
 
-[[Conditional Access Design and Deployment]]
+- [[ACR Tasks]]
+- [[Azure App Service]]
+- [[Azure Functions]]
+- [[Azure IoT Edge]]
+- [[Azure Sphere]]
+- [[Azure Stack]]
+- [[GitHub Advanced Security]]
 
-[[Continuous Access Evaluation]]
+**See also:** [[Container and Kubernetes Security]] · [[API Management and Security]] · [[IoT Device Authentication and Transport Security|Azure IoT Hub]] · [[DevOps Security]]
 
-[[Authentication Context]]
+## Device and Server Management
 
-[[PIM]]
+- [[Azure Arc]]
+- [[Azure Update Manager]]
+- [[Intune]]
+- [[Microsoft Configuration Manager]]
+- [[WSUS]]
 
-[[Privileged Account Hardening]]
+**See also:** [[Android Enterprise]] · [[Security Updates and Patch Management]] · [[Securing Server and Client Endpoints]]
 
-[[Identity Protection]]
+## Automation and Integration
 
-[[Entra ID]]
+- [[Azure Automation]]
+- [[Azure Event Grid]]
+- [[Azure Event Hubs]]
+- [[Azure Service Bus]]
+- [[Logic Apps]]
+- [[Microsoft Graph]]
+- [[Power Automate]]
 
-[[Administrative Units]]
+**See also:** [[Playbooks and Automation Rules]] · [[Defender for Cloud Workflow Automation]] · [[REST APIs and Security Data Flows]]
 
-[[Microsoft Entra ID Governance]]
+## Governance and Monitoring
 
-[[Authentication Methods and Strengths]]
+- [[Azure Blueprints]]
+- [[Azure Monitor Alerts and Action Groups]]
+- [[Azure Policy]]
+- [[Azure Resource Graph]]
+- [[Azure Security Logging]]
+- [[Microsoft Agent 365]]
 
-[[Managed Identities]]
+**See also:** [[Azure Policy Scope]] · [[Azure Landing Zones]]
 
-[[Microsoft Entra Domain Services]]
+## Related
 
-[[Windows LAPS]]
-
-# Network
-
-[[Azure Networking Crash Course|Azure Virtual Network (VNet basics)]]
-
-[[Azure Firewall]]
-
-[[Private Link]]
-
-[[Service Endpoint vs Private Endpoint vs Private Link|Service Endpoints]]
-
-[[Network Security Group|NSG]]
-
-[[Network Security Group|ASG]]
-
-[[DDoS Protection]]
-
-[[Azure CDN]]
-
-[[Azure Traffic Manager]]
-
-[[Azure Load Balancer]]
-
-[[Virtual Network TAP]]
-
-[[Azure Virtual WAN]]
-
-[[Azure ExpressRoute]]
-
-[[Azure Virtual Network Manager]]
-
-[[Azure Firewall Manager]]
-
-[[Network Security Perimeter]]
-
-[[Global Secure Access]]
-
-[[Microsoft Entra Application Proxy]]
-
-# Threat Protection
-
-[[Microsoft Defender for Endpoint]]
-
-[[Defender for APIs]]
-
-[[Microsoft Defender for Office 365]]
-
-[[Attack Simulation Training]]
-
-[[Microsoft Security Exposure Management]]
-
-[[Defender for Cloud Alerts]]
-
-[[Defender Cheat Sheet]]
-
-# Data
-
-[[Purview]]
-
-[[Key Vault]]
-
-[[Key Vault Secrets, Keys and Certificates]]
-
-[[Azure Synapse Analytics]]
-
-[[Azure Storage Redundancy]]
-
-[[Azure Site Recovery]]
-
-[[Key Vault|Managed HSM]]
-
-[[Azure Storage Security]]
-
-[[Azure SQL Security]]
-
-[[Azure Cosmos DB Security]]
-
-[[Purview Data Loss Prevention]]
-
-[[Insider Risk Management]]
-
-[[Purview Audit]]
-
-# Compute and IoT
-
-[[Azure App Service]]
-
-[[Azure Functions]]
-
-# Automation and Integration
-
-[[Microsoft Graph]]
-
-[[Logic Apps]]
-
-[[Azure Automation]]
-
-[[Azure Event Hubs]]
-
-[[Azure Event Grid]]
-
-[[Azure Service Bus]]
-
-[[Power Automate]]
-
-[[Azure Monitor Alerts and Action Groups]]
-
-[[Defender for Cloud Workflow Automation]]
-
-[[Azure Arc]]
-
-[[Azure Stack]]
-
-[[IoT Device Authentication and Transport Security|Azure IoT Hub]]
-
-[[Azure IoT Edge]]
-
-[[Azure Sphere]]
+- [[00 Home]]
+- [[Exam Objectives]]
+- [[Architecture Decisions]]

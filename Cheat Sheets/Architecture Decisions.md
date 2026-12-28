@@ -106,6 +106,11 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Acquired company's Entra tenant: create and remove its users here automatically? | **Cross-tenant synchronization** (source pushes; target allows inbound sync) — [[Lab 04 - Cross-tenant Synchronization]] |
 | How many Sentinel workspaces, and in which region or tenant? | One by default. One more per **required** region, separate tenant, or separate owner — [[Sentinel Workspaces]] |
 | A team may see only its own logs in the shared Sentinel workspace? | **Resource-context RBAC** or **table-level RBAC** — [[Lab 05 - Security Operations Center]] |
+| Several workspaces: **correlate** logs kept in different regions? | **Cross-workspace KQL**, `workspace()` + `union` — [[Sentinel Workspaces]] |
+| Several workspaces: **delegate management** to or from another tenant? | **Azure Lighthouse** — [[Network Watcher and Lighthouse]] |
+| Several workspaces: **distribute** the same detection rules? | **Workspace manager** (Azure portal, preview). Defender portal: multitenant management or repositories — [[Sentinel Workspaces]] |
+| **Enrich** detections with reference data, or allowlist known-good IPs? | **Watchlist** — [[Sentinel Watchlists]] |
+| Suspicious **login** vs. stolen **account**? | **Sign-in risk** → MFA vs. **user risk** → password change — [[Identity Protection]] |
 | Keep documents N years **after an event** (project end, contract end)? | **Event-based** retention label — [[Lab 07 - Data Classification Framework]] |
 | Must **retain** N years, then remove? | Label: **Retain items… then delete** (not "Enforce actions after a specific period", which only deletes) — [[Lab 08 - Retention Policies]] |
 | Let a non-admin manage Secure Score actions for one area only? | **Defender XDR Unified RBAC custom role** scoped to that data source — [[Lab 11 - Security Posture Management]] |

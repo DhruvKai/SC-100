@@ -29,6 +29,34 @@ Publishes on-premises (or private-network) web apps to remote users through Entr
 
 ---
 
+## Cheat Sheet
+
+| Question | Answer |
+| --- | --- |
+| What is it for? | Opening an **internal web app** from outside, without a VPN |
+| What does the user need? | A **browser**. No client |
+| What do you install? | A **connector** on Windows Server near the app. At least two per group |
+| Which ports? | **Outbound 80 and 443** only. Nothing inbound |
+| Who checks the user? | **Entra ID**, before the request reaches your network. So MFA and Conditional Access apply |
+| Which setting makes that happen? | Pre-authentication = **Microsoft Entra ID**, not Passthrough |
+| SSO for an old Windows app? | **Kerberos constrained delegation (KCD)** |
+| Licence? | Entra ID **P1 or P2** |
+| What can't it do? | SMB, SSH, databases, custom ports. It also doesn't inspect for attacks |
+
+**App Proxy or something else?**
+
+| The user needs… | Pick |
+| --- | --- |
+| An internal **web** app, in a browser | **Application Proxy** |
+| A file share, SSH, RDP, database or any TCP/UDP app | **[[Global Secure Access\|Private Access]]** (ZTNA, needs a client) |
+| RDP or SSH to an **Azure VM** | **[[Azure Bastion]]** |
+| A **public** website, no sign-in | **[[Front Door and Application Gateway]]** with **[[Azure Web Application Firewall\|WAF]]** |
+| The **whole network** | **[[VPN Gateway]]** |
+
+**One-line split:** App Proxy = one web page through a window. Private Access = any app, with a guide. VPN = the whole building. The full side-by-side is in [[Global Secure Access]].
+
+---
+
 ## How It Works
 
 ```mermaid

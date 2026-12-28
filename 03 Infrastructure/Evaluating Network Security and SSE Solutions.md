@@ -23,6 +23,8 @@ aliases:
 
 Work through the exam objective "Evaluate solutions for network security and Security Service Edge (SSE)" from start to finish: judge a network design, then pick the right SSE piece.
 
+**Short on time?** Start with the one-page SSE cheat sheet in [[Global Secure Access]]: every word (SSE, ZTNA, SWG, CASB), VPN vs. Private Access vs. Application Proxy, and the steps to retire a VPN.
+
 Feature detail lives in [[Global Secure Access]]. Azure perimeter detail lives in [[Network Security Architecture]]. This note joins them.
 
 ---

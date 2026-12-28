@@ -25,6 +25,8 @@ Data discovery, classification, posture and encryption (at rest, in transit, in 
 | [[Microsoft 365 Customer Key]] | Customer-managed root keys for M365 data at rest; onboarding order |
 | [[Confidential Computing Enclaves]] | Encryption in use: SGX enclaves vs. confidential VMs |
 
+The Purview product pages (labels, DLP, Insider Risk, Message Encryption, DKE, Customer Key, eDiscovery, Audit) are stored together in `Azure Technologies/Purview`. Start with the cheat sheet in [[Purview]].
+
 ## Service Pages
 
 - [[Purview]] · [[Key Vault]] · [[Priva]] · [[Azure Synapse Analytics]]

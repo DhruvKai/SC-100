@@ -241,6 +241,7 @@ You know Sentinel analytics rules, workbooks and KQL hunting. New here: the TI *
 - [[STIX and TAXII Connectors]] — import feeds + TAXII Export target
 - [[Threat Intelligence Platform (TIP) Connector]] — legacy push source / Upload API
 - [[Microsoft Sentinel]]
+- [[Sentinel Watchlists]] — your own reference lists, not attackers' indicators
 - [[Security Operations]] — analytics + hunting consume this TI
 - [[Playbooks and Automation Rules]]
 - [[Sentinel Workbooks, Playbooks and Notebooks]] — the Threat Intelligence workbook and MSTICPy TI enrichment in notebooks

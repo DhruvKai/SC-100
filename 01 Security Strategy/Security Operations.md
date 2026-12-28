@@ -140,6 +140,7 @@ flowchart TD
 | MITRE ATT&CK Enterprise vs. Mobile vs. ICS | Enterprise covers traditional IT, endpoint, and cloud tactics/techniques; Mobile covers Android/iOS-targeted threats; ICS covers OT/industrial control systems — evaluate coverage against the matrix matching the estate, not Enterprise alone. Actually securing that OT/ICS estate (Purdue Model segmentation, Defender for IoT OT sensors) is covered in [[OT and ICS Security]]; this note stops at coverage mapping. |
 | SIEM vs. XDR vs. SOAR | Sentinel (SIEM) correlates logs into incidents; Defender XDR provides native endpoint/identity/email/app-level detection and response; SOAR (Sentinel playbooks, built on [[Logic Apps]]) automates the response action across systems. Full breakdown above. |
 | Primary vs. secondary (member) workspace | Only the Primary workspace in a multi-workspace design gets full Defender XDR incident integration and correlation; secondary/member workspaces don't get native XDR correlation on their own. Choosing which workspace is Primary is part of the multi-workspace architecture decision, not an afterthought. |
+| Cross-workspace KQL vs. Azure Lighthouse vs. workspace manager vs. watchlist | Correlate logs vs. delegate access vs. distribute rules vs. enrich with reference data. Each explained in [[Sentinel Workspaces]]. |
 
 ---
 
@@ -202,6 +203,7 @@ AZ-500 covers enabling Sentinel on a single workspace/subscription, creating ind
 - [[REST APIs and Security Data Flows]] — which API or connector moves data into and out of the SOC
 - [[Microsoft Sentinel]]
 - [[Sentinel Workspaces]] — what a workspace is, limits, regions, primary vs. secondary, one or several
+- [[Sentinel Watchlists]] — reference data that tells rules what's critical and what's known-good
 - [[Microsoft Defender XDR]]
 - [[Microsoft Defender]]
 - [[Azure Security Logging]]

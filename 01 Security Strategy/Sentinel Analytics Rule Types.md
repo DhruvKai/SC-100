@@ -172,6 +172,7 @@ AZ-500 covers creating Scheduled and NRT rules from templates, entity mapping an
 ## Related Services
 
 - [[Microsoft Sentinel]]
+- [[Sentinel Watchlists]] — reference data a scheduled or NRT rule can look up
 - [[Microsoft Defender XDR]]
 - [[Security Operations]]
 - [[Playbooks and Automation Rules]]

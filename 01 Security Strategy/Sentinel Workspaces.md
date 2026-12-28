@@ -9,6 +9,7 @@ aliases:
   - Log Analytics Workspace
   - Workspace Design
   - Cross-Workspace Queries
+  - Workspace manager
 ---
 
 # Sentinel Workspaces
@@ -18,6 +19,7 @@ aliases:
 > - **Start with one workspace.** Add another only for residency, a separate tenant, or separate ownership or billing.
 > - **Region = where. Tenant = whose. Count = as few as possible.**
 > - You can query across workspaces: **100** in a log query, **20** in a scheduled analytics rule.
+> - **Lighthouse gets you in. Workspace manager copies the rules. Cross-workspace KQL reads the logs. A watchlist adds context.**
 
 ## Purpose
 
@@ -63,6 +65,82 @@ Steps 1 and 2 are the workspace's job. Steps 3 to 5 are Sentinel's.
 
 > [!TIP]
 > **Stored isn't the same as processed.** Data is **stored** in the workspace's region. Sentinel **processes** Europe's workspaces in Europe and Israel's in Israel. All others are processed in the **US**.
+
+---
+
+## Four Requirements, Four Tools
+
+Once there's more than one workspace, exam questions list requirements like these and ask for the matching tool.
+
+| Requirement | Tool | In plain words |
+| --- | --- | --- |
+| **Correlate** logs kept in different regions | **Cross-workspace KQL** | Read all the logs together, but leave them where they are |
+| **Delegate management** of workspaces in another tenant | **Azure Lighthouse** | The owner lends you the keys |
+| **Distribute detection content** to many workspaces | **Workspace manager** | Write a rule once, copy it everywhere |
+| **Enrich detections** with reference data | **Watchlist** | Give the rules a lookup list |
+
+> [!TIP]
+> Find the **verb**. **Correlate** = query. **Delegate** = Lighthouse. **Distribute** = workspace manager. **Enrich** = watchlist.
+
+**All four in one example.** A security provider looks after ten hospitals, each with its own tenant and workspace.
+
+1. **Lighthouse:** the hospitals give the provider's analysts access, with no guest accounts.
+2. **Workspace manager:** the provider writes 50 rules once and publishes them to all ten workspaces.
+3. **Cross-workspace KQL:** an analyst checks whether one attacker's IP address appears in any of the ten.
+4. **Watchlist:** each workspace has a list of its critical medical servers, so alerts on those stand out.
+
+### 1. Correlate regional logs: cross-workspace KQL
+
+- **Problem:** EU logs must stay in an EU workspace and US logs in a US one. An attacker hits both, and each workspace sees only half.
+- **Answer:** one query that names both workspaces and joins them with `union`. Nothing is copied or moved. The query is in [Querying Across Workspaces](#querying-across-workspaces).
+- **Works in:** log queries, hunting, workbooks and analytics rules.
+- **Watch out:** it gets slower with more workspaces, and the incident appears only where the rule lives.
+- **Not this:** copying all logs into one workspace. That would break the residency rule.
+
+### 2. Delegate management: Azure Lighthouse
+
+- **Problem:** you must run Sentinel in **another organization's tenant**, such as a customer or subsidiary, without accounts there.
+- **Answer:** they delegate a subscription or resource group to **groups in your tenant**, with a Sentinel role such as Responder. You sign in with your own account.
+- **They keep control:** they see your actions in their activity log and can remove access at any time.
+- **Watch out:**
+  - Lighthouse alone can't deploy data connectors. You also need **GDAP** (delegated admin rights for Microsoft partners).
+  - It can't manage **watchlists** across workspaces.
+  - Analytics rules are saved **in the customer's tenant**. Workbooks and hunting queries can stay in yours.
+- **Not this:** Lighthouse inside **one** tenant. There, normal Azure RBAC is enough.
+- **Defender portal:** Microsoft also lists **Entra B2B** and GDAP (preview for Sentinel) for access across tenants. More on Lighthouse: [[Network Watcher and Lighthouse]].
+
+### 3. Distribute detection content: workspace manager
+
+- **Problem:** 30 workspaces need the same rules. Doing that by hand means 30 slightly different versions.
+- **Answer:** pick one **central** (parent) workspace, add the others as **members**, put them in a **group**, and **publish** content to the group.
+
+| It publishes | It doesn't publish |
+| --- | --- |
+| Analytics rules | **Playbooks**, or their links to rules |
+| Automation rules (without playbooks) | **Watchlists** (not in the supported list) |
+| Parsers, saved searches, functions | Deletions: you can't remove content from members centrally |
+| Hunting queries and workbooks | Log data |
+
+- **Needs:** Microsoft Sentinel Contributor on the central workspace **and** every member. Members in **another tenant** also need Lighthouse.
+- **Limit:** 2,000 publish operations per group. That's members × items, so 40 workspaces × 50 rules is the maximum.
+- **Layouts:** Direct-link, Co-Management and N-Tier. See [[Security Operations]].
+
+> [!TIP]
+> **Workspace manager moves rules. It doesn't move logs, and it doesn't give access.**
+
+**It's a preview feature of the Azure portal only.** The Defender portal doesn't have it, and Azure portal support for Sentinel ends **31 March 2027**. Pick it when it's among the options, but know what comes next:
+
+| Need | Use |
+| --- | --- |
+| Push rules to many **tenants** from the Defender portal | **Multitenant management**, distribution profiles. Also needs Microsoft 365 E5 or Office 365 E5 |
+| Keep rules as code, with reviews and versions | **Repositories**: GitHub or Azure DevOps. Also deploys **playbooks** |
+
+### 4. Enrich detections: watchlist
+
+- **Problem:** the log says `SRV-0042`. Nobody can tell that it's the payroll server.
+- **Answer:** upload a CSV of critical servers, trusted IP addresses, VIPs or leavers. Rules look values up in it.
+- **Watch out:** it lives in **one workspace**, so keep a copy in every workspace that has a rule using it.
+- Full explanation, queries and limits: [[Sentinel Watchlists]].
 
 ---
 
@@ -135,8 +213,10 @@ In the Defender portal, each tenant has **one primary** workspace and any number
 | --- | --- |
 | "Minimize the number of workspaces" | One per **required** region or tenant, no more |
 | "Logs must remain in the EU" | A workspace in an EU region |
-| "Query logs in several workspaces" | `workspace()` + `union` |
-| "Manage customers' Sentinel from our tenant" | **Azure Lighthouse** |
+| "Query logs in several workspaces", "correlate regional logs" | `workspace()` + `union` |
+| "Manage customers' Sentinel from our tenant", "delegate management" | **Azure Lighthouse** |
+| "Deploy the same rules to all workspaces", "distribute content" | **Workspace manager** |
+| "Enrich detections with reference data" | **[[Sentinel Watchlists\|Watchlist]]** |
 | "Users see logs only for resources they manage" | **Resource-context RBAC** |
 | "Access to one table only" | **Table-level RBAC** |
 | "Correlate Sentinel alerts with Defender XDR" | Make it the **primary** workspace |
@@ -166,6 +246,8 @@ In the Defender portal, each tenant has **one primary** workspace and any number
 | Sentinel workspace vs. Synapse workspace | Log database vs. an analytics environment ([[Azure Synapse Analytics]]). Same word, unrelated |
 | Resource-context vs. table-level RBAC | Logs of **resources you manage** vs. **one type of log** for everyone's resources |
 | Azure Lighthouse vs. second workspace | **Access** to another tenant's workspace vs. **where** logs are kept |
+| Azure Lighthouse vs. workspace manager | Gives **people** access to another tenant vs. copies **content** to other workspaces |
+| Cross-workspace query vs. workspace manager | Reads **logs** from many workspaces vs. puts **rules** into many workspaces |
 | Primary vs. secondary workspace | Full Defender XDR correlation vs. visible in the queue only |
 
 ## Keywords
@@ -173,6 +255,9 @@ In the Defender portal, each tenant has **one primary** workspace and any number
 - Log Analytics workspace, workspace topology, data residency, data sovereignty
 - Cross-workspace query, `workspace()`, `union`
 - Primary workspace, secondary workspace
+- Workspace manager, central workspace, member workspace, distribution profile, repositories
+- Azure Lighthouse, GDAP, delegated access
+- Watchlist, reference data
 - Resource-context RBAC, table-level RBAC
 - Commitment tier, minimize the number of workspaces
 
@@ -180,6 +265,7 @@ In the Defender portal, each tenant has **one primary** workspace and any number
 
 - [[Microsoft Sentinel]]
 - [[Security Operations]]
+- [[Sentinel Watchlists]]
 - [[Azure Security Logging]]
 - [[Sentinel Analytics Rule Types]]
 - [[Network Watcher and Lighthouse]]
@@ -198,3 +284,9 @@ In the Defender portal, each tenant has **one primary** workspace and any number
 - [Design a Log Analytics workspace architecture](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/workspace-design) — Microsoft Learn
 - [Manage access to Sentinel data by resource](https://learn.microsoft.com/en-us/azure/sentinel/resource-context-rbac) — Microsoft Learn
 - [Onboard to Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/quickstart-onboard) — Microsoft Learn
+- [Workspace manager](https://learn.microsoft.com/en-us/azure/sentinel/workspace-manager) — Microsoft Learn (checked 2026-12-28)
+- [Transition Sentinel to the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender) — Microsoft Learn (checked 2026-12-28)
+- [Distribution profiles in multitenant management](https://learn.microsoft.com/en-us/defender-xdr/mto-distribution-profiles) — Microsoft Learn (checked 2026-12-28)
+- [Deploy custom content from repositories](https://learn.microsoft.com/en-us/azure/sentinel/ci-cd) — Microsoft Learn (checked 2026-12-28)
+- [Manage multiple tenants as a service provider](https://learn.microsoft.com/en-us/azure/sentinel/multiple-tenants-service-providers) — Microsoft Learn (checked 2026-12-28)
+- [Manage Sentinel workspaces with Azure Lighthouse](https://learn.microsoft.com/en-us/azure/lighthouse/how-to/manage-sentinel-workspaces) — Microsoft Learn (checked 2026-12-28)

@@ -22,12 +22,13 @@ type: index
 - [[Services and Cost]] — every service with what you pay for: which licence, per resource, per GB, or free
 - [[Frameworks Cheat Sheet]]
 - [[Defender Cheat Sheet]] — every Defender product and Defender for Cloud plan: what it protects, main job, exam trigger
+- Cheat sheets inside notes: [[Purview]] · [[Microsoft Sentinel]] · [[Microsoft Defender]] · [[Global Secure Access|SSE and ZTNA]] · [[Microsoft Entra Application Proxy]]
 - [[REST API Cheat Sheet]] — which API, connector or export path; Defender for Cloud REST API vs. Defender for APIs
 - [[Licenses and Tiers]] — E3/E5, P1/P2, what's not in E5, and Azure product tiers (CSPM, Firewall, Bastion…) in plain words
-- [[Exam Objectives]] — skills outline mapped to notes
+- [[Exam Objectives]] — the full SC-100 syllabus in Microsoft's wording, with every note linked to the objective it covers
 - [[Study Plan]] — six-week revision plan with drills, go/no-go checks and error log
 - [[Case Studies]] — exam-style case studies with questions, separate answer keys and a reading method
 - [[GitHub Labs]] — the 12 official SC-100 GitHub labs rewritten as exam questions with solutions
-- [[Azure Services Index]] — service pages by category
+- [[Azure Services Index]] — service pages by category, matching the subfolders of `Azure Technologies`
 - Diagrams — exported diagram assets (folder currently empty)
 - Images — pasted screenshots referenced by notes
