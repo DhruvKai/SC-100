@@ -198,6 +198,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Defender for Cloud Apps: block download on unmanaged device / risk report from firewall logs / impossible travel? | **CA App Control / Cloud Discovery / Anomaly detection policy** — [[SaaS Application Discovery and Control]] |
 | Company must manage keys M365 uses for data at rest: first step after prerequisites? | **Run the Customer Key Onboarding Service**, then DEPs — [[Microsoft 365 Customer Key]] |
 | WAF: SQL injection / XSS / HTTP request smuggling? | **Managed rule set** (all are DRS rule groups). Custom = IP/geo/rate; bot rule set = bots — [[Azure Web Application Firewall]] |
+| WAF: DRS or CRS? | **DRS 2.2** for anything new. CRS = legacy, Application Gateway only — [[Azure Web Application Firewall]] |
 | SSTP only Windows? IKEv2 only Windows + macOS? | **Yes** / **No** (IKEv2 also iOS and Linux; only OpenVPN has Android) — [[VPN Gateway]] |
 | Other org's users in Teams shared channels without guest accounts? | **B2B direct connect** — [[External Identities (B2B and B2C)]] |
 | Replace VPN with per-app Zero Trust access? | **Entra Private Access** — [[Global Secure Access]] |
@@ -690,7 +691,13 @@ SSTP    → Windows ONLY                          (TCP 443, max 128 clients)
 Attack technique in the request (SQLi, XSS, request smuggling, RCE, LFI/RFI, Log4j, web shells, OWASP) → MANAGED rule set (DRS)
 Who / where / how often (IP, country, rate limit, header, URI)                                        → CUSTOM rule
 Bots, scrapers, known-malicious IPs                                                                   → BOT PROTECTION rule set
-Order: custom rules first → managed rules (anomaly score ≥ 5 blocks)
+Order: HTTP DDoS rule set (if on) → custom rules → DRS / CRS (anomaly score ≥ 5 blocks)
+
+DRS or CRS?
+  New policy, either host            → DRS 2.2 (OWASP CRS + Microsoft Threat Intelligence)
+  Front Door                         → DRS only, needs Premium (Standard = custom rules only)
+  Application Gateway on CRS 3.2     → supported but legacy, plan the move to DRS 2.2
+  Application Gateway on CRS 3.1/3.0 → upgrade now, support ends February 26, 2027
 ```
 
 → [[Azure Web Application Firewall]]

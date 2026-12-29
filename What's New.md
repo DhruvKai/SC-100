@@ -15,6 +15,14 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2026-12-29
+
+**Updated**
+
+- [[Azure Web Application Firewall]] — New section on DRS vs. CRS: what each one is, a when-to-use-what table, version support dates, paranoia levels and how to move from CRS to DRS. Added the HTTP DDoS rule set, which runs before custom rules.
+- [[Front Door and Application Gateway]] — Notes that CRS is Application Gateway only.
+- [[Architecture Decisions]] — DRS or CRS decision tree, and the corrected WAF evaluation order.
+
 ## 2026-12-28
 
 **Added**

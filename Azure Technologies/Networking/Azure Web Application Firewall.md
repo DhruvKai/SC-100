@@ -50,10 +50,11 @@ A centralized **Layer 7 (HTTP/S)** filter that protects web apps from common exp
 | Concept | Detail |
 | --- | --- |
 | **Detection vs. Prevention mode** | Log only vs. log **and block**. Start in Detection to tune false positives. |
-| Managed rule sets | Default Rule Set (DRS 2.2 recommended) / OWASP Core Rule Set (CRS 3.2, legacy) — see the cheat sheet below |
+| Managed rule sets | Default Rule Set (DRS 2.2 recommended) / OWASP Core Rule Set (CRS 3.2, legacy) — see [[#DRS vs. CRS: Which Managed Rule Set\|DRS vs. CRS]] |
 | Anomaly scoring | Matches add to a score. Block when it crosses the threshold (DRS 2.x / CRS 3.x) |
-| **Custom rules** | IP allow/deny, **geo-filtering**, **rate limiting**, header/URI match. Evaluated **before** managed rules. |
+| **Custom rules** | IP allow/deny, **geo-filtering**, **rate limiting**, header/URI match. Evaluated **before** DRS / CRS. |
 | Bot protection | Bot Manager rule set (good/bad/unknown bots) |
+| HTTP DDoS rule set | Managed rules that learn normal traffic and block **L7 floods**. Evaluated **before** custom rules |
 | Exclusions | Skip inspection of specific request attributes to fix false positives |
 | Actions | Allow, Block, Log, Redirect, JS challenge |
 
@@ -64,7 +65,7 @@ A centralized **Layer 7 (HTTP/S)** filter that protects web apps from common exp
 > [!TIP]
 > **How** they attack → **managed** rules. **Who, where or how often** → **custom** rules. **Robots** → **bot protection**.
 
-> **In plain English:** there are only **three** kinds of WAF rules.
+> **In plain English:** there are **three** main kinds of WAF rules.
 > - **Managed rule set** (DRS / CRS) = Microsoft's ready-made list of **known attack patterns**. These are the **injection / OWASP** attacks.
 > - **Custom rules** = **your own** if-this-then-that rules about **who** is asking (IP, country, how often, which header).
 > - **Bot protection rule set** (Bot Manager) = Microsoft's list of **good, bad and unknown bots**.
@@ -104,12 +105,14 @@ You never need a custom rule to get OWASP protection. Microsoft already wrote an
 | Block / allow **specific IP addresses** or ranges | **Custom** | IPMatch on RemoteAddr |
 | Block **countries / regions** (geo-filtering) | **Custom** | Geomatch |
 | **Rate limiting** / throttle a client / L7 flood from one IP | **Custom** | Rate-limit rule |
+| L7 (HTTP) flood, thresholds **learned automatically** | **HTTP DDoS rule set** | Managed, separate from DRS / CRS |
 | Block a specific **User-Agent**, header, cookie, URI or query-string value | **Custom** | String match |
 | Restrict an admin path (e.g. `/admin`) to the corporate IP | **Custom** | URI + IPMatch |
 
 ### How they work together
 
-- **Custom rules run first.** They're evaluated by priority (1–100, lower first). An Allow or Block match **stops** evaluation, so managed rules are never checked.
+- **Custom rules run before DRS / CRS.** They're evaluated by priority (1–100, lower first). An Allow or Block match **stops** evaluation, so DRS / CRS is never checked.
+- One exception: the **HTTP DDoS rule set**, if enabled, runs **before** custom rules. A custom Allow rule doesn't bypass it.
 - Then the **managed rule set** runs with **anomaly scoring**: Critical = 5, Error = 4, Warning = 3, Notice = 2. Block at a score of **5 or more** (Prevention mode). One Critical match is enough.
 - **Bot protection** runs alongside one managed OWASP rule set.
 - **Detection** mode = log only. **Prevention** mode = block.
@@ -119,8 +122,9 @@ You never need a custom rule to get OWASP protection. Microsoft already wrote an
 
 | | Application Gateway (WAF_v2) | Front Door |
 | --- | --- | --- |
-| Managed rule set | **DRS 2.2** (recommended), DRS 2.1. CRS 3.2 = **legacy** | DRS 2.2 / 2.1 / 2.0 (DRS 2.x = **Premium only**) |
+| Managed rule set | **DRS 2.2** (recommended), DRS 2.1. CRS 3.2 = **legacy** | DRS 2.2 / 2.1 / 2.0 (DRS 2.x = **Premium only**). **No CRS** |
 | Bot protection | Bot Manager 1.0 / 1.1 | Bot Manager 1.0 / 1.1 (Premium) |
+| HTTP DDoS rule set | 1.0 | 1.0 (Premium) |
 | Custom rules | ✅ up to 100 | ✅ |
 
 ### Trap answers
@@ -132,6 +136,72 @@ You never need a custom rule to get OWASP protection. Microsoft already wrote an
 | "Write a **managed** rule to block a country" | You can't write managed rules. Geo = **custom** |
 | "Use the managed rule set for rate limiting" | Rate limiting = **custom** |
 | "**Azure Firewall** IDPS for SQL injection on a web app" | Web payload attacks = **WAF** managed rules |
+| "We need OWASP coverage, so pick **CRS** over DRS" | DRS is **built on** OWASP CRS and adds Microsoft's rules |
+| "Use **CRS** on Front Door" | Front Door only offers **DRS** (Premium) |
+
+---
+
+## DRS vs. CRS: Which Managed Rule Set
+
+> [!TIP]
+> **DRS = Default = your default choice.** CRS = the older community list. New policy → **DRS 2.2**, on either host.
+
+> **In plain English:** both are ready-made lists of attack patterns, and you pick **one** per policy.
+> - **CRS (Core Rule Set)** = the open-source **OWASP** list, as packaged for Azure. **Application Gateway only**, now **legacy**.
+> - **DRS (Default Rule Set)** = **Microsoft's** list. It starts from the OWASP CRS and adds rules from **Microsoft Threat Intelligence**. Choosing DRS doesn't lose OWASP coverage.
+
+| | DRS 2.x | CRS 3.x |
+| --- | --- | --- |
+| Written by | Microsoft, **built on** OWASP CRS (DRS 2.2 = CRS 3.3.4, DRS 2.1 = CRS 3.3.2) | OWASP community |
+| Extra rules | **MS-ThreatIntel** groups: WebShells, AppSec, SQLI, CVEs (2.2 adds XSS) | No MS-ThreatIntel groups |
+| False positives | **Fewer** (Microsoft tunes the rules) | More tuning needed |
+| Application Gateway | ✅ 2.2, 2.1 | ✅ 3.2 (3.1 / 3.0 being retired) |
+| Front Door | ✅ **Premium** | ❌ |
+| Scoring | Anomaly score, block at 5 | Anomaly score, block at 5 |
+| Status | **Current** | **Legacy**, replaced by DRS |
+
+### When to use what
+
+| Situation | Use |
+| --- | --- |
+| **New** WAF policy, Application Gateway or Front Door Premium | **DRS 2.2** |
+| Requirement says "OWASP Top 10" or "OWASP rules" | **DRS 2.2** (it contains them) |
+| Requirement says Microsoft **threat intelligence** signatures, or **web shells** | **DRS 2.x** |
+| Fewest false positives | **DRS 2.2** |
+| **Front Door**, any managed rules | **DRS** (CRS isn't offered). Needs **Premium** |
+| Front Door **Standard** | Neither. **Custom rules only** |
+| Existing Application Gateway policy on **CRS 3.2**, already tuned | Still supported. **Plan the move to DRS 2.2**, don't start new policies here |
+| Existing policy on **CRS 3.1 / 3.0** | **Upgrade now**: support ends **February 26, 2027** |
+| Existing policy on **CRS 2.2.9** | Already **unsupported**. Upgrade |
+
+There's no scenario where Microsoft recommends CRS for a new policy. The only reason to be on it is that you already are.
+
+### Version support
+
+Microsoft supports the **latest three** versions per host. When a new one ships, the oldest gets 12 months for existing policies, and new policies can't use it.
+
+| Host | Current (N) | N-1 | N-2 | On the way out |
+| --- | --- | --- | --- | --- |
+| Application Gateway | DRS 2.2 | DRS 2.1 | **CRS 3.2** | CRS 3.1 / 3.0: no new policies since June 1, 2026, support ends February 26, 2027 |
+| Front Door | DRS 2.2 | DRS 2.1 | **DRS 2.0** | DRS 1.x: no new policies since June 1, 2026, support ends March 26, 2027 |
+
+CRS 3.2 and DRS 2.0 have no fixed end date. Support ends one year after the first DRS version newer than 2.2 is released.
+
+### Paranoia level (PL)
+
+How suspicious the rules are. Higher = catches more, but more false positives.
+
+- **DRS 2.2**: **PL1** by default. PL2 rules are there but **disabled**, so turn them on for high-security apps.
+- **DRS 2.1 and CRS 3.2**: PL2 rules are **active**.
+- PL3 and PL4 aren't supported in Azure WAF.
+- So moving to DRS 2.2 reduces noise, but it also **switches off PL2 rules** you may rely on. Review them.
+
+### Moving from CRS to DRS
+
+1. Test on a **copy** of the policy or in a test environment.
+2. Assign DRS 2.2. The **portal resets** rule overrides and per-rule exclusions to defaults. Custom rules and policy settings stay.
+3. To **keep** overrides and exclusions, use PowerShell, CLI, REST API or a template instead.
+4. Watch the new rules in **log** first, tune, then block.
 
 ---
 
@@ -174,6 +244,7 @@ flowchart LR
 | Azure WAF vs. [[DDoS Protection]] | Application-layer exploits vs. network-layer volumetric floods (L7 DDoS can be mitigated by WAF rate limiting) |
 | Azure WAF vs. API Management | Exploit payloads vs. API governance. Complementary. |
 | Detection vs. Prevention mode | Log vs. block |
+| DRS vs. CRS | Microsoft's current rule set (OWASP + threat intelligence, both hosts) vs. legacy OWASP rule set (Application Gateway only) |
 | Azure WAF vs. [[Azure Well-Architected Framework (WAF)\|Well-Architected Framework]] | Security service vs. architecture review framework |
 
 ---
@@ -198,6 +269,7 @@ AZ-500 covers creating WAF policies, modes, managed/custom rules and associating
 - "Global app, stop attacks before they reach Azure regions" → WAF on **Front Door**.
 - "Private backend in a VNet, per-path policy" → WAF on **Application Gateway**.
 - "Test rules without blocking users" → **Detection mode**.
+- "Which managed rule set for a new policy?" → **DRS** (latest). CRS = legacy, Application Gateway only.
 
 ## Common Exam Confusion
 
@@ -211,7 +283,9 @@ AZ-500 covers creating WAF policies, modes, managed/custom rules and associating
 
 - Web Application Firewall, WAF policy
 - OWASP Top 10, SQL injection, cross-site scripting
-- Default Rule Set (DRS), Core Rule Set (CRS), anomaly scoring
+- Default Rule Set (DRS), Core Rule Set (CRS), anomaly scoring, paranoia level
+- Microsoft Threat Intelligence rules (MS-ThreatIntel)
+- HTTP DDoS rule set
 - Detection mode vs. Prevention mode
 - Custom rules: geo-filter, rate limit, IP restriction
 - Bot Manager rule set
@@ -241,4 +315,7 @@ AZ-500 covers creating WAF policies, modes, managed/custom rules and associating
 - [WAF on Azure Front Door](https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/afds-overview) — Microsoft Learn
 - [App Gateway DRS/CRS rule groups and rules](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/application-gateway-crs-rulegroups-rules) — Microsoft Learn
 - [Front Door DRS rule groups](https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-drs) — Microsoft Learn
+- [Managed rule set support policy](https://learn.microsoft.com/en-us/azure/web-application-firewall/ruleset-support-policy) — Microsoft Learn
+- [Upgrade CRS or DRS version (Application Gateway)](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/upgrade-ruleset-version) — Microsoft Learn
+- [HTTP DDoS rule set (Front Door)](https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/http-ddos-ruleset) — Microsoft Learn
 - [Custom rules for App Gateway WAF v2](https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/custom-waf-rules-overview) — Microsoft Learn
