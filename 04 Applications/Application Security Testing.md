@@ -19,6 +19,8 @@ aliases:
 > [!IMPORTANT]
 > - **SAST reads the code. DAST attacks the running app. IAST watches from inside while testing. SCA checks other people's packages.**
 > - **Fuzzing throws garbage at it. Regression testing checks that a fix didn't break something else.** Both are automated, so both are cheap.
+> - **Source code → SAST. Test environment, from outside → DAST. Packages → SCA. After every change → regression testing.**
+> - "**Minimize testing effort**" → **fuzzing** and **regression testing**.
 > - **Exam trap:** **Production** protection → **RASP**. IAST works during **testing**.
 
 ## Purpose
@@ -89,7 +91,7 @@ Pattern: **"fix introduced a new vuln"** → regression testing. **"malformed in
 - **SAST vs. DAST** — inside-out on code at rest vs. outside-in on a running app.
 - **DAST vs. IAST** — external black box vs. an agent inside the running app.
 - **IAST vs. RASP** — testing-time instrumentation vs. production-time protection.
-- **SAST vs. SCA** — your code vs. third-party packages (see [[DevOps Security]]).
+- **SAST vs. SCA** — your code vs. third-party packages (see [[DevOps Security]]). In GitHub: **CodeQL** vs. **Dependabot alerts** ([[GitHub Advanced Security]]).
 - **Regression testing vs. fuzzing** — "did the change break or reopen something?" vs. "what does random input break?" They complement each other; regression suites often include fuzzing.
 - **CI/CD vs. security testing** — pipeline vs. the checks you put in the pipeline.
 

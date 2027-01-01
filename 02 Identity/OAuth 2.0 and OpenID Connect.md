@@ -18,6 +18,8 @@ aliases:
 > [!IMPORTANT]
 > - **OAuth = what the app may do. OpenID Connect = who the user is.**
 > - **Owner says yes. Client asks. Authorization server gives the token. Resource server checks it.**
+> - **Entra ID is the authorization server. Your API is the resource server. Your app is the client. The user is the owner.**
+> - No user present, app to app → **client credentials** or a **[[Managed Identities|managed identity]]**.
 > - **Exam trap:** The **client asks**, the **user approves**. The **authorization server** gives the token, not the API.
 
 ## Purpose

@@ -15,6 +15,8 @@ aliases:
 > [!IMPORTANT]
 > - **Spreads TCP and UDP traffic over several VMs.** It never looks inside the traffic (Layer 4).
 > - **Web address, path, certificate or WAF → Application Gateway or Front Door.**
+> - **Public** = from the internet. **Internal** = inside the network.
+> - Two firewall appliances that must stay available → **internal Load Balancer with HA ports**. Slip in a third-party firewall unseen → **Gateway Load Balancer**.
 > - **Exam trap:** Standard Load Balancer is **closed by default**. No NSG rule that allows the traffic = no traffic.
 
 ## Purpose

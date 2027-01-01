@@ -17,6 +17,8 @@ aliases:
 > [!IMPORTANT]
 > - **An app outside Azure signs in without a password.** It shows its own platform's ID, and Entra swaps it for a short-lived token.
 > - **Runs on Azure → managed identity. Runs in GitHub, Kubernetes or another cloud → federation.**
+> - **Nothing is stored, so nothing can leak or expire.** Better than a client secret or a self-signed certificate.
+> - **It only proves who the app is.** It still needs a **role** on the resource.
 > - **Exam trap:** A **managed identity on the cluster node** is shared by every pod. One app or pod → **Workload ID**.
 
 ## Purpose

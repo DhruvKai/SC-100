@@ -12,9 +12,10 @@ domain:
 > - **A managed firewall in the middle of your network** that all traffic can be routed through.
 > - Three rule types: **DNAT** = let someone in. **Network rule** = IP address and port. **Application rule** = website name, outbound.
 > - **Premium** adds TLS inspection and intrusion detection (IDPS).
+> - **It inspects nothing until a route table sends traffic to it** (`0.0.0.0/0` → the firewall's private IP). NSG or firewall? See [[NSG vs Azure Firewall]].
 > - **Exam trap:** **Network rules run before application rules.** "Allow 443 to any" makes every website rule useless.
 
-Managed, stateful, highly-available L3–L7 PaaS firewall deployed in its own dedicated subnet. The *when to use it vs. NSG/WAF/NVA* decisions are already covered in [[Securing IaaS and PaaS Services]] and [[Network Security Architecture]]; this page is the rule/deployment mechanics.
+Managed, stateful, highly-available L3–L7 PaaS firewall deployed in its own dedicated subnet. When to use it, and when an NSG, WAF or other control is right: [[NSG vs Azure Firewall]]. This page is the rule/deployment mechanics.
 
 ## Core Capabilities
 
@@ -165,7 +166,7 @@ Which direction is the traffic initiated from?
 | NAT rule vs. network rule vs. application rule | NAT (DNAT): translates and forwards inbound traffic to an internal resource. Network: L3/L4 IP/port/protocol filtering. Application: L7 FQDN/FQDN-tag filtering for HTTP(S)/MSSQL. Different OSI layer and traffic direction each is built for. |
 | Classic rules vs. Firewall Policy | Classic rules are configured per firewall instance directly. Firewall Policy is a standalone, reusable object supporting hierarchical parent/child policies — the object Firewall Manager assigns across multiple firewalls/hubs. Policy is the current recommendation. |
 | Azure Firewall vs. Azure Firewall Premium | Full trade-off in [[Network Security Architecture]] — Premium adds TLS inspection and IDPS, closing gaps that otherwise required a third-party NVA. Not repeated here. |
-| Azure Firewall vs. NSG | Full comparison in [[Securing IaaS and PaaS Services]] — centralized, stateful, FQDN-aware policy vs. free subnet/NIC segmentation. Not repeated here. |
+| Azure Firewall vs. NSG | Centralized, paid, FQDN-aware policy vs. free subnet/NIC segmentation. Both are stateful. Full comparison: [[NSG vs Azure Firewall]]. |
 
 ## AZ-500 Review
 

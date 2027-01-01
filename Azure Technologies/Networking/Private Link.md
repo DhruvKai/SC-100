@@ -11,8 +11,8 @@ domain:
 > - **Private Link gives a cloud service a private address inside your network**, so traffic never uses the public endpoint.
 > - **Private endpoint** = you're the **customer** of a service. **Private Link service** = you're **offering** one.
 > - It exists but doesn't work? **Check DNS first**: the name probably still points to the public address. The fix is **private name resolution** (see below).
-> - **Exam trap:** The private endpoint exists, but traffic still goes public → **DNS**, not the firewall.
 > - Both "private endpoint" and "Private Link" in the options? See [[Service Endpoint vs Private Endpoint vs Private Link#7. Private Endpoint or Private Link When Both Are Listed|how to pick]].
+> - **Exam trap:** The private endpoint exists, but traffic still goes public → **DNS**, not the firewall.
 
 Gives a PaaS resource (or a customer's own service) a private IP inside a consumer's VNet, removing it from the public endpoint path entirely. The *when to use it vs. Service Endpoint* decision already lives in [[Securing IaaS and PaaS Services]] — this page is the mechanism itself.
 

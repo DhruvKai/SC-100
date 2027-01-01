@@ -17,6 +17,8 @@ aliases:
 > [!IMPORTANT]
 > - **One place to patch servers**: Azure, on-premises and other clouds (through Azure Arc).
 > - **Servers → Azure Update Manager. Laptops → Intune.**
+> - **Windows and Linux**, with no setup on Azure VMs. Outside Azure → connect **[[Azure Arc]]** first.
+> - **Free for Azure VMs.** Arc servers cost per server, unless **Defender for Servers Plan 2** covers them.
 > - **Exam trap:** **Update Management** is retired. **Update Manager** is current, and needs no Log Analytics workspace or Automation account.
 
 ## Purpose

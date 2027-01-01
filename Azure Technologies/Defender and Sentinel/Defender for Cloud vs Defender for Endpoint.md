@@ -15,7 +15,7 @@ aliases:
 
 > [!IMPORTANT]
 > - **Ask what is being protected.** A **device** (laptop, phone, a server's operating system) → **Defender for Endpoint**. A **cloud resource** (SQL database, storage, containers, Key Vault) → **Defender for Cloud**.
-> - **SQL database → Defender for Cloud**, with the **Defender for Databases** plan.
+> - **SQL database → Defender for Cloud**, with the **Defender for Databases** plan, **wherever it runs**. Defender for Endpoint only ever protects the **server under it**.
 > - **Filter websites for users → Defender for Endpoint**, with **web protection**.
 > - **Servers are where they meet.** Defender for Servers is a Defender for Cloud plan that **includes** Defender for Endpoint.
 > - **Exam trap:** SQL Server **on a virtual machine** needs **two** things: **Defender for Databases** for the SQL attacks, and **Defender for Servers** for the machine.
@@ -148,6 +148,36 @@ It runs on the device, so it works at home, in a hotel or in the office, with no
 | **SQL Server on an Azure VM** | Defender for Databases (*SQL servers on machines*) | Defender for Servers |
 | **SQL Server on-premises** | The same plan, after connecting the server with **[[Azure Arc]]** | Defender for Servers, through Arc |
 
+### Are they the same for SQL on a server? No
+
+> [!TIP]
+> **SQL Server is a safe inside a house.** Defender for Databases watches the **safe**. Defender for Endpoint watches the **house**. A thief who opens the safe with a stolen code breaks no window, so the house alarm stays quiet.
+
+| What happens | Who is built to catch it |
+| --- | --- |
+| SQL injection through the web app | **Defender for Databases** |
+| Someone guesses the `sa` password | **Defender for Databases** |
+| A valid login reads data in an unusual way | **Defender for Databases** |
+| The database has weak settings | **Defender for Databases** (vulnerability assessment) |
+| Ransomware starts on the server | **Defender for Endpoint** |
+| An attacker steals passwords from memory | **Defender for Endpoint** |
+| You must isolate the server from the network | **Defender for Endpoint** |
+
+**Which answer, by scenario:**
+
+| The question says | Answer |
+| --- | --- |
+| **Azure SQL Database** or Managed Instance, any threat | **Defender for Cloud: Databases**. Endpoint is always wrong, because there is no server to install it on |
+| SQL on a **VM**: "SQL injection", "suspicious queries", "database threats" | **Defender for Cloud: Databases** |
+| SQL on a **VM**: "malware", "EDR", "isolate", "the operating system" | **Defender for Servers**, which brings **Defender for Endpoint** |
+| SQL on a **VM**: "protect the server **and** the database" | **Both plans**. Both are in **Defender for Cloud** |
+| SQL **on-premises** | Connect with **[[Azure Arc]]** first, then the same plans |
+| SQL on a server, and the options are only the two product names | **Defender for Cloud**. It covers the SQL **and** brings Defender for Endpoint |
+| Server only, and the company **doesn't use Defender for Cloud** | **Defender for Endpoint for servers**, a separate server licence. Still no SQL alerts |
+
+- **Microsoft 365 E5 doesn't help here.** Its Defender for Endpoint covers users' devices, not servers.
+- **Having Defender for Servers doesn't switch on SQL alerts.** Databases is a separate plan.
+
 **Detect is not block.** Defender for Databases **alerts** on SQL injection. A **WAF** in front of the web app **blocks** it.
 
 ---
@@ -199,6 +229,7 @@ flowchart TD
 | **Microsoft 365 E5 vs. Azure SQL** | E5 covers people and devices. It **never** covers Azure SQL, storage or virtual machines. |
 | **Defender for Cloud vs. Defender for Cloud Apps** | Cloud **resources** vs. **SaaS apps**. |
 | **Web protection vs. Azure Firewall** | On the user's device vs. on the Azure network. |
+| **Defender for Databases vs. Defender for Servers** | The SQL vs. the machine under it. Separate plans. |
 | **Defender for Databases vs. SQL auditing** | Alerts on what looks like an attack vs. records what happened. |
 | **Vulnerability management vs. Secure Score** | Missing patches on devices vs. weak settings on cloud resources. |
 
@@ -211,6 +242,7 @@ flowchart TD
 3. SQL Server runs on a VM. Which two plans give full cover?
 4. The company owns Microsoft 365 E5. Are its Azure virtual machines protected?
 5. Servers need EDR at the lowest cost. Which plan?
+6. A SQL server on a VM has Defender for Endpoint. An attacker uses SQL injection. Will the team get a SQL alert?
 
 > [!TIP]
 > **Answers**
@@ -219,6 +251,7 @@ flowchart TD
 > 3. **Defender for Databases** and **Defender for Servers**.
 > 4. **No.** They need Defender for Servers.
 > 5. **Defender for Servers Plan 1.**
+> 6. **Don't count on it.** SQL injection alerts come from **Defender for Databases**.
 
 ---
 
@@ -249,6 +282,8 @@ flowchart TD
 
 - [What is Microsoft Defender for Cloud?](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction) — Microsoft Learn
 - [Defender for Databases overview](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-databases-overview) — Microsoft Learn
+- [Defender for SQL servers on machines](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-sql-usage) — Microsoft Learn
+- [Onboard servers to Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/onboard-windows-server) (server licences) — Microsoft Learn
 - [Defender for Servers overview](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-servers-overview) — Microsoft Learn
 - [What is Microsoft Defender for Endpoint?](https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint) — Microsoft Learn
 - [Web content filtering](https://learn.microsoft.com/en-us/defender-endpoint/web-content-filtering) — Microsoft Learn

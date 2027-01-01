@@ -15,6 +15,8 @@ aliases:
 > [!IMPORTANT]
 > - **Security in every step: requirements, design, build, pipeline, production, retirement.** Not a test at the end.
 > - **No written requirement = nothing to test against.** Start there.
+> - **Order: requirements → design → develop and test → pipeline → production → maintain.** Threat modeling is in **design**.
+> - If the business refuses a control, it **accepts the risk in writing**.
 > - **Exam trap:** The **first** step is writing the **requirements**, not threat modeling and not scanning.
 
 ## Purpose

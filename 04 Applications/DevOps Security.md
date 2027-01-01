@@ -40,7 +40,7 @@ Centralizing pipeline and repository security findings — secrets, vulnerable c
 - **Secret scanning** — finds credentials, keys and tokens **already in** the repository, including its history, and raises an alert.
 - **Push protection** — part of secret scanning. **Blocks the push** when it contains a secret, so the secret never reaches the repository. See [[#Hard-Coded Secrets: Which Tool Does What]].
 - **Static Application Security Testing (SAST)** — CodeQL semantic analysis of first-party code for known vulnerability patterns (injection, insecure deserialization, etc.).
-- **Software Composition Analysis (SCA) / dependency scanning** — flags third-party/open-source packages with known CVEs, and can surface OSS license risk.
+- **Software Composition Analysis (SCA) / dependency scanning** — flags third-party/open-source packages with known CVEs, and can surface OSS license risk. In GitHub this is **Dependabot alerts** ([[GitHub Advanced Security#Dependabot and Third-Party Packages|how it works]]).
 - **Infrastructure as Code (IaC) scanning** — checks Bicep/Terraform/ARM templates against misconfiguration rules *before* deployment — the same posture rules [[Security Posture Assessments|MCSB]] applies *after* deployment, shifted earlier. Container image scanning is the same shift-left idea applied to a container build — see [[Container and Kubernetes Security]] for the registry-scan-to-admission-control pipeline it feeds into.
 - **Pull request annotations** — inline PR comments surface findings from all four scan types at the exact point a merge decision is made.
 - **Centralized findings** — DevOps security recommendations feed the same Secure Score and attack-path view in Defender for Cloud that cloud resource findings do (see [[CSPM and CWPP]]).

@@ -14,6 +14,8 @@ aliases:
 > [!IMPORTANT]
 > - **Your own on-premises store of Windows updates.** An admin approves what gets installed.
 > - **Old but still supported.** New designs → [[Azure Update Manager]] (servers) or [[Intune]] (clients).
+> - **Windows only**, no Linux. Only the top server needs the internet, so it suits closed networks.
+> - **[[Microsoft Configuration Manager]] needs it.** Third-party patches with Update Manager must be **published to WSUS**.
 > - **Exam trap:** if the question says there's **no WSUS**, don't add one. The machine needs access to **Microsoft Update**.
 
 ## Purpose

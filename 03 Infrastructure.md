@@ -44,6 +44,7 @@ Posture management, workload protection, endpoints, network and IaaS/PaaS securi
 | Note | One line |
 | --- | --- |
 | [[Network Security Architecture]] | Layered perimeter: DDoS, WAF, firewall, segmentation |
+| [[NSG vs Azure Firewall]] | When to use which, when to use both, and when neither |
 | [[Evaluating Network Security and SSE Solutions]] | The exam objective end to end: design review, SSE, cross-tenant, practice questions |
 | [[Global Secure Access]] | Private Access, Internet Access and Microsoft traffic: which one? |
 | [[Securing IaaS and PaaS Services]] | Exposure and identity controls by deployment model; JIT, Bastion, Private Link |

@@ -14,8 +14,8 @@ aliases:
 > [!IMPORTANT]
 > - **These are labs, not case studies.** They are the hands-on exercises from Microsoft's instructor-led SC-100 course ([MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect)). They expect a lab tenant from the training provider, so outside a class you'd need your own tenant.
 > - **The exam won't ask you to click through them.** It asks the *decision* each lab hides: *which* tool, *which* setting, *which* role, *why not the other one*. These notes turn each lab into those questions.
-> - **Exam trap:** portal clicks go out of date. Learn **why** a tool was chosen, not where its button is.
 > - **For real case-study practice**, use the four **Microsoft Learn interactive case studies** (below) and the vault's own [[Case Studies]].
+> - **Exam trap:** portal clicks go out of date. Learn **why** a tool was chosen, not where its button is.
 
 ## Purpose
 

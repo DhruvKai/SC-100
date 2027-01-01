@@ -8,6 +8,8 @@ type: cheat-sheet
 
 > [!IMPORTANT]
 > - **One line per service.** Use it to check yourself: read the name, say the job, then look.
+> - **Can't say the job in one sentence?** Open that note and read its top box.
+> - **The word after the family name decides**: Defender for *what*? Purview *what*?
 > - **Exam trap:** services with similar names do different jobs. Event **Grid** / Event **Hubs**, Defender for **Cloud** / **Cloud Apps**, Microsoft **Graph** / Resource **Graph**.
 
 One-line description per service. Update whenever a new service note is created. Same list with licence and billing: [[Services and Cost]].
@@ -66,6 +68,7 @@ One-line description per service. Update whenever a new service note is created.
 | [[Intune]]                                                     | Microsoft Endpoint Manager (retired brand) → Intune; co-management workload sliding, Windows Autopilot/ESP, and Endpoint Privilege Management (JIT local admin elevation, Intune Suite add-on).                                                                 |
 | [[Network Security Group]]                                     | Rule mechanics — priority, default rules, service tags vs. Application Security Groups, subnet vs. NIC association (cumulative evaluation).                                                                                                                    |
 | [[Azure Firewall]]                                             | Rule mechanics — NAT (DNAT) vs. network vs. application rules, processing order, SNAT, Firewall Policy, threat intelligence-based filtering.                                                                                                                    |
+| [[NSG vs Azure Firewall]] | NSG or Azure Firewall: side-by-side table, decision flowchart, hub-and-spoke design with both, route table order, scenario → answer table, self-test. |
 | [[Front Door and Application Gateway]]                         | Global edge (Anycast, CDN, failover) vs. regional VNet-based L7 reverse proxy — both attach the same WAF engine; Front Door Premium adds Private Link origin.                                                                                                   |
 | [[DDoS Protection]]                                            | Infrastructure protection (free, automatic) vs. DDoS Network Protection (VNet-wide, cost protection, Rapid Response) vs. DDoS IP Protection (per-IP, pay-as-you-go).                                                                                                    |
 | [[Azure Policy]]                                                | Azure Policy drives Secure Score — MCSB initiative (auto-assigned) → policy compliance → recommendations; Deny vs. Audit effects, remediation tasks, custom initiatives.                                                                                       |

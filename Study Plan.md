@@ -54,13 +54,16 @@ Three weeks, **2 to 23 January 2027**. Exam between **24 and 31 January**, only 
 | **Sat 2** | Client endpoints | [[Securing Server and Client Endpoints]] · [[Intune]] · [[Android Enterprise]] · [[Microsoft Defender for Endpoint]] · [[Defender for Cloud vs Defender for Endpoint]] |
 | **Sun 3** | Device hardening | [[Windows LAPS]] · [[App Control for Business and AppLocker]] · [[Trusted Platform Module (TPM)]] · [[Defender for Endpoint Web Protection]] |
 | **Mon 4** | Servers and hybrid | [[Azure Arc]] · [[Azure Update Manager]] · [[Cloud Workload Protection (CWPP)]] · [[Azure Bastion]] |
-| **Tue 5** | PaaS and web apps | [[Securing IaaS and PaaS Services]] · [[Azure App Service]] · [[Azure Functions]] · [[Service Endpoint vs Private Endpoint vs Private Link]] |
+| **Tue 5** | PaaS and web apps | [[Securing IaaS and PaaS Services]] · [[Azure App Service]] · [[Azure Functions]] · [[Service Endpoint vs Private Endpoint vs Private Link]] · [[NSG vs Azure Firewall]] |
 | **Wed 6** | Containers and AI services | [[Container and Kubernetes Security]] · [[ACR Tasks]] · [[Securing AI Services (Microsoft Foundry)]] |
 | **Thu 7** | IoT, OT and SaaS | [[IoT Device Authentication and Transport Security]] · [[OT and ICS Security]] · [[SaaS Application Discovery and Control]] |
 | **Fri 8** | **Timed case** | [[Case Study 8 - Marlowe Smart Metering]] (30 minutes), then the answer key. Log every miss |
 
+**Questions:** [[MCQ Practice]], Parts 1 to 3. Do a part after its topic, before the timed case.
+
 **Drills**
 
+- NSG, Azure Firewall, or both: what decides it? What makes a firewall start inspecting traffic?
 - Personal phone, company laptop, shared tablet, factory PLC, office printer: how do you protect each one?
 - Compliant device, app protection policy, compliant network: what does each one prove?
 - Servers Plan 1 or Plan 2: EDR, JIT, file integrity monitoring, agentless scanning?
@@ -88,6 +91,8 @@ Three weeks, **2 to 23 January 2027**. Exam between **24 and 31 January**, only 
 | **Wed 13** | Orders | [[Order Questions Cheat Sheet]]: lists 1 to 7, 12 and 13, then drills 1 to 4, 13 and 14 |
 | **Thu 14** | GitHub and DevSecOps | [[GitHub Advanced Security]] · [[DevOps Security]] · drill 15 |
 | **Fri 15** | **Second timed case** | [[Case Study 1 - Halcyon Freight]] (25 minutes). Then the twelve questions at the end of the ransomware note |
+
+**Questions:** [[MCQ Practice]], Part 4 after Wednesday, Part 5 after Thursday.
 
 **Drills**
 

@@ -13,6 +13,8 @@ aliases:
 > [!IMPORTANT]
 > - **An old starter kit** that created policies, roles and templates together. It **retires on 31 January 2027**.
 > - **Rules → [[Azure Policy]]. Reusable templates → Template Specs. Deploy and protect as one unit → Deployment Stacks.**
+> - **Assess → Defender for Cloud. Enforce → Azure Policy. Deploy → Deployment Stacks or a landing zone.**
+> - Blueprints only ever **deployed** things. It never measured compliance.
 > - **Exam trap:** Blueprints in a **new** design is a wrong answer. "Check us against ISO 27001" → **Defender for Cloud regulatory compliance**.
 
 ## Purpose

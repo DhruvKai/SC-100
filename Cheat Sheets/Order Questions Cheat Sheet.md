@@ -291,6 +291,7 @@ Don't memorize every click. Learn the **dependency** in the last column.
 | **Open a threat intelligence report** ([[Defender for Cloud Threat Intelligence Reports]]) | **Security alerts** page → select an alert → select the report link in its details | Reports hang off an **alert**, not the Overview page |
 | **Add a compliance standard** ([[Assigning Regulatory Compliance Standards]]) | Regulatory compliance → Manage compliance policies → select the scope → Security policies → switch the standard **On** | Scope before standard |
 | **Protect on-premises servers** ([[Azure Arc]]) | Connect with **Azure Arc** → Defender for Cloud sees them → collection rules and agent target them | A server must be an Azure resource before anything can target it. Lab version: [[Lab 10 - Secure Infrastructure]] |
+| **Send traffic through [[Azure Firewall]]** ([[NSG vs Azure Firewall]]) | `AzureFirewallSubnet` → deploy the firewall → route table `0.0.0.0/0` to its private IP, on the **workload** subnet → rules → test | The route needs the firewall's IP, so the firewall comes first |
 | **Just-in-time VM access** | Defender for Servers **Plan 2** → enable JIT on the VM → set ports and time → user requests access | Plan first, request last |
 | **Customer-managed key for Storage** ([[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]]) | Key vault with **purge protection** → key → managed identity with permission → point the storage account at the key | Permission before use |
 | **Customer-managed TDE key** ([[SQL Data Protection (TDE, Ledger, TDS 8.0)]]) | Give the SQL server an identity → grant it vault access → add the key as **TDE protector** → turn on TDE | Same idea |
@@ -582,6 +583,7 @@ Original questions. Write the letters in order, then check [[#Drill Answers]]. E
 
 ## Related Services
 
+- [[MCQ Practice]] — ordering questions mixed with other types
 - [[Ransomware Resiliency and BCDR]] · [[Immutable Vault vs Resource Lock]] · [[Resource Guard]]
 - [[GitHub Advanced Security]] · [[Microsoft Incident Response (DART)]] · [[Security Operations]]
 - [[Rapid Modernization Plan (RaMP)]] · [[Zero Trust]] · [[Cloud Adoption Framework (CAF)]]

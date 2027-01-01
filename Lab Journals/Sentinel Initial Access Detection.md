@@ -12,6 +12,8 @@ domain:
 > [!IMPORTANT]
 > - **A detection starts with the question "what would the attacker do first?"**, then the log that shows it, then the rule.
 > - **Try the KQL query by hand before you turn it into an analytics rule.**
+> - **The chain: server → Azure Monitor Agent → Log Analytics → analytics rule → incident.** One missing link, no incident.
+> - **Region doesn't matter** to the rule once the logs arrive in the workspace.
 > - **Exam trap:** no data connector, no logs. A perfect rule finds nothing if the **log was never collected**.
 
 **Date:** 2026-07-30

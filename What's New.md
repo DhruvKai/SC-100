@@ -19,17 +19,25 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 **Added**
 
+- [[MCQ Practice]] — 45 original exam-level questions in five parts, with answers that open and close with a click.
+- [[Free vs Premium]] — One line per service: what is free, what is paid, and the words that mean "pay". Covers Azure, Entra, Defender, Purview and GitHub.
+- [[NSG vs Azure Firewall]] — When to use which, when to use both, and when neither: side-by-side table, flowchart, hub-and-spoke design, setup order, scenarios and a self-test.
 - [[Immutable Vault vs Resource Lock]] — Two things called "lock", side by side: who can undo each one, a decision flowchart, the order of steps for both, for Resource Guard and for blob storage, fake options and a self-test.
 - [[Case Study 8 - Marlowe Smart Metering]] and [[Case Study 8 - Answer Key]] — New practice case on web apps, containers, IoT devices, client and server endpoints, AI services, GitHub and backup order.
-- [[Defender for Cloud vs Defender for Endpoint]] — Everything each product can do, where they meet on servers, which one protects SQL, which one filters web traffic, and a self-test.
+- [[Defender for Cloud vs Defender for Endpoint]] — Everything each product can do, where they meet on servers, which one protects SQL (every scenario, including SQL on a server), which one filters web traffic, and a self-test.
 
 **Updated**
 
 - [[Service Endpoint vs Private Endpoint vs Private Link]] — New sections: app subnet and database subnet, and what to pick when both "private endpoint" and "Private Link" are options.
 - [[Ransomware Resiliency and BCDR]] — Rewritten in plain language: the attack story, three phases, restore order, a control picker, what to do during and after an attack, six orders and twelve questions.
 - [[GitHub Advanced Security]] — Now covers all of GitHub's security: protecting branches and releases, code owners, environments, pipeline hardening, and the Free, Pro, Team and Enterprise plans compared. Verification flag cleared.
+- [[GitHub Advanced Security]] — New section on **Dependabot**: how it finds risky NuGet, pip and npm packages, and alerts vs. security updates vs. version updates vs. dependency review.
+- [[DevOps Security]], [[Application Security Testing]], [[Architecture Decisions]] — Dependabot named as GitHub's package check.
 - **Every study note** now has a one-look box at the top with an **Exam trap** line. Notes that had no box got a full one.
-- [[Order Questions Cheat Sheet]] — Three new lists (immutable vault, Resource Guard, GitHub), three new drills, and three more orders that feel wrong.
+- **Top boxes** — 23 thin ones now hold more key facts, and two long ones are shorter.
+- [[Network Security Group]], [[Azure Firewall]], [[Network Security Architecture]], [[Securing IaaS and PaaS Services]] and [[Azure Networking Crash Course]] — Now point to one full NSG and firewall comparison.
+- [[Order Questions Cheat Sheet]] — New row for sending traffic through Azure Firewall. Three new lists (immutable vault, Resource Guard, GitHub), three new drills, and three more orders that feel wrong.
+- [[Case Studies]] — Link to the question page.
 - [[Study Plan]] — New three-week plan: infrastructure first, then ransomware by scenarios, then two timed mocks.
 - [[Azure Backup]] — Corrected the restore order, added vaulted backup for Cosmos DB and Data Lake Storage, and updated soft delete. Verification flag cleared.
 - [[Recovery Services Vault]] and [[Resource Guard]] — Soft delete is always on now, immutability covers vaulted backups only, and it can't be locked at creation.

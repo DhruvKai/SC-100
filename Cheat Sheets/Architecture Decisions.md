@@ -9,6 +9,8 @@ type: cheat-sheet
 > [!IMPORTANT]
 > - **Start from the need, not the product.** Find the need on the left, follow the arrow.
 > - **Then check the limits in the question:** least effort, lowest cost, region, licence.
+> - **Name the scope first**: a person, a device, a resource, a network, or the whole organization.
+> - **Read the verb**: *detect*, *prevent*, *assess* and *enforce* lead to different products.
 > - **Exam trap:** two answers often work. Choose the one that meets **every** requirement with the **least** extra.
 
 Decision-tree style quick reference. Update as new decision points come up.
@@ -68,6 +70,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need to control which programs/scripts can run on Windows? | [[App Control for Business and AppLocker]] |
 | Need a model for privileged access / to replace the AD tier model? | Enterprise Access Model — [[Privileged Access Tier Models]] |
 | Need to inventory, govern and secure all AI agents (Copilot Studio, Foundry, third-party, shadow)? | [[Microsoft Agent 365]] (identity only → [[Microsoft Entra Agent ID]]) |
+| Third-party package (NuGet, pip, npm) has a known flaw: tell me / fix it / stop it being added? | **Dependabot alerts / Dependabot security updates / dependency review** — [[GitHub Advanced Security]] |
 | Need to block secrets in code, scan our code, or find vulnerable packages? | Push protection / code scanning / Dependabot — [[GitHub Advanced Security]] |
 | Need security **strategy and program** guidance for leaders vs. a technical **architecture** for architects? | [[CISO Workshop]] vs. [[Microsoft Cybersecurity Reference Architectures (MCRA)\|MCRA]] (deck details: [[MCRA Deck Cheat Sheet]]) |
 | Explain an attack to the board vs. assess detection coverage? | **PETE** vs. **MITRE ATT&CK** — [[MCRA Deck Cheat Sheet]] |
@@ -94,6 +97,9 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need to know which Entra ID license a control requires, or activate a role JIT? | [[Entra ID]] / [[PIM]] |
 | Need co-management, zero-touch device provisioning, or JIT local admin elevation? | [[Intune]] |
 | Need NSG rule mechanics (service tags, ASGs) or Azure Firewall rule mechanics (NAT/network/application)? | [[Network Security Group]] / [[Azure Firewall]] |
+| Is the free version enough, or does the feature need a paid one? | [[Free vs Premium]] |
+| SQL on a server: Defender for Cloud or Defender for Endpoint? | SQL attacks → **Defender for Databases**. The machine → **Defender for Servers** (brings Defender for Endpoint). Both are Defender for Cloud plans — [[Defender for Cloud vs Defender for Endpoint]] |
+| NSG, Azure Firewall, or both? | [[NSG vs Azure Firewall]] |
 | Need a global or regional L7 reverse proxy, or the right DDoS Protection plan? | [[Front Door and Application Gateway]] / [[DDoS Protection]] |
 | Need to enforce/deny configuration or understand what drives Secure Score? | [[Azure Policy]] |
 | Where to assign a policy? (all + future subscriptions → intermediate root; on-prem connected → Corp; internet-facing → Online; one workload → its subscription) | [[Azure Policy Scope]] |
@@ -477,6 +483,19 @@ Require MFA for admins (P1)?
 ```
 
 → [[OAuth 2.0 and OpenID Connect]], [[Microsoft Cloud Security Benchmark (MCSB)]], [[Conditional Access]]
+
+### NSG or Azure Firewall?
+
+```
+Address and port only, subnet to subnet, lowest cost?        → NSG
+Website names, threat intelligence, central rules and logs?  → Azure Firewall (Standard)
+Attack signatures, TLS inspection, full URL?                 → Azure Firewall Premium
+Rules that app teams can't override, many networks?          → Virtual Network Manager (admin rules)
+Web attack coming in (SQL injection, XSS)?                   → WAF
+Traffic flood?                                               → DDoS Protection
+```
+
+Usual design: **firewall in the hub, NSGs on every spoke subnet, route table to the firewall.** → [[NSG vs Azure Firewall]]
 
 ### Azure Firewall rule type
 

@@ -17,6 +17,8 @@ aliases:
 > [!IMPORTANT]
 > - **Workbook = look. Playbook = do. Notebook = code.**
 > - **Dashboard → workbook. Automatic response → playbook. Python or machine learning → notebook.**
+> - **Workbook** = KQL charts, read-only. **Playbook** = a [[Logic Apps|Logic App]], started by an **automation rule**. **Notebook** = Jupyter with Python.
+> - **Only the playbook changes anything**: it can disable a user or block an address.
 > - **Exam trap:** The names look alike. Ask what the person wants to do: **look**, **act** or **write code**.
 
 ## Purpose

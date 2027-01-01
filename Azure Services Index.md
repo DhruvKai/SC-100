@@ -56,7 +56,7 @@ Service pages grouped the same way as the subfolders of `Azure Technologies`. No
 - [[Private Link]]
 - [[Virtual Network TAP]]
 
-**See also:** [[Global Secure Access]] · [[VPN Gateway]] · [[Azure Networking Crash Course]] · [[Service Endpoint vs Private Endpoint vs Private Link|Service Endpoints]]
+**See also:** [[Global Secure Access]] · [[VPN Gateway]] · [[Azure Networking Crash Course]] · [[Service Endpoint vs Private Endpoint vs Private Link|Service Endpoints]] · [[NSG vs Azure Firewall]]
 
 ## Defender and Sentinel
 

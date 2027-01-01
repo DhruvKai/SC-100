@@ -13,6 +13,8 @@ aliases:
 > [!IMPORTANT]
 > - **A signpost, not a road.** It uses DNS to tell users which region to go to. The traffic never passes through it.
 > - **Priority** = failover. **Performance** = fastest. **Geographic** = by country. **Weighted** = by share.
+> - **Works for any protocol**, and for endpoints in Azure, on-premises or another cloud. Front Door is web only.
+> - **Failover isn't instant**, because computers remember the old DNS answer for a while (the TTL).
 > - **Exam trap:** no WAF, no caching, no TLS. "Protect the web app" or "**fastest** failover" → **Front Door**.
 
 ---

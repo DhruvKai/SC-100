@@ -14,6 +14,8 @@ aliases:
 > [!IMPORTANT]
 > - **Priva looks for personal data being handled badly**: shared too widely, sent across borders, or kept too long.
 > - **Priva = people's privacy. Purview = the company's data duties.**
+> - **It finds and advises. It doesn't block.** Blocking a share → DLP or a sensitivity label.
+> - "Give me or delete **my** data" → **[[eDiscovery]]** now. Priva Subject Rights Requests retired in May 2026.
 > - **Exam trap:** "Keep it for a court case" → **eDiscovery hold**, never Priva.
 
 ## Purpose

@@ -5,6 +5,12 @@ type: cheat-sheet
 ---
 # SC-100
 
+> [!IMPORTANT]
+> - **Exam principle: identify the asset -> identify the threat/control objective -> choose the narrowest service that directly solves it.**
+> - **For every service, know four things:** what it protects, which problem it solves, when to choose it, and which similar service is wrong.
+> - **This guide follows the July 2026 skills list.** The current one is in [[Exam Objectives]].
+> - **Exam trap:** a wide service such as [[Microsoft Sentinel]] often *could* do it. If a narrower one is built for the job, choose that one.
+
 ## Microsoft Cybersecurity Architect
 
 ### Security Architecture Cheat Sheet & Scenario Study Guide
@@ -15,10 +21,6 @@ type: cheat-sheet
 **Aligned to the English SC-100 skills measured as of July 28, 2026**
 
 Current domain weighting: 20-25% | 25-30% | 25-30% | 20-25%
-
-> [!IMPORTANT]
-> - **Exam principle: identify the asset -> identify the threat/control objective -> choose the narrowest service that directly solves it.**
-> - **Exam trap:** a wide service such as [[Microsoft Sentinel]] often *could* do it. If a narrower one is built for the job, choose that one.
 
 ---
 

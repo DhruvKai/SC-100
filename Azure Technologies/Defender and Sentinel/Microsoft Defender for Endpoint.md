@@ -76,6 +76,7 @@ Microsoft's endpoint security platform for Windows, macOS, Linux, Android and iO
 
 ## Exam Tips
 
+- **SQL Server on a VM:** Defender for Endpoint protects the **machine**, not the SQL. SQL injection alerts → **Defender for Databases** ([[Defender for Cloud vs Defender for Endpoint#Which Defender Protects SQL|all SQL scenarios]]).
 - "EDR", "advanced hunting" or "automated investigation" on laptops → **Plan 2**.
 - "Block access when the device's risk is high" → Defender for Endpoint + Intune compliance policy + Conditional Access.
 - "Filter websites on laptops, on any network" → **web protection** ([[Defender for Endpoint Web Protection]]).

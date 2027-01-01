@@ -9,7 +9,6 @@ domain:
 aliases:
   - Licenses
   - Product Tiers
-  - Free vs Paid Tiers
   - E3 vs E5
   - P1 vs P2
   - Not in E5
@@ -27,7 +26,7 @@ aliases:
 
 ## Purpose
 
-One page with every licence and product tier SC-100 asks about: what each one has and what it lacks. The full detail is in [[Microsoft 365 Licensing]]. What each service is billed on is in [[Services and Cost]].
+One page with every licence and product tier SC-100 asks about: what each one has and what it lacks. The full detail is in [[Microsoft 365 Licensing]]. What each service is billed on is in [[Services and Cost]]. Short version, one line per service: [[Free vs Premium]].
 
 ---
 

@@ -16,11 +16,9 @@ aliases:
 
 > [!IMPORTANT]
 > - **Think of an admin account as the key to a bank vault.** Protect the key, the moment it's used, the room it's used in, and who's watching.
-> - **Separate key:** a cloud-only admin account, not the account you read email with.
-> - **Nobody carries the key around:** roles are **eligible** in PIM, not permanently active.
+> - **Separate key, and nobody carries it around:** a cloud-only admin account, not your email account, with roles **eligible** in PIM, not always active.
 > - **Gates before the vault opens (activation):** phishing-resistant MFA → justification → ticket → approval → short time limit.
-> - **Clean room:** activate and administer only from a compliant or privileged access workstation (PAW).
-> - **Cameras and audits:** PIM alerts, sign-in logs to Sentinel, access reviews.
+> - **Clean room with cameras:** work only from a privileged access workstation (PAW). PIM alerts, sign-in logs in Sentinel, access reviews.
 > - **Spare key in a safe:** two emergency access accounts that stay permanently active and set off an alarm whenever they're used.
 > - **Exam trap:** "Require MFA" on activation can be met by an **earlier** sign-in. For fresh, phishing-resistant proof → **authentication context**.
 

@@ -35,6 +35,8 @@ Practise the SC-100 case study format, a long scenario followed by several quest
 | 7 | [[Case Study 7 - Orrery Biotherapeutics]] | DKE vs. Customer Key, endpoint DLP, Preservation Lock, Always Encrypted with enclaves, ledger, Managed HSM, Defender for Storage malware scanning, Purview vs. Defender CSPM discovery, confidential computing | 10 | 18 | [[Case Study 7 - Answer Key]] |
 | 8 | [[Case Study 8 - Marlowe Smart Metering]] | Web apps and private access, containers and AKS, IoT devices, endpoints (BYOD, Android, servers), Foundry, GitHub plans and branch rules, immutable vault order | 12 | 23 | [[Case Study 8 - Answer Key]] |
 
+**Short questions instead of a long case?** [[MCQ Practice]] has 45 original questions. Click to show an answer, click again to hide it.
+
 ### Microsoft Learn interactive case studies
 
 Official practice in the same format. Do them after the vault cases:

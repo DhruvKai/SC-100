@@ -16,6 +16,8 @@ aliases:
 > [!IMPORTANT]
 > - **TDE** = stolen disk or backup is useless. **Always Encrypted** = even the DBA can't read it. **Ledger** = nobody can change history unnoticed. **TDS 8.0** = encrypted from the first byte on the wire.
 > - **Hide the data → encryption. Prove it wasn't changed → Ledger.**
+> - TDE is normally on already. The real choice is **who holds the key**. **Your own key: lose it and the database is gone.**
+> - "Encryption is mandatory, **no negotiation**" → **TDS 8.0 strict**.
 > - **Exam trap:** **TDE doesn't hide data from a database admin.** And Ledger doesn't hide anything: it only **proves** nothing was changed.
 
 ## Purpose

@@ -15,13 +15,15 @@ aliases:
   - Branch immutability
   - Immutable releases
   - GHAzDO
+  - Dependabot
+  - Dependabot alerts
   - GitHub Advanced Security for Azure DevOps
 ---
 
 # GitHub Security (Branch Protection, Advanced Security and Plans)
 
 > [!IMPORTANT]
-> - **Three leaks to stop:** a **secret** in the code → **push protection**. A flaw in **our** code → **code scanning**. A flaw in **someone else's** package → **Dependabot**.
+> - **Three leaks to stop:** a **secret** in the code → **push protection**. A flaw in **our** code → **code scanning**. A flaw in **someone else's** package (NuGet, pip, npm) → **Dependabot alerts**.
 > - **Protect the branch** → **branch protection rule or ruleset**: pull request, review, passing checks, no force push, no deletion.
 > - **Protect the finished release** → **immutable release**: the files and the tag can't change after publishing.
 > - **Plans:** security add-ons need **Team or Enterprise**. SAML sign-in, managed users and audit log streaming need **Enterprise**.
@@ -132,6 +134,40 @@ You can still edit the title and the notes. You can't swap a file or move the ta
 | "Fix a large backlog of alerts" | **Security campaigns** |
 | "One view of risk across all repos" | **Security overview** |
 | "See code risk next to cloud risk" | [[Microsoft Defender for Cloud\|Defender for Cloud]] DevOps security ([[DevOps Security]]) |
+
+### Dependabot and Third-Party Packages
+
+> [!TIP]
+> **Dependabot = the recall notice for your packages.** You didn't write the faulty part, but it's in your product. Dependabot tells you, and can send the replacement.
+
+- Apps are built with packages other people wrote: **NuGet** for C#, **pip** for Python, **npm** for JavaScript.
+- GitHub reads the files that list them and builds the **dependency graph**.
+- It compares that list with the **GitHub Advisory Database** of known flaws. A match raises a **Dependabot alert**.
+- The alert shows the file, how serious the flaw is, and the fixed version if there is one.
+
+| Language | Package manager | File it reads |
+| --- | --- | --- |
+| **C# / .NET** | NuGet | `.csproj`, `packages.config` |
+| **Python** | pip, Poetry | `requirements.txt`, `poetry.lock` |
+| **JavaScript** | npm | `package.json`, `package-lock.json` |
+| **Java** | Maven | `pom.xml` |
+| **Go, Rust, PHP** | Go modules, Cargo, Composer | `go.mod`, `Cargo.lock`, `composer.lock` |
+
+**Five names that sound alike:**
+
+| Feature | What it does | Hook |
+| --- | --- | --- |
+| **Dependabot alerts** | Tells you a package you **already use** has a known flaw | **Tells** |
+| **Dependabot security updates** | Opens a pull request to the lowest version that **fixes the flaw** | **Fixes** |
+| **Dependabot version updates** | Opens pull requests to stay **up to date**, even with no flaw. Set up in `dependabot.yml` | **Refreshes** |
+| **Dependency review** | Checks what a pull request **would add**. As a **required check**, it blocks the merge | **Blocks** |
+| **Dependabot malware alerts** | Tells you a package is **malicious**, not only flawed | **Warns of poison** |
+
+- **Alerts only tell you.** They don't fix anything and don't block a merge.
+- It checks the **default branch** only, and skips archived repositories.
+- It finds **known** flaws only. A flaw in **your own** C# or Python code → **code scanning (CodeQL)**.
+- Alerts are on **every plan**. Dependency review on **private** repositories needs **GitHub Code Security**.
+- Flaws in a **container image** → [[Container and Kubernetes Security|Defender for Containers]], not Dependabot.
 
 ### The two paid products
 
@@ -258,7 +294,7 @@ GitHub Advanced Security (GHAS) is now sold as two products.
 ## Exam Tips
 
 - **Prevent** a secret → push protection. **Find** a secret → secret scanning.
-- **Our** code → code scanning. **Their** package → Dependabot.
+- **Our** code → code scanning. **Their** package → Dependabot. The **language** (C#, Python) doesn't decide it. **Who wrote the code** does.
 - **Force push** rewrites history. Blocking it is what keeps a branch's history safe.
 - **Approvals alone aren't enough** if admins can bypass.
 - **Immutable** in GitHub means **releases**: files and tag.
@@ -276,6 +312,10 @@ GitHub Advanced Security (GHAS) is now sold as two products.
 | An API key was pushed last year. Which feature finds it? | **Secret scanning** |
 | The same key is found. First action? | **Revoke it** |
 | The payments team must approve changes to `/payments`. How? | **CODEOWNERS** + require code owner review |
+| A Python app uses a package with a known flaw. What tells the team? | **Dependabot alerts** |
+| The fix should arrive by itself, as a pull request | **Dependabot security updates** |
+| Every package must stay on the newest version, flaw or not | **Dependabot version updates** |
+| A C# developer wrote a query open to SQL injection. What finds it? | **Code scanning (CodeQL)**, not Dependabot |
 | A private repository needs CodeQL. Cheapest plan? | **Team** + **Code Security** |
 | Leavers must lose GitHub access when Entra ID disables them | **Enterprise Managed Users** |
 | A production deployment from a private repository needs a manager's approval | **Enterprise**: environment with required reviewers |
@@ -302,6 +342,7 @@ Not covered by AZ-500, apart from [[Key Vault]] as the right home for secrets.
 | **Push protection vs. secret scanning** | Stops it at the door vs. finds it inside |
 | **Code scanning vs. Dependabot** | Your code (SAST) vs. other people's packages (SCA) |
 | **Dependabot alerts vs. dependency review** | Bad packages you **already have** vs. ones a pull request **would add** |
+| **Security updates vs. version updates** | Fix a **known flaw** vs. stay **up to date** |
 | **Branch protection vs. ruleset** | One rule per branch vs. many that add up, also for tags and pushes |
 | **Branch protection vs. immutable release** | Guards **code while you work** vs. freezes the **finished product** |
 | **Lock branch vs. block force push** | No changes at all vs. changes allowed, history kept |
@@ -316,7 +357,8 @@ Not covered by AZ-500, apart from [[Key Vault]] as the right home for secrets.
 
 - Branch protection, ruleset, force push, signed commits, CODEOWNERS, status checks, lock branch
 - Immutable release, release attestation, artifact attestation, provenance, SBOM
-- Secret scanning, push protection, delegated bypass, CodeQL, SARIF, Copilot Autofix, Dependabot
+- Secret scanning, push protection, delegated bypass, CodeQL, SARIF, Copilot Autofix
+- Dependabot alerts, security updates, version updates, dependency review, dependency graph, GitHub Advisory Database
 - GitHub Free, Pro, Team, Enterprise Cloud, Enterprise Server, Enterprise Managed Users
 - OIDC, environments, required reviewers, GitHub Actions
 
@@ -336,6 +378,7 @@ Read on 2027-01-01.
 - [GitHub's plans](https://docs.github.com/en/get-started/learning-about-github/githubs-plans) · [GitHub security features](https://docs.github.com/en/code-security/getting-started/github-security-features) · [About GitHub Advanced Security](https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security) — GitHub Docs
 - [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) — GitHub Docs
 - [Immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases) · [Deployments and environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) · [Secure use of Actions](https://docs.github.com/en/actions/reference/security/secure-use) — GitHub Docs
+- [Dependabot alerts](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts) · [Security updates](https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates) · [Version updates](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates) · [Dependency review](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review) · [Malware alerts](https://docs.github.com/en/code-security/concepts/supply-chain-security/malware-alerts) · [Supported languages](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/dependency-graph-supported-package-ecosystems) — GitHub Docs
 - [Enterprise Managed Users](https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users) — GitHub Docs
 - [Secure the developer environment for Zero Trust](https://learn.microsoft.com/en-us/security/zero-trust/develop/secure-dev-environment-zero-trust) — Microsoft Learn
 - [Configure GitHub Advanced Security for Azure DevOps](https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features) — Microsoft Learn

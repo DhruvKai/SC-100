@@ -164,7 +164,7 @@ Official SC-100 skills outline, word for word from Microsoft Learn, mapped to th
 
 | Objective | Notes |
 | --- | --- |
-| Evaluate network designs to align with security requirements and best practices | [[Evaluating Network Security and SSE Solutions]] · [[Network Security Architecture]] · [[Azure Networking Crash Course]] · [[Azure Firewall]] · [[Azure Firewall Manager]] · [[Network Security Group]] · [[Private Link]] · [[Service Endpoint vs Private Endpoint vs Private Link]] · [[Network Security Perimeter]] · [[Azure Virtual Network Manager]] · [[Azure Virtual WAN]] · [[VPN Gateway]] · [[Azure ExpressRoute]] · [[Azure Bastion]] · [[DDoS Protection]] · [[Azure Load Balancer]] · [[Azure Traffic Manager]] · [[Virtual Network TAP]] · [[Network Watcher and Lighthouse\|Network Watcher]] |
+| Evaluate network designs to align with security requirements and best practices | [[Evaluating Network Security and SSE Solutions]] · [[Network Security Architecture]] · [[Azure Networking Crash Course]] · [[Azure Firewall]] · [[Azure Firewall Manager]] · [[Network Security Group]] · [[NSG vs Azure Firewall]] · [[Private Link]] · [[Service Endpoint vs Private Endpoint vs Private Link]] · [[Network Security Perimeter]] · [[Azure Virtual Network Manager]] · [[Azure Virtual WAN]] · [[VPN Gateway]] · [[Azure ExpressRoute]] · [[Azure Bastion]] · [[DDoS Protection]] · [[Azure Load Balancer]] · [[Azure Traffic Manager]] · [[Virtual Network TAP]] · [[Network Watcher and Lighthouse\|Network Watcher]] |
 | Evaluate solutions that use Microsoft Entra Internet Access as a secure web gateway | [[Global Secure Access]] · [[Evaluating Network Security and SSE Solutions]] · [[Defender for Endpoint Web Protection]] |
 | Evaluate solutions that use Microsoft Entra Internet Access for Microsoft Services, including cross-tenant configurations | [[Global Secure Access]] · [[Evaluating Network Security and SSE Solutions]] · [[External Identities (B2B and B2C)]] |
 | Evaluate solutions that use Microsoft Entra Private Access | [[Global Secure Access]] · [[Microsoft Entra Application Proxy]] · [[VPN Gateway]] |
@@ -214,7 +214,7 @@ Official SC-100 skills outline, word for word from Microsoft Learn, mapped to th
 
 | Topic | Notes |
 | --- | --- |
-| Licences and cost | [[Licenses and Tiers]] · [[Microsoft 365 Licensing]] · [[Services and Cost]] |
+| Licences and cost | [[Free vs Premium]] · [[Licenses and Tiers]] · [[Microsoft 365 Licensing]] · [[Services and Cost]] |
 | Choosing between services | [[Architecture Decisions]] · [[services\|Services]] · [[Azure Services Index]] |
 | Cheat sheets | [[Defender Cheat Sheet]] · [[Frameworks Cheat Sheet]] · [[Order Questions Cheat Sheet]] · [[Secure Score Cheat Sheet]] · [[REST API Cheat Sheet]] · [[MCRA Deck Cheat Sheet]] |
 | Cheat sheets inside notes | [[Purview]] · [[Microsoft Sentinel]] · [[Microsoft Defender]] · [[Global Secure Access\|SSE and ZTNA]] · [[Microsoft Entra Application Proxy]] |

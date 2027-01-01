@@ -15,6 +15,8 @@ aliases:
 > [!IMPORTANT]
 > - **Automation for business users**, inside Power Platform. Example: save an email attachment to SharePoint.
 > - **Security automation → [[Logic Apps]]**, not Power Automate.
+> - **Flows run with the maker's own sign-in**, so sharing and ownership need rules.
+> - "Stop flows sending company data to personal apps" → **Power Platform data policy** (Business, Non-business, Blocked).
 > - **Exam trap:** two things are called DLP. **Power Platform DLP** controls which **connectors** may be used together. **Purview DLP** looks at the **content**.
 
 ## Purpose

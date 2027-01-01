@@ -79,7 +79,7 @@ Look at the **noun** the question protects.
 | **Audit** | Standard **180 days**. Premium **1 year**, up to **10 years** with an add-on |
 | **Insider Risk** | User names are **pseudonymized** by default. A case can be escalated to **eDiscovery** |
 | **DKE** | Breaks Copilot, search and co-authoring, so use it for a small top-secret set only |
-| **Licence** | Manual labels and basic DLP = **E3**. Auto-labeling, Insider Risk, Endpoint DLP, premium eDiscovery and Audit = **E5** or **Purview Suite**. See [[Licenses and Tiers]] |
+| **Licence** | Manual labels and basic DLP = **E3**. Auto-labeling, Insider Risk, Endpoint DLP, premium eDiscovery and Audit = **E5** or **Purview Suite**. The Azure data catalog also has a free version. See [[Free vs Premium]] and [[Licenses and Tiers]] |
 
 ### The pairs that get swapped
 

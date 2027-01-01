@@ -16,6 +16,8 @@ aliases:
 > [!IMPORTANT]
 > - **Activity Group report = who the attacker is. Campaign report = one attack. Threat Summary = both.**
 > - **It's a PDF for a person to read, opened from one alert. Rules can't use it.**
+> - **Path:** Security alerts → pick the alert → open the report link.
+> - Feed indicators into rules → [[Threat Intelligence|Sentinel threat intelligence connectors]]. "Are we affected by this campaign?" → **Threat Analytics**.
 > - **Exam trap:** "**Only** the attacker's details" → **Activity Group** report. The Threat Summary contains more than was asked.
 
 ## Purpose

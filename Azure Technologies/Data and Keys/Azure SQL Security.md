@@ -72,7 +72,7 @@ The security layers of Azure SQL Database and Azure SQL Managed Instance. Encryp
 - "Administrators can't view" → **Always Encrypted**.
 - "Users see only their own records" → **row-level security**.
 - "Detect SQL injection attempts" → **Defender for SQL** (part of Defender for Databases). "Block them at the web tier" → [[Azure Web Application Firewall|WAF]].
-- "Protect SQL with Defender for Endpoint" → **wrong** for Azure SQL, because there is no device. Use **Defender for Databases** ([[Defender for Cloud vs Defender for Endpoint#Which Defender Protects SQL|which Defender for SQL]]).
+- "Protect SQL with Defender for Endpoint" → **wrong** for Azure SQL, because there is no device. For SQL on a VM, Defender for Endpoint covers **only the machine**. The SQL itself always needs **Defender for Databases** ([[Defender for Cloud vs Defender for Endpoint#Which Defender Protects SQL|which Defender for SQL]]).
 - "Only the app subnet may reach the database" → [[Service Endpoint vs Private Endpoint vs Private Link#6. App Subnet and Database Subnet|App Subnet and Database Subnet]].
 - "App connects without a password" → **managed identity**.
 

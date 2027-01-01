@@ -21,8 +21,7 @@ aliases:
 > - **VNet** = your private network in Azure. One **region**, one **subscription**, and an address range you choose (for example `10.1.0.0/16`).
 > - **Subnet** = a slice of the VNet's range. Resources (VM NICs, private endpoints, gateways) live **in a subnet**. Security (NSG) and routing (route table) are attached **per subnet**.
 > - **Inside a VNet everything can talk to everything by default.** Segmentation is something **you add** (NSGs, Azure Firewall, UDRs).
-> - **VNets are isolated from each other** until you connect them: **peering** (VNet ↔ VNet), **VPN Gateway / ExpressRoute** (VNet ↔ on-prem).
-> - **Peering is NOT transitive.** A ↔ Hub ↔ B does **not** let A reach B. That's why hubs have a firewall that routes between spokes.
+> - **VNets can't see each other** until you connect them: **peering** (VNet to VNet), **VPN Gateway** or **ExpressRoute** (to on-premises). **Peering isn't transitive**, so spokes talk through a hub firewall.
 > - **Address ranges must not overlap** with anything you'll ever connect to (other VNets, on-prem). Plan IPs first.
 > - **Exam trap:** **A ↔ Hub ↔ B doesn't connect A to B.** You need a route through the hub firewall.
 
@@ -179,7 +178,7 @@ Azure creates **system routes** automatically:
 | [[DDoS Protection]] | L3/L4 volumetric | VNet (Network) or public IP (IP Protection) | Floods against public IPs |
 | [[Network Security Perimeter]] | PaaS boundary | Around PaaS resources | PaaS ↔ PaaS / public access control |
 
-Layering and the decision logic: [[Network Security Architecture]].
+Which one to choose: [[NSG vs Azure Firewall]]. Layering: [[Network Security Architecture]].
 
 ---
 
