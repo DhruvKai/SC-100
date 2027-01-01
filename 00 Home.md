@@ -30,6 +30,7 @@ type: index
 - [[Exam Objectives]] — the full SC-100 syllabus in Microsoft's wording, with every note linked to the objective it covers
 - [[Study Plan]] — three-week revision plan with drills, go/no-go checks and error log
 - [[Case Studies]] — exam-style case studies with questions, separate answer keys and a reading method
+- [[Infrastructure Topics]] — tick list of every infrastructure topic, with the one fact to remember
 - [[MCQ Practice]] — 45 exam-level questions with answers you click open and closed
 - [[GitHub Labs]] — the 12 official SC-100 GitHub labs rewritten as exam questions with solutions
 - [[Azure Services Index]] — service pages by category, matching the subfolders of `Azure Technologies`

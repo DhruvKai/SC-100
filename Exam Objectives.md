@@ -228,7 +228,7 @@ Official SC-100 skills outline, word for word from Microsoft Learn, mapped to th
 | --- | --- | --- |
 | 1. Best practices | n/a | [[Case Study 1 - Halcyon Freight]] ([[Case Study 1 - Answer Key\|key]]) · [[Case Study 2 - Meridian Health Partners]] ([[Case Study 2 - Answer Key\|key]]) |
 | 2. Operations, identity, compliance | [[Lab 01 - Compliance Assessment]] · [[Lab 02 - Configure Entra ID]] · [[Lab 03 - Conditional Access]] · [[Lab 04 - Cross-tenant Synchronization]] · [[Lab 05 - Security Operations Center]] | [[Case Study 5 - Lindqvist Retail Group]] ([[Case Study 5 - Answer Key\|key]]) · [[Case Study 6 - Pellucid Insurance]] ([[Case Study 6 - Answer Key\|key]]) |
-| 3. Infrastructure | [[Lab 09 - Managing External Attack Surface]] · [[Lab 10 - Secure Infrastructure]] · [[Lab 11 - Security Posture Management]] · [[Lab 12 - Endpoint Security]] | [[Case Study 4 - Kestrel Precision Components]] ([[Case Study 4 - Answer Key\|key]]) |
+| 3. Infrastructure (tick list: [[Infrastructure Topics]]) | [[Lab 09 - Managing External Attack Surface]] · [[Lab 10 - Secure Infrastructure]] · [[Lab 11 - Security Posture Management]] · [[Lab 12 - Endpoint Security]] | [[Case Study 4 - Kestrel Precision Components]] ([[Case Study 4 - Answer Key\|key]]) |
 | 4. Applications and data | [[Lab 06 - Shadow IT]] · [[Lab 07 - Data Classification Framework]] · [[Lab 08 - Retention Policies]] | [[Case Study 3 - Varenne Capital]] ([[Case Study 3 - Answer Key\|key]]) · [[Case Study 7 - Orrery Biotherapeutics]] ([[Case Study 7 - Answer Key\|key]]) |
 
 Indexes: [[GitHub Labs]] · [[Case Studies]] · [[00 Lab Journals Home|Lab Journals]]

@@ -6,7 +6,7 @@ type: index
 
 # 03 Infrastructure
 
-Posture management, workload protection, endpoints, network and IaaS/PaaS security. Covers exam domain **3 — Security solutions for infrastructure (25–30%)**. Back to [[00 Home]].
+Posture management, workload protection, endpoints, network and IaaS/PaaS security. Covers exam domain **3 — Security solutions for infrastructure (25–30%)**. Back to [[00 Home]]. Tick list for revision: [[Infrastructure Topics]].
 
 ## Posture Management (Defender for Cloud)
 

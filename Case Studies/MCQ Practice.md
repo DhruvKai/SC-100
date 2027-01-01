@@ -29,11 +29,11 @@ These are original practice questions. None of them is a real exam question.
 
 | Part | Questions |
 | --- | --- |
-| [[#Part 1: Client and Server Endpoints\|Part 1: Client and Server Endpoints]] | 1–9 |
-| [[#Part 2: Networks, PaaS and SaaS\|Part 2: Networks, PaaS and SaaS]] | 10–20 |
-| [[#Part 3: Containers, AI, IoT and OT\|Part 3: Containers, AI, IoT and OT]] | 21–27 |
-| [[#Part 4: Ransomware and Backup\|Part 4: Ransomware and Backup]] | 28–38 |
-| [[#Part 5: DevSecOps and GitHub\|Part 5: DevSecOps and GitHub]] | 39–45 |
+| [[#Part 1 - Client and Server Endpoints\|Part 1 - Client and Server Endpoints]] | 1–9 |
+| [[#Part 2 - Networks, PaaS and SaaS\|Part 2 - Networks, PaaS and SaaS]] | 10–20 |
+| [[#Part 3 - Containers, AI, IoT and OT\|Part 3 - Containers, AI, IoT and OT]] | 21–27 |
+| [[#Part 4 - Ransomware and Backup\|Part 4 - Ransomware and Backup]] | 28–38 |
+| [[#Part 5 - DevSecOps and GitHub\|Part 5 - DevSecOps and GitHub]] | 39–45 |
 
 **Target:** 80% or better in **every** part. Questions marked *select two* need both answers to count.
 
@@ -42,7 +42,7 @@ These are original practice questions. None of them is a real exam question.
 
 ---
 
-## Part 1: Client and Server Endpoints
+## Part 1 - Client and Server Endpoints
 
 ### 1. Contractor phones
 
@@ -277,7 +277,7 @@ What should you recommend?
 
 ---
 
-## Part 2: Networks, PaaS and SaaS
+## Part 2 - Networks, PaaS and SaaS
 
 ### 10. The rule that lets too much in
 
@@ -566,7 +566,7 @@ What should you recommend?
 
 ---
 
-## Part 3: Containers, AI, IoT and OT
+## Part 3 - Containers, AI, IoT and OT
 
 ### 21. Stop it, and spot it
 
@@ -755,7 +755,7 @@ What should you recommend?
 
 ---
 
-## Part 4: Ransomware and Backup
+## Part 4 - Ransomware and Backup
 
 ### 28. One project, one budget
 
@@ -1042,7 +1042,7 @@ You are writing the second phase of a ransomware plan, **limit the scope of dama
 
 ---
 
-## Part 5: DevSecOps and GitHub
+## Part 5 - DevSecOps and GitHub
 
 ### 39. Two hundred repositories
 

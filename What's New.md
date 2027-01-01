@@ -20,6 +20,7 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 **Added**
 
 - [[MCQ Practice]] — 45 original exam-level questions in five parts, with answers that open and close with a click.
+- [[Infrastructure Topics]] — Tick list of every infrastructure topic with a link and one fact each, plus backup and practice links.
 - [[Free vs Premium]] — One line per service: what is free, what is paid, and the words that mean "pay". Covers Azure, Entra, Defender, Purview and GitHub.
 - [[NSG vs Azure Firewall]] — When to use which, when to use both, and when neither: side-by-side table, flowchart, hub-and-spoke design, setup order, scenarios and a self-test.
 - [[Immutable Vault vs Resource Lock]] — Two things called "lock", side by side: who can undo each one, a decision flowchart, the order of steps for both, for Resource Guard and for blob storage, fake options and a self-test.

@@ -59,6 +59,8 @@ Three weeks, **2 to 23 January 2027**. Exam between **24 and 31 January**, only 
 | **Thu 7** | IoT, OT and SaaS | [[IoT Device Authentication and Transport Security]] · [[OT and ICS Security]] · [[SaaS Application Discovery and Control]] |
 | **Fri 8** | **Timed case** | [[Case Study 8 - Marlowe Smart Metering]] (30 minutes), then the answer key. Log every miss |
 
+**Tick list:** [[Infrastructure Topics]]. Every topic for this week on one page.
+
 **Questions:** [[MCQ Practice]], Parts 1 to 3. Do a part after its topic, before the timed case.
 
 **Drills**
