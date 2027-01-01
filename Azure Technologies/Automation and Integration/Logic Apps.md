@@ -11,6 +11,12 @@ aliases:
 
 # Azure Logic Apps
 
+> [!IMPORTANT]
+> - **Build automation by joining blocks, with little or no code.**
+> - It's what runs **Sentinel playbooks** and **Defender for Cloud workflow automation**.
+> - **Low-code → Logic Apps. Custom code → [[Azure Functions]]. Scripts → [[Azure Automation]].**
+> - **Exam trap:** the playbook doesn't run → Sentinel lacks the **Microsoft Sentinel Automation Contributor** role on its **resource group**.
+
 ## Purpose
 
 Serverless, **low-code workflow engine**. Triggers and prebuilt connectors chain into automated workflows without custom code. It's the automation layer behind [[Microsoft Sentinel]] playbooks and [[Defender for Cloud Workflow Automation]].

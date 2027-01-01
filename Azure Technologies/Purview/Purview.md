@@ -17,6 +17,7 @@ aliases:
 > - **Purview = data. Defender = attacks. Entra = identity. Sentinel = see everything.**
 > - **Label = sticker. DLP = guard. Retention = timer. eDiscovery = evidence locker. Audit = CCTV.**
 > - The words **attack, malware or compromised account** rule Purview out.
+> - **Exam trap:** "Threat" words point to **Defender**, even when the data is sensitive.
 
 ![Purview solution areas overview](../../Images/Pasted%20image%2020260804155349.png)
 

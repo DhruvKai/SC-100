@@ -18,6 +18,7 @@ aliases:
 > - **Employee misuses data → Insider Risk. Stolen account → Entra ID Protection and Defender.**
 > - **Names are hidden by default**, so reviewers see the behaviour before the person.
 > - **Nothing is scored until a "triggering event" happens** (resignation date, high-severity DLP match, joining a risky group). Then the user's activity is watched against the policy.
+> - **Exam trap:** A policy that catches nobody → the **triggering event** is missing, for example no HR connector.
 
 > [!TIP]
 > **Memory hook: "Trigger, Track, Triage, Treat."**

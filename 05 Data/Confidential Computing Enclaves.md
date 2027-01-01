@@ -20,6 +20,7 @@ aliases:
 > - **Protects data while it's being used**, even from the cloud operator.
 > - **Can't change the app → confidential VM. Want to trust only a small piece of code → enclave.**
 > - **Attestation = proof the locked room is real** before you hand over the secret.
+> - **Exam trap:** "**No code changes**" → **confidential VM**. Trusted Launch protects the **boot**, not data in use.
 
 ## Purpose
 

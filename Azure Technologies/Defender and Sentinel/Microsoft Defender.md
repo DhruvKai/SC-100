@@ -11,6 +11,7 @@ domain:
 > - **Defender is a family name.** The word after it tells you what it protects.
 > - **Endpoint** = devices. **Office 365** = email. **Identity** = on-premises AD. **Cloud Apps** = SaaS. **Cloud** = Azure, AWS and GCP resources. **IoT** = factories and smart devices.
 > - **Defender XDR** joins their alerts into one story.
+> - **Exam trap:** **Defender for Cloud isn't Defender for Cloud Apps.** One protects Azure resources, the other watches SaaS apps.
 
 Umbrella brand for Microsoft's threat protection products. This page helps you pick the product. For every product and plan on one line each, see [[Defender Cheat Sheet]].
 
@@ -116,6 +117,7 @@ Defender XDR + firewalls, AWS, other vendors   → Sentinel
 
 ## Related
 
+- [[Defender for Cloud vs Defender for Endpoint]] — side by side, including SQL and web filtering
 - [[Microsoft Sentinel]]
 - [[Defender Cheat Sheet]]
 - [[Defender for Cloud Alerts]]

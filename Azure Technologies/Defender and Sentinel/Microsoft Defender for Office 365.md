@@ -15,6 +15,7 @@ aliases:
 > - **Protects email, Teams, SharePoint and OneDrive from bad links, bad files and impersonation.**
 > - **Plan 1 stops it. Plan 2 also hunts, cleans up automatically and trains users.**
 > - **Safe Links checks the link when you click. Safe Attachments tests the file in a sandbox first.**
+> - **Exam trap:** "Simulate phishing" or "investigate automatically" → **Plan 2**. Blocking links and files is already in Plan 1.
 
 ## Purpose
 

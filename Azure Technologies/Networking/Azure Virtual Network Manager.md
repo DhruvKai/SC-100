@@ -16,6 +16,7 @@ aliases:
 > - **Manage hundreds of VNets as one group**: how they connect, what's always blocked, and their routes.
 > - **Security admin rules are checked before NSGs.** The central team's "deny" can't be undone by an app team.
 > - **Nothing changes until you deploy the configuration to a region.**
+> - **Exam trap:** Rules configured but nothing changed → you didn't **deploy** them to the region.
 
 ## Purpose
 

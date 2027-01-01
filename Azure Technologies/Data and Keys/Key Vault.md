@@ -17,6 +17,7 @@ aliases:
 > - **Soft delete = a recycle bin. Purge protection = nobody can empty the bin early**, not even an admin.
 > - **Key Vault = shared building. Managed HSM = your own building.**
 > - Apps open it with a **[[Managed Identities|managed identity]]**, so no password is stored anywhere.
+> - **Exam trap:** **Soft delete alone isn't enough** against a bad admin. You also need **purge protection**.
 
 Stores and manages secrets, keys, and certificates centrally, backed by HSM-grade protection at the Premium/Managed HSM tiers. The customer-managed-key (CMK) architecture decision itself is covered in [[Data Classification and Protection]] — this page is the vault mechanism underneath it.
 

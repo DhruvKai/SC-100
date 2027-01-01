@@ -18,6 +18,7 @@ aliases:
 > - **STIX = the language. TAXII = the delivery van.**
 > - **Import needs two values: API root URL + Collection ID.**
 > - **Sentinel pulls. Import works with TAXII 2.0 and 2.1. Export works with 2.1 only.**
+> - **Exam trap:** App registration or client secret in the option → that's the **TIP connector**, not TAXII.
 
 ## Purpose
 

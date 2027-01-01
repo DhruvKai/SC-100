@@ -16,6 +16,7 @@ aliases:
 > - **AdminSDHolder is the master copy of permissions for admin accounts. SDProp pastes it over them every hour.**
 > - **Change the master copy and you own every admin account.** That's why attackers want it.
 > - **Leaving an admin group doesn't clean the account up.** `adminCount=1` stays until you fix it.
+> - **Exam trap:** "The permission disappears after about an hour" is **SDProp doing its job**, not an attack.
 
 ## Purpose
 

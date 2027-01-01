@@ -13,6 +13,12 @@ aliases:
 
 # Defender for Cloud Workflow Automation
 
+> [!IMPORTANT]
+> - **Something happens in Defender for Cloud → a [[Logic Apps|Logic App]] runs by itself.**
+> - It's the low-code answer to "fix or notify automatically, with little development".
+> - The same automation on many subscriptions → **Azure Policy**.
+> - **Exam trap:** sending alerts to **Splunk or another SIEM** → **continuous export to Event Hubs**, not workflow automation.
+
 ## Purpose
 
 The built-in [[Microsoft Defender for Cloud]] feature that **runs a [[Logic Apps|Logic App]] automatically** when a security alert, recommendation or regulatory compliance assessment is created or changes. It's how Defender for Cloud does low-code evaluate-and-remediate.

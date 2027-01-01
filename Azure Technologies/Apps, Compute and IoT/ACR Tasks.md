@@ -21,6 +21,7 @@ aliases:
 > - **ACR Tasks build, patch and test container images inside Azure Container Registry**, with no build server or local Docker engine of your own.
 > - **The exam trigger:** "automatically rebuild application images **when the base image is updated**" (OS or framework patch) → **ACR Tasks base image update trigger**. This is a **Build** stage control in [[DevOps Security|DevSecOps]].
 > - **ACR Tasks rebuild. They don't scan.** Vulnerability findings come from Defender for Containers ([[Microsoft Defender for Cloud]]). Rebuilding fixes what the scan finds.
+> - **Exam trap:** "Find the vulnerability" → **Defender for Containers**. "Rebuild the image" → **ACR Tasks**.
 
 ## Purpose
 

@@ -14,6 +14,7 @@ aliases:
 > - **Where is my sensitive data, and who can reach it?**
 > - **Two products share the name.** Microsoft 365, AI and SaaS data → **Purview DSPM**. Storage and databases in the cloud → **Defender for Cloud**.
 > - **DSPM finds the risk. DLP stops the leak.**
+> - **Exam trap:** "**Block**" or "**restrict**" → **DLP**. DSPM only discovers and ranks the risk.
 
 ## Purpose
 

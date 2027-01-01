@@ -15,6 +15,7 @@ aliases:
 > - **One fence around your PaaS services**, such as Storage and Key Vault. Inside they can talk. Everything public is blocked unless you allow it.
 > - **Private Link = my network reaches one service privately. Perimeter = controls the public side of many services together.**
 > - **Start in transition mode to see what would break. Then switch to enforced.**
+> - **Exam trap:** "Give the service a **private IP**" → **Private Link**. The perimeter controls the **public** side.
 
 ## Purpose
 

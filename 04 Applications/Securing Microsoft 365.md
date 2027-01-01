@@ -13,6 +13,7 @@ aliases:
 > - **[[Microsoft Defender for Office 365|Defender for Office 365]] = dangerous email, links and files. Defender for Cloud Apps = what people and apps do in cloud apps.**
 > - **Plan 1 prevents. Plan 2 also investigates** and runs phishing practice for staff.
 > - "Show leaders how secure Microsoft 365 is" → **Microsoft Secure Score**.
+> - **Exam trap:** A risky app with **OAuth permissions** → **Defender for Cloud Apps**, not Defender for Office 365.
 
 ## Purpose
 

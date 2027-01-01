@@ -13,6 +13,7 @@ aliases:
 > - **API Management is the reception desk for your APIs**: it checks the pass, counts the visits and sends callers to the right place.
 > - **WAF blocks bad traffic. API Management controls who may call the API, and how often.** Use both: WAF in front.
 > - **A subscription key says which customer is calling. It doesn't prove identity.** Use OAuth (validate the JWT) for that.
+> - **Exam trap:** A **subscription key alone** is never enough security. Add **OAuth / JWT validation**.
 
 ## Purpose
 

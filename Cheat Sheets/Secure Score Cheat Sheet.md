@@ -15,6 +15,7 @@ aliases:
 > - **Recommendations = the to-do list. Secure Score = the grade.**
 > - **Azure, AWS, GCP resources** → Defender for Cloud score. **Users, devices, email, Microsoft 365** → Microsoft Secure Score.
 > - **A named standard (ISO, PCI, NIST)** → neither. Use the regulatory compliance dashboard.
+> - **Exam trap:** An **exemption** raises the score, but the **risk stays**.
 
 Deep dives: [[Secure Score Mechanics]] (the maths) · [[Security Scoring Dashboards]] (which score for which audience) · [[Defender for Cloud Recommendations]] (the to-do list).
 

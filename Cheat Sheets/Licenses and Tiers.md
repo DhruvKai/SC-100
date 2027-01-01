@@ -22,6 +22,8 @@ aliases:
 > - **P1 = the basics. P2 = risk, just-in-time access and detection.**
 > - **Already licensed? Configure it, don't buy.** Not in any Microsoft 365 plan? Buy the Azure product, don't "upgrade to E5".
 > - **Free tier = a baseline and a score. Paid or Premium tier = deep inspection, private networking and attack paths.**
+> - **GitHub: Team** for private branch rules and buying security add-ons. **Enterprise** for SAML and managed users ([[GitHub Advanced Security]]).
+> - **Exam trap:** "Lowest cost" → add the **one missing licence**, not the whole E5.
 
 ## Purpose
 

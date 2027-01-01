@@ -12,6 +12,7 @@ domain:
 > - **A managed firewall in the middle of your network** that all traffic can be routed through.
 > - Three rule types: **DNAT** = let someone in. **Network rule** = IP address and port. **Application rule** = website name, outbound.
 > - **Premium** adds TLS inspection and intrusion detection (IDPS).
+> - **Exam trap:** **Network rules run before application rules.** "Allow 443 to any" makes every website rule useless.
 
 Managed, stateful, highly-available L3–L7 PaaS firewall deployed in its own dedicated subnet. The *when to use it vs. NSG/WAF/NVA* decisions are already covered in [[Securing IaaS and PaaS Services]] and [[Network Security Architecture]]; this page is the rule/deployment mechanics.
 

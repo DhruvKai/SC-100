@@ -13,6 +13,7 @@ domain:
 > - **Arc manages it where it is. Azure Migrate moves it.**
 > - **Arc is the first step, not the protection.** Connect with Arc, then turn on Defender for Servers.
 > - AWS or GCP **account** posture → connector. One **server or cluster** → Arc.
+> - **Exam trap:** "Turn on Defender for Servers" for an on-premises server **skips a step**: connect it with **Arc first**.
 
 Projects non-Azure resources (on-prem servers, multicloud VMs, Kubernetes clusters, SQL Server, VMware/SCVMM) into Azure Resource Manager as first-class Azure resources — the onboarding mechanism that extends [[Azure Policy]], RBAC, [[Microsoft Defender for Cloud]], and [[Microsoft Sentinel]] to anything outside Azure.
 

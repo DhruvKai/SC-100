@@ -10,7 +10,11 @@ aliases:
 
 # Azure Service Bus
 
-> **In one line:** Service Bus is an **enterprise message broker**. It reliably queues **high-value messages** (orders, payments) so they're processed once, in order, even if the receiver is down.
+> [!IMPORTANT]
+> - **A post office for important messages**, such as orders and payments. Messages wait safely until someone processes them.
+> - **Queue = one receiver. Topic = many receivers.**
+> - **In order, no duplicates, transactions → Service Bus.**
+> - **Exam trap:** private endpoint or your own encryption key → **Premium** tier only.
 
 ## Purpose
 

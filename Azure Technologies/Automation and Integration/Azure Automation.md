@@ -14,6 +14,12 @@ aliases:
 
 # Azure Automation
 
+> [!IMPORTANT]
+> - **Runs PowerShell or Python scripts for you**, on a schedule or when called.
+> - **On-premises servers → Hybrid Runbook Worker.**
+> - **Runbook = a script. Playbook = a [[Logic Apps|Logic App]] in Sentinel.**
+> - **Exam trap:** patching with "Azure Automation Update Management" is **retired** → [[Azure Update Manager]].
+
 ## Purpose
 
 Cloud script automation: **runbooks** (PowerShell/Python) run on a schedule, by webhook or from an alert, against Azure or (through a **Hybrid Runbook Worker**) on-prem and other clouds.

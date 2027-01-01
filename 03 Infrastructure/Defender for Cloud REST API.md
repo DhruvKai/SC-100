@@ -14,6 +14,7 @@ aliases:
 > - **This is the API you call to manage Defender for Cloud from code**: export data, enable plans, read Secure Score.
 > - **R-L-T-M → REST API**: **R**esource group scope, **L**ogic Apps target, another **T**enant, **M**ultiple export configs. The portal and Azure Policy can't do these.
 > - **Not the same as [[Defender for APIs]]**, which is a plan that protects APIs you publish in API Management.
+> - **Exam trap:** **PIM, Conditional Access and Entra roles** belong to **Microsoft Graph**, not this API.
 
 Big picture of every API in SC-100: [[REST APIs and Security Data Flows]] · quick revision: [[REST API Cheat Sheet]].
 

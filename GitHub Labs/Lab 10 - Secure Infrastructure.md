@@ -14,6 +14,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **On-prem servers protected by Defender for Cloud** → **onboard to Azure Arc**, then **Defender for Servers** applies like it does to Azure VMs.
 > - **Collect Windows event logs** → **Azure Monitor Agent + data collection rule (DCR)**. The legacy Log Analytics agent (MMA) is retired.
 > - **Add NIST/ISO/PCI** → Defender for Cloud **regulatory compliance**. Needs a paid plan **other than Servers P1 or APIs P1**.
+> - **Exam trap:** The Arc agent connects the server. It doesn't collect logs. That needs **Azure Monitor Agent + DCR**.
 
 **Lab:** 50 min · Azure portal + an on-prem VM · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/10-LAB_SC_100_Lab1_Ex3_Secure_Infrastructure.md)
 

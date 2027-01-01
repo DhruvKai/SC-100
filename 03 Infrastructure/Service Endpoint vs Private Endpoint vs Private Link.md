@@ -22,6 +22,7 @@ aliases:
 > - **Private endpoint** = the service gets a **private IP inside your subnet**. Public access can be **switched off**. Works from **on-prem and peered VNets**. Needs **private DNS**. Costs money.
 > - **Private Link** = the **technology** behind private endpoints. Exam options say "Azure Private Link" meaning "use a private endpoint". **Private Link service** is the **provider** side: **your own** app offered privately to other VNets or tenants.
 > - **Default exam answer for sensitive data = private endpoint (Private Link).** Service endpoint wins only when the question says **cost/simplicity** and a public endpoint is acceptable, or it's about **Storage exfiltration** with **service endpoint policies**.
+> - **Exam trap:** The app still reaches the **public** address after you add a private endpoint → **DNS** is the problem. And a private endpoint **doesn't limit access to one subnet**. That takes an **NSG**.
 
 > [!TIP]
 > **Memory hook: the shop analogy.**
@@ -146,7 +147,68 @@ flowchart TD
 
 ---
 
-## 6. Traps That Look Similar
+## 6. App Subnet and Database Subnet
+
+**The need:** two subnets. Only the **app** subnet may reach the **database**.
+
+> [!TIP]
+> **First ask: is the database already inside my subnet?** Yes → an **NSG** is enough. No, it's a PaaS service with a public address → bring it in with a **private endpoint**, then add the NSG.
+
+```mermaid
+flowchart TD
+    A{"What does the<br/>database run on?"}
+    A -->|"A virtual machine or<br/>SQL Managed Instance"| B["Already in your subnet<br/>NSG: allow the app subnet,<br/>deny the rest"]
+    A -->|"Azure SQL Database"| C{"Private IP needed, or<br/>public access must be off?"}
+    C -->|Yes| D["Private endpoint<br/>+ private DNS zone<br/>+ public access disabled<br/>+ NSG for the one-subnet rule"]
+    C -->|"No, cheapest and simplest"| E["Service endpoint<br/>+ rule allowing the app subnet"]
+```
+
+**The NSG on the database subnet:**
+
+| Priority | Source | Destination | Port | Action |
+| --- | --- | --- | --- | --- |
+| 100 | App subnet (or its application security group) | Database | 1433 | **Allow** |
+| 200 | `VirtualNetwork` | Database | Any | **Deny** |
+
+- **Why the deny rule?** The default rule `AllowVNetInBound` lets **every** subnet in the network in. Without rule 200, the app subnet isn't the *only* one.
+- **Managed Instance:** Azure adds its own required rules to this NSG. Keep them.
+
+**With a private endpoint, all four pieces are needed:**
+
+| Piece | Without it |
+| --- | --- |
+| Private endpoint | No private address |
+| Private DNS zone linked to the network | The app still gets the public address |
+| Public access **disabled** | The public door stays open. **The private endpoint doesn't close it** |
+| NSG **plus network policies enabled** on the endpoint's subnet | Every subnet in the network can reach the database |
+
+**Wrong options you may see:**
+
+| Option | Why it's wrong |
+| --- | --- |
+| Private endpoint **for a VM** | A VM isn't a PaaS service and already has a private IP |
+| **Private Link service** | That's for offering **your own** app to others |
+| Network peering | Two subnets in the same network are already connected |
+| Private endpoint **alone** | It gives a private path, not a "this subnet only" rule |
+
+---
+
+## 7. Private Endpoint or Private Link When Both Are Listed
+
+They feel the same because **Private Link is the technology, and a private endpoint is the piece you create with it.**
+
+> [!TIP]
+> **Using it or offering it?** Using someone's service → **endpoint**. Offering your own → **Link service**.
+
+| The options are… | And you need to reach SQL, Storage or Key Vault | Pick |
+| --- | --- | --- |
+| "Private endpoint" and "Private Link **service**" | You are the customer | **Private endpoint** |
+| Only "Azure Private Link" | Same solution, named by its technology | **Azure Private Link** |
+| "Private endpoint" and plain "Private Link" | The endpoint is the thing you put in the subnet | **Private endpoint** |
+
+---
+
+## 8. Traps That Look Similar
 
 | Trap | Truth |
 | --- | --- |

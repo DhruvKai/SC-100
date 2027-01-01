@@ -17,6 +17,7 @@ aliases:
 > - **Whoever controls a domain controller controls everything that trusts it**, including what syncs to the cloud.
 > - **Keep the powerful groups empty** day to day, and give each admin a separate account per plane.
 > - Service accounts → **gMSA** (passwords change by themselves). Local admin passwords → **[[Windows LAPS]]** (different on every machine).
+> - **Exam trap:** **LAPS** = local admin passwords. **gMSA** = service account passwords. Don't swap them.
 
 ## Purpose
 
@@ -91,7 +92,7 @@ flowchart TD
 | Protected Users group | Blocks NTLM, DES/RC4, unconstrained delegation, and credential caching for its members. Add Tier 0 admins (verify no legacy dependency first). |
 | [[AdminSDHolder and SDProp\|AdminSDHolder / SDProp]] | Understand that protected-group members have their ACLs reset by SDProp — permission changes on those accounts silently revert. Full mechanism, the orphaned `adminCount=1` cleanup problem, and its use as an attacker persistence technique live in [[AdminSDHolder and SDProp]]. |
 | Delegation, not membership | Delegate specific tasks at the **OU level**; use **JEA** (Just Enough Administration) for Windows Server administrative tasks instead of granting server-wide admin — see [[Securing Privileged Access]]. |
-| Service accounts | Replace shared password service accounts with **group Managed Service Accounts (gMSA)** — automatic 240-character password rotation, no human-known secret, resistant to Kerberoasting. |
+| Service accounts | Replace shared password service accounts with **group Managed Service Accounts (gMSA)** — a random 240-byte password that changes by itself every 30 days, no human-known secret, resistant to Kerberoasting. |
 | Remove SPNs from privileged accounts | An SPN on a Domain Admin account makes it Kerberoastable — offline crackable to full domain compromise. |
 | Mark sensitive accounts | Set **"Account is sensitive and cannot be delegated"** on Tier 0 accounts so a compromised delegated service cannot impersonate them. |
 
@@ -167,7 +168,7 @@ flowchart TD
 | **AD DS vs. Microsoft Entra Domain Services** | Entra Domain Services is a **managed** domain (LDAP/Kerberos/GPO for lift-and-shift VMs) where Microsoft owns the DCs — you never get Domain Admin, so most of this hardening list doesn't apply and cannot be applied. |
 | **[[Microsoft Defender for Identity]] vs. [[Identity Protection]]** | Defender for Identity detects attacks against **on-prem AD** (and AD FS/AD CS) from DC sensors. Entra ID Protection scores **cloud sign-in and user risk** for Conditional Access. Different directories, complementary signals, both surface in Defender XDR. |
 | **[[Microsoft Defender for Identity]] vs. [[Microsoft Sentinel]]** | Defender for Identity is a purpose-built AD detection product with prebuilt analytics; Sentinel ingests DC audit logs for long-term retention, custom hunting, and correlation with non-identity sources. Use both. |
-| **gMSA vs. traditional service account** | gMSA: AD-managed, automatically rotated 240-character password, no human knows it, tied to authorized hosts. Traditional: static shared password, often with an SPN and privileged group membership — the classic Kerberoasting target. |
+| **gMSA vs. traditional service account** | gMSA: AD-managed, automatically rotated 240-byte password, no human knows it, tied to authorized hosts. Traditional: static shared password, often with an SPN and privileged group membership — the classic Kerberoasting target. |
 | **Windows LAPS vs. gMSA** | LAPS randomizes and rotates the **local** administrator password per machine (lateral movement). gMSA manages **domain service account** credentials (service authentication). |
 | **Protected Users vs. "sensitive and cannot be delegated"** | Protected Users blocks weak authentication methods and credential caching for its members. The account flag specifically prevents delegation/impersonation of that account. Complementary, not alternatives. |
 | **Unconstrained vs. constrained vs. resource-based constrained delegation** | Unconstrained caches the user's full TGT on the service (avoid entirely). Constrained limits which services can be reached; RBCD moves the trust decision to the **target** resource — the modern, preferred model. |

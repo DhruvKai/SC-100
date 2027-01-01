@@ -17,6 +17,7 @@ aliases:
 > - **Microsoft's emergency team for a major breach.** Call them when your own team can't cope, or can't trust its own accounts and tools.
 > - Three steps: **find out how bad it is → work out which business apps to bring back → remove the attacker**.
 > - **Customer breached → Microsoft Incident Response. Bug in a Microsoft product → MSRC.**
+> - **Exam trap:** First step is **assess the situation**, not restore. Infected machines are **isolated**, not switched off.
 
 ## Purpose
 
@@ -73,7 +74,7 @@ Assess scope → identify affected LOB apps → determine compromise recovery
 
 - Disable privileged accounts, except a small number of admin accounts.
 - **Isolate compromised systems, but don't turn them off.**
-- Isolate at least one, ideally two, **known good domain controllers in every domain**.
+- Isolate at least one, ideally two, **known good domain controllers in every domain**: disconnect them or power them off. This is the one exception to "don't turn it off". It stops the malware reaching a healthy copy of AD.
 - **Reset `krbtgt` twice.** This clears old passwords from its history, which invalidates forged tickets.
 - Limit Domain Admin sign-in to domain controllers and privileged access workstations.
 - Check that every external-facing application, including VPN, requires MFA.

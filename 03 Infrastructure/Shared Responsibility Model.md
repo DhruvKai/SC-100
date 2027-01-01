@@ -11,6 +11,7 @@ domain:
 > - **Your data, your users and their access are always your job**, even in SaaS.
 > - **The building and the hardware are always Microsoft's job** in the cloud.
 > - **The operating system is the test:** you patch it in IaaS, Microsoft does in PaaS and SaaS.
+> - **Exam trap:** "It's SaaS, so Microsoft protects our data" is wrong. **Data, users and access stay with you.**
 
 ## Purpose
 

@@ -23,6 +23,7 @@ aliases:
 > - **All matching policies apply. Block wins. Every grant requirement from every matching policy must be met.**
 > - **Exclude beats include.**
 > - Licence: **P1** for Conditional Access. **P2** for user-risk and sign-in-risk conditions. **Workload Identities Premium** for policies on service principals.
+> - **Exam trap:** "Phishing-resistant" → **authentication strength**. Plain "Require MFA" also accepts weak methods.
 
 > [!TIP]
 > **Memory hook: "Who, What, Where, Then, While."**

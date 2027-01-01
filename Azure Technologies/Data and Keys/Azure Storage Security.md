@@ -16,6 +16,7 @@ aliases:
 > - **Sign in with Entra ID, not with the account key.** The key opens everything and doesn't say who used it.
 > - **SAS = a temporary pass.** The best kind is a **user delegation SAS**, because it's backed by Entra ID.
 > - **Soft delete = undo. Immutable = nobody can change or delete it, not even an admin.**
+> - **Exam trap:** a **resource lock** protects the storage **account**. Only **immutable storage** protects the **files** inside it ([[Immutable Vault vs Resource Lock]]).
 
 ## Purpose
 

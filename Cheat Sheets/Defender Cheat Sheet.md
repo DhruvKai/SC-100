@@ -18,6 +18,7 @@ aliases:
 > - **Two families:** the **Defender XDR family** (people, devices, email, SaaS, licensed through Microsoft 365) and the **Defender for Cloud plans** (cloud resources, billed on Azure).
 > - **Defender XDR** joins the alerts into one incident. **Sentinel** adds everything else.
 > - **Plans detect. CSPM finds weak settings.** No plan enabled = no alerts for that resource type.
+> - **Exam trap:** **Cloud** and **Cloud Apps** are different products. And a Defender plan isn't included in Microsoft 365 E5 when it protects an **Azure resource**.
 
 One page, one line per product. Overview with diagrams: [[Microsoft Defender]]. Alert handling: [[Defender for Cloud Alerts]].
 

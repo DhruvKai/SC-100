@@ -10,6 +10,7 @@ type: cheat-sheet
 > - **CAF** plans the move to Azure. **CASR** checks the landing zone. **WAF** checks one workload.
 > - **RaMP** is the quick-win list: **data, governance and security modernization** for the whole organization, or admin accounts. **SFI** is Microsoft securing itself.
 > - **Find the scope first**: whole organization, landing zone, or one workload? That removes most wrong answers.
+> - **Exam trap:** The initials **WAF** mean two things: a review framework and a web firewall. Read the job before you answer.
 
 Microsoft's overlapping strategy/architecture frameworks — one-line definitions + trigger keywords for fast recall. Full detail lives in each framework's own note; this page is the lookup table.
 

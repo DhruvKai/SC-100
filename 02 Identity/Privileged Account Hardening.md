@@ -22,6 +22,7 @@ aliases:
 > - **Clean room:** activate and administer only from a compliant or privileged access workstation (PAW).
 > - **Cameras and audits:** PIM alerts, sign-in logs to Sentinel, access reviews.
 > - **Spare key in a safe:** two emergency access accounts that stay permanently active and set off an alarm whenever they're used.
+> - **Exam trap:** "Require MFA" on activation can be met by an **earlier** sign-in. For fresh, phishing-resistant proof → **authentication context**.
 
 ## Purpose
 

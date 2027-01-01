@@ -15,6 +15,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **Acquired company in its own Entra tenant, users must appear and leave automatically** → **cross-tenant synchronization** (Entra → Entra), not manual B2B invites and not Entra Connect.
 > - **The source tenant pushes.** The sync **configuration** and **outbound** settings live in the **source**. **"Allow users sync into this tenant"** and **inbound** auto-redemption live in the **target**.
 > - **Who can invite and which domains** → **External collaboration settings**. **Per-tenant trust and sync** → **Cross-tenant access settings**.
+> - **Exam trap:** The sync job is created in the **source** tenant. The **target** tenant only allows it.
 
 **Lab:** 60 min · two tenants (paired with a lab partner) · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/04-LAB_SC_100_Lab2_Ex3_B2B_collaboration.md)
 

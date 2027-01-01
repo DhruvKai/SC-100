@@ -17,6 +17,7 @@ aliases:
 > - **Servers → Azure Update Manager. Laptops and phones → Intune.**
 > - Servers outside Azure? Connect them with **Azure Arc** first, then Update Manager treats them like Azure VMs.
 > - **Update Manager installs** the patch. **Defender for Cloud tells you** it's missing. **Azure Policy makes sure** every machine is being checked.
+> - **Exam trap:** Defender for Cloud **reports** missing updates. It doesn't **install** them.
 
 ## Purpose
 

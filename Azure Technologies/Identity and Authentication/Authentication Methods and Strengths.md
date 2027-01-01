@@ -18,6 +18,7 @@ aliases:
 > - **Not all MFA is equal.** A text message can be phished. A passkey can't.
 > - **Phishing-resistant = passkey (FIDO2), Windows Hello for Business, or certificate.** Authenticator push is **not**.
 > - **Authentication strength = a Conditional Access setting that says which methods are good enough.**
+> - **Exam trap:** **Passwordless isn't always phishing-resistant.** Authenticator phone sign-in is passwordless, but it can still be tricked.
 
 ## Purpose
 

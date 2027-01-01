@@ -14,6 +14,7 @@ aliases:
 > - **Azure RBAC = Azure resources. Entra roles = the directory** (users, groups, policies). One never gives you the other.
 > - Azure resource talking to Azure resource → **managed identity**. GitHub or another cloud → **workload identity federation**. Stored secrets are the last choice.
 > - **System-assigned** = one resource, deleted with it. **User-assigned** = shared, lives on its own.
+> - **Exam trap:** An **Azure** role can't create users or change Conditional Access. That needs an **Entra** role.
 
 ## Purpose
 

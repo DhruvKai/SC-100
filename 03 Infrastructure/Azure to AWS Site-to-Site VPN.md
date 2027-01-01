@@ -23,6 +23,7 @@ aliases:
 > - **Each side also gets an object describing the other side.** Azure gets a **local network gateway** (meaning "this is AWS"). AWS gets a **customer gateway** (meaning "this is Azure").
 > - **Nothing is installed on the cluster nodes.** EKS or AKS nodes reach the other cloud through **route tables** (BGP or static routes) and **security groups / NSGs**.
 > - **Network connectivity ≠ management connectivity.** Onboarding an EKS cluster to Defender for Cloud or [[Azure Arc]] needs **no VPN**. It uses the AWS connector and outbound HTTPS.
+> - **Exam trap:** "Protect" or "assess" the AWS cluster → **AWS connector**, no VPN. "Communicate privately" → **VPN**.
 
 ## Purpose
 

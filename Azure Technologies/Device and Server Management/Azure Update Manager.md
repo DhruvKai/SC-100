@@ -17,6 +17,7 @@ aliases:
 > [!IMPORTANT]
 > - **One place to patch servers**: Azure, on-premises and other clouds (through Azure Arc).
 > - **Servers → Azure Update Manager. Laptops → Intune.**
+> - **Exam trap:** **Update Management** is retired. **Update Manager** is current, and needs no Log Analytics workspace or Automation account.
 
 ## Purpose
 

@@ -19,6 +19,7 @@ aliases:
 > - **Infrastructure encryption = a second lock underneath, with Microsoft's key.** It answers "how many layers?" Usually you can only turn it on **when you create the resource**.
 > - **Double encryption = two layers.** In most services the second layer is Microsoft's. In **Synapse and Cosmos DB the second layer is your CMK.**
 > - **Double Key Encryption (DKE) is NOT double encryption.** DKE is Microsoft 365 labels where Microsoft can never decrypt.
+> - **Exam trap:** Many second layers can be switched on **only when you create the resource**. An existing one must be rebuilt.
 
 ## Purpose
 

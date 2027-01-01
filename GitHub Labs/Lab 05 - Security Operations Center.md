@@ -14,6 +14,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **Sentinel role ladder:** **Reader** (view) → **Responder** (view + **manage incidents**: assign, status, dismiss) → **Contributor** (create/edit workbooks, analytics rules, **install content hub solutions**).
 > - **Assign at the resource group that holds the workspace**, so playbooks and workbooks in that group are covered too.
 > - **"A team may see only *its* logs"** → **resource-context RBAC** or **table-level RBAC**, not a Sentinel role.
+> - **Exam trap:** Managing incidents needs **Responder**, not Contributor. Running playbooks needs a **separate** role.
 
 **Lab:** 45 min · Azure portal · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/05-LAB_SC_100_Lab1_Ex1_Sentinel.md)
 

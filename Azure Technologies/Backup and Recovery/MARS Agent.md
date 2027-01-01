@@ -12,6 +12,12 @@ aliases:
 
 # MARS Agent
 
+> [!IMPORTANT]
+> - **A small agent that backs up Windows files and system state straight to Azure.** No backup server needed.
+> - **Windows only.** For Linux, SQL Server, Exchange or VMware → [[Microsoft Azure Backup Server (MABS)|MABS]].
+> - **You hold the passphrase, and Microsoft has no copy.** Keep it in [[Key Vault]].
+> - **Exam trap:** lose the passphrase and the backup **can't be restored**. MARS also doesn't work with a vault that uses **customer-managed keys**.
+
 ## Purpose
 
 The **Microsoft Azure Recovery Services (MARS) agent** backs up files, folders, volumes, and Windows **system state** from a Windows machine **directly to a Recovery Services vault** — no backup server in between.

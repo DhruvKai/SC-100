@@ -13,10 +13,15 @@ aliases:
   - DPS
   - Field Gateway
   - IoT Edge Gateway
-  - Azure IoT Edge
 ---
 
 # IoT Device Authentication and Transport Security
+
+> [!IMPORTANT]
+> - **The safe default: one X.509 certificate per device, sent over TLS.** The certificate says who it is, TLS hides the data.
+> - **Thousands of new devices → Device Provisioning Service (DPS).**
+> - **Old devices that can't do modern security → field gateway** in front of them.
+> - **Exam trap:** TLS 1.3 with a **shared key** loses to TLS 1.2 with a **certificate**. To block one stolen device, **disable its identity in IoT Hub**, because IoT Hub doesn't check revocation lists.
 
 ## Purpose
 

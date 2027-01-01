@@ -12,6 +12,12 @@ aliases:
 
 # Microsoft Entra Built-in Roles
 
+> [!IMPORTANT]
+> - **Pick the smallest role that does everything asked, and nothing more.**
+> - **Global Administrator is almost never the answer** to "least privilege".
+> - "View only" → a **Reader** role. "Respond to incidents" → **Security Operator**. "Change security settings" → **Security Administrator**.
+> - **Exam trap:** the role's name can mislead. **Exchange Administrator can also edit Microsoft Secure Score**, and Security Administrator can't change a mailbox alias.
+
 ## Purpose
 
 Choosing the correct **least-privilege** built-in Entra role when several similar-sounding roles could technically satisfy a scenario's requirements — the recurring SC-100 exam pattern where the "obviously named" role is wrong because its actual scope is broader or narrower than its name suggests.

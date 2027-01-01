@@ -17,6 +17,7 @@ aliases:
 > - **The guard at the exit door.** It spots sensitive data leaving and warns, blocks or records it.
 > - **A label says "this is secret". DLP acts on it.**
 > - **USB, print and clipboard → Endpoint DLP**, and the device must be onboarded first.
+> - **Exam trap:** **A label alone doesn't stop a leak.** And USB blocking does nothing until the device is **onboarded**.
 
 ## Purpose
 

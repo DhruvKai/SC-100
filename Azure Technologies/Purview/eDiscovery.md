@@ -16,6 +16,7 @@ aliases:
 > - **Hold = nobody can delete it** while the case is open.
 > - **eDiscovery finds content. Audit finds actions.**
 > - **Review sets and analytics → Premium (E5).**
+> - **Exam trap:** "Preserve for litigation" → **hold**. Retention and records management are for **planned** keeping.
 
 ## Purpose
 

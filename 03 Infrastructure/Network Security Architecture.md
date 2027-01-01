@@ -11,6 +11,7 @@ domain:
 > - **Match the control to the threat.** Traffic flood → **DDoS Protection**. Web attack such as SQL injection → **WAF**. Outbound or general traffic → **Azure Firewall**. Subnet to subnet → **NSG**.
 > - **They stack.** One control never replaces the others.
 > - The same firewall rules across many hubs → **[[Azure Firewall Manager]]**.
+> - **Exam trap:** SQL injection → **WAF**, not Azure Firewall. Attack cost protection and expert help → **DDoS Network Protection**, not IP Protection.
 
 ## Purpose
 

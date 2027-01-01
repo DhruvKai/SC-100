@@ -15,6 +15,7 @@ aliases:
 > - **The CISO Workshop teaches leaders how to run security as a program**: strategy, business alignment, risk, governance, metrics.
 > - **It's for the people who decide**: CISOs, CIOs, security and IT directors, and senior architects.
 > - **MCRA = how the technology fits together. CISO Workshop = how the people, priorities and money are organized.** Both are parts of [[Security Adoption Framework (SAF)|SAF]].
+> - **Exam trap:** Leaders and strategy → **CISO Workshop**. Architects and diagrams → **MCRA**. The **audience** decides.
 
 ## Purpose
 

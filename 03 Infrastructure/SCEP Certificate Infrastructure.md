@@ -14,6 +14,12 @@ aliases:
 
 # SCEP Certificate Infrastructure
 
+> [!IMPORTANT]
+> - **SCEP gives every device its own certificate** through Intune, for Wi-Fi, VPN and apps.
+> - **Needed on-premises: Enterprise CA + NDES server + Intune certificate connector.** The connector goes on the NDES server, not the CA.
+> - **SCEP makes the private key on the device.** PKCS makes it elsewhere and delivers it.
+> - **Exam trap:** SCEP is for **signing in**, not for **encrypting email**. Email encryption → [[Microsoft Purview Message Encryption]].
+
 ## Purpose
 
 On-premises PKI plumbing (**AD CS Enterprise CA + NDES + Certificate Connector for Microsoft Intune**) that lets [[Intune]] deploy **unique per-device/per-user certificates** with **SCEP certificate profiles**, for authentication to Wi-Fi, VPN, apps and corporate resources.

@@ -17,6 +17,7 @@ aliases:
 > - **A burglar alarm for on-premises Active Directory.** It spots attacks such as pass-the-hash, Kerberoasting, DCSync and golden ticket.
 > - **Defender for Identity = on-premises AD attacks. Identity Protection = risky cloud sign-ins.**
 > - Sensors go on **domain controllers, AD FS, AD CS and Entra Connect** servers. **Miss one and you have a blind spot.**
+> - **Exam trap:** The sensor goes on the **AD FS server**, not the Web Application Proxy, and never on a **RADIUS** server.
 
 ## Purpose
 

@@ -10,9 +10,10 @@ aliases:
 # Corrected Facts
 
 > [!IMPORTANT]
-> - These notes were wrong or out of date and are now fixed. If you studied them before **4 December 2026**, relearn the right-hand column. The Identity Protection and workspace manager rows were added on **28 December 2026**.
+> - These notes were wrong or out of date and are now fixed. If you studied them before **4 December 2026**, relearn the right-hand column. The Identity Protection and workspace manager rows were added on **28 December 2026**, and the backup, NSG and GitHub rows on **1 January 2027**.
 > - **Section 1** was wrong. **Section 2** was right once, but Microsoft changed it. **Section 3** was never backed by Microsoft Learn.
 > - For section 2, learn the old name as well. Older practice questions still use it.
+> - **Exam trap:** an old product name in an option isn't automatically wrong. Check whether the **other** options are from the same period.
 
 Each fix was checked against Microsoft Learn. The linked note has the detail and the sources. Small wording fixes aren't listed: see [[What's New]].
 
@@ -70,6 +71,9 @@ Each fix was checked against Microsoft Learn. The linked note has the detail and
 | [[Secure Score Mechanics]] | Every exempted resource leaves the calculation | **Mitigated** counts as healthy. Only **Waiver** removes it |
 | [[Trusted Platform Module (TPM)]] | A TPM is a prerequisite for Credential Guard | Recommended. **VBS and Secure Boot** are required |
 | [[Azure Bastion]] | A private-only Bastion is reached through Private Link | Bastion **doesn't support Private Link**. Reach it over private connectivity |
+| [[Network Security Group]], [[Securing IaaS and PaaS Services]] | An NSG is "stateless-ish" | An NSG is **stateful**. Replies to allowed traffic come back without a second rule |
+| [[Network Security Group]] | Subnet NSG is always checked first | Only for **inbound**. **Outbound** checks the NIC NSG first, then the subnet NSG. Both must allow it |
+| [[Securing Active Directory Domain Services (AD DS)]] | A gMSA password has 240 characters | It is **240 bytes**, random, changed every 30 days |
 | [[Azure Update Manager]] | No license or cost | Free for **Azure VMs**. **Arc-enabled servers** are charged, unless Defender for Servers Plan 2 covers them |
 
 ### Applications, data and recovery
@@ -79,6 +83,8 @@ Each fix was checked against Microsoft Learn. The linked note has the detail and
 | [[SaaS Application Discovery and Control]] | Apps with a built-in connector get deep, connector-based **session** control | An **app connector** uses the app's API **out of band**: activity, files at rest, governance actions. Real-time session control is **Conditional Access App Control** (reverse proxy) for every app |
 | [[API Management and Security]] | Basic v2 has virtual network integration | Basic v2 has **no private networking**. Private backends start at **Standard v2**. Full isolation needs **Premium or Premium v2** |
 | [[Resource Guard]] | Contributor also works for the backup admin | **Backup MUA Operator** through [[PIM]]. Standing access is **Reader** only |
+| [[Azure Backup]] | Restore order: identity, then security tooling, then business apps | **Identity → human life → financial → product or service → security** (the minimum). Security is **last** ([[Ransomware Resiliency and BCDR]]) |
+| [[Recovery Services Vault]], [[Resource Guard]] | Immutability shown without its limits | It covers **vaulted** backups, can be **enabled** when the vault is created but **not locked** then, and can't be undone once locked ([[Immutable Vault vs Resource Lock]]) |
 | [[Recovery Services Vault]] | For region-to-region Site Recovery, the vault goes in the target region | **Any region except the source** |
 | [[Azure Monitor Alerts and Action Groups]], [[Azure Automation]] | Runbooks are the only action type that supports Private Link | **Event Hubs** is |
 | [[AI and Copilot Security Architecture]] | Managed virtual network is only for hub-based projects, not newer Foundry projects | It's set on the **Foundry resource** at creation (covers Agent Service) and **can't be disabled** later. See [[Securing AI Services (Microsoft Foundry)]] |
@@ -95,6 +101,9 @@ The old answer was right at the time. Learn both, and use the new one for a new 
 | Sign-in and user risk policies set up inside ID Protection | Retirement date **1 October 2026**. Build them in **Conditional Access**, one policy per risk | [[Identity Protection]] |
 | User risk policy grants "Require password change" | Learn now recommends **Require risk remediation**, which also covers passwordless users. The old control still appears in questions | [[Identity Protection]] |
 | Sentinel workspace manager for pushing rules to many workspaces | Not in the **Defender portal**. Use **multitenant management** or **repositories** there. Still the answer when it's the listed option | [[Sentinel Workspaces]] |
+| Backup soft delete can be switched off, or set to "always-on" | It's **always on** in public regions. Only very old tool versions could still turn it off for a Recovery Services vault | [[Recovery Services Vault]] |
+| Cosmos DB can't be backed up to a vault | **Vaulted backup** is generally available since **November 2026** (Backup vault) | [[Azure Backup]] |
+| Pin GitHub Actions to a full commit SHA | Still right. **Workflow dependency lockfiles** are now GitHub's strongest option | [[GitHub Advanced Security]] |
 | Azure Dedicated HSM | **Azure Cloud HSM**. Dedicated HSM takes no new customers and ends 31 July 2028 | [[Key Vault]] |
 | Priva Subject Rights Requests | Retired 9 May 2026. Use **eDiscovery** for one person's access or erasure request | [[Priva]], [[eDiscovery]] |
 | Entra Permissions Management | Retired. **CIEM is in Defender CSPM** | [[Securing Privileged Access]] |

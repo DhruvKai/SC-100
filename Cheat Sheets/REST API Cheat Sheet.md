@@ -18,6 +18,7 @@ aliases:
 > - **R-L-T-M → REST API**: **R**esource group scope, **L**ogic Apps target, another **T**enant, **M**ultiple configs.
 > - **Many subscriptions → Azure Policy. One subscription → portal. Odd requirement → REST API.**
 > - **Defender for Cloud REST API = you call Defender. Defender for APIs = Defender guards your APIs.**
+> - **Exam trap:** "Least effort" → the **portal, connector or Azure Policy**. Don't pick the API just because it can do everything.
 
 Full explanations: [[REST APIs and Security Data Flows]] · deep dives: [[Defender for Cloud REST API]], [[Defender for APIs]].
 

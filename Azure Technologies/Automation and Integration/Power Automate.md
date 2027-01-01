@@ -12,7 +12,10 @@ aliases:
 
 # Power Automate
 
-> **In one line:** Power Automate is the **Power Platform low-code tool for business users** to automate tasks across Microsoft 365 and SaaS apps. For **security automation**, the exam answer is [[Logic Apps]].
+> [!IMPORTANT]
+> - **Automation for business users**, inside Power Platform. Example: save an email attachment to SharePoint.
+> - **Security automation → [[Logic Apps]]**, not Power Automate.
+> - **Exam trap:** two things are called DLP. **Power Platform DLP** controls which **connectors** may be used together. **Purview DLP** looks at the **content**.
 
 ## Purpose
 

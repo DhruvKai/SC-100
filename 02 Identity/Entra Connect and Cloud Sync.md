@@ -20,6 +20,7 @@ aliases:
 > - **Sync copies your own staff from on-premises AD into Entra ID**, so one account works in both places.
 > - **Your staff → sync. Partners and customers → External ID.**
 > - **Cloud Sync is the default. Choose Connect Sync only when the question names something Cloud Sync can't do.**
+> - **Exam trap:** "Detect leaked passwords" with pass-through authentication or AD FS → also turn on **password hash sync**. Sign-in doesn't have to change.
 
 ## Purpose
 

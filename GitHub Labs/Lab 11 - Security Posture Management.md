@@ -15,6 +15,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **Let a non-admin manage Secure Score actions for one area only** → **Defender XDR Unified RBAC custom role** (Security posture permissions) scoped to a **data source**, not an Entra Security Administrator.
 > - **Custom role not taking effect** → **activate the workload** for Unified RBAC.
 > - **Statuses:** **Resolved through third party** / **alternate mitigation** = points **awarded**. **Risk accepted** = **no** points.
+> - **Exam trap:** **Risk accepted = no points.** Third party or alternate mitigation = points.
 
 **Lab:** 40 min · Defender portal + Teams · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/11-LAB_SC_100_Lab4_Ex1_SecureScore.md)
 

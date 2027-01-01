@@ -14,6 +14,7 @@ aliases:
 > - **Original, exam-style practice cases.** None of them is a real exam question. Never add real exam content here: the candidate agreement forbids it.
 > - **Each case has two pages.** The case and its questions are on one page, and the answer key is on a separate page.
 > - **Read the questions before the case.** Reading time is the main thing that goes wrong in case studies.
+> - **Exam trap:** half of the story decides nothing. The **Requirements** tab decides. And you **can't come back** to a case once you leave it.
 
 ## Purpose
 
@@ -32,6 +33,7 @@ Practise the SC-100 case study format, a long scenario followed by several quest
 | 5 | [[Case Study 5 - Lindqvist Retail Group]] | Sentinel workspace design, MSSP via Lighthouse, unified SecOps in the Defender portal, NRT and TI rules, TAXII, data lake tier, playbooks, Sentinel roles, data benefits | 11 | 20 | [[Case Study 5 - Answer Key]] |
 | 6 | [[Case Study 6 - Pellucid Insurance]] | Merger: cross-tenant sync, AD FS to PHS, PIM with authentication context, administrative units, Lifecycle Workflows, entitlement management, External ID, workload identities, ID Governance licensing | 10 | 17 | [[Case Study 6 - Answer Key]] |
 | 7 | [[Case Study 7 - Orrery Biotherapeutics]] | DKE vs. Customer Key, endpoint DLP, Preservation Lock, Always Encrypted with enclaves, ledger, Managed HSM, Defender for Storage malware scanning, Purview vs. Defender CSPM discovery, confidential computing | 10 | 18 | [[Case Study 7 - Answer Key]] |
+| 8 | [[Case Study 8 - Marlowe Smart Metering]] | Web apps and private access, containers and AKS, IoT devices, endpoints (BYOD, Android, servers), Foundry, GitHub plans and branch rules, immutable vault order | 12 | 23 | [[Case Study 8 - Answer Key]] |
 
 ### Microsoft Learn interactive case studies
 
@@ -44,9 +46,9 @@ Official practice in the same format. Do them after the vault cases:
 
 The official **GitHub labs** are hands-on exercises, not case studies. [[GitHub Labs]] rewrites them as exam questions.
 
-Cases 1 and 2 target the weakest areas in the [[Study Plan]]: ransomware resiliency, CAF/WAF alignment, and network security with SSE. Cases 4–7 add the other weak domain (security operations, identity and compliance) plus data protection.
+**Start with Cases 8 and 4**: they match the top priorities in the [[Study Plan]]. Cases 1 and 2 cover ransomware-proof backup, CAF/WAF alignment, and network security with SSE. Case 4 repeats ransomware with OT and endpoints. Cases 5–7 add security operations, identity, compliance and data protection. **Case 8 covers server and client endpoints, IaaS, PaaS, containers, IoT and GitHub**, which the others barely touch.
 
-**Answer keys for cases 4–7** explain every option: why the right answer is right, and for each wrong option, **why it looks right** and **why it still fails**. Read the "looks right" column even for questions you got right; it shows the trap you avoided.
+**Answer keys for cases 4–8** explain every option: why the right answer is right, and for each wrong option, **why it looks right** and **why it still fails**. Read the "looks right" column even for questions you got right; it shows the trap you avoided.
 
 ---
 
@@ -89,7 +91,7 @@ Reading the whole case first is the slowest approach, because you read everythin
 
 ## How to Do a Case
 
-1. Set a **25-minute** timer. Paper only, no notes.
+1. Set a **25-minute** timer (30 for Case 8). Paper only, no notes.
 2. Use the method above. Write your answers and a **confidence mark** (sure / guess) for each.
 3. Open the answer key. Score each box as its own point.
 4. For every miss **and every lucky guess**, copy the "Decided by" sentence into the [[Study Plan#Error Log|error log]] as the deciding word.
@@ -123,7 +125,7 @@ Keep new cases in the same format so the practice stays realistic:
 ## Related
 
 - [[Order Questions Cheat Sheet]] (method and drills for "in sequence" questions)
-- [[Study Plan]] (scenario practice from week 2; see *Answering Scenario Questions*)
+- [[Study Plan]] (one timed case at the end of each study week; see *Answering Scenario Questions*)
 - [[GitHub Labs]] (the 12 official labs as exam-style questions)
 - [[Microsoft 365 Licensing]] (licensing traps used in every case)
 - [[Azure Policy Scope]] (where to assign a policy; Case 2, Question 4)

@@ -9,6 +9,11 @@ domain:
 
 # Network Watcher and Lighthouse
 
+> [!IMPORTANT]
+> - **Network Watcher = the network toolbox.** Is a rule blocking? → **IP flow verify**. Where does traffic go? → **Next hop**. Watch all the time → **Connection monitor**.
+> - **Lighthouse = manage many customers' Azure from your own tenant**, with no guest accounts.
+> - **Exam trap:** Lighthouse covers **Azure resources**, not Entra ID or Microsoft 365. Partner **users** who need an app → **B2B**.
+
 Two unrelated services bundled on one page for quick reference — **Network Watcher** is regional network diagnostics/monitoring; **Azure Lighthouse** is cross-*tenant* delegated administration. The only thing they share is being background infrastructure most architectures need but rarely feature as the main decision.
 
 ## Azure Network Watcher

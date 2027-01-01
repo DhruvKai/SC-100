@@ -10,7 +10,11 @@ aliases:
 
 # Azure IoT Edge
 
-> **In one line:** IoT Edge runs **cloud logic as containers on a local device** and can act as a **gateway**, so legacy or offline devices still connect to IoT Hub securely.
+> [!IMPORTANT]
+> - **Runs cloud software on a device at the site**, even when the internet is down.
+> - It can be a **gateway**: old devices talk to it, and it talks to IoT Hub for them.
+> - **Transparent gateway** = devices keep their own identity. **Translation gateway** = the gateway speaks for them.
+> - **Exam trap:** "detect attacks on the factory network" → **Defender for IoT**, not IoT Edge.
 
 ## Purpose
 

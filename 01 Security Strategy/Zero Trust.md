@@ -11,6 +11,7 @@ domain:
 > - **Being inside the network proves nothing.** Every request is checked, wherever it comes from.
 > - **Verify explicitly** = check every request. **Least privilege** = only the access needed, only while it's needed. **Assume breach** = design as if the attacker is already in.
 > - It's a **way of designing**, not a product you can buy or switch on.
+> - **Exam trap:** A stronger network wall isn't Zero Trust when the gap is **who** the user is.
 
 ## Purpose
 

@@ -14,6 +14,7 @@ aliases:
 > - **CASR is a check-up for a landing zone that's already secure at a basic level.** It tells you what to improve next.
 > - **CASR checks the landing zone. The Well-Architected Review checks one workload.**
 > - It's one review on one day. **Defender for Cloud** checks all the time.
+> - **Exam trap:** A brand-new landing zone with no security yet → start with **CAF Ready and Secure**, not CASR.
 
 ## Purpose
 

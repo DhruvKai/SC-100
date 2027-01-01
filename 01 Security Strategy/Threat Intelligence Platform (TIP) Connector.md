@@ -18,6 +18,7 @@ aliases:
 > - **Old way: TIP connector. New way: Upload API. Both push to Sentinel.**
 > - **The old way needs three values: app ID + tenant ID + client secret.**
 > - **One value missing → the answer is No.**
+> - **Exam trap:** A **new** design → **Upload API**. The TIP connector is the old way.
 
 ## Purpose
 

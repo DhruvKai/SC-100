@@ -15,6 +15,7 @@ aliases:
 > [!IMPORTANT]
 > - **Security in every step: requirements, design, build, pipeline, production, retirement.** Not a test at the end.
 > - **No written requirement = nothing to test against.** Start there.
+> - **Exam trap:** The **first** step is writing the **requirements**, not threat modeling and not scanning.
 
 ## Purpose
 

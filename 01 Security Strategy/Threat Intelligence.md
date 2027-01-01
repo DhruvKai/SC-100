@@ -16,6 +16,7 @@ aliases:
 > - **STIX = the language. TAXII = the delivery van.**
 > - **ISAC = a neighborhood watch for one industry.**
 > - **You fetch it → TAXII connector. Someone sends it to you → Upload API. It's Microsoft's → Defender Threat Intelligence connector.**
+> - **Exam trap:** "Does this campaign affect us?" → **Threat Analytics** (a report), not a threat intelligence connector (data).
 
 ## Purpose
 

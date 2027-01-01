@@ -13,6 +13,12 @@ aliases:
 
 # Azure Event Hubs
 
+> [!IMPORTANT]
+> - **A big pipe for streaming data.** Logs go in, and many readers can take them out.
+> - **Sending Azure or Defender data to Splunk, QRadar or another SIEM → Event Hubs.**
+> - It keeps data for **days**, not years. Long-term → a storage account.
+> - **Exam trap:** it only **moves** data. "Fix or respond automatically" → **[[Logic Apps]]**.
+
 ## Purpose
 
 Fully managed, real-time **data streaming** platform. It ingests millions of events per second (Kafka, AMQP 1.0, HTTPS) and holds them so many consumers can read the same stream.

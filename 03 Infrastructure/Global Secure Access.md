@@ -32,6 +32,7 @@ aliases:
 > - **Private Access** replaces the VPN: users get only the apps they're allowed, checked by Conditional Access.
 > - **Internet Access** is a web filter that knows **who** the user is.
 > - It's for **people**. Traffic between Azure resources is a job for Azure Firewall, NSGs and Private Link.
+> - **Exam trap:** **Remote networks don't support Private Access.** Private apps need the **client** on the device.
 
 ## Purpose
 

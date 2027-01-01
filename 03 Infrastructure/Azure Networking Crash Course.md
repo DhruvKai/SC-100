@@ -24,6 +24,7 @@ aliases:
 > - **VNets are isolated from each other** until you connect them: **peering** (VNet ↔ VNet), **VPN Gateway / ExpressRoute** (VNet ↔ on-prem).
 > - **Peering is NOT transitive.** A ↔ Hub ↔ B does **not** let A reach B. That's why hubs have a firewall that routes between spokes.
 > - **Address ranges must not overlap** with anything you'll ever connect to (other VNets, on-prem). Plan IPs first.
+> - **Exam trap:** **A ↔ Hub ↔ B doesn't connect A to B.** You need a route through the hub firewall.
 
 > [!TIP]
 > **Memory hook: Azure networking is an office building.**

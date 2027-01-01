@@ -18,6 +18,7 @@ aliases:
 > - **An administrative unit limits who an admin can manage.** Example: the Seattle helpdesk resets passwords only for Seattle.
 > - **Role = what you can do. Administrative unit = to whom.**
 > - **Conditional Access can't target one.** Use groups or built-in roles.
+> - **Exam trap:** Adding a **group** to the unit doesn't add the group's **members**.
 
 ## Purpose
 

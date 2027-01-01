@@ -9,7 +9,6 @@ aliases:
   - DevSecOps
   - Push protection
   - Secret scanning
-  - GitHub Advanced Security
 ---
 
 # DevOps Security
@@ -19,6 +18,7 @@ aliases:
 > - Four scanners: **secret scanning** = passwords in the repo. **SAST** = flaws in **your** code. **SCA** = known flaws in **other people's** packages. **IaC scanning** = unsafe settings in templates.
 > - **Stop** a secret being pushed → **push protection** (GitHub security). **Store** it safely → [[Key Vault]].
 > - GitHub and Azure DevOps findings both end up in **Defender for Cloud**.
+> - **Exam trap:** "Prevent a secret in code" → **push protection**, not Key Vault. Key Vault stores secrets, but it can't stop someone typing one.
 
 ## Purpose
 
@@ -208,6 +208,7 @@ AZ-500 does not cover pipeline or repository security at all — secret scanning
 
 ## Common Exam Confusion
 
+- **Branch protection vs. immutable release** — guards code while you work vs. freezes the published files and tag ([[GitHub Advanced Security]]).
 - **Push protection vs. Key Vault** — stopping a secret entering code vs. storing it properly. Key Vault gives developers a better place to put it, but doesn't stop them hard-coding it.
 - **SAST vs. SCA** — own code vs. third-party dependencies; full comparison above.
 - **Defender for DevOps vs. CSPM/CWPP** — pre-deployment pipeline scanning vs. post-deployment resource assessment/protection.

@@ -10,6 +10,12 @@ aliases:
 
 # Security Scoring Dashboards
 
+> [!IMPORTANT]
+> - **Azure and multicloud resources → Defender for Cloud Secure Score.**
+> - **Identity, devices, apps, Microsoft 365 → Microsoft Secure Score.**
+> - **Following a regulation → Compliance Manager** (the organization) or the **regulatory compliance dashboard** (resources).
+> - **Exam trap:** two products both say "Secure Score". Look at **what is being scored**. Sentinel has no score.
+
 > **Simplified version:** [[Secure Score Cheat Sheet]]. Includes when **Defender for Cloud recommendations** (not the score) are the answer.
 
 ## Purpose

@@ -15,6 +15,7 @@ aliases:
 > - **One plan per kind of resource.** Servers, Containers, Storage, Databases, APIs, App Service.
 > - **Agentless = a daily check-up. Agent (EDR) = a heart monitor.**
 > - **Servers Plan 1 = EDR. Plan 2 = EDR plus JIT, file integrity monitoring and agentless scanning.**
+> - **Exam trap:** **Agentless scanning isn't real-time.** "Detect an attack as it happens" → the EDR agent.
 
 ## Purpose
 
@@ -143,6 +144,7 @@ AZ-500 already covers enabling individual Defender for Cloud plans and reading t
 
 ## Related Services
 
+- [[Defender for Cloud vs Defender for Endpoint]] — side by side, including SQL and web filtering
 - [[Defender for APIs]]
 - [[Security Posture Assessments]]
 - [[CSPM and CWPP]]

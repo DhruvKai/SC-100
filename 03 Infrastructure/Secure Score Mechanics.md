@@ -17,6 +17,7 @@ aliases:
 > - **The score is a percentage: points earned out of points possible.** Add more resources and it can drop, even if nothing got worse.
 > - **A resource earns points only when it passes everything in that control.**
 > - Finding this heavy? Start with the simplified [[Secure Score Cheat Sheet]]. Come back here for the maths.
+> - **Exam trap:** Fixing **one** recommendation may not move the score. The resource must pass **all** of them in that control.
 
 ## Purpose
 

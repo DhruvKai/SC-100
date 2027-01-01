@@ -17,6 +17,7 @@ aliases:
 > - **The CCTV of Microsoft 365: who did what, and when.**
 > - **Standard = 180 days. Premium = 1 year for the main services. Add-on = 10 years.**
 > - **Audit shows actions. eDiscovery shows content.**
+> - **Exam trap:** "What was **in** the email?" → **eDiscovery**. "Who **opened** it?" → **Audit**.
 
 ## Purpose
 

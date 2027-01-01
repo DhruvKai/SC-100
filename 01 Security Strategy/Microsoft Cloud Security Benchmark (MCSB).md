@@ -14,6 +14,7 @@ aliases:
 > - **MCSB is the checklist of what good cloud security looks like.**
 > - MCSB **defines** it, Defender for Cloud **measures** it, Azure Policy **enforces** it.
 > - Its controls are already mapped to CIS, NIST and PCI DSS. That's a **head start** on compliance, not a certificate.
+> - **Exam trap:** MCSB is **on by default**. "Prove compliance with ISO or PCI" means **add that standard**, not MCSB.
 
 ## Purpose
 

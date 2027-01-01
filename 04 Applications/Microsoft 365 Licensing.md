@@ -22,6 +22,7 @@ aliases:
 > - **E3 prevents. E5 also detects, investigates and automates.**
 > - **Risk-based sign-in, PIM, Defender for Identity, auto-labeling, insider risk → think E5** or its add-ons.
 > - **Azure resources aren't covered by any Microsoft 365 license.** They need Defender for Cloud plans.
+> - **Exam trap:** **Office 365 E5 isn't Microsoft 365 E5.** The Office one has no Intune, Entra ID P2 or Defender for Endpoint.
 
 ## Purpose
 

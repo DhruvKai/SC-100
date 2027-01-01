@@ -16,6 +16,7 @@ aliases:
 > - **A to-do list and a score for regulations** such as GDPR, ISO 27001 or HIPAA. It shows what Microsoft does, what you must do, and how far along you are.
 > - **Template** = the regulation. **Assessment** = your copy of it. **Control** = one requirement. **Improvement action** = the job that meets it.
 > - It lives in the **Microsoft Purview portal**, not the Azure portal. For Azure, AWS and GCP it uses Defender for Cloud's signals.
+> - **Exam trap:** A group is only a **folder**. Scores and permissions belong to the **assessment**.
 
 ## Simplified: Compliance Manager in 60 Seconds
 

@@ -25,6 +25,7 @@ Microsoft 365 security, application security, APIs and DevSecOps. Covers the app
 | [[Full Lifecycle Application Security Strategy]] | Requirements → design → dev/test → pipeline → production → maintain |
 | [[Threat Modeling]] | STRIDE, Threat Modeling Tool, OWASP LLM Top 10 |
 | [[DevOps Security]] | DevSecOps lifecycle, Defender for Cloud DevOps security |
+| [[GitHub Advanced Security]] | Branch rules, immutable releases, secret and code scanning, GitHub plans |
 | [[Application Security Testing]] | SAST/DAST/IAST/RASP vs. fuzzing and regression testing |
 | [[API Management and Security]] | APIM as the API policy enforcement point |
 | [[Defender for APIs]] | Runtime threat detection for APIs in APIM (OWASP API Top 10) |

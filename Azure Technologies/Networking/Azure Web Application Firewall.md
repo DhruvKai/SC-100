@@ -17,6 +17,7 @@ aliases:
 > - **WAF reads the web request and blocks attacks hidden inside it**, such as SQL injection and cross-site scripting.
 > - It isn't a separate box. It's a policy attached to **Front Door** (global) or **Application Gateway** (regional).
 > - **Detection** = log only. **Prevention** = log and block.
+> - **Exam trap:** **Detection mode blocks nothing.** Managed rules on Front Door need the **Premium** tier.
 
 ## Purpose
 

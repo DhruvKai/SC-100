@@ -20,6 +20,7 @@ aliases:
 > - **Region = where. Tenant = whose. Count = as few as possible.**
 > - You can query across workspaces: **100** in a log query, **20** in a scheduled analytics rule.
 > - **Lighthouse gets you in. Workspace manager copies the rules. Cross-workspace KQL reads the logs. A watchlist adds context.**
+> - **Exam trap:** **100** workspaces in a log query, but only **20** in a scheduled analytics rule.
 
 ## Purpose
 

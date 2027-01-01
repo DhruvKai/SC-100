@@ -17,6 +17,7 @@ aliases:
 > [!IMPORTANT]
 > - **Workbook = look. Playbook = do. Notebook = code.**
 > - **Dashboard → workbook. Automatic response → playbook. Python or machine learning → notebook.**
+> - **Exam trap:** The names look alike. Ask what the person wants to do: **look**, **act** or **write code**.
 
 ## Purpose
 

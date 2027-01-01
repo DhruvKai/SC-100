@@ -20,6 +20,7 @@ aliases:
 > - **Graph = people, devices, mail, alerts. ARM = Azure resources.** Don't mix them up with **Azure Resource Graph**, which only *queries* Azure resources.
 > - **Automation with Graph = clicks turned into code.** Create users, disable leavers, export Conditional Access, pull incidents.
 > - **Secure it like a master key:** least-privilege permissions, a managed identity rather than a secret, and admin consent reviewed.
+> - **Exam trap:** **Application** permission reaches the **whole tenant** with no user signed in. **Delegated** never exceeds the signed-in user.
 
 ## Purpose
 

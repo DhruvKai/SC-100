@@ -14,6 +14,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **Consolidate scattered Windows settings into Microsoft's recommended set** → **Intune security baselines** (Windows, Defender for Endpoint, Edge, M365 Apps…).
 > - **macOS antivirus settings** → Intune **endpoint security → Antivirus** (macOS, Microsoft Defender Antivirus). **This configures Defender. It doesn't install or onboard it.**
 > - **macOS disk encryption** → **FileVault** policy with the recovery key **escrowed to Intune**. Windows → BitLocker.
+> - **Exam trap:** A macOS antivirus policy **configures** Defender. It doesn't **install or onboard** it.
 
 **Lab:** 35 min · Intune admin center · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/12-LAB_SC_100_Lab4_Ex4_Endpoint_Security.md)
 

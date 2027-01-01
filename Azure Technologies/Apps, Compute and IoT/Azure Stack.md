@@ -22,6 +22,7 @@ aliases:
 >   - **Azure Stack Hub**: a sealed rack that runs **its own mini Azure** (own portal, own ARM). Can run **fully disconnected**.
 >   - **Azure Stack Edge**: a **Microsoft-supplied box** for edge compute and AI inference that sends data to Azure.
 > - **Security in one line:** same Azure tools (Arc, Policy, Defender for Cloud, Sentinel) reach it, but **you** own the physical security and the site.
+> - **Exam trap:** "Manage the servers we already have" → **Azure Arc**. "Data must stay in a country" → first try **Azure Policy allowed locations**.
 
 > [!TIP]
 > **Memory hook: "Local = my servers, Hub = my own Azure, Edge = Microsoft's box at the edge."**

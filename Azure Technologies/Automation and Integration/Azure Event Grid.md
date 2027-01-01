@@ -11,7 +11,10 @@ aliases:
 
 # Azure Event Grid
 
-> **In one line:** Event Grid **pushes "something happened" notifications** (a blob was uploaded, a secret is about to expire) to whatever should react: a Function, Logic App or webhook.
+> [!IMPORTANT]
+> - **Event Grid taps you on the shoulder:** "a file was uploaded", "a secret is about to expire".
+> - **Event Grid = notice. [[Azure Event Hubs|Event Hubs]] = a river of data. [[Azure Service Bus|Service Bus]] = important messages that can't be lost.**
+> - **Exam trap:** "stream logs to a SIEM" → **Event Hubs**. The names are almost the same.
 
 ## Purpose
 

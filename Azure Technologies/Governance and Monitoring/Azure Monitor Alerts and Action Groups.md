@@ -16,6 +16,12 @@ aliases:
 
 # Azure Monitor Alerts and Action Groups
 
+> [!IMPORTANT]
+> - **Alert rule = when. Action group = who gets told and what runs.**
+> - For **operations**: high CPU, failed requests, a deleted resource.
+> - **Quiet during maintenance → alert processing rule.**
+> - **Exam trap:** action groups belong to **Azure Monitor**. Responding to **Defender for Cloud** alerts → **[[Logic Apps]]** through workflow automation.
+
 ## Purpose
 
 Azure Monitor's alerting pipeline. An **alert rule** detects a condition in metrics/logs/Activity Log and calls an **action group**, which notifies people or calls automation. A **webhook** is one action type: an HTTP POST of the alert payload to a URL.

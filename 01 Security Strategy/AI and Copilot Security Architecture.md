@@ -16,6 +16,7 @@ domain:
 > - **Microsoft 365 Copilot sees what the user can already see.** It doesn't break permissions, it exposes bad ones. Fix oversharing before rollout.
 > - **Prompt Shields blocks** the attack. **Defender for Cloud detects** it and raises an alert.
 > - An AI agent that acts on its own needs its own identity → **Entra Agent ID**.
+> - **Exam trap:** "Block a jailbreak" → **Prompt Shields**. **Defender for Cloud** only raises an alert **after** it happened.
 
 ## Purpose
 

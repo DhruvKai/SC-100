@@ -14,6 +14,7 @@ aliases:
 > - **CSPM finds the unlocked door. CWPP catches the burglar.** You need both.
 > - **CNAPP** = the name for both together, plus identity and data risk. In Microsoft terms, that's **Defender for Cloud**.
 > - **New subscription → CSPM first.**
+> - **Exam trap:** **CNAPP isn't something you turn on.** Name the plan: Defender CSPM, Defender for Servers and so on.
 
 ## Purpose
 

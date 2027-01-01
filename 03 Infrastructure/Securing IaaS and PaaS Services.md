@@ -11,6 +11,7 @@ domain:
 > - **IaaS = secure the machine and its network. PaaS = secure who can reach it and how they sign in.**
 > - **Private Link gives the service a private address. A service endpoint keeps the public address** and only limits who can use it.
 > - **Bastion removes the open port. JIT opens it for a short time.**
+> - **Exam trap:** "From **on-premises**" → **Private Link**. A service endpoint works from Azure VNets only.
 
 ## Purpose
 
@@ -112,7 +113,7 @@ flowchart TD
 | Compare | Difference |
 | --- | --- |
 | Private Link vs. Service Endpoint | Private Link assigns the PaaS resource a **private IP inside the VNet**, reachable over [[Azure ExpressRoute\|ExpressRoute]]/VPN/peering too, and removes it from the public endpoint entirely — no data-exfiltration path via another tenant's traffic on the same public IP space. Service Endpoint keeps the resource's public IP but restricts traffic to it from selected subnets, routed over the Azure backbone — simpler and free, but the resource is still technically on a public endpoint. Private Link is the stronger default recommendation; Service Endpoint is the cost-conscious, lower-sensitivity option. Private Link mechanics (Private Endpoint vs. Private Link Service, DNS resolution) are detailed in [[Private Link]]. |
-| NSG vs. Azure Firewall | NSG is a free, stateless-ish allow/deny filter at subnet/NIC level (5-tuple rules) — segmentation. Azure Firewall is a stateful, managed PaaS firewall with FQDN filtering, threat intelligence feeds, and centralized policy ([[Azure Firewall Manager\|Firewall Manager]]) across many VNets/hubs — egress/ingress policy at scale. Layered together, not either/or: NSGs segment, Azure Firewall centralizes and inspects. Rule-level mechanics for each live in [[Network Security Group]] and [[Azure Firewall]]. |
+| NSG vs. Azure Firewall | NSG is a free, **stateful** allow/deny filter at subnet/NIC level (5-tuple rules) — segmentation. Azure Firewall is a managed PaaS firewall (also stateful) with FQDN filtering, threat intelligence feeds, and centralized policy ([[Azure Firewall Manager\|Firewall Manager]]) across many VNets/hubs — egress/ingress policy at scale. Layered together, not either/or: NSGs segment, Azure Firewall centralizes and inspects. Rule-level mechanics for each live in [[Network Security Group]] and [[Azure Firewall]]. |
 | JIT VM access vs. [[Azure Bastion]] | JIT (Defender for Cloud) narrows the *time window* a management port is open at the NSG/firewall level, on approved request — the port can still be opened to a source IP briefly. Bastion removes the need for any public IP or open management port at all — RDP/SSH is brokered through the Azure portal over TLS. Complementary: Bastion for the connection path, JIT for tightening any remaining direct access. Full Bastion SKU/feature mechanics live in [[Azure Bastion]], not repeated here. |
 | Managed identity vs. service principal (PaaS auth) | Full comparison in [[Identity and Access Management (IAM)]] — managed identity is the default for Azure-resource-to-Azure-resource calls; a stored key/connection string is the pattern both are meant to replace. |
 | IaaS vs. PaaS shared responsibility (network layer) | IaaS: customer configures NSGs, firewall, Bastion/JIT — Microsoft only secures the physical/hypervisor layer. PaaS: Microsoft patches host/OS/runtime; customer only configures the resource's public-access setting, firewall rules, and Private Link/Service Endpoint. |
@@ -148,7 +149,7 @@ AZ-500 already covers configuring NSGs, Azure Firewall, Azure Bastion, JIT VM ac
 ## Common Exam Confusion
 
 - **Private Link vs. Service Endpoint** — private IP + fully off the public endpoint vs. public IP retained + traffic restricted to selected subnets; full comparison above.
-- **NSG vs. Azure Firewall** — free subnet-level segmentation vs. managed, stateful, FQDN/threat-intel-aware centralized policy.
+- **NSG vs. Azure Firewall** — free subnet-level segmentation vs. managed, FQDN/threat-intel-aware centralized policy. Both are stateful.
 - **JIT VM access vs. Azure Bastion** — narrows an exposure window vs. removes the exposure (public IP/open port) entirely.
 - **This note's east-west segmentation vs. [[Identity as the Security Perimeter]]'s north-south identity perimeter** — Azure Firewall/NSGs/Private Link secure resource-to-resource and user-to-resource traffic *inside* Azure's network layer; Global Secure Access secures user-to-resource traffic at the identity layer, replacing VPN — a scenario mentioning VPN replacement or remote user access points to Global Secure Access, not this note's controls.
 

@@ -12,6 +12,12 @@ aliases:
 
 # Defender for Cloud Recommendations
 
+> [!IMPORTANT]
+> - **A recommendation is one weakness on one resource**, with how to fix it and how risky it is.
+> - **Fix it now** → Quick fix. **Stop it coming back** → Enforce/Deny. **Accept it with a reason** → Exempt.
+> - It also shows **which MITRE ATT&CK techniques** could use the weakness.
+> - **Exam trap:** **recommendation = could be attacked. Alert = is being attacked.** Both can show MITRE tactics.
+
 ## Purpose
 
 The actionable output of [[Microsoft Defender for Cloud]] posture assessment. Each recommendation describes a failed control on a resource, how to fix it, how risky it is, and which **MITRE ATT&CK tactics/techniques** an attacker could use to exploit it.

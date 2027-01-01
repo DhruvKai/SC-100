@@ -14,6 +14,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **Regulation + Microsoft 365 + "assign remediation to staff"** → **Purview Compliance Manager** (assessment → improvement actions → assign).
 > - **Regulation + Azure/AWS/GCP resources** → **Defender for Cloud regulatory compliance**.
 > - **Assigning an action doesn't grant access.** The engineer also needs access to the assessment, for example as an **Assessor**.
+> - **Exam trap:** Assigning the action isn't enough. The person also needs a **role on that assessment**.
 
 **Lab:** 25 min · Purview portal · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/01-LAB_SC_100_Lab3_Ex1_Compliance_Assessment.md)
 

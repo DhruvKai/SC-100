@@ -6,6 +6,11 @@ type: cheat-sheet
 
 # Architecture Decisions
 
+> [!IMPORTANT]
+> - **Start from the need, not the product.** Find the need on the left, follow the arrow.
+> - **Then check the limits in the question:** least effort, lowest cost, region, licence.
+> - **Exam trap:** two answers often work. Choose the one that meets **every** requirement with the **least** extra.
+
 Decision-tree style quick reference. Update as new decision points come up.
 
 | Question | Answer |
@@ -122,7 +127,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need IoT device authentication (X.509/SAS/TPM via IoT Hub/DPS), not just device discovery? | [[IoT Device Authentication and Transport Security]] |
 | Need App Service-specific hardening (Easy Auth, deployment slots) beyond generic PaaS network controls? | [[Securing IaaS and PaaS Services]] |
 | Need to know which Microsoft 365 SKU or add-on a required control needs (E3 vs. E5 vs. E5 Security/Compliance)? | [[Microsoft 365 Licensing]] |
-| Need to stop a single compromised backup admin from deleting backups or disabling soft delete? | [[Resource Guard]] (Multi-User Authorization) |
+| Need to stop a single compromised backup admin from deleting backups or weakening their protection? | [[Resource Guard]] (Multi-User Authorization) |
 | Need external incident response expertise beyond the internal SOC? | [[Microsoft Incident Response (DART)]] |
 | Need ordered quick wins: admin accounts first, or a rapid plan for user access, data governance and security operations? | [[Rapid Modernization Plan (RaMP)]] |
 | Need to automate SOC response — and to pick between an automation rule, a playbook, and native XDR response? | [[Playbooks and Automation Rules]] |
@@ -169,6 +174,7 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Need to passively monitor traffic between VMs for detection? | [[Virtual Network TAP]] |
 | Need DDoS protection + faster load times for websites/REST APIs with minimal staff? | [[Azure CDN]] (or Front Door) |
 | Need web hosting that autoscales, integrates with Azure DevOps, minimal admin overhead? | [[Azure App Service]] |
+| SQL database needs threat alerts: Defender for Endpoint or Defender for Cloud? | **Defender for Cloud** (Defender for Databases) — [[Defender for Cloud vs Defender for Endpoint]] |
 | Need to protect remote laptops from phishing/exploit sites in Edge, Chrome and Firefox? | [[Defender for Endpoint Web Protection]] |
 | Need low-overhead testing to catch code vulnerabilities after changes? | Fuzzing + security regression testing — [[Application Security Testing]] |
 | Need unified governance of on-prem, Kubernetes, AWS and GCP resources in place? | [[Azure Arc]] — Azure Policy on non-Azure resources + GitOps across clusters |
@@ -223,7 +229,10 @@ Decision-tree style quick reference. Update as new decision points come up.
 | Track GDPR/ISO compliance across M365 with improvement actions and a score? | **Purview Compliance Manager** (Azure resource config → Defender for Cloud regulatory compliance) — [[Purview Compliance Manager]] |
 | Which threat modeling step uses STRIDE? | **Identify threats** (after creating the DFD) — [[Threat Modeling]] |
 | Manage Android: BYOD / company phone with personal use / work-only / kiosk? | **Work profile / COPE / fully managed / dedicated** (device administrator = legacy) — [[Android Enterprise]] |
-| Backups must survive an attacker with admin rights? | **Immutable vault (locked) + always-on soft delete + MUA (Resource Guard)** — [[Recovery Services Vault]] |
+| Backups must survive an attacker with admin rights? | **Immutable vault (locked) + soft delete + MUA (Resource Guard)** — [[Immutable Vault vs Resource Lock]] |
+| Stop someone deleting a resource **by accident**? | **Resource lock** (an Owner can still remove it) — [[Immutable Vault vs Resource Lock]] |
+| Protect a code branch, a release or a GitHub deployment? | Branch: **ruleset** · Release: **immutable release** · Deployment: **environment with reviewers** — [[GitHub Advanced Security]] |
+| Which GitHub plan? | Private branch rules, or buying security add-ons → **Team**. SAML, managed users, audit streaming → **Enterprise** — [[GitHub Advanced Security]] |
 | Restore data from last week vs. fail over a region? | **Azure Backup** vs. **Site Recovery** (both use a Recovery Services vault) — [[Azure Backup]] |
 | Back up a Trusted Launch VM, or several times a day? | **Enhanced backup policy** — [[Azure Backup]] |
 | Blob backups must survive deletion of the storage account? | **Vaulted** blob backup (Backup vault), not operational — [[Azure Backup]] |
@@ -861,7 +870,7 @@ Device administrator               → legacy, never the answer
 Restore data to a point in time (ransomware, deletion)       → Azure Backup → Recovery Services vault
 Keep running in another region                               → Site Recovery (configured in a Recovery Services vault)
 Blobs / Disks / PostgreSQL / AKS                             → Backup vault
-Attacker must not delete backups                             → Immutable vault (locked) + always-on soft delete
+Attacker must not delete backups                             → Immutable vault (locked) + soft delete
 One admin must not disable protection                        → MUA via Resource Guard
 Restore in the paired region                                 → GRS vault + Cross Region Restore
 ```
@@ -953,6 +962,8 @@ YOU offer a service to other VNets / tenants (overlapping IPs, approve each)  �
 Reach PaaS from on-prem (VPN / ExpressRoute) or peered VNets                 → Private endpoint + private DNS zone
 "Disable public network access" / "private IP" / no public endpoint         → Private endpoint
 Only one subnet, lowest cost, public endpoint acceptable, no DNS change     → Service endpoint (+ VNet rule on resource)
+Only the app subnet may reach a database VM or Managed Instance              → NSG: allow app subnet, deny VirtualNetwork
+Only the app subnet may reach Azure SQL, privately                          → Private endpoint + public access off + NSG (network policies on)
 Subnet may reach ONLY approved storage accounts                             → Service endpoint policy
 Private endpoint exists but app still gets the public IP                    → Private name resolution (privatelink zone, VNet link, DNS Private Resolver)
 Web app must call a private backend (outbound)                              → App Service VNet integration

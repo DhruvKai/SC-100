@@ -64,6 +64,7 @@ Service pages grouped the same way as the subfolders of `Azure Technologies`. No
 - [[Defender for APIs]]
 - [[Microsoft Defender for Cloud]]
 - [[Microsoft Defender for Endpoint]]
+- [[Defender for Cloud vs Defender for Endpoint]]
 - [[Microsoft Defender for Office 365]]
 - [[Microsoft Defender]]
 - [[Microsoft Security Exposure Management]]
@@ -106,6 +107,7 @@ Service pages grouped the same way as the subfolders of `Azure Technologies`. No
 - [[MARS Agent]]
 - [[Microsoft Azure Backup Server (MABS)]]
 - [[Recovery Services Vault]]
+- [[Immutable Vault vs Resource Lock]]
 - [[Resource Guard]]
 
 **See also:** [[Ransomware Resiliency and BCDR]]
@@ -118,7 +120,7 @@ Service pages grouped the same way as the subfolders of `Azure Technologies`. No
 - [[Azure IoT Edge]]
 - [[Azure Sphere]]
 - [[Azure Stack]]
-- [[GitHub Advanced Security]]
+- [[GitHub Advanced Security]] — branch rules, releases, scanning and GitHub plans
 
 **See also:** [[Container and Kubernetes Security]] · [[API Management and Security]] · [[IoT Device Authentication and Transport Security|Azure IoT Hub]] · [[DevOps Security]]
 

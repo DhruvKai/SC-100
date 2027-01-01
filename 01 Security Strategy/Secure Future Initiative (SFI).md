@@ -15,6 +15,7 @@ aliases:
 > - **SFI is Microsoft securing Microsoft.** You learn from it, you don't deploy it.
 > - Three principles: **Secure by Design, Secure by Default, Secure Operations**.
 > - "Why did Microsoft turn this old protocol off?" → **SFI**.
+> - **Exam trap:** "Score our tenant" → **MCSB** or Secure Score. SFI is about **Microsoft's own** engineering.
 
 ## Purpose
 

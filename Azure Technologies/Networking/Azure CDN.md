@@ -12,6 +12,12 @@ aliases:
 
 # Azure CDN
 
+> [!IMPORTANT]
+> - **Keeps copies of web content close to users**, so pages load faster and the origin gets less traffic.
+> - Its large edge network also **absorbs floods of traffic**.
+> - New designs → **Front Door**. The classic Microsoft CDN takes no new profiles and retires on **30 September 2027**.
+> - **Exam trap:** SQL injection, OWASP or a WAF in the question → **[[Front Door and Application Gateway|Front Door]] + WAF**, not plain CDN.
+
 ## Purpose
 
 A global edge network that caches content close to users. Its large edge footprint also gives **inherent DDoS protection** to the origin (websites, REST APIs, media, files).

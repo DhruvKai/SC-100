@@ -15,6 +15,7 @@ aliases:
 > - **Throw out the extras next.** "Four actions, seven options" means three options are fakes.
 > - **Then place the first and the last.** The middle usually has only one way left to fit.
 > - **Ransomware has six different lists.** The verb in the question tells you which one.
+> - **Exam trap:** anything that **can't be undone** comes **last**. Enable and test an immutable vault first, lock it at the end.
 
 ## Purpose
 
@@ -67,6 +68,7 @@ Fall back on these rules. They cover most lists on this page.
 | **Framework** | Strategy → plan → ready → adopt → govern → manage |
 | **New policy** | Create → test or report-only → pilot → enforce → monitor |
 | **Using your own key** | Vault → key → identity and permission → switch encryption to the key |
+| **Something that can't be undone** (lock, purge protection) | Create → enable → test → **lock last** |
 | **Turn on a feature** | Licence or plan → connect the resource → configure → assign → verify |
 | **Portal clicks** | Open the page → select the item → open its details → act |
 
@@ -88,6 +90,9 @@ Fall back on these rules. They cover most lists on this page.
 | "Cloud **governance**", "governance team" | [[#9. Framework phases]] |
 | "Privileged access", "rapid modernization", "admin accounts first" | [[#10. Privileged access RaMP]] |
 | "Incident response **lifecycle**", "NIST" | [[#11. Incident response lifecycle]] |
+| "Backups **can't be deleted**", "immutable", "lock the vault" | [[#12. Make backups undeletable]] |
+| "**Second person** must approve", "Resource Guard", "multi-user authorization" | [[#13. Add a Resource Guard (MUA)]] |
+| "Protect the **main branch**", "release can't be changed" | [[#14. GitHub: protect a branch or a release]] |
 | "Pilot Defender XDR" | [[#Second Priority]] |
 | A portal task ("open", "select") | [[#Third Priority: Portal and Setup Orders]] |
 
@@ -221,6 +226,39 @@ Validate the backup again before you restore. The backup list and the restore li
 | **NIST SP 800-61**, as Learn describes it | Preparation → Detection and analysis → **Containment, eradication, recovery** → Post-incident activity |
 | **Learn's SecOps guidance** | Plan → Detect and investigate → Coordinate and contain → Recover → Learn and improve |
 
+### 12. Make backups undeletable
+
+**Hook: vault → back up → enable → test → lock.** Lock is last, because nobody can undo it.
+
+1. Create the **vault** and set its **redundancy**
+2. Configure the backup **policy** and start protecting the workloads
+3. **Enable** immutability (still reversible)
+4. **Test** that backups, retention and restores work as expected
+5. **Lock** it (irreversible)
+
+Immutability can also be enabled when the vault is created. **Locking can't.** A **resource lock** isn't a step in this list. → [[Immutable Vault vs Resource Lock]]
+
+### 13. Add a Resource Guard (MUA)
+
+**Hook: guard → pick → Reader → switch on → borrow.** The security team goes first.
+
+1. **Security admin** creates the **Resource Guard** (same region, different subscription or tenant)
+2. Security admin **picks the operations** to protect
+3. Security admin gives the backup admin **Reader** on the guard
+4. **Backup admin** turns on **MUA** on the vault
+5. When needed: the backup admin activates **Backup MUA Operator** through [[PIM]], and the security admin **approves**
+
+→ [[Resource Guard]]
+
+### 14. GitHub: protect a branch or a release
+
+| Goal | Order | Hook |
+| --- | --- | --- |
+| **Protect the main branch** | Create a ruleset and target the branch → add the rules → keep the bypass list empty → set it to **Active** | Aim, rules, no exceptions, on |
+| **Publish a release nobody can change** | Turn on release immutability → create a **draft** → attach the files → **publish** | Switch on, draft, attach, publish |
+
+Files go in **before** publishing, because nothing can be added afterwards. → [[GitHub Advanced Security]]
+
 ---
 
 ## Second Priority
@@ -279,6 +317,9 @@ These lose points because the correct order goes against instinct.
 | Restore the revenue system first | **Identity** first | Nobody can sign in to the revenue system without it |
 | Defender rollout starts with endpoints | Starts with **Identity**. Endpoint is third | Ordered for quick value with little effort |
 | Give admins secure workstations first | **Emergency accounts, then PIM.** Workstations last | Quick wins first |
+| Lock the vault straight away, it's safer | Enable, test, **lock last** | A wrong retention period can never be shortened after the lock |
+| The backup admin creates the Resource Guard | The **security admin** creates it first | If the backup admin owns it, one stolen account can still remove everything |
+| Publish the release, then attach the files | **Attach, then publish** | Publishing is what freezes it |
 | Protect identities before detection (Microsoft 365 ransomware) | **Detection is step 2**, identities step 3 | Order of the Learn solution |
 
 ---
@@ -463,6 +504,42 @@ Original questions. Write the letters in order, then check [[#Drill Answers]]. E
 | **D** | Defender for Office 365 |
 | **E** | Defender for Storage |
 
+### Drill 13
+
+**Make sure nobody, including an Owner, can delete backups early (pick 4).**
+
+| Option | Action |
+| --- | --- |
+| **A** | Lock the immutability setting |
+| **B** | Create the vault and configure backups |
+| **C** | Add a CanNotDelete resource lock |
+| **D** | Enable immutability |
+| **E** | Test retention and a restore |
+
+### Drill 14
+
+**Require the security team's approval for risky backup operations (pick 5).**
+
+| Option | Action |
+| --- | --- |
+| **A** | Give the backup admin Reader on the Resource Guard |
+| **B** | Turn on MUA on the vault |
+| **C** | Create the Resource Guard in the security team's subscription |
+| **D** | Select the operations to protect |
+| **E** | Give the backup admin Contributor on the Resource Guard |
+| **F** | Activate Backup MUA Operator through PIM, with approval |
+
+### Drill 15
+
+**Publish a GitHub release whose files can't be replaced (use all 4).**
+
+| Option | Action |
+| --- | --- |
+| **A** | Attach the files |
+| **B** | Publish the release |
+| **C** | Turn on release immutability |
+| **D** | Create a draft release |
+
 ### How to practise
 
 1. **Cover the lists.** Read only the "If the question says…" column and write the list from memory.
@@ -488,6 +565,9 @@ Original questions. Write the letters in order, then check [[#Drill Answers]]. E
 | 10 | **B → A → C → D** | E publishes **on-premises** apps |
 | 11 | **C → D → B → A** | Scope before standard |
 | 12 | **C → D → A → B** | "I Often Eat Cake". Defender for Storage belongs to Defender for Cloud |
+| 13 | **B → D → E → A** | Lock is last. An Owner can remove a resource lock |
+| 14 | **C → D → A → B → F** | The security team goes first. Contributor could delete the guard |
+| 15 | **C → D → A → B** | Only releases made **after** the switch are protected. Publishing freezes them |
 
 ---
 
@@ -502,7 +582,8 @@ Original questions. Write the letters in order, then check [[#Drill Answers]]. E
 
 ## Related Services
 
-- [[Ransomware Resiliency and BCDR]] · [[Microsoft Incident Response (DART)]] · [[Security Operations]]
+- [[Ransomware Resiliency and BCDR]] · [[Immutable Vault vs Resource Lock]] · [[Resource Guard]]
+- [[GitHub Advanced Security]] · [[Microsoft Incident Response (DART)]] · [[Security Operations]]
 - [[Rapid Modernization Plan (RaMP)]] · [[Zero Trust]] · [[Cloud Adoption Framework (CAF)]]
 - [[Frameworks Cheat Sheet]] — which framework a question is about
 - [[Architecture Decisions]] — which service a question is about

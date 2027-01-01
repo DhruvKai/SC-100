@@ -20,6 +20,7 @@ aliases:
 > - **Defender for Cloud REST API = you call Defender. Defender for APIs = Defender guards your APIs.** Two different things.
 > - **The REST API wins when the question needs something the portal can't do**: resource group scope, a Logic App target, another tenant, a custom app, or many configs.
 > - **A built-in connector beats custom API code** whenever one exists. "Least effort" + a Microsoft source = connector, not API.
+> - **Exam trap:** "Least effort" + a built-in connector exists → **connector**. The REST API is then the wrong answer.
 
 Quick revision version: [[REST API Cheat Sheet]].
 

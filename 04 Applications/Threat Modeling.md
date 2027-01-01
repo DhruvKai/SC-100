@@ -13,6 +13,7 @@ aliases:
 > - **Draw the app, ask what can go wrong, fix it, check the fix.** Do it before you build.
 > - **STRIDE is the checklist for "what can go wrong".** It names threats. It doesn't rank them.
 > - **Not built yet → threat modeling. Already running → attack path analysis.**
+> - **Exam trap:** **STRIDE finds** threats. It doesn't **rank** them, and it doesn't measure detection (that's MITRE ATT&CK).
 
 ## Purpose
 

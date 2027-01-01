@@ -14,6 +14,7 @@ aliases:
 > - **Security Copilot = for the SOC. Microsoft 365 Copilot = for office work.**
 > - **It's paid for in compute units (SCUs).** Plan capacity first, or the cost surprises you. Microsoft 365 E5 includes some.
 > - **Must do exactly the same steps every time → playbook, not AI.**
+> - **Exam trap:** "Guaranteed, same result every time" → **playbook**. AI answers can vary.
 
 ## Purpose
 

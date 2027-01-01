@@ -14,6 +14,7 @@ aliases:
 > - **Sentinel collects logs from everywhere, finds attacks in them and starts the response.** It's the SIEM and SOAR.
 > - **Connector** brings data in. **Analytics rule** finds the problem. **Automation rule** sorts it. **Playbook** acts on it. **Workbook** shows it.
 > - Sentinel now lives in the **Defender portal** with Defender XDR.
+> - **Exam trap:** **Defender XDR** is the best first answer for Microsoft signals. Sentinel wins with **other vendors' logs** or **long retention**.
 
 Cloud-native SIEM + SOAR. Ingests logs into a Log Analytics/Data Lake workspace, correlates them into incidents, and automates response.
 

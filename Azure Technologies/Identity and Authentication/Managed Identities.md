@@ -16,6 +16,7 @@ aliases:
 > - **An identity for an Azure resource, with no password to store or leak.** Azure handles it.
 > - **System-assigned = one resource, deleted with it. User-assigned = shared, lives on its own.**
 > - **It only proves who you are.** You still have to give it a role.
+> - **Exam trap:** "Identity is on, but access is denied" → the **role assignment** is missing.
 
 ## Purpose
 

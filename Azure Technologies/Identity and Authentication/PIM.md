@@ -16,6 +16,7 @@ aliases:
 > - **Eligible = must activate first. Active = already on.** Make almost everything eligible.
 > - Keep permanent active roles for **emergency access accounts** only.
 > - Needs **Entra ID P2** or [[Microsoft Entra ID Governance|Entra ID Governance]].
+> - **Exam trap:** **MFA when the role is assigned isn't MFA when it's used.** Only **eligible** roles ask at activation.
 
 ## Purpose
 

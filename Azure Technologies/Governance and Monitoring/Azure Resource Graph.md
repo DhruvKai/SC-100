@@ -11,6 +11,12 @@ aliases:
 
 # Azure Resource Graph
 
+> [!IMPORTANT]
+> - **A search engine for everything you have in Azure**, across all subscriptions, using KQL.
+> - **"List every resource that…" → Resource Graph.**
+> - It can also read Defender for Cloud findings.
+> - **Exam trap:** it **only reads**. It changes nothing. **[[Microsoft Graph]]** is a different thing: users, devices and Microsoft 365.
+
 ## Purpose
 
 A KQL query engine for exploring Azure resources, and Defender for Cloud posture data, **at scale across subscriptions and management groups**.

@@ -18,6 +18,7 @@ aliases:
 > - **Logs say what happened. A watchlist says why it matters**: this server is critical, this user has left, this IP address is ours.
 > - **"Reference data", "enrich", "allowlist", "VIP users", "terminated employees" → watchlist.**
 > - Small lists you own → watchlist. Known-bad indicators from a feed → **threat intelligence**. Huge data → **custom log table**.
+> - **Exam trap:** A watchlist **does nothing alone**. A rule or query must call it.
 
 ## Purpose
 

@@ -120,7 +120,7 @@ Halcyon identifies the following issues:
 
 - Six months ago, a ransomware attack against a business partner began with a compromised VPN account. Before encrypting servers, the attackers used a compromised administrator account to delete the partner's backups. The Halcyon board has asked for assurance that the same attack would fail against Halcyon.
 - A penetration test found that service accounts can be targeted by Kerberoasting and that Domain Admin credentials are cached on standard user workstations.
-- The penetration test also found that any member of Backup-Admins can disable soft delete and delete all the recovery points in RSV-Prod1.
+- The penetration test also found that any member of Backup-Admins can shorten the backup retention and stop protection with deletion of the backup data in RSV-Prod1.
 - SOC analysts report that they spend most of their time closing duplicate alerts that describe the same attack.
 - In a recent West Europe incident, Halcyon could not have restored TMS from backup if the region had remained unavailable.
 
@@ -142,7 +142,7 @@ Halcyon identifies the following business requirements:
 
 - Minimize licensing costs. Purchase additional licences only if a requirement cannot be met by using the existing licences.
 - Minimize administrative effort.
-- During recovery from a ransomware incident, the identity infrastructure must be restored first, followed by the security tooling, and then TMS.
+- During recovery from a ransomware incident, the identity infrastructure must be restored first, followed by TMS. Other systems are restored after TMS.
 
 ### Identity requirements
 
@@ -167,7 +167,7 @@ Halcyon identifies the following requirements for Brightwater users who access T
 Halcyon identifies the following backup and recovery requirements:
 
 - Recovery points for TMS must not be deletable by any user, including Owners, for 30 days after they are created.
-- Disabling soft delete or reducing backup retention for RSV-Prod1 must require approval from the security team.
+- Stopping protection with data deletion or reducing backup retention for RSV-Prod1 must require approval from the security team.
 - No single compromised account in Sub-Prod must be able to bypass the security team approval.
 - TMS must be recoverable from backup if the West Europe region becomes unavailable.
 
@@ -194,7 +194,7 @@ What should you include in the recommendation? To answer, select the appropriate
 | Requirement | Options |
 | --- | --- |
 | Recovery points cannot be deleted by any user for 30 days | A resource lock (CanNotDelete) on RSV-Prod1 · An Azure Policy deny assignment · An immutable vault in the locked state · Enhanced soft delete with a 30-day retention |
-| Disabling soft delete or reducing retention requires security team approval | Multi-user authorization (MUA) by using a Resource Guard · Microsoft Entra Privileged Identity Management (PIM) for the Owner role · An Azure Policy audit assignment · A Microsoft Sentinel analytics rule |
+| Stopping protection or reducing retention requires security team approval | Multi-user authorization (MUA) by using a Resource Guard · Microsoft Entra Privileged Identity Management (PIM) for the Owner role · An Azure Policy audit assignment · A Microsoft Sentinel analytics rule |
 
 ---
 

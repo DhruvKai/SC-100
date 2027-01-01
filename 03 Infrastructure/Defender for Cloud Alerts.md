@@ -20,6 +20,7 @@ aliases:
 > - **No paid Defender plan, no alerts.** Alerts come from the workload protection (CWPP) plans: Servers, Storage, SQL, Key Vault and so on.
 > - **Many related alerts = one security incident.**
 > - **False positive you expect again? Suppression rule. Need action? Workflow automation (Logic App). Need it in a SIEM? Defender XDR / Sentinel connector or continuous export.**
+> - **Exam trap:** Hide a future **alert** → **suppression rule**. Excuse a **recommendation** → **exemption**.
 
 ## Purpose
 

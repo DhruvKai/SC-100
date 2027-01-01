@@ -15,9 +15,11 @@ aliases:
 ---
 # Android Enterprise
 
-> **In plain English:** **Android Enterprise** is **Google's built-in way to manage Android devices** for work. **[[Intune]] is the tool; Android Enterprise is the Android "mode" Intune uses.** It is not Intune vs. Android Enterprise: when a question asks *how* to manage Android, the answer is **Android Enterprise** (via Intune).
->
-> Same pattern on other platforms: iOS → Apple Business Manager / Automated Device Enrollment; Windows → Autopilot.
+> [!IMPORTANT]
+> - **[[Intune]] is the tool. Android Enterprise is Google's management mode that Intune uses.** They aren't competitors.
+> - **Personal phone → work profile.** Company phone for work only → **fully managed**. Work and personal → **COPE**. Kiosk → **dedicated**.
+> - On other platforms the same job is done by **Apple Business Manager** (iOS) and **Autopilot** (Windows).
+> - **Exam trap:** no enrollment allowed → **app protection policies**, not a work profile. **Device administrator** is old and always wrong.
 
 ## Purpose
 

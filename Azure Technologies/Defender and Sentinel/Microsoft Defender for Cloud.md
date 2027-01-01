@@ -9,7 +9,6 @@ aliases:
   - MDC
   - Azure Security Center
   - ASC
-  - CNAPP
 ---
 
 # Microsoft Defender for Cloud
@@ -18,6 +17,7 @@ aliases:
 > - **Defender for Cloud protects cloud resources. Defender XDR protects people, devices, email and apps.**
 > - **Two jobs: find weak settings (CSPM) and catch attacks on running resources (CWPP).**
 > - **A recommendation says "fix this". An alert says "someone is attacking".**
+> - **Exam trap:** **Microsoft 365 E5 doesn't cover Azure VMs, SQL or storage.** Those need Defender for Cloud plans.
 
 ## Purpose
 
@@ -197,6 +197,7 @@ AZ-500 covered enabling plans, reading Secure Score, remediating recommendations
 
 ## Related Services
 
+- [[Defender for Cloud vs Defender for Endpoint]] — side by side, including SQL and web filtering
 - [[Defender for Cloud Alerts]] — severity, suppression rules, email notifications, routing to Defender XDR / Sentinel
 - [[Defender Cheat Sheet]] — every Defender product and plan on one page
 - [[Licenses and Tiers]] — Foundational vs. Defender CSPM, Servers P1 vs. P2, and what E5 doesn't cover

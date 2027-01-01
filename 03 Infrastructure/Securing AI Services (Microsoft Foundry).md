@@ -20,6 +20,7 @@ aliases:
 > - Pick a **customer-managed key (CMK)** only when the question says the company must **own, rotate or revoke** the key. In these questions **BYOK means CMK**.
 > - Encryption doesn't stop the AI risks. **Match the threat to the control:** prompt attack → **Prompt Shields**. Leaked API key → **disable local auth**. Too much access → **Foundry RBAC**. Data leaving → **private endpoint and managed network**.
 > - Each control answers a different risk. **None of them replaces another.**
+> - **Exam trap:** **Private endpoint** = who can get **in**. **Managed network** = where agents can send data **out**.
 
 ## Purpose
 

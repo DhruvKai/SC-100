@@ -17,6 +17,7 @@ aliases:
 > - **Defender for Cloud Apps is the guard between your users and cloud apps.**
 > - **Cloud Discovery** = which apps are people using? **App governance** = which apps did people give access to? **App Control** = what can they do inside the app, right now?
 > - **Access policy stops the session starting. Session policy stops one action inside it**, such as a download.
+> - **Exam trap:** An **app connector** never blocks in real time. Stop a download as it happens → **session policy**.
 
 ## Purpose
 

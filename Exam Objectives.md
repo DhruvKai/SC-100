@@ -15,6 +15,7 @@ aliases:
 > - **The whole syllabus on one page.** Left: Microsoft's exact wording. Right: the notes that cover it.
 > - **81 objectives, 4 domains.** Domains 2 and 3 carry the most marks (25–30% each).
 > - Every note in the vault is linked here at least once. The first link in a row is the best place to start.
+> - **Exam trap:** The 21 October 2026 wording is the current one. Older practice material may use retired product names, so match the **job** the question describes, not only the name.
 
 ## Purpose
 

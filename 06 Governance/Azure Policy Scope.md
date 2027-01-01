@@ -18,6 +18,7 @@ aliases:
 > - **Pick the smallest box that holds everything that must follow the rule, and nothing that mustn't.**
 > - **Never the tenant root.** For "everything in the company", use the company's own top management group (the **intermediate root**).
 > - **Doing it once beats doing it 41 times.** "Each subscription" is almost always the wrong answer.
+> - **Exam trap:** **Exclusion** = never covered, no reason kept. **Exemption** = covered, but excused, with a **reason** and an optional **end date**.
 
 ## Purpose
 
@@ -196,7 +197,7 @@ Each one is a short stem. Cover the answer and decide first.
 | | [[Azure Policy]] | Azure RBAC | Resource lock |
 | --- | --- | --- | --- |
 | Controls | **What** resources may look like | **Who** may do what | Whether a resource can be **deleted or changed** |
-| Applies to Owners? | Yes | Owners have full rights | **Yes**, until the lock is removed |
+| Applies to Owners? | Yes | Owners have full rights | **Yes**, but an Owner can remove the lock ([[Immutable Vault vs Resource Lock]]) |
 | Example | "Only EU regions" | "Team A can manage VMs" | "Nobody deletes this vault" |
 
 ---

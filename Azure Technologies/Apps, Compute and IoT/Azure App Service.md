@@ -12,6 +12,12 @@ aliases:
 
 # Azure App Service
 
+> [!IMPORTANT]
+> - **Runs websites and APIs without a server to manage.** Microsoft patches the system.
+> - **Website or API → App Service. Small piece of code that runs on an event → [[Azure Functions]]. Containers at scale → AKS or Container Apps.**
+> - Secure it with **managed identity**, **private endpoint** (traffic in), **VNet integration** (traffic out) and [[Conditional Access]] on top of built-in sign-in.
+> - **Exam trap:** "autoscale" alone doesn't mean VM scale sets. "**Minimal administration**" → App Service. And **VNet integration is outbound only**: it doesn't make the app private.
+
 ## Purpose
 
 Fully managed PaaS for hosting **web apps, REST APIs and mobile back ends**, with built-in autoscale, CI/CD integration (Azure DevOps/GitHub) and platform-managed patching.

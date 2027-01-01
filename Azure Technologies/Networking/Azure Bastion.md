@@ -11,6 +11,7 @@ domain:
 > - **Bastion is a secure front desk for RDP and SSH.** Admins connect to it over HTTPS, and the VMs need no public IP.
 > - **Bastion = how admins get in. JIT = how long a port stays open.**
 > - Record admin sessions, or make it private-only → **Premium**.
+> - **Exam trap:** "**No public IP at all** on the VM" → **Bastion**. JIT only shortens the time the port is open.
 
 Browser- (or native-client-) based RDP/SSH to a VM with **no public IP required on the VM itself** — traffic is brokered through the Bastion host over TLS 443. The *when to use it vs. JIT VM access* decision already lives in [[Securing IaaS and PaaS Services]]; this page is the mechanism and SKU mechanics.
 

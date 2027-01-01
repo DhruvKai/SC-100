@@ -19,6 +19,7 @@ aliases:
 > - **Nothing opens inbound.** A small connector inside the network dials **out** to Microsoft and fetches the traffic. No DMZ, no firewall hole.
 > - **Web only.** HTTP/HTTPS apps and web APIs (plus Remote Desktop through RD Gateway). Anything else (SMB, SSH, custom ports) → **[[Global Secure Access|Entra Private Access]]**.
 > - **Old name: Azure AD Application Proxy.** Same product.
+> - **Exam trap:** **SSH, SMB or any other port** → **Entra Private Access**. App Proxy is web only.
 
 > [!TIP]
 > **Memory hook: "the doorman who works from inside."** He never opens the front door to strangers. Microsoft checks the visitor's ID at the gate (Entra sign-in), then the doorman walks the request in through the back corridor he opened himself (outbound connector).

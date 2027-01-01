@@ -23,6 +23,7 @@ aliases:
 > - **Teams shared channels without guest accounts → B2B direct connect**: both organizations must switch it on.
 > - **Customers of your app → External ID, external tenant**: a separate directory. Azure AD B2C is the older version.
 > - **Your own company's other tenants → cross-tenant synchronization.**
+> - **Exam trap:** "**No guest accounts**" → **B2B direct connect**, and **both** organizations must allow it.
 
 ## Purpose
 

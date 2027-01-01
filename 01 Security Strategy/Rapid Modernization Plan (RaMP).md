@@ -16,6 +16,7 @@ aliases:
 > - **RaMP = "what do we do first?"** It's a checklist of quick wins, not a design and not a product.
 > - **There are two.** The **Zero Trust RaMP** covers the whole organization: user access, **data, compliance and governance**, and **modernizing security operations**. The **privileged access RaMP** covers admin accounts only.
 > - The words next to "RaMP" tell you which: *data, governance, modernize* → Zero Trust. *Admins, PIM, workstations* → privileged access.
+> - **Exam trap:** First step for admin accounts is **emergency access accounts, then PIM**. Privileged workstations come **last**.
 
 ## Purpose
 

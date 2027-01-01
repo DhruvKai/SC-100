@@ -16,6 +16,7 @@ aliases:
 > - **Antivirus, hardening and a security camera on every device.** It blocks, records and lets the SOC respond.
 > - **Plan 1 = prevent. Plan 2 = prevent, detect, investigate and respond (EDR).**
 > - **Intune configures the device. Defender for Endpoint defends it.** Its risk score feeds Conditional Access through Intune.
+> - **Exam trap:** **Plan 1 has no EDR.** "Investigate", "hunt" or "automated investigation" → **Plan 2**.
 
 ## Purpose
 
@@ -66,6 +67,7 @@ Microsoft's endpoint security platform for Windows, macOS, Linux, Android and iO
 ## When NOT to Use
 
 - Configuring or wiping devices → [[Intune]].
+- Azure SQL, storage or other cloud resources → [[Microsoft Defender for Cloud]]. Side by side: [[Defender for Cloud vs Defender for Endpoint]].
 - Attacks on domain controllers through Kerberos → [[Microsoft Defender for Identity]].
 - Factory machines that can't take an agent → [[OT and ICS Security|Defender for IoT]].
 - Deploying server patches → [[Azure Update Manager]]. Vulnerability management finds them, it doesn't install them.
@@ -76,6 +78,7 @@ Microsoft's endpoint security platform for Windows, macOS, Linux, Android and iO
 
 - "EDR", "advanced hunting" or "automated investigation" on laptops → **Plan 2**.
 - "Block access when the device's risk is high" → Defender for Endpoint + Intune compliance policy + Conditional Access.
+- "Filter websites on laptops, on any network" → **web protection** ([[Defender for Endpoint Web Protection]]).
 - "Stop Office macros from launching other programs" → **ASR rules**.
 - "Block copying to USB" based on **content** → Endpoint DLP. Based on the **device** → device control.
 - "Discover unmanaged devices on our network" → **device discovery**, not EASM (that's for internet-facing assets).
@@ -113,6 +116,7 @@ You know onboarding and Defender for Servers. SC-100 asks where it sits in the d
 
 ## Related Services
 
+- [[Defender for Cloud vs Defender for Endpoint]]
 - [[Insider Risk Management]] — Defender for Endpoint alerts trigger the security policy violation templates
 - [[Microsoft Defender XDR]]
 - [[Microsoft Defender]]

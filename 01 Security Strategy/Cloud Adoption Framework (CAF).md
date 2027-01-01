@@ -14,6 +14,7 @@ aliases:
 > - **CAF is the plan for moving a whole organization to Azure**: what to do, and in what order.
 > - **Whole organization → CAF. One workload → WAF.**
 > - **Ready** builds the foundation. **Govern** sets and enforces the rules. **Secure** protects against attackers.
+> - **Exam trap:** Policy and compliance → **Govern**. Detecting and responding → **Secure**. Both sound like "security", so read the verb.
 
 ## Purpose
 

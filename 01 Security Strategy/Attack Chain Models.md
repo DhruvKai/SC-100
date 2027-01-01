@@ -17,6 +17,7 @@ aliases:
 > - **Cyber Kill Chain is a simple seven-step story.** Use it to explain an attack to leaders.
 > - **Tactic = why** the attacker does it. **Technique = how.**
 > - Three matrices: **Enterprise** (IT and cloud), **Mobile**, **ICS** (factories and plants).
+> - **Exam trap:** "Find gaps in our detection" → **MITRE ATT&CK**, not the Kill Chain. App not built yet → **threat modeling**, neither of these.
 
 ## Purpose
 

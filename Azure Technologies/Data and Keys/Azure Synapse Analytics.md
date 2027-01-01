@@ -18,6 +18,7 @@ aliases:
 > - **Encryption in Synapse has four places:** the **workspace** (double encryption with your CMK, only at creation), each **dedicated SQL pool** (TDE), the **data lake storage account** (its own CMK + infrastructure encryption), and **TLS** in transit.
 > - **In Synapse, "CMK" and "double encryption" are ONE setting.** Your CMK **is** the second layer.
 > - **Data lake files are protected by the storage account's own settings**, not the workspace switch.
+> - **Exam trap:** The managed VNet and CMK double encryption can be chosen **only when the workspace is created**.
 
 ## Purpose
 

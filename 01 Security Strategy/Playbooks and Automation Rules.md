@@ -16,6 +16,7 @@ aliases:
 > - **Automation rule = the dispatcher. Playbook = the worker.**
 > - Close, assign, tag or route an incident → **automation rule** (free). Reach another system, such as a firewall or ticketing tool → **playbook** (Logic Apps, billed).
 > - Built-in containment with nothing to build → **Defender XDR**.
+> - **Exam trap:** "Only close or assign incidents" → **automation rule**. A playbook is too much. A playbook that won't run usually lacks **permission** on its resource group.
 
 ## Purpose
 

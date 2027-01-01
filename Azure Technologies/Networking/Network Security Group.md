@@ -16,6 +16,7 @@ aliases:
 > - **A free allow/deny list for a subnet or network card.** It checks addresses and ports, not content.
 > - **Lowest number wins.** You can't delete the default rules, only outrank them.
 > - **Service tag** = a name for Microsoft's addresses. **Application security group** = a name for your own servers.
+> - **Exam trap:** **An NSG can't filter by website name.** "Allow only contoso.com" → **Azure Firewall** application rule.
 
 Subnet/NIC-level, stateful L3–L4 traffic filter — a 5-tuple (source, destination, port, protocol, direction) allow/deny engine. The *when to use it vs. Azure Firewall* decision is already covered in [[Securing IaaS and PaaS Services]] and [[Network Security Architecture]]; this page is the rule mechanics.
 
@@ -27,15 +28,16 @@ Subnet/NIC-level, stateful L3–L4 traffic filter — a 5-tuple (source, destina
 - **Service tags** — Microsoft-maintained named groups of IP prefixes (`Internet`, `VirtualNetwork`, `AzureLoadBalancer`, `Storage`, `Sql`, `AzureCloud`, etc.) that auto-update as the underlying ranges change — rules reference the tag, not a hardcoded IP list that goes stale.
 - **Application Security Groups (ASGs)** — group VMs/NICs by application role (e.g., "WebTier," "DBTier") and reference the *group* in a rule instead of individual IPs; membership can change without touching the rule itself.
 - **Augmented rules** — a single rule can list multiple IPs, ports, or ASGs at once, reducing rule sprawl versus one rule per address.
-- **NSG flow logs** feed traffic visibility into the broader logging design — full source detail in [[Azure Security Logging]], not repeated here.
+- **VNet flow logs** (NSG flow logs retire 30 September 2027, and new ones can't be created) feed traffic visibility into the broader logging design — full source detail in [[Azure Security Logging]], not repeated here.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    Traffic["Inbound/outbound traffic"] --> SubnetNSG["Subnet NSG<br/>(if present)"]
-    SubnetNSG --> NicNSG["NIC NSG<br/>(if present)"]
-    NicNSG --> Eval["Evaluate rules by priority<br/>(lowest number first)"]
+    In["Inbound traffic"] --> S1["1. Subnet NSG<br/>(if present)"] --> N1["2. NIC NSG<br/>(if present)"]
+    Out["Outbound traffic"] --> N2["1. NIC NSG<br/>(if present)"] --> S2["2. Subnet NSG<br/>(if present)"]
+    N1 --> Eval["Inside each NSG: rules by priority<br/>(lowest number first, first match wins)"]
+    S2 --> Eval
     Eval --> Custom["Custom rules"]
     Eval --> Default["Default rules<br/>(AllowVNet, AllowLB, DenyAll — non-deletable)"]
     Custom -->|source/dest| Tags["Service tags<br/>(Microsoft-maintained)"]
@@ -50,11 +52,12 @@ flowchart TD
     Q1 -->|No| Q2["Rule should apply based on a VM's<br/>application role, surviving re-IP/scale?"]
     Q2 -->|Yes| A2["Application Security Group"]
     Q2 -->|No| Q3["Need to see what traffic a rule<br/>would actually block, before enforcing?"]
-    Q3 -->|Yes| A3["NSG flow logs / Network Watcher"]
+    Q3 -->|Yes| A3["VNet flow logs / Network Watcher"]
 ```
 
 ## Key Facts
 
+- **Order:** inbound = subnet NSG, then NIC NSG. Outbound = NIC NSG, then subnet NSG. **Both must allow the traffic.** Memory hook: *outside to inside, inside to outside.*
 - Two NSGs (subnet + NIC) apply **cumulatively**, not as alternatives — don't assume only one governs a given path.
 - Default rules can't be deleted, only outranked by a custom rule at a lower (higher-priority) number — a scenario expecting to "remove" a default rule is testing whether you know to override it instead.
 - Service tags cover *Microsoft/Azure* IP ranges; ASGs cover *the customer's own* resources grouped by role — different purpose, not interchangeable.
@@ -99,6 +102,7 @@ Rules by role instead of IP?
 - "Expose one VM on 80/443, deny everything else, future VMs private" → **public IP on that NIC + NSG inbound web rules**. Not NAT Gateway (outbound-only), not a firewall application rule (not inbound).
 - "A rule needs to keep working as an Azure service's IP ranges change" → service tag, not a static IP list.
 - "Firewall rules should follow a VM's role (web tier, DB tier), even as VMs are added/removed" → Application Security Group.
+- "Only the app subnet may reach the database subnet" → **allow** rule for the app subnet, then a **deny** rule for `VirtualNetwork`. The default `AllowVNetInBound` lets every other subnet in. Full walkthrough: [[Service Endpoint vs Private Endpoint vs Private Link#6. App Subnet and Database Subnet|App Subnet and Database Subnet]].
 - Full NSG vs. Azure Firewall architecture decision lives in [[Securing IaaS and PaaS Services]] — this page only covers NSG's own rule mechanics.
 
 ## Comparison
@@ -110,7 +114,7 @@ Rules by role instead of IP?
 | NSG vs. NAT Gateway | Allow/deny filter (both directions) vs. outbound-only SNAT. NAT Gateway never makes a VM reachable inbound. |
 | ASG vs. NSG | Label/grouping of NICs vs. the rule engine. ASGs do nothing unless referenced in an NSG rule. |
 | Application Security Group vs. service tag | ASGs group the *customer's own* VMs/NICs by role. Service tags group *Microsoft/Azure service* IP ranges. Same mechanical idea (name a group instead of an IP), different side of the connection. |
-| NSG vs. Azure Firewall | Full comparison in [[Securing IaaS and PaaS Services]] — free, stateless-ish subnet/NIC segmentation vs. managed, stateful, FQDN-aware centralized policy. Not repeated here. |
+| NSG vs. Azure Firewall | Full comparison in [[Securing IaaS and PaaS Services]] — free subnet/NIC allow/deny rules (**stateful**: replies to allowed traffic come back automatically) vs. managed, paid, FQDN-aware centralized policy. Not repeated here. |
 
 ## AZ-500 Review
 

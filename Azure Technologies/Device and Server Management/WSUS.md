@@ -11,6 +11,11 @@ aliases:
 
 # WSUS (Windows Server Update Services)
 
+> [!IMPORTANT]
+> - **Your own on-premises store of Windows updates.** An admin approves what gets installed.
+> - **Old but still supported.** New designs → [[Azure Update Manager]] (servers) or [[Intune]] (clients).
+> - **Exam trap:** if the question says there's **no WSUS**, don't add one. The machine needs access to **Microsoft Update**.
+
 ## Purpose
 
 A Windows Server role that downloads Microsoft updates from Microsoft Update and lets admins **approve and distribute** them to machines on the internal network.

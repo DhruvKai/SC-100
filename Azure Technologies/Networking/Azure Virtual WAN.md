@@ -16,6 +16,7 @@ aliases:
 > - **A ready-made worldwide network hub, run by Microsoft.** Plug in branches, users, ExpressRoute and VNets, and they can all reach each other.
 > - **Secured virtual hub = that hub with a firewall in it.**
 > - **Many branches or many regions → Virtual WAN. A few VNets and full control → build your own hub and spoke.**
+> - **Exam trap:** **Basic** supports site-to-site VPN only. ExpressRoute, user VPN or a hub firewall → **Standard**.
 
 ## Purpose
 

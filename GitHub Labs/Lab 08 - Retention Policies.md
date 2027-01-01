@@ -14,6 +14,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **Retention policy** = whole **location** (all mailboxes, all sites), baseline. **Retention label** = **item-level** exception, can be auto-applied, and can declare a **record**.
 > - **Principles of retention:** retention **beats** deletion → **longest** retention wins → **explicit** (label) beats implicit (policy) for deletion → **shortest** deletion period wins.
 > - **"Must keep 11 years"** → label **"Retain items for 11 years, then delete"**. A label set to **"Enforce actions after a specific period"** only deletes and **doesn't retain**.
+> - **Exam trap:** **Deleting after 11 years isn't keeping for 11 years.** Only "retain, then delete" does both.
 
 **Lab:** 40 min · PowerShell + Purview portal · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/08-LAB_SC_100_Lab3_Ex3_Retention_policies.md)
 

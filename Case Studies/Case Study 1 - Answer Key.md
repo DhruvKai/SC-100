@@ -43,14 +43,14 @@ Back to the case: [[Case Study 1 - Halcyon Freight]] · Method and score log: [[
 **Decided by:** *"Recovery points for TMS must not be deletable by any user, including Owners, for 30 days"* and *"must require approval from the security team"*.
 
 - **Box 1.** Only a **locked** immutable vault blocks deletion of recovery points before they expire, whoever asks. Locking can't be undone, so an Owner can't switch it off.
-- **Box 2.** MUA makes critical operations (disable soft delete, reduce retention, stop protection with delete) also need permission on a **Resource Guard** that someone else owns. That is the "approval" in the requirement.
+- **Box 2.** MUA makes critical operations (reduce retention, stop protection with delete, disable immutability) also need permission on a **Resource Guard** that someone else owns. That is the "approval" in the requirement.
 
 | Distractor | Why it's wrong |
 | --- | --- |
-| CanNotDelete resource lock | Protects the **vault resource**, not the recovery points inside it. An Owner can also remove the lock. |
-| Azure Policy deny | Policy governs resource configuration through ARM. It doesn't stop data-plane deletion of recovery points, and an Owner can change the assignment. |
+| CanNotDelete resource lock | The requirement says *including Owners*, and an **Owner can remove the lock**. It also allows changes, such as a shorter retention. See [[Immutable Vault vs Resource Lock]]. |
+| Azure Policy deny | Policy governs how resources are configured. An **Owner can change or exempt the assignment**, so it doesn't bind every user. |
 | Enhanced soft delete (30 days) | Deleted data **can be recovered**, but it can still be deleted. The requirement says *must not be deletable*. |
-| PIM for the Owner role | Makes Owner time-limited, but an activated Owner can still disable soft delete. No second party is involved. |
+| PIM for the Owner role | Makes Owner time-limited, but an activated Owner can still weaken the backup settings. No second party is involved. |
 | Azure Policy audit / Sentinel rule | They detect after the fact. They don't require approval. |
 
 **Reading lesson:** "*including Owners*" rules out every RBAC-based answer. When the requirement names the most powerful role, the answer is a control that sits outside RBAC.
@@ -274,7 +274,7 @@ Use this to train reading speed. About **60%** of the case decided nothing.
 - 4,500 Android handhelds (except as F3 users)
 - ExpressRoute and site-to-site VPN details
 - The partner's ransomware story (context only; the requirements restate it)
-- Recovery order: identity → security tooling → TMS (no question used it, but a real exam might)
+- Recovery order: identity first, then TMS. It matches Microsoft's list: identity → human life → financial → product or service → security (the minimum)
 - The 112 service accounts and Kerberoasting (explains *why* MDI, but Q5 is decided by the planned change)
 
 **Reading approach that works:** read the **questions first** and note the nouns (vault, Global Administrator, Brightwater, firewall). Then read **Requirements** fully. Go into **Existing Environment** only to find the noun a question names.

@@ -10,9 +10,10 @@ aliases:
 
 # Azure Traffic Manager
 
-> **In one line:** Traffic Manager is a **DNS-based global router**. It answers a DNS query with the address of the healthiest or closest endpoint, and then steps out of the way.
->
-> **Remember:** it's **DNS only**. It isn't a proxy, so it has no WAF, no TLS termination and no caching. Traffic never flows *through* it.
+> [!IMPORTANT]
+> - **A signpost, not a road.** It uses DNS to tell users which region to go to. The traffic never passes through it.
+> - **Priority** = failover. **Performance** = fastest. **Geographic** = by country. **Weighted** = by share.
+> - **Exam trap:** no WAF, no caching, no TLS. "Protect the web app" or "**fastest** failover" → **Front Door**.
 
 ---
 

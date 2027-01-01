@@ -14,6 +14,7 @@ aliases:
 > - **A private line from your building to Microsoft.** It doesn't use the internet.
 > - **Private doesn't mean encrypted.** Traffic is **not** encrypted by default.
 > - **MACsec locks the cable (ExpressRoute Direct only). IPsec locks the whole trip.**
+> - **Exam trap:** **Private isn't encrypted.** "Private and encrypted" → add **IPsec**, or **MACsec** with ExpressRoute Direct.
 
 ## Purpose
 

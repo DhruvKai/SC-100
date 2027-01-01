@@ -19,6 +19,7 @@ aliases:
 > [!IMPORTANT]
 > - **SAST reads the code. DAST attacks the running app. IAST watches from inside while testing. SCA checks other people's packages.**
 > - **Fuzzing throws garbage at it. Regression testing checks that a fix didn't break something else.** Both are automated, so both are cheap.
+> - **Exam trap:** **Production** protection → **RASP**. IAST works during **testing**.
 
 ## Purpose
 

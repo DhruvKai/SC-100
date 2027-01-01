@@ -15,6 +15,12 @@ aliases:
 
 # Microsoft Configuration Manager
 
+> [!IMPORTANT]
+> - **Manages Windows PCs and servers from your own datacenter.**
+> - **Moving to the cloud step by step → co-management** with [[Intune]].
+> - **Slow branch offices → distribution points** keep updates nearby.
+> - **Exam trap:** phones and personal devices → **Intune**. Configuration Manager doesn't manage them.
+
 ## Purpose
 
 An on-prem systems management suite (part of the **Microsoft Intune family**) that deploys apps, **software updates** and operating systems, and manages compliance for Windows servers, desktops and laptops.

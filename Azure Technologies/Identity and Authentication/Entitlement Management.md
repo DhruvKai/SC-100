@@ -19,6 +19,7 @@ aliases:
 > - **Entitlement management = access you ask for, that someone approves, and that ends on its own.**
 > - **Access package = one bundle** of groups, Teams, apps and SharePoint sites. A **policy** says who can request it, who approves and when it expires.
 > - **Best answer for partners:** external users are invited when approved and **removed automatically** when their last package expires.
+> - **Exam trap:** **P2 already includes** access packages. Don't buy ID Governance unless the question names an extra, such as auto-assignment.
 
 ## Purpose
 

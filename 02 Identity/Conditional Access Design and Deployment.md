@@ -24,6 +24,7 @@ aliases:
 > - **Baseline ladder:** **Security defaults** (free, all-or-nothing) → **Conditional Access** (P1, granular). Not both. **Per-user MFA** is legacy.
 > - **Roll out safely:** **report-only** → **What If** → pilot group → everyone. **Two emergency access accounts** excluded from every policy.
 > - Microsoft adds its own baseline: **Microsoft-managed policies** and **mandatory MFA for Azure admin portals and tools**.
+> - **Exam trap:** **Security defaults and Conditional Access can't be used together.** "Need an exception" → Conditional Access.
 
 > [!TIP]
 > **Memory hook: "Wide net, then holes, by persona, tested first."**

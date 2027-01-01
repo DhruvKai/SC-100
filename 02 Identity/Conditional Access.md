@@ -12,6 +12,7 @@ domain:
 > - **All matching policies apply together.** One unexpected block is often a second policy.
 > - Start in **report-only**, and always exclude the **emergency access accounts**.
 > - Needs **P1**. Policies based on **risk** need **P2**.
+> - **Exam trap:** It **can't target** custom roles or administrative units. For "MFA for admins", choose **built-in directory roles**.
 
 ## Purpose
 

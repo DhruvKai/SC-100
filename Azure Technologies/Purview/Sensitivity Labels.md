@@ -16,6 +16,7 @@ aliases:
 > - **A sticker that stays on the file wherever it goes**, and can lock it too.
 > - **Label = what it does. Label policy = who gets it.** An unpublished label is invisible to users.
 > - **Sensitivity label = protect. Retention label = keep or delete.**
+> - **Exam trap:** "Keep for 7 years" → **retention** label, not a sensitivity label. And a label users can't see wasn't **published**.
 
 ## Purpose
 

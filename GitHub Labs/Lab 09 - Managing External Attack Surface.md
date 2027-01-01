@@ -15,6 +15,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **Find internet-facing assets you don't know you own** (any cloud or host, no agents, no connectors) → **Defender EASM**.
 > - **Asset states:** **Approved Inventory** (yours, monitored and scanned daily) · **Dependency** (third-party infrastructure your assets rely on) · **Monitor only** · **Candidate** · **Requires investigation**.
 > - **Send EASM data to Sentinel** → EASM **data connection** to a **Log Analytics** workspace (or Azure Data Explorer).
+> - **Exam trap:** Unknown internet assets → **EASM**. Defender for Cloud sees only what's **connected**.
 
 **Lab:** 45 min · Azure portal · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/09-LAB_SC_100_Lab1_Ex2_DfEASM.md)
 

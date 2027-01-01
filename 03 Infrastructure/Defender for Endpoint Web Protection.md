@@ -15,6 +15,12 @@ aliases:
 
 # Defender for Endpoint Web Protection
 
+> [!IMPORTANT]
+> - **Blocks bad websites on the device itself**, so it works at home, in a hotel or in the office.
+> - **Edge → SmartScreen. Chrome, Firefox and other apps → network protection.**
+> - Also blocks categories of sites and your own list of addresses.
+> - **Exam trap:** "users anywhere, any browser" → **web protection**, not a proxy, and not network protection alone.
+
 ## Purpose
 
 [[Microsoft Defender for Endpoint|Defender for Endpoint]]'s browser-focused protection (**web threat protection + web content filtering + custom indicators**). It blocks phishing, exploit and malware sites on the device itself, wherever the device is connected.
@@ -120,6 +126,7 @@ aliases:
 
 ## Related Services
 
+- [[Defender for Cloud vs Defender for Endpoint]] — side by side, including SQL and web filtering
 - [[Securing Server and Client Endpoints]]
 - [[Microsoft Defender XDR]]
 - [[Microsoft Defender]]

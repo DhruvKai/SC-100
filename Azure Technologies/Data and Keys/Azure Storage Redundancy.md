@@ -22,6 +22,7 @@ aliases:
 > - **Read the scope word.** "Zones" → **ZRS**. "Region outage" → **GRS**. "Both" → **GZRS**. "Cheapest" → **LRS**.
 > - **"Data must stay in the region" rules out every option with a G in it.**
 > - **Redundancy isn't backup.** Delete or encrypt the data, and every copy changes too.
+> - **Exam trap:** **GZRS fails** an "in this region only" requirement, even though it looks like the strongest option.
 
 ## Purpose
 

@@ -17,6 +17,7 @@ aliases:
 > - **It's retiring.** The service ends on **31 July 2031**. The **MT3620** chip reaches end of life on **31 July 2026** (last orders). **Don't choose it for new designs.**
 > - **Why still know it:** older exam questions use it as the answer for "build a **new** IoT device that's secure by design", and its **seven properties of highly secured devices** are still the checklist for judging any IoT device.
 > - **Builds a secure device ≠ monitors devices.** Monitoring OT/IoT networks is **[[OT and ICS Security|Defender for IoT]]**.
+> - **Exam trap:** "**Monitor** devices on the plant network" → **Defender for IoT**, never Sphere.
 
 > [!TIP]
 > **Memory hook: Sphere = "a safe built into the chip, with Microsoft holding the update key."** Defender for IoT = "the CCTV watching the factory network."

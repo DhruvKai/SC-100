@@ -17,6 +17,7 @@ aliases:
 > - **A ready-made Active Directory domain in Azure, run by Microsoft**, for old apps that need LDAP, Kerberos or NTLM.
 > - **Entra ID = modern apps. Entra Domain Services = old apps moved to Azure. AD DS = the one you run yourself.**
 > - **You're never Domain Admin there**, and you can't extend the schema.
+> - **Exam trap:** "Extend the **schema**" or "Domain Admin" → **AD DS on VMs**, not Entra Domain Services.
 
 ## Purpose
 

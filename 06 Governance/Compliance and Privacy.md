@@ -11,6 +11,7 @@ domain:
 > - **Are we following the law, and can we prove it?** → **Compliance Manager** for the organization, **Defender for Cloud** for cloud resources.
 > - **Stop it happening** → **Azure Policy**. It's the only one of the three that blocks.
 > - **Personal data handled badly** → **Priva**. **Keep evidence for a court case** → **eDiscovery** hold.
+> - **Exam trap:** Compliance Manager and Defender for Cloud only **measure**. "Prevent non-compliant resources" → **Azure Policy**.
 
 ## Purpose
 

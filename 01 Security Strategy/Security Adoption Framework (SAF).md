@@ -16,6 +16,7 @@ aliases:
 > - **SAF is the operating model for modernizing all of security.** It gets business, technology and security teams working from one plan.
 > - Four parts: **business scenarios** (what we want), **security disciplines** (the work), **technologies** (what to protect), **technical solutions** (how we do it).
 > - **SAF is the roadmap. MCRA is the destination.** All of security, any cloud → SAF. Adopting Azure → CAF.
+> - **Exam trap:** "Azure landing zone" or "move to Azure" → **CAF**, even though SAF also says "adoption".
 
 ## Purpose
 

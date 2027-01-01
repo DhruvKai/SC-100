@@ -16,6 +16,7 @@ aliases:
 > [!IMPORTANT]
 > - **Activity Group report = who the attacker is. Campaign report = one attack. Threat Summary = both.**
 > - **It's a PDF for a person to read, opened from one alert. Rules can't use it.**
+> - **Exam trap:** "**Only** the attacker's details" → **Activity Group** report. The Threat Summary contains more than was asked.
 
 ## Purpose
 

@@ -18,6 +18,7 @@ aliases:
 > - **SSE = the company's security gate, moved from the office to the cloud.** It follows the user home, to the airport and to the branch.
 > - **Private Access = in to our apps. Internet Access = out to the web. Microsoft services = Microsoft 365, done safely.**
 > - **"Evaluate" = find the gap and name the smallest fix.** You aren't asked how to configure it.
+> - **Exam trap:** "Users" with Azure Firewall, or "VMs" with Internet Access, is usually the **wrong pairing**.
 
 ## Purpose
 

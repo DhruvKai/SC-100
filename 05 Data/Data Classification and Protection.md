@@ -12,6 +12,7 @@ domain:
 > - **Find it → label it → control it → encrypt it.** Know which step the question is about.
 > - **The label says how sensitive it is. DLP stops it leaving. Retention decides how long to keep it.**
 > - **Encryption in a label travels with the file**, even outside the company.
+> - **Exam trap:** "Hide the column from **database admins**" → **Always Encrypted**. TDE only protects stolen files and backups.
 
 ## Purpose
 

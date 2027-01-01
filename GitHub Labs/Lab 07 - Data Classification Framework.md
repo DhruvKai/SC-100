@@ -15,6 +15,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **A pattern you can describe** (letters + digits + separators) → **custom sensitive information type (regex)**. **A list of exact known values** → **Exact Data Match (EDM)**. **A kind of document** (contracts, CVs) → **trainable classifier**. **A standard form** → **document fingerprinting**.
 > - **"Keep for N years"** → **retention label** (not a sensitivity label). **Applied automatically by content** → **auto-apply policy**, which is an **E5** feature.
 > - **"N years after the project ends"** → **event-based** retention, not "when created".
+> - **Exam trap:** **Known exact values → EDM. A pattern → regex. A type of document → trainable classifier.** Don't mix them.
 
 **Lab:** 40 min · Purview portal · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/07-LAB_SC_100_Lab3_Ex2_Data%20classification%20framework.md)
 

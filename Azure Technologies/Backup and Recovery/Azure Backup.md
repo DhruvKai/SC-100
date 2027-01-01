@@ -2,7 +2,6 @@
 tags:
   - sc100
 type: service
-status: needs-verification
 domain:
   - best-practices
   - infrastructure
@@ -18,8 +17,9 @@ aliases:
 
 > [!IMPORTANT]
 > - **Azure Backup is the service. A vault is where it keeps your backups.** Pick the vault by workload: [[Recovery Services Vault]] or Backup vault.
-> - **A backup survives ransomware only if an attacker can't delete it.** That needs vault settings: locked immutability, always-on soft delete, MUA ([[Resource Guard]]).
+> - **A backup survives ransomware only if an attacker can't delete it.** That needs vault settings: **immutability, then locked**, soft delete (now always on), and MUA ([[Resource Guard]]). Order and differences: [[Immutable Vault vs Resource Lock]].
 > - **Backup restores data from the past. [[Azure Site Recovery|Site Recovery]] keeps services running.** Ransomware → Backup.
+> - **Exam trap:** **Site Recovery copies the ransomware too.** And the vault must be in the **same region** as the resource it backs up.
 
 ## Purpose
 
@@ -47,11 +47,14 @@ Azure Backup takes copies of your data on a schedule (the **policy**) and keeps 
 | **Azure Blobs** | **Operational** (continuous, kept in the source storage account) or **vaulted** (copied to the vault) | Backup vault |
 | **Azure Disks** | Incremental disk snapshots in **your** resource group (operational tier only) | Backup vault |
 | **AKS** | Backup extension in the cluster: snapshots plus a vault tier | Backup vault |
-| **Azure Database for PostgreSQL** | Long-term retention backups | Backup vault |
-| **Azure SQL Database, Cosmos DB (PaaS)** | **Not Azure Backup.** Built-in automatic backups of the service (PITR, long-term retention, continuous backup). | — |
+| **Azure Database for PostgreSQL** (flexible server) | Long-term retention backups in the vault | Backup vault |
+| **[[Azure Cosmos DB Security\|Cosmos DB]]** | **Vaulted** backup (generally available since November 2026), on top of its own built-in backups | Backup vault |
+| **Azure Data Lake Storage** | **Vaulted** backup (generally available since November 2025) | Backup vault |
+| **Azure SQL Database (PaaS)** | **Not Azure Backup.** Built-in automatic backups of the service (PITR, long-term retention). | — |
 
 > [!TIP]
-> **PaaS databases back themselves up.** "Back up Azure SQL Database" → its built-in automatic backups, not a Recovery Services vault. SQL **in a VM** → Azure Backup.
+> **"Back up Azure SQL Database" → its built-in automatic backups**, not a vault. SQL **in a VM** → Azure Backup, Recovery Services vault.
+> **Cosmos DB has both:** built-in backups to undo a mistake, and a vaulted copy for ransomware. Older questions only know the built-in one.
 
 ---
 
@@ -73,8 +76,8 @@ Azure Backup takes copies of your data on a schedule (the **policy**) and keeps 
 | | **Standard** | **Enhanced** |
 | --- | --- | --- |
 | Frequency | Once a day (or weekly) | **Several times a day** (every 4 hours at most often) |
-| Instant restore snapshot retention | 1–5 days | Up to 30 days |
-| **Trusted Launch VMs**, Premium SSD v2 / Ultra disks | Not supported | **Required** |
+| Instant restore snapshot retention | 1–5 days | Up to 30 days (fewer if you back up every 4 or 6 hours) |
+| **Trusted Launch VMs**, Premium SSD v2 / Ultra disks | Portal: not supported. Trusted Launch works only through recent CLI, PowerShell or REST versions | **Yes. This is the exam answer** |
 | Zone-resilient snapshots | No | Yes |
 
 **Exam trigger:** *Trusted Launch*, *several backups a day*, *lower RPO for a VM* → **Enhanced policy**.
@@ -102,14 +105,14 @@ Details live in the vault notes. Here is the design checklist:
 
 | Threat | Control | Note |
 | --- | --- | --- |
-| Attacker deletes backups | **Soft delete** (14 days free; enhanced = 14–180 days, can be **always-on**) | [[Recovery Services Vault]] |
-| Attacker shortens retention or deletes recovery points early | **Immutable vault, locked** (irreversible) | [[Recovery Services Vault]] |
+| Attacker deletes backups | **Soft delete** (14 days free, up to 180 days). Now **always on** in public regions | [[Recovery Services Vault]] |
+| Attacker shortens retention or deletes recovery points early | **Immutable vault, locked** (irreversible). Protects **vaulted** backups, not operational ones | [[Immutable Vault vs Resource Lock]] |
 | One compromised admin disables protection | **Multi-user authorization** with a **[[Resource Guard]]** in another subscription or tenant. Backup admins get **Backup MUA Operator** just-in-time through [[PIM]]. | [[Resource Guard]] |
 | Backups readable by someone with storage access | Encryption at rest (platform keys by default, or **CMK** in [[Key Vault]], set before protecting items) | [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]] |
 | Backup traffic over the internet | **Private endpoints** on the vault (SQL/SAP HANA in VM, MARS, MABS) | [[Private Link]] |
 | On-prem backup agent compromised | MARS **passphrase** + **security PIN** for critical operations | [[MARS Agent]] |
 | Excess backup permissions | **Backup Operator** (back up and restore, can't delete) for daily staff. Backup Contributor only for admins. | [[Identity and Access Management (IAM)]] |
-| Backups silently stop | Azure Monitor alerts for job failures and security events (such as soft delete being disabled) | [[Azure Monitor Alerts and Action Groups]] |
+| Backups silently stop | Azure Monitor alerts for job failures and security events (such as backup data being deleted) | [[Azure Monitor Alerts and Action Groups]] |
 
 ---
 
@@ -141,7 +144,7 @@ Details live in the vault notes. Here is the design checklist:
 ## When NOT to Use
 
 - **Keep running through a regional outage** → [[Azure Site Recovery]].
-- **Azure SQL Database / Cosmos DB** → the service's built-in backups.
+- **Azure SQL Database** → the service's built-in backups.
 - **Geo-replication as a substitute** → GRS on a storage account copies deletions and encrypted files too. Replication isn't backup.
 - Disk snapshots alone as a ransomware control: they sit in the same subscription as the attacker.
 
@@ -149,14 +152,14 @@ Details live in the vault notes. Here is the design checklist:
 
 ## Exam Tips
 
-- **"Attacker with admin rights must not delete backups"** → immutable vault (locked) + always-on soft delete + MUA. RBAC or locks alone are never enough.
+- **"Attacker with admin rights must not delete backups"** → immutable vault (**locked**) + soft delete + MUA. RBAC or **resource locks** alone are never enough.
 - **"Restore in another region"** → GRS + **Cross Region Restore**. If the existing vault is LRS and already protects items, you need a **new vault**.
 - **Same-region rule:** the vault must be in the **same region** as the Azure resources it backs up.
 - **Trusted Launch VM** → Enhanced policy.
 - **Operational vs. vaulted blob backup:** only **vaulted** survives storage account deletion.
 - **SQL in VM** RPO 15 minutes → log backups. **Azure SQL Database** → built-in PITR, not a vault.
 - **MARS = files, folders, system state, Windows only.** App-consistent SQL/Exchange or VMware → **MABS/DPM**.
-- **Restore order after ransomware:** identity first, then security tooling, then business apps ([[Ransomware Resiliency and BCDR]]).
+- **Restore order after ransomware:** identity → human life → financial → product or service → security (the minimum). See [[Ransomware Resiliency and BCDR]].
 
 ## AZ-500 Overlap
 
@@ -177,11 +180,12 @@ AZ-500 covered vault RBAC and soft delete as configuration tasks. Assumed known.
 | --- | --- |
 | **Azure Backup vs. Site Recovery** | Point-in-time **data** recovery (ransomware, deletion) vs. **failover** of running VMs (outage). Site Recovery replicates corruption and encryption in near real time. |
 | **Azure Backup vs. storage redundancy (GRS)** | A copy you can restore from, with history vs. a live replica that mirrors deletions. |
-| **Recovery Services vault vs. Backup vault** | VMs, SQL/SAP HANA in VM, Files, on-prem vs. Blobs, Disks, AKS, PostgreSQL. |
+| **Recovery Services vault vs. Backup vault** | VMs, SQL/SAP HANA in VM, Files, on-prem vs. Blobs, Disks, AKS, PostgreSQL, Cosmos DB, Data Lake Storage. |
+| **Immutable vault vs. resource lock** | Can't be undone once locked vs. an Owner can remove it ([[Immutable Vault vs Resource Lock]]). |
 | **Operational vs. vaulted backup** | Fast, local, same blast radius vs. isolated in the vault, ransomware-resistant. |
 | **Soft delete vs. immutability vs. MUA** | Undo a deletion vs. block early deletion entirely vs. need a second person for critical changes. |
 | **MARS vs. MABS** | Files and system state with no server vs. app-aware backup through an on-prem server. |
-| **Azure Backup vs. PaaS built-in backup** | You configure a vault vs. the service backs itself up (Azure SQL Database, Cosmos DB). |
+| **Azure Backup vs. PaaS built-in backup** | You configure a vault vs. the service backs itself up (Azure SQL Database. Cosmos DB has both). |
 
 ---
 
@@ -202,6 +206,7 @@ AZ-500 covered vault RBAC and soft delete as configuration tasks. Assumed known.
 
 - [[Recovery Services Vault]]
 - [[Resource Guard]]
+- [[Immutable Vault vs Resource Lock]]
 - [[Azure Site Recovery]]
 - [[Azure Storage Redundancy]]
 - [[MARS Agent]]
@@ -225,11 +230,4 @@ AZ-500 covered vault RBAC and soft delete as configuration tasks. Assumed known.
 - [Back up Azure VMs with Enhanced policy](https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-enhanced-policy) — Microsoft Learn
 - [Overview of Azure Blob backup](https://learn.microsoft.com/en-us/azure/backup/blob-backup-overview) — Microsoft Learn
 - [Azure Backup support matrix](https://learn.microsoft.com/en-us/azure/backup/backup-support-matrix) — Microsoft Learn
-
----
-
-## Verification Flag
-
-- **Enhanced policy limits** (most frequent schedule, 30-day instant restore maximum): check the current Enhanced policy page. These numbers have changed before.
-- **Resiliency in Azure naming**: the Backup center → Business Continuity Center → Resiliency in Azure renames are recent. Older questions say "Backup center".
-- **Vaulted backup for Azure Files**: confirm general availability and which share types it supports.
+- [What's new in Azure Backup](https://learn.microsoft.com/en-us/azure/backup/whats-new) — Microsoft Learn (read 2027-01-01)

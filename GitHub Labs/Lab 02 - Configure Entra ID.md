@@ -15,6 +15,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **Limit app consent:** user consent **only for verified publishers + low-impact permissions**, plus the **admin consent workflow** for everything else.
 > - **No SMS/voice for one app** → **custom authentication strength** in a Conditional Access policy. **No SMS for anyone** → turn SMS off in the **Authentication methods policy**.
 > - The built-in **MFA** strength still allows SMS. **Passwordless** and **phishing-resistant** strengths don't.
+> - **Exam trap:** The built-in **MFA strength still allows SMS**. To exclude SMS for one app, build a **custom** strength.
 
 **Lab:** 20 min · Entra admin center · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/02-LAB_SC_100_Lab2_Ex1_Entra_ID_policies.md)
 

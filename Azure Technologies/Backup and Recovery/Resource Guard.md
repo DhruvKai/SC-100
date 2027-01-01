@@ -15,7 +15,9 @@ aliases:
 > [!IMPORTANT]
 > - **Two keys, two people.** The backup admin can't turn off protection unless the security team also allows it.
 > - It only works if **someone else owns it**: a different subscription, or best of all a different tenant.
-> - A resource lock isn't the same thing. The person with rights on the resource can simply remove the lock.
+> - **Order:** security team creates the guard → picks the operations → gives the backup admin **Reader** → backup admin turns on MUA → access through **PIM**, with an approver.
+> - **Not a resource lock.** An Owner can simply remove a lock ([[Immutable Vault vs Resource Lock]]).
+> - **Exam trap:** A Resource Guard owned by the **same admins** in the same subscription protects nothing.
 
 ## Purpose
 
@@ -25,12 +27,15 @@ A separate Azure resource that enforces **Multi-User Authorization (MUA)** on a 
 
 ## Why Architects Choose It
 
-- Closes the gap [[Ransomware Resiliency and BCDR]] identifies as the core ransomware failure mode: an attacker who reaches **Backup Contributor** can disable soft delete, shorten retention, or stop-and-delete backups, then encrypt production with no recovery path. RBAC alone cannot stop this — the role legitimately holds those permissions.
+- Closes the gap [[Ransomware Resiliency and BCDR]] identifies as the core ransomware failure mode: an attacker who reaches **Backup Contributor** can shorten retention, turn off unlocked immutability, or stop-and-delete backups, then encrypt production with no recovery path. RBAC alone cannot stop this — the role legitimately holds those permissions.
 - Introduces **separation of duties as an Azure control**, not a process document: the Backup admin owns the vault, a different Security admin owns the Resource Guard, and neither can act destructively alone.
 - Composes with [[PIM]] to keep the second approval **just-in-time** — the Backup admin is *eligible* for access on the Resource Guard, activates with approval and justification for a bounded window, then loses it again. Standing dual-permission would defeat the purpose.
 - Placing the Resource Guard in a **different tenant** raises the bar further: a single compromised tenant's Global Administrator cannot grant themselves the second permission.
 
 ---
+
+> [!TIP]
+> **Soft delete is now always on** in public Azure regions. New tools and the portal can't switch it off. Older questions still say "an attacker disables soft delete". The protected operation still exists, so the exam answer stays the same: **MUA with a Resource Guard**.
 
 ## When to Use
 
@@ -91,7 +96,7 @@ The Resource Guard must be in the **same region** as the vault it protects.
 | **Disable soft delete** | **Mandatory** | **Mandatory** |
 | **Remove MUA protection** | **Mandatory** | **Mandatory** |
 | Delete protection / delete backup instance | Optional | Optional |
-| Modify or change backup policy | Optional | Optional (off by default) |
+| Modify or change backup policy | Optional (on by default) | Optional (off by default) |
 | Modify protection | Optional | — |
 | Disable immutability | Optional | Optional |
 | Modify encryption settings | Optional | Optional |
@@ -144,7 +149,7 @@ flowchart TD
 | Compare | Difference |
 | --- | --- |
 | **Resource Guard / MUA vs. Azure resource lock** | A `CanNotDelete` lock stops deletion of the *resource* and is removable by anyone with the right permission on that same resource — no second party involved. MUA gates *backup-specific data-destructive operations* and requires a permission on a **different resource owned by different people**. |
-| **Resource Guard / MUA vs. soft delete** | MUA controls *who may perform* the destructive operation. Soft delete gives a recovery window *after* it happens. MUA prevents disabling soft delete — they are designed to be layered. |
+| **Resource Guard / MUA vs. soft delete** | MUA controls *who may perform* the destructive operation. Soft delete gives a recovery window *after* it happens. Use both. |
 | **Resource Guard / MUA vs. immutable vault** | Immutability makes recovery points unmodifiable/undeletable for their retention period regardless of identity; MUA governs the administrative actions around the vault (including attempts to unlock immutability). Immutability protects the data, MUA protects the controls. |
 | **Resource Guard / MUA vs. RBAC least privilege** | RBAC decides which identity may act; MUA requires **two independently held** authorizations for the same act. Least privilege alone still leaves a single legitimate identity able to destroy backups. |
 | **Resource Guard / MUA vs. [[Azure Policy]] deny** | Azure Policy denies an operation outright, org-wide, with no approved path — good for prohibitions. MUA allows the operation through a controlled, auditable, time-bound approval — good for legitimate-but-dangerous operations. |

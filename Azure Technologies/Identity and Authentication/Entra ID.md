@@ -15,6 +15,7 @@ aliases:
 > - **Entra ID is the sign-in desk for everything in Microsoft's cloud.**
 > - **P1 = Conditional Access. P2 = risk (Identity Protection) and PIM. Governance = joiners, movers and leavers, automated.**
 > - **It isn't Active Directory in the cloud.** Old apps that need LDAP or Kerberos need [[Microsoft Entra Domain Services|Entra Domain Services]].
+> - **Exam trap:** Risk-based access or PIM with only **P1** → not licensed. The answer is **P2**.
 
 Microsoft's cloud identity platform — the IdP architecture (hybrid sync, external identities, decentralized identity) is covered in [[Identity as the Security Perimeter]]; this page is licensing and product-tier orientation, since a large share of this vault's recommended controls only exist at a specific tier. For how these tiers arrive bundled inside Microsoft 365 SKUs (P1 in E3, P2 in E5 or the E5 Security add-on), see [[Microsoft 365 Licensing]]. For hardening the on-prem directory that syncs into this one, see [[Securing Active Directory Domain Services (AD DS)]].
 

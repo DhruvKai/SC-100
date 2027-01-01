@@ -17,6 +17,7 @@ aliases:
 > - **Create it, clean it, use it, share it.**
 > - **Ingestion rules = the doorman. They check intelligence before it's stored, and only from data connectors.**
 > - **Tag = sticky note. Relationship = official link between objects.**
+> - **Exam trap:** Ingestion rules act on **incoming intelligence**. Automation rules act on **incidents**.
 
 ## Purpose
 

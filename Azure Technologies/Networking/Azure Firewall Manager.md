@@ -15,6 +15,7 @@ aliases:
 > - **One control room for many firewalls.** Firewall Manager sets the rules, Azure Firewall enforces them.
 > - **Parent policy = company rules. Child policy = the team's extra rules.**
 > - It also manages **WAF policies** and **DDoS plans**, and puts firewalls into Virtual WAN hubs.
+> - **Exam trap:** It **manages** firewalls. It doesn't **inspect** traffic, so it can't replace one.
 
 ## Purpose
 

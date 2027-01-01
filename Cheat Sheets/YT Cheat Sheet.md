@@ -17,7 +17,8 @@ type: cheat-sheet
 Current domain weighting: 20-25% | 25-30% | 25-30% | 20-25%
 
 > [!IMPORTANT]
-> **Exam principle: identify the asset -> identify the threat/control objective -> choose the narrowest service that directly solves it.**
+> - **Exam principle: identify the asset -> identify the threat/control objective -> choose the narrowest service that directly solves it.**
+> - **Exam trap:** a wide service such as [[Microsoft Sentinel]] often *could* do it. If a narrower one is built for the job, choose that one.
 
 ---
 
@@ -869,6 +870,8 @@ Choose Azure Landing Zones when an enterprise needs repeatable, scalable, secure
 | Recover | Secure backups, immutable/protected recovery points, tested restore, BCDR and business-priority recovery sequencing |
 
 > [!WARNING]
+> **This table is grouped by job, not by order.** Microsoft's order is **recover → limit → prevent**. Full note: [[Ransomware Resiliency and BCDR]].
+>
 > **Exam trap:** Backups alone are not a ransomware strategy. Microsoft architecture emphasizes identity/privileged-access protection, detection/containment, and secure tested recovery.
 
 ### Azure Backup and Azure Site Recovery - quick distinction

@@ -14,6 +14,7 @@ aliases:
 > - The design rules taught in Tim Warner's Pluralsight SC-100 path (four courses, one per exam domain), rewritten as short revision points.
 > - The big theme: **every control answers one risk, and none replaces another.** Read the constraint in the question, then pick the control that answers it.
 > - Status words decide answers: **RETIRED = distractor. RETIRING = design on the replacement. RENAMED = learn both names. PREVIEW = still testable.**
+> - **Exam trap:** The strongest control is wrong if it **misses the constraint**: cost, effort, region or licence.
 
 ## Purpose
 
@@ -72,7 +73,7 @@ The course also calls these thin: **server security (3.2.1)**, **secure developm
 - **Your backup priority list is your restore priority list.**
 - **Immutable vault** states: Disabled → Enabled → **Enabled and locked**. Locking can't be undone, and that's the point when the attacker already holds admin.
 - **Immutability protects the data. Multi-user authorization protects the operations.** The backup admin must **not** hold Contributor on the [[Resource Guard]], or one person can remove both the backups and the control.
-- **Soft delete:** Off / On / **AlwaysOn** (irreversible), retention 14–180 days.
+- **Soft delete:** the course shows Off / On / **AlwaysOn**. Today it's **always on** in public regions, with retention of 14–180 days.
 - A **vaulted blob restore** can only go to a **different storage account**, never the source.
 - **Resiliency in Azure** (was Azure Business Continuity Center, and Backup center before that) shows each vault's **security level** across subscriptions.
 - **The workload picks the vault type** (Backup vault vs. [[Recovery Services Vault]]), not the other way round.
@@ -336,7 +337,7 @@ Learn the mechanism both pages agree on, and don't stake an answer on the maturi
 
 | Topic | The disagreement | Safe answer |
 | --- | --- | --- |
-| Backup soft delete | GA or preview, depending on the page | Off / On / **AlwaysOn**, and AlwaysOn can't be undone |
+| Backup soft delete | GA or preview, depending on the page | Now enforced in public regions: it can't be switched off ([[Recovery Services Vault]]) |
 | Cloud Security initiative (Exposure Management) | No preview banner in one view, **[Preview]** in the catalog | Don't call it GA. It's a risk-based score with a target |
 | OS baseline assessment | Plan 2 in one table, free Foundational CSPM in its footnote | **Defender for Servers Plan 2** + Machine Configuration |
 | Foundational CSPM on by default? | An "opt-in from 27 Oct 2026" change was published, then removed | It's **free. Turn it on deliberately** and check each subscription |

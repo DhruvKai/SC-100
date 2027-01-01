@@ -15,6 +15,7 @@ aliases:
 > - **To check Azure against ISO, PCI or NIST, add that standard in Defender for Cloud.** It then checks your resources and shows pass or fail.
 > - **MCSB is already on. Every other standard must be added**, and needs a paid Defender plan.
 > - **Adding a standard only measures.** It blocks nothing.
+> - **Exam trap:** **Security Reader** can't see the compliance results. Use **Reader**, or Resource Policy Contributor + Security Admin.
 
 ## Purpose
 

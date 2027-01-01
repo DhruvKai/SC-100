@@ -15,6 +15,7 @@ aliases:
 > - **Two separate sets of permissions:** one to manage the account, one to read the data. Being an account admin isn't the same as having a data role.
 > - **Use Entra ID and managed identities. Account keys open everything.**
 > - **Private endpoint plus public access off** is the normal network design.
+> - **Exam trap:** **Azure Contributor** manages the account but has no Entra data role. "Can't read items" → add a **data plane role**.
 
 ## Purpose
 

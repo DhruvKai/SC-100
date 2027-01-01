@@ -15,6 +15,7 @@ aliases:
 > - **Site Recovery keeps a live copy of your VMs somewhere else**, so you can switch over when a site goes down.
 > - Site Recovery = keep **running**. Backup = get data **back**.
 > - **It won't save you from ransomware on its own**: encrypted data replicates too.
+> - **Exam trap:** "Ransomware" or "deleted data" → **Azure Backup**. Site Recovery is for an **outage**.
 
 ## Purpose
 

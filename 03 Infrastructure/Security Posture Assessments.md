@@ -15,6 +15,7 @@ aliases:
 > - **Foundational CSPM is free**: recommendations and a score. **Defender CSPM is paid**: attack paths, agentless scanning, sensitive data, governance rules.
 > - **Fix the attack path first**, not the longest list.
 > - AWS and GCP accounts → **connector**. Servers outside Azure → **Azure Arc**.
+> - **Exam trap:** **A high Secure Score doesn't prove compliance.** Use the regulatory compliance dashboard with a named standard.
 
 ## Purpose
 

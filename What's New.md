@@ -15,6 +15,31 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2027-01-01
+
+**Added**
+
+- [[Immutable Vault vs Resource Lock]] — Two things called "lock", side by side: who can undo each one, a decision flowchart, the order of steps for both, for Resource Guard and for blob storage, fake options and a self-test.
+- [[Case Study 8 - Marlowe Smart Metering]] and [[Case Study 8 - Answer Key]] — New practice case on web apps, containers, IoT devices, client and server endpoints, AI services, GitHub and backup order.
+- [[Defender for Cloud vs Defender for Endpoint]] — Everything each product can do, where they meet on servers, which one protects SQL, which one filters web traffic, and a self-test.
+
+**Updated**
+
+- [[Service Endpoint vs Private Endpoint vs Private Link]] — New sections: app subnet and database subnet, and what to pick when both "private endpoint" and "Private Link" are options.
+- [[Ransomware Resiliency and BCDR]] — Rewritten in plain language: the attack story, three phases, restore order, a control picker, what to do during and after an attack, six orders and twelve questions.
+- [[GitHub Advanced Security]] — Now covers all of GitHub's security: protecting branches and releases, code owners, environments, pipeline hardening, and the Free, Pro, Team and Enterprise plans compared. Verification flag cleared.
+- **Every study note** now has a one-look box at the top with an **Exam trap** line. Notes that had no box got a full one.
+- [[Order Questions Cheat Sheet]] — Three new lists (immutable vault, Resource Guard, GitHub), three new drills, and three more orders that feel wrong.
+- [[Study Plan]] — New three-week plan: infrastructure first, then ransomware by scenarios, then two timed mocks.
+- [[Azure Backup]] — Corrected the restore order, added vaulted backup for Cosmos DB and Data Lake Storage, and updated soft delete. Verification flag cleared.
+- [[Recovery Services Vault]] and [[Resource Guard]] — Soft delete is always on now, immutability covers vaulted backups only, and it can't be locked at creation.
+- [[Network Security Group]] and [[Securing IaaS and PaaS Services]] — Corrected: an NSG is stateful, and its diagram now shows the right order (inbound: subnet then NIC, outbound: NIC then subnet).
+- [[Microsoft Incident Response (DART)]] — The one exception to "don't turn it off": known good domain controllers.
+- [[Case Study 1 - Halcyon Freight]] and its key — Recovery order now matches Microsoft's, and the resource lock explanation is clearer.
+- [[Corrected Facts]] — New rows for backup, NSG and GitHub.
+- [[Architecture Decisions]], [[services|Services]], [[Services and Cost]], [[Licenses and Tiers]] — Rows for the new and changed notes.
+- `CLAUDE.md` — Shorter, without repeated rules. Adds the top-box rule and the exam and privacy rules.
+
 ## 2026-12-29
 
 **Updated**

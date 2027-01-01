@@ -13,6 +13,12 @@ aliases:
 
 # Microsoft Purview Message Encryption
 
+> [!IMPORTANT]
+> - **Sends encrypted email that anyone can open**, even on Gmail or Yahoo.
+> - **First step: make sure Azure Rights Management is active.**
+> - **Do it automatically → [[Mail Flow Rules|mail flow rule]].**
+> - **Exam trap:** **S/MIME** needs certificates on both sides, and **SCEP** has nothing to do with email. Both are wrong for "send to any recipient".
+
 ## Purpose
 
 Encrypted email that **anyone on any device** can read, including recipients on **Gmail, Yahoo!, Outlook.com** and other Microsoft 365 orgs. Built on **Azure Rights Management (Azure RMS)**.

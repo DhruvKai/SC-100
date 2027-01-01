@@ -16,6 +16,7 @@ aliases:
 > - **Agent 365 is the "control tower" for AI agents.** One place to see every agent, who owns it, what it can reach, and whether it's behaving.
 > - **It doesn't invent new security tools.** It extends the ones you already have to agents: **Entra** (identity and access), **Purview** (data), **Defender** (threats), managed from the **Microsoft 365 admin center**.
 > - **Agent ID = the agent's identity card. Agent 365 = the management and security layer on top of it.**
+> - **Exam trap:** **Agent ID** gives the identity. Conditional Access and governance for agents need the **Agent 365** licence.
 
 ## Purpose
 

@@ -18,6 +18,7 @@ aliases:
 > - You create a **context tag** (e.g. `c1` = "Highly confidential"), write a CA policy targeting that tag (e.g. phishing-resistant MFA + compliant device), and the **app asks for it** when the user goes into that room. This is **step-up authentication**.
 > - **Protected Actions** = authentication context attached to **Entra admin permissions** (e.g. editing Conditional Access policies).
 > - Licence: **Entra ID P1**.
+> - **Exam trap:** **Context = where** stronger sign-in is needed. **Strength = which methods** count.
 
 > [!TIP]
 > **Memory hook: the hotel key card.** Your card opens the **front door** (sign-in policy). The **executive floor** asks you to tap again with a stronger card (authentication context). The **safe in the manager's office** (Protected Actions) needs it too.

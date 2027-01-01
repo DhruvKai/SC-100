@@ -14,6 +14,7 @@ aliases:
 > - **Two keys to open the file, and you hold one of them.** Microsoft can never read it alone.
 > - **"Microsoft must never be able to read it" → DKE. "We manage the key" → Customer Key or BYOK.**
 > - **The price:** search, Copilot and co-authoring stop working. Use it for the top few percent only.
+> - **Exam trap:** "Still works with **Copilot or co-authoring**" rules DKE **out**.
 
 ## Purpose
 

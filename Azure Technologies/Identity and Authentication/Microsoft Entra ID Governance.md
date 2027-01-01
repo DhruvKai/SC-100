@@ -15,6 +15,7 @@ aliases:
 > - **The right people have the right access, and lose it when they no longer need it.**
 > - **Entitlement management = ask for it. Access reviews = do you still need it? Lifecycle workflows = joining, moving, leaving. PIM = admin for a few hours.**
 > - **Access package = one bundle** of groups, apps and sites, with approval and an end date.
+> - **Exam trap:** **Access package = give** access. **Access review = check** access. "Every quarter" points to the review.
 
 ## Purpose
 

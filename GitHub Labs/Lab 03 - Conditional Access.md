@@ -14,6 +14,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **"Block access outside the corporate network"** = Users: All (exclude break-glass) · Resources: All · Network: include **Any**, exclude **All trusted** · Grant: **Block**.
 > - **Test first:** **report-only** mode, or a **pilot group**, then all users. Never "all users, on" on day one.
 > - **One policy can't require both "MFA" and "authentication strength".** Use separate policies.
+> - **Exam trap:** Block "All users" without excluding **emergency accounts**, and you can lock everyone out.
 
 **Lab:** 40 min · Entra admin center · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/03-LAB_SC_100_Lab2_Ex2_Conditional_Access.md)
 

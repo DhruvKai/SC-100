@@ -19,6 +19,7 @@ aliases:
 > - **It tests people, not systems.** To test systems, use a **penetration test**, **DDoS simulation partners** or **attack path analysis** (table below).
 > - **Licence: [[Microsoft Defender for Office 365]] Plan 2** (or Microsoft 365 E5 / E5 Security). Plan 1 doesn't have it.
 > - **Where:** Microsoft Defender portal → Email & collaboration → **Attack simulation training**. It was called **Attack Simulator** in Office 365 ATP.
+> - **Exam trap:** It needs **Plan 2**. A blocked third-party simulation → **advanced delivery policy**, not a mail flow rule.
 
 > [!TIP]
 > **Memory hook: "Bait, Watch, Teach, Repeat."**

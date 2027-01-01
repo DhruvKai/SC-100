@@ -57,7 +57,7 @@ Frameworks, SOC design, resiliency and Microsoft's security programs. Covers exa
 
 - [[Microsoft Sentinel]] · [[Microsoft Defender]] · [[Logic Apps]] · [[Azure Security Logging]]
 - [[Azure Event Hubs]] · [[Azure Monitor Alerts and Action Groups]] · [[Azure Automation]]
-- [[MARS Agent]] · [[Microsoft Azure Backup Server (MABS)]] · [[Resource Guard]] · [[Azure Storage Redundancy]]
+- [[MARS Agent]] · [[Microsoft Azure Backup Server (MABS)]] · [[Resource Guard]] · [[Immutable Vault vs Resource Lock]] · [[Azure Storage Redundancy]]
 - [[Azure Update Manager]] · [[WSUS]] · [[Microsoft Configuration Manager]]
 
 See also: [[Exam Objectives]] · [[Architecture Decisions]] · [[Frameworks Cheat Sheet]]

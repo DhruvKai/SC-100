@@ -16,6 +16,7 @@ aliases:
 > - **One map of everything an attacker could use, and the route to your most valuable assets.**
 > - **Attack path = the route. Choke point = the one spot many routes pass through.** Fix choke points first.
 > - **Secure Score says how well you're configured. Exposure Management says what an attacker could reach.**
+> - **Exam trap:** Many findings and little time → fix the **choke point**, not the longest list or the lowest score.
 
 ## Purpose
 

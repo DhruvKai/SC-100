@@ -12,6 +12,12 @@ aliases:
 
 # Mail Flow Rules
 
+> [!IMPORTANT]
+> - **A rule for every email that passes through the company**: if this, then encrypt, block, redirect or add text.
+> - **Different conditions → all must match (AND). Values inside one condition → any can match (OR).**
+> - **Priority 0 runs first.**
+> - **Exam trap:** the **rule** decides **when**, [[Microsoft Purview Message Encryption|message encryption]] is **what happens**. Email only → mail flow rule. Teams, SharePoint and devices too → **DLP**.
+
 ## Purpose
 
 Exchange Online **transport rules** that inspect messages **in transit** and act on them: encrypt, block, redirect, add disclaimers, bypass filtering, and more.

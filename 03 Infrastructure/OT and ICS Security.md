@@ -16,6 +16,7 @@ aliases:
 > - **Defender for IoT (OT)** copies network traffic to a sensor and watches it. The machines never notice.
 > - **No internet at the plant** → locally managed sensors that send alerts to the on-premises SIEM.
 > - Splitting an OT network into zones → **Purdue Model**.
+> - **Exam trap:** **Printers and cameras → Enterprise IoT.** PLCs and SCADA → **OT**. Active scanning in a factory is wrong.
 
 ## Purpose
 

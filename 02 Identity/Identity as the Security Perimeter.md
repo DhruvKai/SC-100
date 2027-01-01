@@ -11,6 +11,7 @@ domain:
 > [!IMPORTANT]
 > - **The old wall was the office network. The new wall is the sign-in.** People work from anywhere, so check who they are every time.
 > - **Fewer identity systems = fewer ways in.** Retire AD FS and bring sign-in to Entra ID.
+> - **Exam trap:** **Compliant network** = came through Global Secure Access. **Compliant device** = healthy in Intune. One word changes the answer.
 
 ## Purpose
 

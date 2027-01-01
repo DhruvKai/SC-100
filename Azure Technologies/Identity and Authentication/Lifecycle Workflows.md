@@ -22,6 +22,7 @@ aliases:
 > - **Lifecycle management = joiner, mover, leaver, done automatically.** HR data creates and updates the account. **Lifecycle Workflows** run the tasks around it.
 > - **Lifecycle Workflows need Microsoft Entra ID Governance** (or Entra Suite, or Microsoft 365 E7). **Not** P2, and so **not** E5.
 > - **Leaver essentials:** disable the account, **revoke refresh tokens**, remove groups, Teams, licences and access packages.
+> - **Exam trap:** **E5 isn't enough.** And disabling the account isn't enough for a leaver: also **revoke the tokens**.
 
 ## Purpose
 

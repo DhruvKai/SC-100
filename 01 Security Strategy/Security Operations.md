@@ -14,6 +14,7 @@ aliases:
 > - **XDR = deep** (Microsoft signals). **SIEM = wide** (every log, kept for long). **SOAR = the hands** that act automatically.
 > - **Start with one Sentinel workspace.** Add more only for a named reason: data sovereignty, separate ownership, or several tenants.
 > - **Reacting to alerts is basic. Hunting for what the alerts missed is mature.**
+> - **Exam trap:** "We're growing" isn't a reason for more workspaces. Look for **residency, ownership or tenants**.
 
 ## Purpose
 

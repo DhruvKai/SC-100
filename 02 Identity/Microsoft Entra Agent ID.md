@@ -17,6 +17,7 @@ aliases:
 > - **Every AI agent gets its own ID badge**, so you can control it, log it and switch it off like a user.
 > - **Blueprint** = the template. **Agent identity** = one agent made from it.
 > - The identity is available to all Entra customers. **Conditional Access and governance for agents need extra licensing** (Microsoft Agent 365).
+> - **Exam trap:** A **shared service principal** for many agents is the wrong answer. Each agent needs its **own** identity.
 
 ## Purpose
 

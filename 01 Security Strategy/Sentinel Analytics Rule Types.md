@@ -21,6 +21,7 @@ aliases:
 > - **Scheduled** = my own query on a timer. **NRT** = the same, every minute.
 > - **Microsoft Security** = turn another Microsoft product's alerts into incidents.
 > - **Anomaly** = unusual for this user. **Fusion** = many small clues joined into one big attack.
+> - **Exam trap:** "Every minute" → **NRT**. "Many weak signals from several products" → **Fusion**. Both sound like "advanced detection".
 
 ## Purpose
 

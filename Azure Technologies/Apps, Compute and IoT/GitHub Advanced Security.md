@@ -5,252 +5,337 @@ type: service
 domain:
   - devsecops
   - application-security
-status: needs-verification
 aliases:
   - GHAS
+  - GitHub security
+  - GitHub plans
   - GitHub Secret Protection
   - GitHub Code Security
+  - Branch protection
+  - Branch immutability
+  - Immutable releases
   - GHAzDO
   - GitHub Advanced Security for Azure DevOps
 ---
 
-# GitHub Advanced Security
+# GitHub Security (Branch Protection, Advanced Security and Plans)
 
 > [!IMPORTANT]
-> - **GHAS puts security checks inside the developer's normal workflow**: in the repo, in pull requests, at push time.
-> - **Three questions it answers:** Did someone commit a **secret**? (Secret Protection) · Is **our code** vulnerable? (code scanning) · Are the **packages we use** vulnerable? (Dependabot and dependency review)
-> - **Now sold as two products:** **GitHub Secret Protection** and **GitHub Code Security**. The same features exist for **Azure Repos** as **GHAzDO**.
+> - **Three leaks to stop:** a **secret** in the code → **push protection**. A flaw in **our** code → **code scanning**. A flaw in **someone else's** package → **Dependabot**.
+> - **Protect the branch** → **branch protection rule or ruleset**: pull request, review, passing checks, no force push, no deletion.
+> - **Protect the finished release** → **immutable release**: the files and the tag can't change after publishing.
+> - **Plans:** security add-ons need **Team or Enterprise**. SAML sign-in, managed users and audit log streaming need **Enterprise**.
+> - **Exam trap:** branch rules **skip admins by default**. "Nobody can bypass, including admins" needs the **no bypass** setting too.
 
 ## Purpose
 
-GitHub's application security suite that finds and fixes vulnerabilities, insecure dependencies and leaked secrets directly in development workflows, with Copilot-powered triage and fixes.
+Everything GitHub offers to keep code, secrets, packages, pipelines and releases safe, and which plan you need for it.
 
 ---
 
-## In plain words
+## The Whole Picture
 
-- Developers make three common security mistakes: they **paste passwords or keys into code**, they **write code with flaws** (like SQL injection), and they **use open-source packages with known holes**.
-- GHAS catches all three **where the developer already works**: it blocks the push, comments on the pull request, or opens a fix PR, instead of waiting for a pen test months later. That's **shift left**.
-- MCRA lists it as the Microsoft capability for **secure development and the software supply chain**, mapped to the **Development Security** discipline and the **Application security / DevSecOps** role.
+Follow the code from left to right. Each step has its own guard.
+
+```mermaid
+flowchart LR
+    A["Developer<br/>signs in"] --> B["Pushes code"]
+    B --> C["Pull request"]
+    C --> D["Main branch"]
+    D --> E["Build and deploy"]
+    E --> F["Release"]
+```
+
+| Step | What can go wrong | Guard |
+| --- | --- | --- |
+| **Sign in** | Stolen or personal account | SAML single sign-on, **Enterprise Managed Users**, 2FA |
+| **Push** | A password goes into the code | **Push protection** |
+| **Pull request** | Bad code or a bad package gets in | **Code scanning**, **dependency review**, **code owner** review |
+| **Main branch** | Someone skips review or rewrites history | **Branch protection / ruleset** |
+| **Build and deploy** | Stolen cloud secret, unsafe action, no approval | **OIDC**, pinned actions, **environments** with reviewers |
+| **Release** | Files swapped after publishing | **Immutable releases**, **artifact attestations** |
+| **Everything after** | New flaws in old code | **Dependabot alerts**, **secret scanning** alerts |
 
 ---
 
-## Memory Hooks
+## Protect the Branch
 
-| If the question says… | Think |
+> [!TIP]
+> Think of `main` as the **master copy**. A branch rule means: nobody writes on it directly, a second person checks, and nobody can tear out old pages.
+
+"**Branch immutability**" isn't a GitHub product name. Match the words to one of these:
+
+| The question wants… | Use |
 | --- | --- |
-| "**Prevent** secrets being pushed / committed" | **Push protection** (Secret Protection) |
-| "Find secrets **already** in the repo or its history" | **Secret scanning** alerts |
-| "Find vulnerabilities in **our own code**", "SAST", "CodeQL" | **Code scanning** (Code Security) |
-| "Automatically suggest a fix for a code vulnerability" | **Copilot Autofix** |
-| "Vulnerable **open-source package**", "known CVE in a dependency" | **Dependabot alerts** (SCA) |
-| "Automatically open a PR to upgrade the vulnerable package" | **Dependabot security updates** |
-| "Block a PR that **adds** a vulnerable dependency" | **Dependency review** |
-| "Org-wide view of security risk across repos" | **Security overview** |
-| "Same features for **Azure Repos**" | **GHAzDO** |
-| "Show DevOps findings with cloud posture in one place" | [[Microsoft Defender for Cloud\|Defender for Cloud]] DevOps security ([[DevOps Security]]) |
+| "Nobody can **rewrite or delete history** on main" | Branch protection or ruleset: **block force pushes** and **restrict deletions** |
+| "Changes only after **review**" | **Require a pull request** with approvals |
+| "The **right team** must approve this folder" | **CODEOWNERS** file + **Require review from code owners** |
+| "Only merge when **tests and scans pass**" | **Require status checks** |
+| "Prove **who** wrote each commit" | **Require signed commits** |
+| "Branch must be **read-only**" | **Lock branch** |
+| "**Admins** must follow the rules too" | **Do not allow bypassing the above settings** |
+| "**Released files and tags** can never change" | **Immutable releases**. Not a branch setting |
+| "Same rules on **many repositories**" | **Organization ruleset** |
+| "Code is in **Azure Repos**" | **Branch policies** in Azure DevOps |
+
+### Branch protection rule or ruleset?
+
+| | **Branch protection rule** (older) | **Ruleset** (newer) |
+| --- | --- | --- |
+| **Covers** | Branches | Branches, **tags** and **pushes** |
+| **How many apply** | **One** per branch | **Many**. They add up, and the **strictest** wins |
+| **Scope** | One repository | One repository, or **many across the organization** (Team and Enterprise) |
+| **Pause it** | Delete or edit it | Set to **Disabled** |
+| **Who can see it** | Admins | Anyone who can read the repository |
+| **Extra** | — | Commit message rules. **Push rulesets** block file paths, types and sizes in private and internal repositories |
+
+They work **together**. If both exist, every rule applies.
+
+**On by default in a branch protection rule:** no force pushes, no deletion. **Not** on by default: rules for admins.
+
+### Order: protect the main branch
+
+**Hook: aim → rules → no exceptions → switch on.**
+
+1. Create a **ruleset** and target the **main** branch
+2. Add the rules: pull request with approvals, code owner review, status checks, block force pushes, restrict deletions
+3. Keep the **bypass list** empty, or very short
+4. Set it to **Active**
+
+### Order: publish an immutable release
+
+**Hook: switch on → draft → attach → publish.**
+
+1. Turn on **release immutability** (repository or organization). It covers **future** releases only
+2. Create the release as a **draft**
+3. **Attach** every file
+4. **Publish**. Now the files and the tag are locked, and GitHub creates a signed **release attestation**
+
+You can still edit the title and the notes. You can't swap a file or move the tag.
 
 ---
 
-## Features
+## Find and Fix Problems
 
-### GitHub Secret Protection
+### Which tool?
 
-| Feature | What it does |
+| If the question says… | Answer |
 | --- | --- |
-| **Secret scanning** | Detects hard-coded credentials (keys, tokens, passwords) in the repo and its **history**, and raises alerts |
-| **Push protection** | **Blocks the push** when it contains a secret, so the secret never lands. A bypass is logged and alerts |
-| **Delegated bypass** | Choose who can bypass push protection; others must **request approval** |
-| **Delegated alert dismissal** | Choose who may close secret alerts |
-| **Custom patterns** | Detect your own organization-specific secret formats |
-| **AI-detected secrets** (Copilot secret scanning) | Finds **unstructured secrets** such as passwords that don't follow a provider pattern |
-| **Validity checks** | Checks whether a detected secret is still **active**, to prioritize |
-| **Security overview** and **security campaigns** | Org-wide risk view; reduce existing security debt at scale |
+| "**Prevent** secrets being pushed" | **Push protection** |
+| "Find secrets **already** in the repo or its history" | **Secret scanning** |
+| "Find flaws in **our own code**", "SAST", "CodeQL" | **Code scanning** |
+| "**Suggest a fix** for the code flaw" | **Copilot Autofix** |
+| "Vulnerable **open-source package**", "SCA" | **Dependabot alerts** |
+| "**Open a pull request** to upgrade the package" | **Dependabot security updates** |
+| "Stop a pull request that **adds** a bad package" | **Dependency review** |
+| "List of everything we use", "SBOM" | **Dependency graph**, export as SPDX |
+| "Fix a large backlog of alerts" | **Security campaigns** |
+| "One view of risk across all repos" | **Security overview** |
+| "See code risk next to cloud risk" | [[Microsoft Defender for Cloud\|Defender for Cloud]] DevOps security ([[DevOps Security]]) |
 
-### GitHub Code Security
+### The two paid products
 
-| Feature | What it does |
+GitHub Advanced Security (GHAS) is now sold as two products.
+
+| **GitHub Secret Protection** = no leaked passwords | **GitHub Code Security** = no weak code or packages |
 | --- | --- |
-| **Code scanning** | **SAST**: finds vulnerabilities and coding errors in new or changed code using **CodeQL** or **third-party tools (SARIF upload)** |
-| **CodeQL CLI** | Run CodeQL locally or in other CI systems and upload the results |
-| **Copilot Autofix** | Generates a fix for a code-scanning alert |
-| **AI Scan** | AI-based scanning for languages CodeQL doesn't cover, during PR review |
-| **Dependency review** | Shows what a PR changes in dependencies and **blocks vulnerable additions before merge** |
-| **Custom auto-triage rules for Dependabot** | Auto-dismiss or snooze low-value Dependabot alerts |
-| **Security overview** and **security campaigns** | Same as above |
+| Secret scanning, including the full **history** | Code scanning with **CodeQL** or other tools (SARIF) |
+| Push protection | Copilot Autofix |
+| **Delegated bypass**: ask for approval to skip a block | AI Scan for languages CodeQL doesn't cover |
+| Custom patterns for your own secret formats | Dependency review |
+| AI-detected secrets, such as plain passwords | Custom auto-triage rules for Dependabot |
+| Validity checks: is the secret still active? | Security campaigns, security overview |
+| Security campaigns, security overview | |
 
-### Free on every plan (no GHAS purchase)
+**Push protection can be skipped.** Anyone with write access can give a reason and continue. It raises an alert. **Delegated bypass** closes that gap.
 
-| Feature | What it does |
+**A secret already leaked?** **Revoke it first** and make a new one. Deleting the line doesn't help, because it stays in the history.
+
+---
+
+## Protect the Pipeline (GitHub Actions)
+
+| Risk | Control |
 | --- | --- |
-| **Dependency graph** | What the repo depends on, and what depends on it |
-| **SBOM export** | Export the dependency graph as an **SPDX** software bill of materials |
-| **Dependabot alerts** | Alerts on dependencies with **known vulnerabilities** (GitHub Advisory Database) — this is **SCA** |
-| **Dependabot security updates** | Opens PRs that upgrade vulnerable dependencies |
-| **Dependabot version updates** | Keeps dependencies current even without a vulnerability |
-| **Repository security advisories**, security policy | Privately fix and then publish a vulnerability in your project |
-| **Rulesets**, **artifact attestations** | Branch and tag protection; signed build provenance (supply chain) |
-| **Push protection for users** | Every user is blocked by default from pushing secrets to **public** repos |
+| Azure password stored in GitHub | **OIDC** with [[Workload Identity Federation]]: a short-lived token, no stored secret |
+| A third-party action is changed by an attacker | **Pin it to a full commit SHA**, or use a **dependency lockfile** |
+| The workflow can do too much | **Least privilege** for `GITHUB_TOKEN` |
+| Code goes to production with no approval | **Environment** with **required reviewers** and **prevent self-review** |
+| Someone edits the workflow file | **CODEOWNERS** on `.github/workflows` |
+| Public code runs on your own build server | **Don't use self-hosted runners for public repositories** |
+| "Was this file really built by our pipeline?" | **Artifact attestations** (signed proof of where it was built) |
 
-- **Public repos** get code scanning, secret scanning, push protection and Copilot Autofix **free by default**.
-- **Private repos** need GHAS products, which require a **GitHub Team or Enterprise** plan.
+**Branch rule or environment rule?** A branch rule controls what gets **into the code**. An environment rule controls what gets **into production**.
 
-### GitHub Advanced Security for Azure DevOps (GHAzDO)
+---
+
+## GitHub Plans
+
+> [!TIP]
+> **Free = learn and share. Pro = one person. Team = a company team. Enterprise = company control.**
+
+| | **Free** | **Pro** | **Team** | **Enterprise** |
+| --- | --- | --- | --- | --- |
+| **For** | People and organizations | One person | An organization | Large or regulated companies |
+| **Private repos: branch protection, required reviewers, code owners** | ❌ (public only) | ✅ | ✅ | ✅ |
+| **Rulesets across many repositories** | ❌ | ❌ | ✅ | ✅ |
+| **Can buy Secret Protection and Code Security** | ❌ | ❌ | ✅ | ✅ |
+| **Dependabot alerts, dependency graph, SBOM** | ✅ | ✅ | ✅ | ✅ |
+| **Private repos: required reviewers before deployment** | ❌ | ❌ | ❌ | ✅ |
+| **Private repos: artifact attestations** | ❌ | ❌ | ❌ | ✅ (Cloud) |
+| **SAML single sign-on, SCIM** | ❌ | ❌ | ❌ | ✅ |
+| **Internal repositories** | ❌ | ❌ | ❌ | ✅ |
+| **Managed users, audit log streaming, IP allow list, data residency** | ❌ | ❌ | ❌ | ✅ (Cloud) |
+| **Support** | Community | Email | Email | Enterprise |
+
+**Public repositories** get code scanning, secret scanning and push protection **free on every plan**.
+
+### Team or Enterprise?
+
+| The question says… | Plan |
+| --- | --- |
+| "Branch protection on private repositories, lowest cost" | **Team** |
+| "Secret scanning and CodeQL on private repositories, lowest cost" | **Team** + **Secret Protection** and **Code Security** |
+| "Sign in with **Entra ID**", "SAML" | **Enterprise** |
+| "Accounts created and removed from **our** directory", "no personal accounts" | **Enterprise Cloud** + **Enterprise Managed Users** |
+| "**Conditional Access** must apply to GitHub" | **Enterprise Cloud** + managed users with **Entra ID OIDC** |
+| "**Stream audit logs** to a SIEM" | **Enterprise Cloud** |
+| "Only from our **IP addresses**" | **Enterprise Cloud** IP allow list |
+| "Code must stay **in our own datacenter**" | **Enterprise Server** |
+| "Store the data in a **chosen region**" | **Enterprise Cloud with data residency** (managed users required) |
+
+> [!WARNING]
+> **Enterprise doesn't include Advanced Security.** You still buy Secret Protection and Code Security on top.
+
+### Enterprise choices
+
+| Choice | Difference |
+| --- | --- |
+| **Enterprise Cloud vs. Enterprise Server** | GitHub hosts it vs. **you** host and patch it |
+| **Personal accounts + SAML vs. Managed Users** | People link **their own** account vs. **the company** creates, controls and removes it. Managed users can't create public content |
+
+---
+
+## Code in Azure Repos
+
+**GitHub Advanced Security for Azure DevOps (GHAzDO)** brings the same scanners to **Azure Repos**.
 
 | Option | Includes |
 | --- | --- |
-| **Bundled GHAzDO** | Push protection, repository secret scanning, **dependency scanning**, code scanning (CodeQL) |
-| **GitHub Secret Protection for Azure DevOps** | Push protection, secret scanning alerts, security overview |
-| **GitHub Code Security for Azure DevOps** | Dependency alerts, CodeQL scanning, **third-party tool findings**, security overview |
+| **Secret Protection for Azure DevOps** | Push protection, secret scanning, security overview |
+| **Code Security for Azure DevOps** | Dependency alerts, CodeQL, third-party findings, security overview |
+| **Bundle** | Both |
 
-- **Azure Repos (Git) on Azure DevOps Services only.**
-- Billed per **active committer**, per product; enablement estimates the committer count first.
-- PR status checks: `AdvancedSecurity/AllHighAndCritical`, `AdvancedSecurity/NewHighAndCritical`.
-- Copilot Autofix for Azure DevOps is in **preview**.
-
----
-
-## Where it sits
-
-| Lifecycle phase ([[Full Lifecycle Application Security Strategy\|DevSecOps]]) | GHAS feature |
-| --- | --- |
-| Develop / commit | **Push protection**, Copilot secret scanning |
-| Pull request | **Code scanning**, **dependency review**, Copilot Autofix |
-| Build | CodeQL, SBOM, artifact attestations |
-| Operate (existing code) | Secret scanning alerts, Dependabot alerts and security updates, security campaigns |
-| Org-wide governance | Security overview, security configurations, rulesets |
-
-MCRA's four things to secure in DevSecOps: **design** (threat model) · **code** (← code scanning, Dependabot) · **CI/CD pipeline** (← rulesets, attestations, secret protection) · **operations**. GHAS covers the code and pipeline parts.
+- **Azure Repos (Git) on Azure DevOps Services only.** Billed per active committer.
+- Branch rules there are called **branch policies**.
 
 ---
 
 ## Why Architects Choose It
 
-- **Shift left:** finds issues at commit or PR time, when fixing is cheapest ([[Shift left (WAF)]]).
-- **Native to the developer workflow:** low friction means developers actually use it, which fits MCRA's "productivity always wins" law.
-- Covers the **software supply chain** (dependencies, SBOM, attestations), a named Zero Trust assumption to remove ("the software we use is secure").
-- **Same engine on GitHub and Azure Repos** (GHAzDO), so one standard across both platforms.
-- Findings flow into **Defender for Cloud DevOps security**, giving the cloud security team one view of code-to-cloud risk.
-
----
+- Problems are fixed **before** they go live, when it's cheapest ([[Shift left (WAF)]]).
+- Developers stay in the tool they already use.
+- It covers the whole **software supply chain**: code, packages, builds and releases.
+- Findings also show up in **Defender for Cloud**, so security has one view.
 
 ## When to Use
 
-- Code is hosted on GitHub or Azure Repos and you need SAST, SCA and secret detection.
-- Requirement to **block** credentials before they reach a repository.
-- Requirement to track vulnerable open-source dependencies or produce an SBOM.
-- Organization-wide visibility of code security debt.
-
----
+- Code is in GitHub or Azure Repos.
+- Secrets must be blocked before they reach the repository.
+- Nobody should change production code alone.
+- You must prove a release wasn't changed.
 
 ## When NOT to Use
 
-- **Storing** secrets → [[Key Vault]] (GHAS keeps secrets out of code; it doesn't store them).
-- Detecting attacks on a running app → [[Azure Web Application Firewall|WAF]], [[Defender for APIs]], Defender for App Service.
-- **DAST** or pen testing of a running app → [[Application Security Testing]].
-- Scanning repos on **other platforms** (GitLab) → Defender for Cloud DevOps security connectors, not GHAS.
-- Container image runtime protection → [[Container and Kubernetes Security|Defender for Containers]].
-
----
-
-## Architecture
-
-```mermaid
-flowchart LR
-    Dev["Developer"] -->|git push| PP{"Push protection"}
-    PP -->|secret found| Block["Push blocked"]
-    PP -->|clean| Repo["Repository<br/>GitHub or Azure Repos"]
-    Repo --> PR["Pull request:<br/>code scanning · dependency review · Copilot Autofix"]
-    Repo --> Ongoing["Secret scanning alerts ·<br/>Dependabot alerts and updates"]
-    PR --> Merge["Merge"]
-    Ongoing --> Overview["Security overview / campaigns"]
-    Repo -->|connector| MDC["Defender for Cloud<br/>DevOps security"]
-```
-
----
-
-## Comparison
-
-| Compare | Difference |
-| --- | --- |
-| Secret scanning vs. push protection | **Detects** secrets already committed vs. **prevents** them being pushed |
-| Code scanning vs. Dependabot | Flaws in **your** code (SAST) vs. known flaws in **other people's** packages (SCA) |
-| Dependabot alerts vs. dependency review | Vulnerable dependencies already in the repo vs. blocking new ones in a PR |
-| GHAS vs. GHAzDO | Same features; GitHub-hosted vs. Azure Repos-hosted |
-| GHAS vs. Defender for Cloud DevOps security | Scans and fixes inside the repo vs. aggregates findings across GitHub, Azure DevOps and GitLab with cloud posture and attack paths |
-| Push protection vs. [[Key Vault]] | Keeps secrets out of code vs. stores them properly |
-| GHAS vs. [[Microsoft Agent 365]] | Secures code and supply chain vs. governs AI agents |
-
----
-
-## AZ-500 Review
-
-Not covered by AZ-500. AZ-500's [[Key Vault]] knowledge pairs with push protection: Key Vault is where the secret should live, GHAS stops it going into code.
-
----
-
-## What's New for SC-100
-
-- Recommend the right **DevSecOps control** for a scenario: secret, own code, or dependency.
-- Know the **2025 product split** (Secret Protection / Code Security) and GHAzDO for Azure Repos.
-- Connect GHAS to **Defender for Cloud** for code-to-cloud visibility; MCRA places it under **Development Security**.
+- **Storing** secrets → [[Key Vault]], or no secret at all with [[Managed Identities]].
+- **Attacks on a running app** → [[Azure Web Application Firewall|WAF]], [[Defender for APIs]].
+- **Testing a running app** (DAST) → [[Application Security Testing]].
+- **GitLab** repositories → Defender for Cloud DevOps security connector.
+- **Running containers** → [[Container and Kubernetes Security|Defender for Containers]].
 
 ---
 
 ## Exam Tips
 
-- Verb test: **prevent/block** a secret → push protection; **find** existing secrets → secret scanning.
-- "Vulnerable package version" → Dependabot (SCA), not code scanning.
-- "Code in Azure Repos needs CodeQL" → **GHAzDO**, not a custom pipeline task.
-- "Fix suggestions for code vulnerabilities" → **Copilot Autofix**.
-- "Inventory of components / SBOM" → dependency graph **SBOM export**.
+- **Prevent** a secret → push protection. **Find** a secret → secret scanning.
+- **Our** code → code scanning. **Their** package → Dependabot.
+- **Force push** rewrites history. Blocking it is what keeps a branch's history safe.
+- **Approvals alone aren't enough** if admins can bypass.
+- **Immutable** in GitHub means **releases**: files and tag.
+- **Team** is the cheapest plan for private branch protection in an organization. **Enterprise** is for identity and compliance control.
+- **No stored Azure secret in the workflow** → OIDC federation.
+
+---
+
+## Test Yourself
+
+| Question | Answer |
+| --- | --- |
+| An admin merged to main without review. The rule requires one approval. What was missing? | **Do not allow bypassing** (rules skip admins by default) |
+| Attackers replaced a file in a published release. What prevents it next time? | **Immutable releases** |
+| An API key was pushed last year. Which feature finds it? | **Secret scanning** |
+| The same key is found. First action? | **Revoke it** |
+| The payments team must approve changes to `/payments`. How? | **CODEOWNERS** + require code owner review |
+| A private repository needs CodeQL. Cheapest plan? | **Team** + **Code Security** |
+| Leavers must lose GitHub access when Entra ID disables them | **Enterprise Managed Users** |
+| A production deployment from a private repository needs a manager's approval | **Enterprise**: environment with required reviewers |
+| Workflows deploy to Azure with a client secret. Improve it | **OIDC** with workload identity federation |
+
+---
+
+## AZ-500 Overlap
+
+Not covered by AZ-500, apart from [[Key Vault]] as the right home for secrets.
+
+## What's New in SC-100
+
+- Choosing the control by **where in the pipeline** the risk is.
+- Knowing what each **plan** allows.
+- Connecting GitHub to **Defender for Cloud** for one view from code to cloud.
 
 ---
 
 ## Common Exam Confusion
 
-- **SAST vs. SCA:** code scanning reads your code; Dependabot reads your dependency manifest.
-- **Push protection vs. secret scanning:** gate vs. alarm.
-- **GHAS vs. Defender for Cloud DevOps security:** GHAS finds and fixes in the repo; Defender for Cloud correlates across repos and clouds.
-
----
+| Compare | Difference |
+| --- | --- |
+| **Push protection vs. secret scanning** | Stops it at the door vs. finds it inside |
+| **Code scanning vs. Dependabot** | Your code (SAST) vs. other people's packages (SCA) |
+| **Dependabot alerts vs. dependency review** | Bad packages you **already have** vs. ones a pull request **would add** |
+| **Branch protection vs. ruleset** | One rule per branch vs. many that add up, also for tags and pushes |
+| **Branch protection vs. immutable release** | Guards **code while you work** vs. freezes the **finished product** |
+| **Lock branch vs. block force push** | No changes at all vs. changes allowed, history kept |
+| **Immutable release vs. artifact attestation** | **Can't** be changed vs. **proof** of where it was built |
+| **Branch rule vs. environment rule** | Into the code vs. into production |
+| **GitHub Team vs. Enterprise** | Teamwork and protected branches vs. identity, compliance and central control |
+| **GitHub Enterprise vs. Advanced Security** | A **plan** vs. an **add-on** you buy on top |
+| **GHAS vs. GHAzDO** | GitHub repos vs. Azure Repos |
+| **GHAS vs. Defender for Cloud DevOps security** | Scans and fixes in the repo vs. shows findings across GitHub, Azure DevOps and GitLab |
 
 ## Keywords
 
-- GitHub Advanced Security, GHAS, GHAzDO
-- GitHub Secret Protection, GitHub Code Security
-- Secret scanning, push protection, delegated bypass, custom patterns, validity checks
-- Code scanning, CodeQL, SARIF, Copilot Autofix
-- Dependabot alerts, Dependabot security updates, dependency review, dependency graph, SBOM
-- Security overview, security campaigns, active committers
-- Secure development and software supply chain (MCRA)
+- Branch protection, ruleset, force push, signed commits, CODEOWNERS, status checks, lock branch
+- Immutable release, release attestation, artifact attestation, provenance, SBOM
+- Secret scanning, push protection, delegated bypass, CodeQL, SARIF, Copilot Autofix, Dependabot
+- GitHub Free, Pro, Team, Enterprise Cloud, Enterprise Server, Enterprise Managed Users
+- OIDC, environments, required reviewers, GitHub Actions
 
 ---
 
 ## Related Services
 
-- [[DevOps Security]]
-- [[Full Lifecycle Application Security Strategy]]
-- [[Application Security Testing]]
-- [[Shift left (WAF)]]
-- [[Microsoft Defender for Cloud]]
-- [[Key Vault]]
-- [[Threat Modeling]]
-- [[MCRA Deck Cheat Sheet]]
-
----
+- [[DevOps Security]] · [[Full Lifecycle Application Security Strategy]] · [[Application Security Testing]]
+- [[Shift left (WAF)]] · [[Threat Modeling]] · [[Workload Identity Federation]]
+- [[Microsoft Defender for Cloud]] · [[Key Vault]] · [[Managed Identities]]
+- [[Licenses and Tiers]] · [[Order Questions Cheat Sheet]] · [[MCRA Deck Cheat Sheet]]
 
 ## References
 
-- [About GitHub Advanced Security](https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security) — GitHub Docs
-- [GitHub security features](https://docs.github.com/en/code-security/getting-started/github-security-features) — GitHub Docs
+Read on 2027-01-01.
+
+- [GitHub's plans](https://docs.github.com/en/get-started/learning-about-github/githubs-plans) · [GitHub security features](https://docs.github.com/en/code-security/getting-started/github-security-features) · [About GitHub Advanced Security](https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security) — GitHub Docs
+- [Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets) — GitHub Docs
+- [Immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases) · [Deployments and environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) · [Secure use of Actions](https://docs.github.com/en/actions/reference/security/secure-use) — GitHub Docs
+- [Enterprise Managed Users](https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users) — GitHub Docs
+- [Secure the developer environment for Zero Trust](https://learn.microsoft.com/en-us/security/zero-trust/develop/secure-dev-environment-zero-trust) — Microsoft Learn
 - [Configure GitHub Advanced Security for Azure DevOps](https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features) — Microsoft Learn
-- MCRA deck, June 2026 (aka.ms/MCRA): product families and capability slides
-
----
-
-## Verification Flag
-
-- **Dependency review on public repos:** GitHub's feature text says it's available for public repos by default, but the availability table marks it as Code Security-only. Re-check before relying on it.
-- **Validity checks** and the exact current home of **non-provider patterns** were not on the pages fetched on 2026-12-08; confirm they're still part of Secret Protection.
-- GHAzDO **per-committer pricing** amounts weren't checked.

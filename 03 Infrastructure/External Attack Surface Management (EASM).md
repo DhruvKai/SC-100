@@ -14,6 +14,7 @@ aliases:
 > - **EASM looks at you from the internet, the way an attacker does**, and finds things you forgot you own.
 > - **EASM = assets I don't know about. CSPM = assets I already manage.**
 > - "Shadow IT", "forgotten subdomain", "we just bought a company" → **EASM**.
+> - **Exam trap:** CSPM can't see what you **haven't connected**. Unknown assets → **EASM**. A pen test is one day, not continuous.
 
 ## Purpose
 

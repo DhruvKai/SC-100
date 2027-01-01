@@ -29,6 +29,7 @@ Posture management, workload protection, endpoints, network and IaaS/PaaS securi
 | Note | One line |
 | --- | --- |
 | [[Securing Server and Client Endpoints]] | Servers vs. clients vs. IoT/OT: which protection for which endpoint |
+| [[Defender for Cloud vs Defender for Endpoint]] | Device or cloud resource? SQL, servers, web filtering |
 | [[Microsoft Defender for Endpoint]] | Plan 1 vs. Plan 2, EDR, device risk |
 | [[Windows LAPS]] | A different local admin password on every device |
 | [[App Control for Business and AppLocker]] | Windows application allowlisting options |

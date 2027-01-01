@@ -9,6 +9,12 @@ aliases:
 ---
 # Trusted Platform Module (TPM)
 
+> [!IMPORTANT]
+> - **A TPM is a small safe inside the computer** that keeps keys and start-up measurements away from the operating system.
+> - **Secure Boot blocks** untrusted start-up code. **Measured Boot records** what started, so it can be checked later.
+> - **BitLocker** uses it to unlock the disk only if the start-up wasn't changed.
+> - **Exam trap:** having a TPM doesn't make a device **compliant**. Intune decides that. Credential Guard **doesn't require** a TPM.
+
 ## Purpose
 
 The hardware root of trust that anchors device integrity attestation — the foundation Secure Boot, Measured Boot, BitLocker, Windows Hello for Business, and Credential Guard all build on, and the first link in the chain that ultimately produces the Conditional Access compliant-device signal.

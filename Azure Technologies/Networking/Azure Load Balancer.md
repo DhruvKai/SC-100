@@ -12,7 +12,10 @@ aliases:
 
 # Azure Load Balancer
 
-> **In one line:** a **Layer 4** (TCP/UDP) load balancer that sits **in the data path** and spreads traffic across VMs. It has no HTTP awareness, no WAF and no TLS termination.
+> [!IMPORTANT]
+> - **Spreads TCP and UDP traffic over several VMs.** It never looks inside the traffic (Layer 4).
+> - **Web address, path, certificate or WAF → Application Gateway or Front Door.**
+> - **Exam trap:** Standard Load Balancer is **closed by default**. No NSG rule that allows the traffic = no traffic.
 
 ## Purpose
 

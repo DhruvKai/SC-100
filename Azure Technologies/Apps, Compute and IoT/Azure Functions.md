@@ -13,6 +13,12 @@ aliases:
 
 # Azure Functions
 
+> [!IMPORTANT]
+> - **Small pieces of code that run when something happens.** You pay when they run.
+> - **No operating system for you to patch.**
+> - Use a **managed identity** and [[Key Vault]], not passwords in settings.
+> - **Exam trap:** "low-code", "minimal development" or "respond to a Defender alert" → **[[Logic Apps]]**. Functions means writing code.
+
 ## Purpose
 
 Serverless, event-driven compute. You deploy **code** (functions) triggered by HTTP, queues, timers or events, and Microsoft runs and patches everything underneath.

@@ -20,6 +20,7 @@ aliases:
 > - Three planes: **Control** (identity), **Management** (IT tools across many workloads), **Data/Workload** (one app and its data).
 > - **Planes = what you protect. Pathways = how people and apps get in.**
 > - It replaced the AD **Tier 0/1/2** model. Tier 0 in an old question → **Control plane**.
+> - **Exam trap:** An app owner who manages only their app → **Data/Workload** plane, not **Management**.
 
 ## Cheat Sheet: Enterprise Access Model
 

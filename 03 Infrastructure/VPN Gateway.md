@@ -25,6 +25,7 @@ aliases:
 > - "Replace the VPN" or "access per app" → **Entra Private Access**, not a new gateway. Side-by-side table in [[Global Secure Access]].
 > - Only the **point-to-site** VPN can be replaced that way. **Site-to-site** stays.
 > - **Connecting to AWS** is a site-to-site VPN: an Azure VPN Gateway + local network gateway in Azure, and a virtual private gateway + customer gateway in AWS. See [[Azure to AWS Site-to-Site VPN]].
+> - **Exam trap:** **Android** clients → **OpenVPN** only. IKEv2 and SSTP don't cover Android.
 
 ## Purpose
 

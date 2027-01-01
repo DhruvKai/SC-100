@@ -18,6 +18,7 @@ aliases:
 > - **You own the master key Microsoft 365 uses to lock stored data.** Everything keeps working, because Microsoft can still use it.
 > - **Customer Key covers whole services. DKE covers chosen files.**
 > - **Its real power is leaving:** take the keys away and the data becomes unreadable.
+> - **Exam trap:** "Microsoft must **never** read it" → **DKE**. With Customer Key, Microsoft's services can still use the key.
 
 ## Purpose
 

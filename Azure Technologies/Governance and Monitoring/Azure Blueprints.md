@@ -10,11 +10,14 @@ aliases:
 
 # Azure Blueprints
 
+> [!IMPORTANT]
+> - **An old starter kit** that created policies, roles and templates together. It **retires on 31 January 2027**.
+> - **Rules → [[Azure Policy]]. Reusable templates → Template Specs. Deploy and protect as one unit → Deployment Stacks.**
+> - **Exam trap:** Blueprints in a **new** design is a wrong answer. "Check us against ISO 27001" → **Defender for Cloud regulatory compliance**.
+
 ## Purpose
 
 A **deprecated** governance-as-code service that packaged role assignments, policy assignments, ARM templates, and resource groups into one versioned, trackable artifact — Microsoft is retiring it in favor of [[Azure Policy]] for enforcement plus **Template Specs** and **Deployment Stacks** for deployment/lifecycle tracking.
-
-> **In plain English:** Blueprints was a "**starter kit**" that stamped out a governed environment in one go: policies + role assignments + templates + resource groups. It's being **retired on 31 January 2027** (phased retirement began 31 July 2026). For **compliance frameworks like ISO 27001**, the job has moved to **Azure Policy + Defender for Cloud regulatory compliance**. For deployment, it has moved to **Deployment Stacks / Template Specs**.
 
 ---
 

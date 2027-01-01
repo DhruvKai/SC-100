@@ -14,11 +14,15 @@ aliases:
 
 # App Control for Business and AppLocker
 
+> [!IMPORTANT]
+> - Both are **allowlists**: only approved programs and scripts may run.
+> - **App Control for Business = modern, stronger, whole device.** It's the default choice.
+> - **AppLocker = older.** Choose it for **rules per user** or **old Windows versions**.
+> - **Exam trap:** the stronger tool isn't always right. "Different rules for different users on one shared device" → **AppLocker**.
+
 ## Purpose
 
 Two Windows application-allowlisting mechanisms — App Control for Business (formerly WDAC) and AppLocker — and which one a mitigation requirement actually maps to, a recurring "match the requirement to the control" exam pattern, often framed as mitigating VDI/shared-device risk.
-
-> **In plain English:** both are Windows "**allowlists**": only approved programs and scripts may run. **App Control for Business** is the modern, stronger, device-wide one. **AppLocker** is the older one. You still pick AppLocker for **per-user rules** or **old Windows**.
 
 ---
 

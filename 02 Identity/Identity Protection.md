@@ -19,6 +19,7 @@ aliases:
 > - **It only detects.** Conditional Access does the blocking.
 > - Risk policies need **Entra ID P2**.
 > - **Cloud sign-ins → Entra ID Protection. On-premises AD DS → [[Microsoft Defender for Identity|Defender for Identity]].**
+> - **Exam trap:** Detecting risk isn't enough. The full answer also names the **Conditional Access policy** that acts on it.
 
 ## Purpose
 

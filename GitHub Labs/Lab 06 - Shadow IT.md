@@ -15,6 +15,7 @@ source: https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Arch
 > - **Discover cloud apps used from managed devices, on or off the corporate network, with no log collector** → **MDE integration with Defender for Cloud Apps**.
 > - **Block unsanctioned apps on those devices** → tag **Unsanctioned** + MDCA **Enforce app access** + MDE **network protection in block mode** (custom network indicators on).
 > - **Automate it** → an **app discovery policy** with the governance action **Tag app as unsanctioned**.
+> - **Exam trap:** Tagging an app **Unsanctioned** blocks nothing until **network protection** is in **block mode**.
 
 **Lab:** 30 min · Defender portal · [source](https://github.com/MicrosoftLearning/SC-100-Microsoft-Cybersecurity-Architect/blob/master/Instructions/Labs/06-LAB_SC_100_Lab2_Ex4_Shadow_IT.md)
 

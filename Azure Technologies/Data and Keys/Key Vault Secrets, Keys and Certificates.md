@@ -22,6 +22,7 @@ aliases:
 > - **Key = a stamp machine bolted inside the safe.** You pass data in, the vault encrypts or signs it and hands it back. **The private key never leaves.**
 > - **Certificate = an ID card plus the office that renews it.** Behind the scenes it is a key + a secret + a policy.
 > - **Who can open the safe** (data plane roles) is a separate question from **who can move the safe** (control plane, Contributor).
+> - **Exam trap:** **Key Vault doesn't rotate secrets by itself.** Keys can rotate and certificates can renew. Secrets need a Function or similar.
 
 ## Purpose
 

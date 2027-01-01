@@ -14,6 +14,7 @@ aliases:
 > - **Four places to secure: the image, the cluster, the network between pods, and the pod's identity.**
 > - **Azure Policy stops a bad container from starting. Defender for Containers spots a bad one running.**
 > - **Pod needs a secret → Microsoft Entra Workload ID.** **Pod-to-pod traffic → network policy**, because an NSG can't see it.
+> - **Exam trap:** "**Prevent** privileged containers" → **Azure Policy**. Defender for Containers **detects**.
 
 ## Purpose
 

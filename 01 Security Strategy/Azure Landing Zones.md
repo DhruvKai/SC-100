@@ -12,6 +12,7 @@ domain:
 > - **A landing zone is an Azure environment prepared in advance**: network, identity, logging and rules are ready before any workload moves in.
 > - **Platform** landing zone = shared services, **one** per tenant. **Application** landing zone = where a workload runs, **many** per tenant.
 > - A new team needs a ready-made subscription → **subscription vending**.
+> - **Exam trap:** Dev, test and production get separate **subscriptions**, not separate **management groups**.
 
 ## Purpose
 

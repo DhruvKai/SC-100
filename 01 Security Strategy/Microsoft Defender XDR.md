@@ -14,6 +14,7 @@ aliases:
 > - **Defender XDR joins alerts from devices, identities, email and cloud apps into one incident.**
 > - **Attack disruption stops an attack that is happening now.** **AIR** (automated investigation) cleans up after an alert.
 > - Give teams only the rights they need across Defender → **Unified RBAC**, not Global Administrator.
+> - **Exam trap:** "Contain it **while it's happening**, with no analyst" → **attack disruption**. AIR works **after** an alert.
 
 ## Purpose
 

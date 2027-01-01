@@ -12,6 +12,12 @@ aliases:
 
 # Microsoft Azure Backup Server (MABS)
 
+> [!IMPORTANT]
+> - **A backup server you run on-premises**, with a second copy in Azure.
+> - **Apps such as SQL Server, Exchange, SharePoint, Hyper-V and VMware → MABS. Only files and folders → [[MARS Agent]].**
+> - No System Center licence needed. **Tape → DPM.**
+> - **Exam trap:** "no extra server" rules MABS **out**. "Application-consistent" rules MARS **out**.
+
 ## Purpose
 
 A dedicated Windows server, derived from System Center DPM, that makes **application-consistent** backups of on-prem (or Azure) workloads to local disk. It then tiers a second copy to an Azure Recovery Services vault via the [[MARS Agent]].

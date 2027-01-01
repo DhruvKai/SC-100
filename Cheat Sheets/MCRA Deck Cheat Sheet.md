@@ -15,6 +15,7 @@ aliases:
 > - **This page lists only what the MCRA deck says that the rest of the vault didn't have yet.** Basics are in [[Microsoft Cybersecurity Reference Architectures (MCRA)|MCRA]], [[Zero Trust]] and [[Security Adoption Framework (SAF)|SAF]].
 > - **MCRA = the map of the technology.** **CISO Workshop = the plan for how the security program is run.** Both are parts of SAF.
 > - **New in June 2026:** [[Microsoft Agent 365|Agent 365]] appears throughout the deck, there's a new **Data Security** reference architecture, Microsoft Foundry is added, and the AI Shared Responsibility Model is updated.
+> - **Exam trap:** MCRA shows **capabilities**. It gives no score and no compliance result.
 
 ---
 

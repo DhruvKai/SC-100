@@ -16,6 +16,7 @@ aliases:
 > - **Defender for APIs is a guard for the APIs you publish in API Management.** It watches live traffic and raises an alert when someone attacks or abuses an API.
 > - **It isn't the "Defender for Cloud REST API".** That one is the API you call to manage Defender for Cloud. This one protects **your** APIs.
 > - **Posture (what's wrong) = Defender CSPM. Attacks (what's happening now) = Defender for APIs.**
+> - **Exam trap:** It **detects**. To **block** an attack → WAF or API Management.
 
 ## Purpose
 

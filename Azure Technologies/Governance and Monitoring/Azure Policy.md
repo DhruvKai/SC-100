@@ -13,6 +13,7 @@ domain:
 > - **Deny** blocks it. **Audit** only reports it. **Modify** changes it. **DeployIfNotExists** adds what's missing.
 > - **Initiative** = many policies in one bundle. Assign it at a management group to cover everything below. Which management group? See [[Azure Policy Scope]].
 > - **Old resources don't fix themselves.** They need a **remediation task**.
+> - **Exam trap:** **Audit never blocks.** And **Deny** doesn't fix what already exists. That needs a **remediation task**.
 
 Resource-configuration enforcement and compliance engine — the mechanism underneath Defender for Cloud's Secure Score, not a separate, parallel scoring system. **Azure Policy drives Secure Score**: every recommendation and score in [[Security Posture Assessments]] is built from an Azure Policy initiative evaluating actual resource compliance, not a bespoke check Defender for Cloud invents on its own.
 

@@ -6,6 +6,10 @@ type: cheat-sheet
 
 # Services
 
+> [!IMPORTANT]
+> - **One line per service.** Use it to check yourself: read the name, say the job, then look.
+> - **Exam trap:** services with similar names do different jobs. Event **Grid** / Event **Hubs**, Defender for **Cloud** / **Cloud Apps**, Microsoft **Graph** / Resource **Graph**.
+
 One-line description per service. Update whenever a new service note is created. Same list with licence and billing: [[Services and Cost]].
 
 | Service                                                    | Description                                                                                                                                                                                                                                                     |
@@ -149,9 +153,11 @@ One-line description per service. Update whenever a new service note is created.
 | [[Secure Score Cheat Sheet]]                                        | Simplified: Defender for Cloud recommendations (list to fix) vs. Secure Score (number to track); classic Azure-portal score vs. risk-based Cloud Secure Score vs. Microsoft Secure Score (M365/identity); common misconceptions. |
 | [[Entra Connect and Cloud Sync]]                                    | Hybrid sync of YOUR workforce from on-prem AD into Entra ID: Connect Sync (server, full features: PTA, device writeback) vs. Cloud Sync (lightweight agents, HA, disconnected forests, recommended); vs. External ID (outsiders). |
 | [[Android Enterprise]]                                              | Google's Android management framework that Intune uses (via managed Google Play): personally owned work profile, COPE, fully managed, dedicated, AOSP; device administrator is legacy/deprecated. |
-| [[Recovery Services Vault]]                                         | Azure Backup storage for VMs, SQL/SAP HANA in VM, Azure Files and on-prem (MARS/MABS/DPM), plus Site Recovery config; soft delete, immutable (locked) vault, MUA, CMK, GRS + Cross Region Restore. Backup vault = Blobs/Disks/PostgreSQL/AKS. |
+| [[Recovery Services Vault]]                                         | Azure Backup storage for VMs, SQL/SAP HANA in VM, Azure Files and on-prem (MARS/MABS/DPM), plus Site Recovery config; soft delete, immutable (locked) vault, MUA, CMK, GRS + Cross Region Restore. Backup vault = Blobs/Disks/PostgreSQL/AKS/Cosmos DB. |
+| [[Immutable Vault vs Resource Lock]] | Two kinds of "lock": an immutable vault that nobody can undo once locked vs. a resource lock that an Owner can remove. Includes the order of steps. |
 | [[Azure Backup]] | The backup service itself: which workload uses which method and vault, Standard vs. Enhanced VM policy, snapshot / vault-standard / vault-archive tiers, operational vs. vaulted blob backup, restore options (Cross Region Restore), ransomware-proof checklist, Azure Policy at scale. |
 | [[Evaluating Network Security and SSE Solutions]] | Exam objective walkthrough: who connects to what, ten-question design review, SSE (Internet Access, Microsoft services, Private Access), four cross-tenant controls. |
+| [[Defender for Cloud vs Defender for Endpoint]] | What each one can do: devices vs. cloud resources, which one protects SQL, which one filters web traffic, and how they meet on servers. |
 | [[Microsoft Defender for Endpoint]] | Endpoint prevention and EDR: Plan 1 prevents, Plan 2 also detects, investigates and manages vulnerabilities; device risk feeds Conditional Access through Intune. |
 | [[Microsoft Defender for Office 365]] | Email and collaboration protection: Safe Links, Safe Attachments, impersonation (Plan 1); Threat Explorer, automated investigation, attack simulation (Plan 2). |
 | [[Attack Simulation Training]] | Defender for Office 365 Plan 2 phishing simulations (credential harvest, OAuth consent, QR) with auto-assigned training; advanced delivery for third-party simulators; vs. pen test, DDoS partners, attack path analysis. |
@@ -191,7 +197,7 @@ One-line description per service. Update whenever a new service note is created.
 | [[Privileged Account Hardening]] | Layer-by-layer admin account security: cloud-only account, phishing-resistant MFA, eligible roles (<5 GAs), PIM activation gates (auth context + strength + compliant device + reauth, approval, justification, ticket, duration), PAW, PIM alerts, access reviews, break-glass. |
 | [[CISO Workshop]] | SAF's strategy-and-program workshop for CISO/CIO leaders: Part A context, Part B business alignment, Part C security disciplines; self-service videos or Microsoft Unified briefing/two-day workshop. |
 | [[Microsoft Agent 365]] | Control plane for AI agents: Agent Registry, lifecycle, tools registry, plus Entra (identity, CA), Purview (DLP, labels, DSPM) and Defender (posture, detection) for agents; per user, in M365 E7. |
-| [[GitHub Advanced Security]] | GitHub's DevSecOps suite: Secret Protection (secret scanning, push protection) and Code Security (CodeQL code scanning, Copilot Autofix, dependency review) plus free Dependabot/SBOM; GHAzDO for Azure Repos. |
+| [[GitHub Advanced Security]] | All of GitHub's security in one place: branch rules, immutable releases, environments, Secret Protection, Code Security, Dependabot, and the Free / Pro / Team / Enterprise plans. GHAzDO for Azure Repos. |
 | [[MCRA Deck Cheat Sheet]] | Everything in the June 2026 MCRA deck and speaker notes not covered elsewhere: PETE, 10 Laws, Open Group ABB mappings, AI shared responsibility, OT/data security architectures, patch plan. |
 | [[Sentinel Workspaces]] | Log database under Sentinel: one region and one tenant each, 100 workspaces per log query, 20 per scheduled rule, primary vs. secondary, single vs. multiple; cross-workspace KQL vs. Azure Lighthouse vs. workspace manager vs. watchlist. |
 | [[Sentinel Watchlists]] | Your own reference data in Sentinel (critical servers, VIPs, leavers, trusted IPs): enrich alerts, allowlist known-good, one list for many rules. |

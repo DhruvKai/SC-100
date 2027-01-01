@@ -12,6 +12,7 @@ domain:
 > - **Company device → MDM** (manage the whole device). **Personal device → MAM** (protect only the work apps).
 > - **[[Windows LAPS]]** = a different local admin password on every machine, changed automatically.
 > - **Printers, cameras, badge readers** → Defender for IoT, Enterprise. **Factory machines** → Defender for IoT, OT.
+> - **Exam trap:** Personal phone, not enrolled → **Require app protection policy**. "Require compliant device" needs enrollment.
 
 ## Purpose
 

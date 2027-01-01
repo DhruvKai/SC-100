@@ -12,6 +12,7 @@ domain:
 > - **Activity log** = who created, changed or deleted a resource. **Resource log** = what happened inside it. **Entra logs** = who signed in and what changed in the directory.
 > - **Nothing is sent anywhere until you add a diagnostic setting.** Do it at scale with Azure Policy.
 > - **Inside a server you need an agent**: Azure Monitor Agent plus a data collection rule. Outside Azure, add Azure Arc.
+> - **Exam trap:** **Turning on Defender for Servers doesn't send Windows events to Sentinel.** You need the agent plus a data collection rule.
 
 Six core log sources architects combine into a centralized logging design.
 

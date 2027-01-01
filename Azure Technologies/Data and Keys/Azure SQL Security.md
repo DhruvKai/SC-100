@@ -16,6 +16,7 @@ aliases:
 > - **Work from the outside in: network → sign-in → permissions → detection → encryption.**
 > - **Row-level security hides rows. Dynamic masking hides characters. Always Encrypted hides it even from the DBA.**
 > - **SQL Database = one database, reached through a firewall or Private Link. Managed Instance = a whole server inside your VNet.**
+> - **Exam trap:** **Dynamic data masking** isn't encryption, and admins see through it. "Even admins can't see it" → **Always Encrypted**.
 
 ## Purpose
 
@@ -71,6 +72,8 @@ The security layers of Azure SQL Database and Azure SQL Managed Instance. Encryp
 - "Administrators can't view" → **Always Encrypted**.
 - "Users see only their own records" → **row-level security**.
 - "Detect SQL injection attempts" → **Defender for SQL** (part of Defender for Databases). "Block them at the web tier" → [[Azure Web Application Firewall|WAF]].
+- "Protect SQL with Defender for Endpoint" → **wrong** for Azure SQL, because there is no device. Use **Defender for Databases** ([[Defender for Cloud vs Defender for Endpoint#Which Defender Protects SQL|which Defender for SQL]]).
+- "Only the app subnet may reach the database" → [[Service Endpoint vs Private Endpoint vs Private Link#6. App Subnet and Database Subnet|App Subnet and Database Subnet]].
 - "App connects without a password" → **managed identity**.
 
 ## AZ-500 Overlap
@@ -105,6 +108,7 @@ Most features are AZ-500. The skill is choosing the right one from the requireme
 
 ## Related Services
 
+- [[Defender for Cloud vs Defender for Endpoint]]
 - [[Service Endpoint vs Private Endpoint vs Private Link]]
 - [[SQL Data Protection (TDE, Ledger, TDS 8.0)]]
 - [[Data Classification and Protection]]

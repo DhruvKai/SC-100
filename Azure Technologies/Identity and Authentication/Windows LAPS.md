@@ -15,6 +15,7 @@ aliases:
 > - **A different local admin password on every machine, changed automatically.**
 > - **One stolen password opens one machine, not all of them.** That slows an attacker moving between computers.
 > - **The password is backed up to Entra ID or to AD, never both.**
+> - **Exam trap:** It manages **local admin** passwords, not service accounts (**gMSA**) and not cloud admin roles (**PIM**).
 
 ## Purpose
 

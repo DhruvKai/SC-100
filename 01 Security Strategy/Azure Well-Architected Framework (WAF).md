@@ -13,6 +13,7 @@ aliases:
 > - **WAF is a health check for one workload**, across five pillars: Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency.
 > - **Every pillar costs you something in another.** Good answers name the trade-off.
 > - Same letters, different thing: "review the design" → the **framework**. "Block SQL injection" → **Web Application Firewall**.
+> - **Exam trap:** The question is about the whole organization or subscription structure → **CAF**, even if "best practice" makes you think of WAF.
 
 ## Purpose
 

@@ -12,6 +12,7 @@ domain:
 > - **DDoS Protection stops floods of traffic. It doesn't stop clever web requests**, which is WAF's job.
 > - Every public IP already gets **free basic protection**.
 > - **Network Protection** = whole virtual networks, plus expert help and cost credits. **IP Protection** = a few addresses, cheaper below 15, without those extras.
+> - **Exam trap:** "Expert help during the attack" or "money back" → **Network Protection**. IP Protection has neither.
 
 Network-layer (L3/L4) volumetric and protocol attack mitigation — a different attack surface than [[Azure Web Application Firewall|WAF]]'s application-layer (L7) protection; when to pay for it is framed in [[Network Security Architecture]], this page covers the tiers.
 

@@ -17,6 +17,7 @@ aliases:
 > - **Enroll the device → MDM. Protect only the work apps → MAM.**
 > - **Intune says whether a device is healthy. Conditional Access uses that answer at sign-in.**
 > - **Laptops → Intune updates. Servers → Azure Update Manager.**
+> - **Exam trap:** **Intune doesn't patch servers.** Azure Update Manager does.
 
 Cloud-native unified endpoint management platform. **Microsoft Endpoint Manager (MEM)** was the 2019 umbrella brand for Intune + Configuration Manager together; Microsoft retired that marketing name starting late 2023, folding everything back under **Microsoft Intune** — a scenario or older material naming "MEM" or "the Endpoint Manager admin center" is describing the current Intune admin center under its previous name. MDM vs. MAM architecture is already covered in [[Securing Server and Client Endpoints]] — this page covers the rest of the platform.
 

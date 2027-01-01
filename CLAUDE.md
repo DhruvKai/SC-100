@@ -1,232 +1,77 @@
-# Project Purpose
+# Project
 
-This repository contains concise study notes for Microsoft's SC-100 certification.
+Concise study notes for Microsoft's **SC-100** exam, kept as an Obsidian vault and published on GitHub.
 
-The goal is to pass the exam while building a public GitHub knowledge base.
-
-Do not write tutorials.
-
-Do not write textbook explanations.
-
-Write concise GitHub Markdown suitable for quick revision.
-
----
-
-# Audience
-
-The reader has already studied AZ-500.
-
-Avoid explaining basic Azure security concepts unless they are required for SC-100.
-
-Focus on architectural decisions.
+- **Goal:** pass the exam. The public knowledge base comes second.
+- **Reader:** has studied AZ-500. Skip basic Azure security, and focus on **architecture decisions**: which service, why, and why not the other one.
+- Not tutorials, not textbook explanations.
 
 ---
 
 # Writing Style
 
-Use:
-
-- Markdown
-- Bullet points
-- Tables where useful
-- One topic per file
-
-Avoid:
-
-- Long paragraphs
-- Marketing language
-- Repeating Microsoft Learn wording
+- **Plain, simple English.** Short sentences. Explain a hard word the first time it appears.
+- Bullets and tables, no long paragraphs, no marketing language, no copied Microsoft Learn text.
+- One topic per file.
+- Small Mermaid diagrams where an order or a choice is hard to picture.
 
 ---
 
-# Every note should contain
+# Structure of a Note
 
-# Title
-
-## Purpose
-
-One sentence.
-
-## Why architects choose it
-
-Architecture decisions.
-
-## When to use
-
-Bullet list.
-
-## When NOT to use
-
-Bullet list.
-
-## Exam Tips
-
-Only high-value facts.
-
-## AZ-500 overlap
-
-Explain what I already know.
-
-## What's new in SC-100
-
-Only new architectural knowledge.
-
-## Related Services
-
-Use Obsidian wiki links.
-
-Example
-
-[[Conditional Access]]
-
-[[PIM]]
-
-[[Microsoft Defender for Cloud]]
-
-## Common Exam Confusion
-
-Explain confusing comparisons.
-
-Whenever two Microsoft services solve similar problems, always include a comparison table.
-
-Example
-
-Azure Firewall vs NSG
-
-Defender for Cloud vs Azure Policy
-
-Private Link vs Service Endpoint
-
-Managed Identity vs Service Principal
-
-Sentinel vs Defender XDR
-
-Purview vs Information Protection
-
-## Keywords
-
-Bullet list of common keywords and phrases that should trigger recall of this concept in the exam.
-
----
-
-# Obsidian
-
-Always create wiki links.
-
-Example
-
-[[Conditional Access]]
-
-Never use normal hyperlinks for internal notes.
-
-Aliased links: inside a table row escape the pipe — `[[Note\|Alias]]` — or the table splits the link. Outside tables never escape it — `[[Note|Alias]]` — or Obsidian looks for a note ending in `\`.
-
-Exception: image embeds. Use standard markdown image syntax, not `![[filename.png]]` — see the GitHub section below for why.
-
-Every important Azure service must have its own page.
-
-Whenever a service is mentioned, create an Obsidian wiki link.
-
-Example
-
-[[Microsoft Sentinel]]
-
-[[Conditional Access]]
-
-[[PIM]]
-
-[[Azure Firewall]]
-
-If the linked page doesn't exist yet, leave the wiki link anyway.
-
-Whenever a note is modified, look for opportunities to create new wiki links. The graph should become denser over time.
-
----
-
-# Maintenance
-
-Whenever a new service note is created, also update [Cheat Sheets/services.md](Services.md) with one line describing it.
-
-Keep [Cheat Sheets/Architecture Decisions.md](Cheat%20Sheets/Architecture%20Decisions.md) up to date as a decision-tree style cheat sheet, e.g.:
+**Top box (required, directly under the title).** A one-look review: two to five points, then the trap.
 
 ```
-Need SIEM?
-  ↓
-Microsoft Sentinel
-
-Need endpoint protection?
-  ↓
-Defender XDR
-
-Need cloud posture?
-  ↓
-Defender for Cloud
+> [!IMPORTANT]
+> - **The one idea to remember.**
+> - **This → that** choice.
+> - **Exam trap:** the mistake people make, and the right answer.
 ```
 
----
+Index pages, case studies and templates don't need one. Use `> [!TIP]` for a plain summary under a hard section.
 
-# Changelog
+**Sections:** Purpose (one sentence) · Why Architects Choose It · When to Use · When NOT to Use · Exam Tips · AZ-500 Overlap · What's New in SC-100 · Common Exam Confusion · Keywords · Related Services · References.
 
-The vault root contains `What's New.md` — a changelog of vault additions, newest first.
-
-Rules:
-
-- **Every push to GitHub gets an entry.** Update `What's New.md` in the same commit as the change it describes, never as a separate follow-up commit.
-- One `## YYYY-MM-DD` heading per push. If a date already has an entry (multiple pushes in one day), append to that day's entry rather than creating a duplicate heading.
-- Newest entries at the top, immediately under the intro.
-- Each entry has an **Added** list (new notes) and an **Updated** list (significant changes to existing notes). Skip either list when empty.
-- Skip pure sync/merge commits (`Last Sync: … (Mobile)`, mobile merge commits) and `.obsidian/` workspace churn — the changelog tracks study content, not vault plumbing.
-- Every note referenced must use an Obsidian wiki link, per the Obsidian rules above. One line per note, with a short description of what was added or changed — not just the note title.
+- Leave out a section that has nothing to add.
+- When two services solve similar problems, add a **comparison table**.
+- When a task has steps, give the **order** and a memory hook, and add it to [[Order Questions Cheat Sheet]].
 
 ---
 
-# Knowledge Graph Rules
+# Links
 
-This repository should behave like a graph rather than a collection of isolated documents.
-
-Every note should contain at least:
-
-- 3 incoming conceptual links
-- 3 outgoing conceptual links
-
-Whenever introducing a new concept:
-
-1. Link to existing notes.
-2. Update existing notes to link back where appropriate.
-3. Strengthen the Obsidian knowledge graph over time.
-
-Do not leave orphan notes unless the concept is completely standalone.
-
----
-
-# GitHub
-
-Markdown must render correctly on GitHub.
-
-Images: never use Obsidian embed syntax (`![[filename.png]]`) — GitHub does not render it, it only shows as literal text. Always use standard markdown image syntax with a relative path, URL-encoding spaces as `%20`:
+- Internal links are always wiki links: `[[Conditional Access]]`. A link to a missing page is fine.
+- Link every service you mention. Each note needs at least 3 links in and 3 links out. When you add a note, link back to it from related notes.
+- **Aliases:** in a table, escape the pipe: `[[Note\|Alias]]`. Outside a table, never escape it: `[[Note|Alias]]`.
+- **Images:** standard Markdown with a relative path and `%20` for spaces. Never `![[image.png]]`, because GitHub doesn't render it.
 
 ```
 ![Alt text](../Images/Pasted%20image%2020260802142723.png)
 ```
 
-This renders correctly in both Obsidian and GitHub. The path is relative to the note's own folder (e.g. `../Images/...` for a note one level below the vault root).
-
----
-
-# Existing Notes
-
-Before creating a new note:
-
-Search the repository.
-
-If a note already exists, update it instead of creating duplicates.
-
 ---
 
 # Accuracy
 
-Prefer Microsoft Learn terminology.
+- Check facts on **Microsoft Learn** (GitHub Docs for GitHub) before writing them. Use Microsoft's current names, and keep the old name if questions still use it.
+- Never invent guidance.
+- Can't confirm something? Add a `## Verification Flag` section after References and `status: needs-verification` in the frontmatter. Remove **both** once it's checked.
+- A fact that was wrong goes into [[Corrected Facts]].
 
-Do not invent architecture guidance.
+---
 
-Flag anything that requires verification: add a `## Verification Flag` section near the end of the note (after References) explaining what to re-check and why, and add `status: needs-verification` to the note's frontmatter so it's queryable across the vault. Remove the property once the fact has actually been re-verified and the note updated — an unresolved flag left in place after verification is noise, not signal.
+# Exam Rules and Privacy
+
+- **Never record real exam questions.** The candidate agreement forbids it. Write the concept, or an original question.
+- **No exam scores, results or personal details.** The repository is public.
+
+---
+
+# When You Change Something
+
+1. **Search first.** Update the existing note instead of creating a duplicate.
+2. **New service note:** add one line to `Cheat Sheets/services.md`, a row to `Cheat Sheets/Services and Cost.md`, and a link on the matching index page.
+3. **New decision:** add it to `Cheat Sheets/Architecture Decisions.md`.
+4. **Every push to GitHub:** add an entry to `What's New.md` in the **same commit**.
+
+**Rules for `What's New.md`:** newest first, one `## YYYY-MM-DD` heading per day (add to it if it exists), an **Added** and an **Updated** list, one line per note with a wiki link and what changed. Skip mobile sync commits and `.obsidian/` changes.

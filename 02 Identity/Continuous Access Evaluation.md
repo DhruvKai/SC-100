@@ -17,6 +17,7 @@ aliases:
 > - **CAE:** Entra ID **tells the app** (Exchange, SharePoint, Teams, Graph) when something **critical** changes. The app **rejects the token immediately** and sends the user back to sign in.
 > - **Critical events:** account **disabled/deleted**, **password changed/reset**, **MFA enabled** for the user, admin **revokes sessions**, **high user risk**. **IP location** changes are enforced **instantly** against location policies.
 > - **On by default** in Conditional Access-licensed tenants (P1). The only setting: **strict location enforcement** (or disable).
+> - **Exam trap:** CAE **cancels** a token when something changes. A token stolen and used on **another device** → **token protection**.
 
 > [!TIP]
 > **Memory hook: CAE = "the bouncer has a radio."** Without it, a wristband (token) is good all night. With it, the office radios "ban this person" and the bouncer pulls them out **now**.

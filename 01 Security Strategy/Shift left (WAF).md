@@ -13,6 +13,7 @@ aliases:
 > [!IMPORTANT]
 > - **Find security problems early, when they're cheap to fix.** "Left" means the start of the project timeline.
 > - **Left = design and code. Right = running in production.** You need both.
+> - **Exam trap:** Shift left doesn't replace runtime monitoring. "Already in production" → **shift right**: Sentinel and Defender for Cloud.
 
 ## Purpose
 

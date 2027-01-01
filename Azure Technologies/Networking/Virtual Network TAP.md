@@ -15,6 +15,12 @@ aliases:
 
 # Virtual Network TAP
 
+> [!IMPORTANT]
+> - **Makes a copy of VM network traffic** and sends it to a monitoring tool.
+> - **It watches, it can't block.** Blocking → Azure Firewall Premium IDPS.
+> - **Flow logs = who talked to whom. TAP = the full conversation.**
+> - **Exam trap:** one short capture → **Network Watcher packet capture**. All the time → **VNet TAP**.
+
 ## Purpose
 
 Continuously mirrors VM network traffic (headers **and** payloads) to a collector/NVA for **passive** packet-level monitoring, IDS and analytics, without sitting inline.

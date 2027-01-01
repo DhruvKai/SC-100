@@ -14,6 +14,7 @@ aliases:
 > - **MCRA is the map**: diagrams of the security capabilities an organization should have, and how they fit together.
 > - Hold the map next to what you own today, and the missing pieces are your **gap analysis**.
 > - **MCRA gives you a picture. MCSB gives you a score.**
+> - **Exam trap:** "Measure" or "score" → **MCSB**. "Map capabilities" or "target architecture" → **MCRA**.
 
 ## Purpose
 
