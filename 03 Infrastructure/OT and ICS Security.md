@@ -117,6 +117,24 @@ AZ-500 doesn't cover OT/ICS, the Purdue Model, or Defender for IoT at all — it
 
 ---
 
+## Working Order and Incidents
+
+**Priorities in OT:** safety → keeps running → correct data → secrecy. Office IT usually starts with secrecy.
+
+**Order (course advice):** list the devices passively → separate the networks → control vendor access → watch for alerts.
+
+**Vendor access:** a jump host in the buffer zone (level 3.5), time-limited, approved and recorded. Not a permanent VPN to the machines.
+
+**Agree three lists before an incident (course advice):**
+
+| List | Example | Who decides |
+| --- | --- | --- |
+| Already approved | Block the vendor connection | SOC |
+| Needs a yes | Cut the link between office and factory | SOC and site manager |
+| Never alone | Anything that touches a controller | Site manager |
+
+---
+
 ## Exam Tips
 
 - "Monitor a plant-floor/SCADA network without installing agents or risking device stability" → Defender for IoT OT, passive sensors — not active scanning.
@@ -148,6 +166,7 @@ AZ-500 doesn't cover OT/ICS, the Purdue Model, or Defender for IoT at all — it
 
 ## Related Services
 
+- [[CertCrush Infrastructure 3 - Factories and IoT]] — factory thinking with examples and a self-test
 - [[Azure Sphere]] — builds secure devices (vs. Defender for IoT monitoring); guardian module for legacy machines
 - [[Azure IoT Edge]]: nested edge gateways for Purdue-layered networks
 - [[Securing Server and Client Endpoints]]
@@ -159,6 +178,7 @@ AZ-500 doesn't cover OT/ICS, the Purdue Model, or Defender for IoT at all — it
 - [[Ransomware Resiliency and BCDR]]
 - [[IoT Device Authentication and Transport Security]]
 - [[Virtual Network TAP]]
+- [[CertCrush Domain 3 - Infrastructure]] — factories, IoT devices and network reviews in short form
 
 ---
 

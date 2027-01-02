@@ -212,6 +212,7 @@ Questions in the exam's style, written for this vault.
 
 ## Related Services
 
+- [[CertCrush Infrastructure 4 - Service Models, Containers and AI]] — why identity beats network for AI services
 - [[AI and Copilot Security Architecture]]
 - [[Encryption at Rest Options (CMK, Double and Infrastructure Encryption)]]
 - [[Key Vault]]

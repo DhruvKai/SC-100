@@ -96,6 +96,19 @@ Azure AD Connect **V1** was retired on 31 Aug 2022.
 
 ---
 
+## On-premises Is Down: Who Can Still Sign In?
+
+| Sign-in method | Microsoft 365 sign-in still works? | Leaked-credential reports? |
+| --- | --- | --- |
+| **PHS** | ✅ | ✅ |
+| **PTA** | ❌, needs the on-premises agents and a domain controller | Only if PHS is also on |
+| **AD FS** | ❌, needs the on-premises servers | Only if PHS is also on |
+
+- PHS as a backup is **not automatic**. Turn it on beforehand, then **switch by hand** in Entra Connect.
+- **Trap:** "add more PTA agents" protects against one agent failing, not against losing the whole site.
+
+---
+
 ## Why architects choose it
 
 - **Cloud Sync** removes a heavy Tier 0 server and moves configuration into the cloud. It handles M&A forests and gives HA by default.
@@ -168,6 +181,7 @@ AZ-500 covered installing Entra Connect and choosing PHS vs. PTA vs. federation.
 - [[Privileged Access Tier Models]]: sync servers are Control plane
 - [[Microsoft Defender for Identity]]: sensors on Connect servers
 - [[Identity Protection]]: leaked credentials need PHS
+- [[CertCrush Domain 2 - Operations, Identity and Compliance]]: hybrid sign-in and Conditional Access design
 - [[Conditional Access]]
 
 ## References

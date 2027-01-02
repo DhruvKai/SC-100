@@ -279,6 +279,9 @@ Files go in **before** publishing, because nothing can be added afterwards. → 
 | **Cyber Kill Chain** ([[Attack Chain Models]]) | Reconnaissance → weaponization → delivery → exploitation → installation → command and control → actions on objectives | |
 | **Zero Trust for Copilot** ([[AI and Copilot Security Architecture]]) | Data protection → identity and access → app protection → devices → threat protection → Teams → user permissions | **Data** first |
 | **After a ransomware attack** | Lessons learned → root cause analysis → fix the original breach → update the backup strategy | |
+| **Copilot rollout** ([[CertCrush Domain 4 - Applications and Data]]) | Microsoft's plan: remediate oversharing → set up guardrails → meet regulations. Course version: find oversharing → fix permissions → limit search and site access → label → DLP → pilot | "Find, fix, fence, label, limit, launch" |
+| **Retire an app** ([[Full Lifecycle Application Security Strategy]], course advice) | Revoke secrets → handle the data → remove from the internet → delete the identity → clean up DNS → tell the owner | "Keys, data, door, badge, sign, tell" |
+| **Retire an IoT device** ([[IoT Device Authentication and Transport Security]], course advice) | Revoke the identity → wipe the keys → throw it away | "Lock it out, wipe it, bin it" |
 
 ---
 
@@ -589,6 +592,7 @@ Original questions. Write the letters in order, then check [[#Drill Answers]]. E
 - [[Rapid Modernization Plan (RaMP)]] · [[Zero Trust]] · [[Cloud Adoption Framework (CAF)]]
 - [[Frameworks Cheat Sheet]] — which framework a question is about
 - [[Architecture Decisions]] — which service a question is about
+- [[Answering Design Questions]] — how to choose between two good designs
 - [[Case Studies]] · [[GitHub Labs]] · [[Study Plan]]
 - [[Exam Objectives]]
 

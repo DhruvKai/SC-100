@@ -175,4 +175,5 @@ Another exam domain, but it protects the same servers and storage. **Test yourse
 
 ## Related
 
+- Worked examples: [[CertCrush Infrastructure 1 - Posture and Attack Paths]] · [[CertCrush Infrastructure 2 - Servers and Endpoints]] · [[CertCrush Infrastructure 3 - Factories and IoT]] · [[CertCrush Infrastructure 4 - Service Models, Containers and AI]] · [[CertCrush Infrastructure 5 - Network Review]]
 - [[03 Infrastructure]] · [[Defender Cheat Sheet]] · [[Architecture Decisions]] · [[Exam Objectives]] · [[Study Plan]]

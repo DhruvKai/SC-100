@@ -33,7 +33,8 @@ Records and searches user and admin activity across Microsoft 365 for investigat
 | Keeps records | **180 days** (90 before October 2023) | **1 year** for Entra ID, Exchange, SharePoint and OneDrive. 180 days for the rest, unless a policy says longer. |
 | **Custom retention policies** | ❌ | ✅, up to 1 year |
 | **10 years** | ❌ | ✅ with an extra add-on license |
-| **Intelligent insights** (which mail was accessed, what was searched) | ❌ | ✅ |
+| **Which mail was accessed** (`MailItemsAccessed`) | ✅, on by default for E3 and E5 | ✅ |
+| **Intelligent insights** (the sensitivity label of the accessed mail, what users searched for) | ❌ | ✅ |
 | Management Activity API | ✅ | ✅, more bandwidth |
 | Needs | Most Microsoft 365 plans | **E5**, Purview Suite, or E5 eDiscovery and Audit add-on |
 
@@ -51,7 +52,7 @@ Records and searches user and admin activity across Microsoft 365 for investigat
 
 ## Why Architects Choose It
 
-- Breach investigations need to know **exactly which mail was read**. Premium answers that.
+- Breach investigations need to know **exactly which mail was accessed**. Standard records that. Premium keeps it longer and adds the sensitivity label and the searches.
 - Long retention without building storage.
 - Feeds [[Microsoft Sentinel]] for correlation with other logs.
 
@@ -72,7 +73,8 @@ Records and searches user and admin activity across Microsoft 365 for investigat
 
 ## Exam Tips
 
-- "Which emails did the attacker open?" → **Audit (Premium)**.
+- "Which emails did the attacker open?" → **Audit (Standard)** is enough (`MailItemsAccessed`). Older questions say Premium.
+- "What did the attacker **search for**?" or "Keep the records for **a year**" → **Audit (Premium)**.
 - "Keep audit logs for 10 years" → **Premium plus the 10-year add-on**.
 - "Audit logs for 6 months, lowest cost" → **Standard**.
 - "E3 user's records are gone after 180 days" → expected. One-year retention needs E5-level licensing for that user.
@@ -95,7 +97,7 @@ AZ-500 covers Azure Monitor and Entra logs. The Microsoft 365 log is new.
 | **Purview Audit vs. [[eDiscovery]]** | Activity vs. content. |
 | **Purview Audit vs. Azure Activity log** | Microsoft 365 actions vs. changes to Azure resources. |
 | **Purview Audit vs. [[Microsoft Sentinel]]** | One platform's records vs. all logs joined, with detection. |
-| **Standard vs. Premium** | 180 days vs. longer retention, retention policies and deeper mail records. |
+| **Standard vs. Premium** | 180 days vs. longer retention, retention policies, search records and sensitivity labels of accessed mail. Mail access itself is in **both**. |
 
 ---
 
@@ -117,6 +119,7 @@ AZ-500 covers Azure Monitor and Entra logs. The Microsoft 365 log is new.
 - [[Security Operations]]
 - [[Compliance and Privacy]]
 - [[Microsoft 365 Licensing]]
+- [[CertCrush Domain 2 - Operations, Identity and Compliance]] — which log goes where
 
 ---
 
@@ -124,4 +127,5 @@ AZ-500 covers Azure Monitor and Entra logs. The Microsoft 365 log is new.
 
 - [Auditing solutions in Microsoft Purview](https://learn.microsoft.com/en-us/purview/audit-solutions-overview) — Microsoft Learn
 - [Audit log retention policies](https://learn.microsoft.com/en-us/purview/audit-log-retention-policies) — Microsoft Learn
+- [Use MailItemsAccessed to investigate compromised accounts](https://learn.microsoft.com/en-us/purview/audit-log-investigate-accounts) — Microsoft Learn
 - [[Exam Objectives]]

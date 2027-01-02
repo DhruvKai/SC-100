@@ -1229,6 +1229,7 @@ What should you recommend?
 ## Related
 
 - [[Case Studies]] — long scenarios under time pressure
+- [[CertCrush Ten Traps - Worked Examples]] and [[CertCrush Ten Rules - Worked Examples]] — how to choose when several options work
 - [[Order Questions Cheat Sheet]] — more ordering drills
 - [[Architecture Decisions]]
 - [[Study Plan]]

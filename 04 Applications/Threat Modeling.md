@@ -182,6 +182,8 @@ AZ-500 does not cover threat modeling, STRIDE, or DFDs at all — it's scoped to
 
 - "Identify threats before an application is built" → threat modeling / STRIDE, not a runtime scanning tool.
 - A scenario naming a new external integration or trust boundary → update the existing threat model, don't treat it as done once.
+- **Model again when:** a new integration appears, one customer becomes many, an internal app goes on the internet, sign-in is redesigned, or generative AI is added.
+- The result is a list of **changes with owners and dates**, not only a diagram.
 - If a scenario already has a live environment with real findings to prioritize, that's attack path analysis (see [[CSPM and CWPP]]), not threat modeling — a frequent distractor pair.
 - Don't confuse STRIDE (used to find threats) with MITRE ATT&CK (used to map detection coverage) — different exam objective, different note ([[Security Operations]]).
 - "Threat model an AI/LLM application or autonomous agent" → STRIDE **plus** OWASP Top 10 for LLM Applications for the model/prompt/agent elements, not STRIDE alone.
@@ -228,6 +230,7 @@ AZ-500 does not cover threat modeling, STRIDE, or DFDs at all — it's scoped to
 - [[Attack Chain Models]]
 - [[Application Security Testing]]
 - [[Full Lifecycle Application Security Strategy]] — threat modeling starts in design and stays continuous
+- [[CertCrush Domain 4 - Applications and Data]] — which apps to model first
 
 ---
 

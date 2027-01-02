@@ -222,6 +222,7 @@ AZ-500 doesn't cover Intune/endpoint management at all — MDM/MAM, Windows LAPS
 
 ## Related Services
 
+- [[CertCrush Infrastructure 2 - Servers and Endpoints]] — six questions before any product, drift, and the shared password
 - [[Cloud Workload Protection (CWPP)]]
 - [[Security Posture Assessments]]
 - [[Conditional Access]]

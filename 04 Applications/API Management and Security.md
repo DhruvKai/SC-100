@@ -149,6 +149,7 @@ Azure API Management ships as two parallel tier families — **classic** (Consum
 | --- | --- |
 | API Management vs. [[Azure Web Application Firewall\|Azure WAF]] | APIM governs API-specific concerns — authN/authZ, throttling, quotas, versioning, request/response transformation — at the API contract layer. WAF protects against HTTP-layer exploits (SQL injection, XSS, OWASP Top 10) at the payload layer. Complementary and commonly layered: WAF (via Front Door/App Gateway) in front of APIM, not instead of it. |
 | Subscription key vs. OAuth2/JWT validation | A subscription key identifies *which registered consumer* is calling, for quota tracking and analytics — it is not proof of identity and is trivially shared/leaked. OAuth2/JWT validation (`validate-jwt` policy against Entra ID) is actual authentication/authorization. A scenario needing real access control needs the latter; the former alone is a common exam trap. |
+| Rate limit vs. quota | A **rate limit** stops **short bursts** (error 429). A **quota** caps the **total** over a longer period, such as a month (error 403). "Protect the backend from spikes" → rate limit. "Each partner gets a fixed number of calls" → quota. |
 | APIM vs. [[Defender for APIs]] | APIM **enforces** policy inline (token checks, rate limits, quotas). Defender for APIs **watches** APIM traffic and raises alerts on OWASP API Top 10 attacks, exfiltration and anomalies. It doesn't block. Layer them: WAF → APIM → backend, with Defender for APIs watching. |
 | APIM vs. [[Front Door and Application Gateway]] | Front Door/App Gateway are global/regional L7 reverse proxies and load balancers, with WAF attached — they route and protect traffic generically. APIM is an API lifecycle and policy gateway — versioning, products, developer portal, per-operation policy. Often layered together: Front Door/App Gateway (edge, WAF) → APIM (API policy) → backend. |
 | APIM [[Managed Identities\|managed identity]] vs. stored backend credential | APIM can call backend services (or Azure resources like Key Vault) using its own system- or user-assigned managed identity — no stored secret in the policy config. A backend requiring a static API key/connection string from APIM reintroduces exactly the standing-credential risk [[Identity and Access Management (IAM)]] argues against. |
@@ -219,6 +220,7 @@ AZ-500 does not cover Azure API Management as a named service or architecture de
 - [[Entra ID]]
 - [[Zero Trust]]
 - [[Securing IaaS and PaaS Services]]
+- [[CertCrush Domain 4 - Applications and Data]] — API protection in three layers
 
 ---
 

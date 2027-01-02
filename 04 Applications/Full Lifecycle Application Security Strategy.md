@@ -118,6 +118,26 @@ Goal: **prevent security defects and tampering** in code, build and deployment.
 
 ---
 
+## Many Apps, and Retiring One
+
+**Where to start (course advice):** how critical × how sensitive the data is. Move an app up if it's **on the internet** or **could hurt other systems**.
+
+**Retiring an app (course advice):**
+
+1. **Revoke** its secrets and certificates
+2. **Handle the data:** keep, move or delete
+3. **Remove it from the internet**
+4. **Delete its identity:** app registration and roles
+5. **Clean up DNS**
+6. **Tell the owner** and close the record
+
+**Hook:** *"Keys, data, door, badge, sign, tell."*
+
+> [!TIP]
+> A CNAME that still points to a deleted Azure resource is a **dangling record**. An attacker creates a resource with that name and gets your subdomain (**subdomain takeover**). Microsoft's `Get-DanglingDnsRecords` tool finds them.
+
+---
+
 ## Common Exam Confusion
 
 | Compare | Difference |
@@ -189,6 +209,7 @@ AZ-500 covered Key Vault, managed identities, App Service/API security and Defen
 - [[Shared Responsibility Model]]
 - [[Security Updates and Patch Management]]
 - [[Secure Future Initiative (SFI)]] — "Protect engineering systems" pillar
+- [[CertCrush Domain 4 - Applications and Data]] — ranking apps, retiring them, APIs and Copilot
 
 ---
 

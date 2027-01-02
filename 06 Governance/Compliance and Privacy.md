@@ -109,6 +109,22 @@ AZ-500 doesn't cover Purview compliance solutions or Priva at all — it's scope
 
 ---
 
+## Residency vs. Sovereignty
+
+| | **Residency** | **Sovereignty** |
+| --- | --- | --- |
+| Question | Where are the bytes? | Whose law applies, and who could open them? |
+| Main control | **Allowed locations** policy | **Your own keys**, limits on operator access |
+| Services | [[Azure Policy]] | [[Key Vault]] Managed HSM, external keys, [[Customer Lockbox]], [[Confidential Computing Enclaves]] |
+| Often forgotten | Backups, logs, support data | Support staff in another country |
+
+- "Data must **stay in the country**" → region policy.
+- "The provider **must not be able to read it**" → keys and operator access. A region policy alone fails this.
+
+**From a law to a proof:** law → result it wants → control → setting → proof → owner. Without proof and an owner, it's only an intention.
+
+---
+
 ## Exam Tips
 
 - "An individual is requesting their data be deleted" → **eDiscovery** today. If the options include **Priva Subject Rights Requests**, the question predates the retirement and that's the expected answer (study judgment).
@@ -150,6 +166,7 @@ AZ-500 doesn't cover Purview compliance solutions or Priva at all — it's scope
 - [[Data Security Posture Management (DSPM)]]
 - [[Purview Audit]]
 - [[Insider Risk Management]]
+- [[CertCrush Domain 2 - Operations, Identity and Compliance]] — a worked example from law to proof
 
 ---
 

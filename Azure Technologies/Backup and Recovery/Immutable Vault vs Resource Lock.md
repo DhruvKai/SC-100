@@ -230,6 +230,7 @@ AZ-500 covers resource locks and basic soft delete.
 ## Related Services
 
 - [[Ransomware Resiliency and BCDR]] — where these controls fit in the plan
+- [[CertCrush Ransomware and Backup]] — why the locked vault needs a separate admin
 - [[Recovery Services Vault]] · [[Azure Backup]] · [[Resource Guard]]
 - [[Azure Storage Security]] — immutable blobs and legal hold
 - [[Order Questions Cheat Sheet]] — the same orders, with drills

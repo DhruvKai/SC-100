@@ -170,6 +170,7 @@ AZ-500 covers AKS security at the configuration level — enabling the Network P
 
 ## Related Services
 
+- [[CertCrush Infrastructure 4 - Service Models, Containers and AI]] — containers as a supply chain, and four questions for AKS
 - [[Cloud Workload Protection (CWPP)]]
 - [[DevOps Security]]
 - [[ACR Tasks]]

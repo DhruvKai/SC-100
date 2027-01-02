@@ -15,6 +15,41 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 
 ---
 
+## 2027-01-02
+
+**Added**
+
+- [[CertCrush Course]] — New folder with notes from a full SC-100 video course: reading order, chapter links, and a table of what the video gets wrong.
+- [[Answering Design Questions]] — Five steps, ten rules and ten traps for choosing between two good designs.
+- [[CertCrush Domain 1 - Best Practices]] — Framework picker, recovery that works, three kinds of attacker, and questions for any AI workload.
+- [[CertCrush Domain 2 - Operations, Identity and Compliance]] — Defender XDR or Sentinel, where logs go, how much to automate, hybrid sign-in, and law to proof.
+- [[CertCrush Domain 3 - Infrastructure]] — Service models, posture, factories, IoT device life, containers and network reviews.
+- [[CertCrush Domain 4 - Applications and Data]] — Safe Copilot rollout, labels, ranking and retiring apps, APIs, and what data to fix first.
+- [[CertCrush Cheat Sheet]] — The whole course on one page.
+- [[CertCrush Ransomware and Backup]] — Ransomware and recovery in Microsoft's order, with worked examples and a self-test.
+- [[CertCrush Infrastructure 1 - Posture and Attack Paths]] — Free or paid posture, which Defender plans to buy, and what to fix first.
+- [[CertCrush Infrastructure 2 - Servers and Endpoints]] — Six questions before any product, who owns the device, drift, and LAPS.
+- [[CertCrush Infrastructure 3 - Factories and IoT]] — Why office answers fail in a factory, and IoT devices from purchase to bin.
+- [[CertCrush Infrastructure 4 - Service Models, Containers and AI]] — Who owns which layer, containers as a supply chain, AKS, and AI services.
+- [[CertCrush Infrastructure 5 - Network Review]] — Four questions for any network design, and why SSE.
+- [[CertCrush Ten Traps - Worked Examples]] — Ten ways to lose a point, each with the options explained.
+- [[CertCrush Ten Rules - Worked Examples]] — Ten tie-breakers, when each one stops, and a full walk-through.
+
+**Updated**
+
+- [[Purview Audit]] — Corrected: seeing which mail was accessed is in Audit **Standard**, not only Premium.
+- [[Corrected Facts]] — New Purview Audit row.
+- [[Entra Connect and Cloud Sync]] — Who can still sign in when on-premises is down.
+- [[OT and ICS Security]] — Working order, vendor access, and three lists to agree before an incident.
+- [[IoT Device Authentication and Transport Security]] — Life of a device, from buying to retiring.
+- [[Full Lifecycle Application Security Strategy]] — Ranking apps, retiring an app, and dangling DNS records.
+- [[Threat Modeling]] — When to model again, and what the result should be.
+- [[API Management and Security]] — Rate limit vs. quota.
+- [[Compliance and Privacy]] — Residency vs. sovereignty, and from a law to a proof.
+- [[Order Questions Cheat Sheet]] — Three new orders: Copilot rollout, retiring an app, retiring an IoT device.
+- [[Architecture Decisions]] — Hybrid sign-in, residency vs. sovereignty, and rate limit vs. quota.
+- [[Study Plan]] and [[Infrastructure Topics]] — Links to the new infrastructure notes.
+
 ## 2027-01-01
 
 **Added**

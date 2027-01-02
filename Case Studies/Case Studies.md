@@ -129,6 +129,8 @@ Keep new cases in the same format so the practice stays realistic:
 - [[Order Questions Cheat Sheet]] (method and drills for "in sequence" questions)
 - [[Study Plan]] (one timed case at the end of each study week; see *Answering Scenario Questions*)
 - [[GitHub Labs]] (the 12 official labs as exam-style questions)
+- [[Answering Design Questions]] (five steps for choosing between two good designs)
+- [[CertCrush Ten Traps - Worked Examples]] and [[CertCrush Ten Rules - Worked Examples]] (one example for each)
 - [[Microsoft 365 Licensing]] (licensing traps used in every case)
 - [[Azure Policy Scope]] (where to assign a policy; Case 2, Question 4)
 - [[Purview Data Loss Prevention]] (block with override; Case 2, Question 11)

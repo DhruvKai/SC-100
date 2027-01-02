@@ -182,6 +182,7 @@ flowchart TD
 ## Related Services
 
 - [[Order Questions Cheat Sheet]] — once you know the framework, the order of its phases
+- [[CertCrush Domain 1 - Best Practices]] — framework picker and recovery that really works
 - [[Corrected Facts]]
 - [[Cloud Adoption Framework (CAF)]]
 - [[Azure Well-Architected Framework (WAF)]]

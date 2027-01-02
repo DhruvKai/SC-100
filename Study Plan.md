@@ -61,6 +61,8 @@ Three weeks, **2 to 23 January 2027**. Exam between **24 and 31 January**, only 
 
 **Tick list:** [[Infrastructure Topics]]. Every topic for this week on one page.
 
+**With worked examples:** [[CertCrush Infrastructure 1 - Posture and Attack Paths]] · [[CertCrush Infrastructure 2 - Servers and Endpoints]] · [[CertCrush Infrastructure 3 - Factories and IoT]] · [[CertCrush Infrastructure 4 - Service Models, Containers and AI]] · [[CertCrush Infrastructure 5 - Network Review]]
+
 **Questions:** [[MCQ Practice]], Parts 1 to 3. Do a part after its topic, before the timed case.
 
 **Drills**
@@ -181,4 +183,5 @@ Earlier misses are already written up in their notes. Search the vault for `got 
 - [Exam retake policy](https://learn.microsoft.com/en-us/credentials/support/retake-policy)
 - [[GitHub Labs]]: the official course labs as exam questions (one lab per study session; check the *Lab gotchas*)
 - [[Pluralsight SC-100 Course Lessons]]: Learn path numbering trap (path 03 = domain 4) and the topics the free path barely covers
+- [[CertCrush Course]]: video course notes. Read [[Answering Design Questions]] before a timed mock and [[CertCrush Cheat Sheet]] the day before the exam
 - [[Exam Objectives]]

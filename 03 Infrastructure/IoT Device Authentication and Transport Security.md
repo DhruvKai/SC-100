@@ -183,6 +183,20 @@ Simple, infrequent telemetry, no cloud-to-device push needed?
 
 ---
 
+## Life of a Device
+
+| Stage | Ask for |
+| --- | --- |
+| **Buy** | Support end date, signed firmware, SBOM, a security contact |
+| **Set up** | Its **own** identity for each device, never one shared key |
+| **Run** | Monitor it, and separate its network |
+| **Update** | Small group first, then the rest, with a way back |
+| **Retire** | Revoke the identity → wipe the keys → throw it away (course advice) |
+
+**Hook:** *"Lock it out, wipe it, bin it."* A device in the bin with a working identity can still connect.
+
+---
+
 ## Exam Tips
 
 - "Untrusted/public location" + "sensitive data" + "robust authentication" → **X.509 + TLS**.
@@ -238,6 +252,7 @@ Simple, infrequent telemetry, no cloud-to-device push needed?
 
 ## Related Services
 
+- [[CertCrush Infrastructure 3 - Factories and IoT]] — IoT devices from purchase to bin
 - [[Azure Sphere]] — seven properties of highly secured devices; retiring 2031
 - [[Securing Server and Client Endpoints]]
 - [[OT and ICS Security]]
@@ -250,6 +265,7 @@ Simple, infrequent telemetry, no cloud-to-device push needed?
 - [[Microsoft Defender for Cloud]]
 - [[Azure IoT Edge]]
 - [[Network Security Architecture]]
+- [[CertCrush Domain 3 - Infrastructure]] — device lifecycle next to OT and containers
 
 ---
 

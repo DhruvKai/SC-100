@@ -146,6 +146,7 @@ AZ-500 doesn't cover CNAPP, attack path analysis, or the Cloud Security Graph at
 
 ## Related Services
 
+- [[CertCrush Infrastructure 1 - Posture and Attack Paths]] — which plans to buy and what to fix first, with examples
 - [[Security Posture Assessments]]
 - [[Cloud Workload Protection (CWPP)]]
 - [[Data Security Posture Management (DSPM)]]

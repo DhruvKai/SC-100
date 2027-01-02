@@ -447,6 +447,7 @@ Cover the right side.
 
 ## Related Services
 
+- [[CertCrush Infrastructure 5 - Network Review]] — a four-question method for any network design
 - [[Microsoft Entra Application Proxy]]
 - [[Global Secure Access]]
 - [[Network Security Architecture]]

@@ -10,7 +10,7 @@ aliases:
 # Corrected Facts
 
 > [!IMPORTANT]
-> - These notes were wrong or out of date and are now fixed. If you studied them before **4 December 2026**, relearn the right-hand column. The Identity Protection and workspace manager rows were added on **28 December 2026**, and the backup, NSG and GitHub rows on **1 January 2027**.
+> - These notes were wrong or out of date and are now fixed. If you studied them before **4 December 2026**, relearn the right-hand column. The Identity Protection and workspace manager rows were added on **28 December 2026**, the backup, NSG and GitHub rows on **1 January 2027**, and the Purview Audit row on **2 January 2027**.
 > - **Section 1** was wrong. **Section 2** was right once, but Microsoft changed it. **Section 3** was never backed by Microsoft Learn.
 > - For section 2, learn the old name as well. Older practice questions still use it.
 > - **Exam trap:** an old product name in an option isn't automatically wrong. Check whether the **other** options are from the same period.
@@ -126,6 +126,7 @@ The old answer was right at the time. Learn both, and use the new one for a new 
 | Azure Sphere for new secure IoT devices | Retiring **31 July 2031**; MT3620 chip end of life **31 July 2026**. New designs: PSA / SESIP Level 3+ certified silicon | [[Azure Sphere]] |
 | Graph security API `/security/alerts` | Retired **15 Oct 2026**. Use **`alerts_v2`** and **`incidents`** | [[REST APIs and Security Data Flows]] |
 | Defender for Cloud Apps file policies | Retiring **6 Jan 2027**. Use **Purview DLP** and auto-labeling | [[SaaS Application Discovery and Control]] |
+| Seeing which mail an attacker opened needs Audit **Premium** | `MailItemsAccessed` is in Audit **Standard**, on by default for E3 and E5. Premium adds 1-year retention, search records and labels of accessed mail | [[Purview Audit]] |
 
 ---
 
@@ -165,5 +166,6 @@ Cover the answers.
 - [[What's New]] — every change, by date
 - [[Study Plan]] — review this page in week 1
 - [[Frameworks Cheat Sheet]]
+- [[CertCrush Course]] — mistakes in a YouTube course, checked against Learn
 - [[Architecture Decisions]]
 - [[Exam Objectives]]

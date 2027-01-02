@@ -144,6 +144,7 @@ AZ-500 already covers enabling individual Defender for Cloud plans and reading t
 
 ## Related Services
 
+- [[CertCrush Infrastructure 1 - Posture and Attack Paths]] — choosing plans on a small budget
 - [[Defender for Cloud vs Defender for Endpoint]] — side by side, including SQL and web filtering
 - [[Defender for APIs]]
 - [[Security Posture Assessments]]

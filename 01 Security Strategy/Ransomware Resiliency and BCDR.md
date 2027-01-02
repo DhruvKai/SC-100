@@ -373,9 +373,11 @@ AZ-500 covers setting up Azure Backup, vaults, soft delete and backup roles.
 ## Related Services
 
 - [[Immutable Vault vs Resource Lock]] — the two "locks" and their setup orders
+- [[CertCrush Ransomware and Backup]] — RPO and RTO, backups nobody can delete, and the 11-hour restore, step by step
 - [[Azure Backup]] · [[Recovery Services Vault]] · [[Resource Guard]] · [[Azure Site Recovery]]
 - [[MARS Agent]] · [[Azure Storage Redundancy]] · [[Azure Storage Security]]
 - [[Order Questions Cheat Sheet]] · [[Attack Chain Models]]
+- [[CertCrush Domain 1 - Best Practices]] — framework picker and recovery that really works
 - [[Microsoft Incident Response (DART)]] · [[Security Operations]] · [[Microsoft Defender XDR]]
 - [[Securing Privileged Access]] · [[Rapid Modernization Plan (RaMP)]] · [[PIM]] · [[Windows LAPS]]
 - [[Securing Active Directory Domain Services (AD DS)]] · [[Identity and Access Management (IAM)]]

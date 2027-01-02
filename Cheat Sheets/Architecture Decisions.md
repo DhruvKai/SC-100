@@ -860,6 +860,36 @@ CUSTOMERS                                           → External ID external ten
 
 → [[Entra Connect and Cloud Sync]], [[External Identities (B2B and B2C)]]
 
+### Hybrid sign-in when on-premises is down
+
+```
+Must sign in to Microsoft 365 with no on-prem  → PHS
+PTA or AD FS must stay                         → ALSO enable PHS as a backup (switch by hand)
+More PTA agents                                → covers one failed agent, not a lost site
+```
+
+→ [[Entra Connect and Cloud Sync]]
+
+### Data residency vs. sovereignty
+
+```
+Data must STAY in a country or region          → Azure Policy: Allowed locations
+Provider must NOT be able to read it           → Your own keys (Managed HSM or external keys)
+Microsoft support must ask first               → Customer Lockbox
+Protect data while it is being processed       → Confidential computing
+```
+
+→ [[Compliance and Privacy]], [[Key Vault]], [[Customer Lockbox]], [[Confidential Computing Enclaves]]
+
+### API rate limit vs. quota
+
+```
+Stop short bursts (429)                        → Rate limit
+Cap the total per month or per partner (403)   → Quota
+```
+
+→ [[API Management and Security]]
+
 ### Threat modeling steps
 
 ```
