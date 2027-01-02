@@ -37,6 +37,8 @@ Practise the SC-100 case study format, a long scenario followed by several quest
 
 **Short questions instead of a long case?** [[MCQ Practice]] has 45 original questions. Click to show an answer, click again to hide it.
 
+**A full practice exam?** [[Exam MCQ Sets]] has three sets of 45 questions. Each set has its own short case study.
+
 ### Microsoft Learn interactive case studies
 
 Official practice in the same format. Do them after the vault cases:

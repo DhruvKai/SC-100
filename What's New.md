@@ -34,6 +34,10 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 - [[CertCrush Infrastructure 5 - Network Review]] — Four questions for any network design, and why SSE.
 - [[CertCrush Ten Traps - Worked Examples]] — Ten ways to lose a point, each with the options explained.
 - [[CertCrush Ten Rules - Worked Examples]] — Ten tie-breakers, when each one stops, and a full walk-through.
+- [[Exam MCQ Sets]] — New folder with three practice exams: how to use them, timing and scoring.
+- [[MCQ Set 1]] — 45 original questions with explained answers. Case study: a ferry company.
+- [[MCQ Set 2]] — 45 original questions with explained answers. Case study: a game studio, at the end.
+- [[MCQ Set 3]] — 45 original questions with explained answers. Case study: a pension company.
 
 **Updated**
 
@@ -48,7 +52,8 @@ Maintained per the Changelog rule in `CLAUDE.md` — update this page in the sam
 - [[Compliance and Privacy]] — Residency vs. sovereignty, and from a law to a proof.
 - [[Order Questions Cheat Sheet]] — Three new orders: Copilot rollout, retiring an app, retiring an IoT device.
 - [[Architecture Decisions]] — Hybrid sign-in, residency vs. sovereignty, and rate limit vs. quota.
-- [[Study Plan]] and [[Infrastructure Topics]] — Links to the new infrastructure notes.
+- [[Study Plan]] and [[Infrastructure Topics]] — Links to the new infrastructure notes, and to the practice exams for the two mocks.
+- [[Case Studies]], [[MCQ Practice]] and [[Exam Objectives]] — Links to the practice exams.
 
 ## 2027-01-01
 

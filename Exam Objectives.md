@@ -219,6 +219,7 @@ Official SC-100 skills outline, word for word from Microsoft Learn, mapped to th
 | Cheat sheets | [[Defender Cheat Sheet]] · [[Frameworks Cheat Sheet]] · [[Order Questions Cheat Sheet]] · [[Secure Score Cheat Sheet]] · [[REST API Cheat Sheet]] · [[MCRA Deck Cheat Sheet]] |
 | Cheat sheets inside notes | [[Purview]] · [[Microsoft Sentinel]] · [[Microsoft Defender]] · [[Global Secure Access\|SSE and ZTNA]] · [[Microsoft Entra Application Proxy]] |
 | Fixes and course notes | [[Corrected Facts]] · [[Pluralsight SC-100 Course Lessons]] · [[YT Cheat Sheet]] · [[CertCrush Course]] · [[CertCrush Cheat Sheet]] |
+| Practice exams | [[Exam MCQ Sets]] · [[MCQ Set 1]] · [[MCQ Set 2]] · [[MCQ Set 3]] · [[MCQ Practice]] |
 
 ---
 

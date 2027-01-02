@@ -127,6 +127,8 @@ Three weeks, **2 to 23 January 2027**. Exam between **24 and 31 January**, only 
 | **Fri 22** | **Full timed mock 2**, different unseen questions |
 | **Sat 23** | Redo the whole error log closed-book, then decide with the table below |
 
+**Unseen questions for the mocks:** [[MCQ Set 1]] for mock 1 and [[MCQ Set 2]] for mock 2 (80 minutes each). Keep [[MCQ Set 3]] for a last check. Don't look at them before. How to use them: [[Exam MCQ Sets]].
+
 **The day before the exam:** only the top boxes of the week 1 and week 2 notes, [[Order Questions Cheat Sheet]] and [[Architecture Decisions]]. Then stop.
 
 ---

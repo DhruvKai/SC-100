@@ -32,6 +32,7 @@ type: index
 - [[Case Studies]] — exam-style case studies with questions, separate answer keys and a reading method
 - [[Infrastructure Topics]] — tick list of every infrastructure topic, with the one fact to remember
 - [[MCQ Practice]] — 45 exam-level questions with answers you click open and closed
+- [[Exam MCQ Sets]] — three practice exams with 45 questions each: [[MCQ Set 1]] · [[MCQ Set 2]] · [[MCQ Set 3]]
 - [[CertCrush Course]] — notes from a full SC-100 video course, with its mistakes corrected, plus a [[CertCrush Cheat Sheet|cheat sheet]]
 - [[Answering Design Questions]] — five steps for choosing between two good designs
 - [[GitHub Labs]] — the 12 official SC-100 GitHub labs rewritten as exam questions with solutions

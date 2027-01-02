@@ -18,6 +18,7 @@ Written for readers who have already passed AZ-500 — see [CLAUDE.md](CLAUDE.md
 | [Lab Journals](Lab%20Journals) | Hands-on lab entries — what was done and how it maps back to SC-100 concepts |
 | [Cheat Sheets](Cheat%20Sheets) | Quick-reference tables, decision trees, licences and cost |
 | [CertCrush Course](CertCrush%20Course) | Notes and a cheat sheet from a video course, checked against Microsoft Learn |
+| [Exam MCQ Sets](Exam%20MCQ%20Sets) | Three practice exams with 45 original questions each, with explained answers |
 | [Diagrams](Diagrams) | Mermaid/architecture diagrams |
 | [Images](Images) | Screenshots and reference images |
 | [Templates](Templates) | Note and prompt templates for generating new notes |

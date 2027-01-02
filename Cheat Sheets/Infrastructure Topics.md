@@ -168,6 +168,7 @@ Another exam domain, but it protects the same servers and storage. **Test yourse
 | Type | Where |
 | --- | --- |
 | **Short questions** | [[MCQ Practice]]: Parts 1, 2 and 3 for infrastructure, Part 4 for ransomware |
+| **Full practice exams** | [[Exam MCQ Sets]]: three sets, 13 infrastructure questions in each |
 | **Case studies** | [[Case Study 8 - Marlowe Smart Metering]] first, then [[Case Study 4 - Kestrel Precision Components]] |
 | **Labs as questions** | [[Lab 09 - Managing External Attack Surface]] · [[Lab 10 - Secure Infrastructure]] · [[Lab 11 - Security Posture Management]] · [[Lab 12 - Endpoint Security]] |
 | **Orders** | [[Order Questions Cheat Sheet]] |
